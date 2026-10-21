@@ -1,0 +1,7 @@
+{
+  "_note": "Each new repo sets repo_name, repo_url, year and description to its own values. ship-check fails while repo_name is still the template's own name.",
+  "description": "What changed in every Battle Cats update, as structured diffs, plus what is in the JP version that has not reached EN yet. Auto-generated from game data.",
+  "repo_name": "bc-changes",
+  "repo_url": "https://github.com/ASM-21/bc-changes",
+  "year": 2026
+}
