@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "commit": "824f872b8049427aba0c314d6b3e21d2a8b9ea60",
+      "commit_date_utc": "2025-05-18T20:25:44Z",
+      "folder": "14.3.0en",
+      "lines_in_full_file": 800,
+      "lines_taken": 25,
+      "path": "14.3.0en/DataLocal/unitbuy.csv",
+      "region": "en",
+      "sha256_full_file": "e3014eddf193c71fc7ee34676ab76e44d69ff9618d6ec34c1b06209d7bc112c0",
+      "sha256_sample": "7d1a60969206e7c1403bf51cf8291deab6fe3f37bb4e964959bb6c7ef924a0fb",
+      "version": "14.3.0"
+    },
+    {
+      "commit": "04b90196b78225103671bbf16e8b191317d7f007",
+      "commit_date_utc": "2025-07-08T09:42:38Z",
+      "folder": "14.4.0en",
+      "lines_in_full_file": 812,
+      "lines_taken": 25,
+      "path": "14.4.0en/DataLocal/unitbuy.csv",
+      "region": "en",
+      "sha256_full_file": "7c387c9b9069828e3c3d7964522460b59a604130d2455887db1d5e57fd84ba8f",
+      "sha256_sample": "95de4a640d94b65405276c0a3016ea396c1d8212e9181206b6a7cecc83ae55be",
+      "version": "14.4.0"
+    }
+  ],
+  "note": "Small real excerpt for tests only: the first lines of one upstream file in two data versions, bytes unchanged. Not a data dump (CLAUDE.md section 3). BCData has no licence statement (docs/RECON.md 3.10); game data belongs to PONOS.",
+  "retrieved_on": "2026-10-22",
+  "source_repo": "https://github.com/fieryhenry/BCData"
+}

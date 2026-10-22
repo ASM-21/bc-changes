@@ -69,6 +69,18 @@ D24. Code lives in `src/bc_changes/` (spec section 10) and pytest finds it throu
 
 D25. A keyed file whose row count shrinks, or whose widest row loses columns, is not an ordinary change. Rows removed from a keyed file hold the pair (like D6) because history shows rows only appended. Columns removed, or old values shifted to new indexes, is a format change: the pair fails and is not built (spec section 5).
 
+D26. Removing `template_demo/` in M1 switches on the ship-check step in `.github/workflows/ci.yml`, which fails until M4 replaces the skeleton docs (README, ACCURACY, HUMAN_VERIFICATION, FIRST_RUN_CHECKLIST, LAUNCH_CHECKLIST, MAINTAINING, TAKEDOWN). The workflow is template code and is not changed. Nothing is pushed before M4, so CI never runs in that state. `make verify` passes after every milestone.
+
+D27. Correction to RECON 3.8: in `unitbuy.csv` from EN 14.3.0 to 14.4.0, column 14 was not simply multiplied by 10. Small values were (1 became 10), but 1009 became 1000090 and 1930 became 1910000 (real sample in `fixtures/real/unitbuy_mass_change`, commits `824f872` and `04b9019`). The meaning stays UNKNOWN (Q12); the diff reports the values as they are.
+
+D28. "Reordering rows does not show as change" (spec section 5) holds for files with an ID column. The reviewed BCData families have none: the row index is the identity (RECON 3.6), so in a keyed file a swap of two rows is reported as changed values, which is what the data says. In positional files a moved row is reported as a removed run and an inserted run, never as changed values. Tests: `tests/test_diff.py`.
+
+D29. The mass-change gate (D6) counts rows of keyed files only, needs at least 20 rows in the old file, and holds the pair above 50% of rows changed. A row whose only change is values appended at the end is not counted, because the `columns_appended` event already explains it (EN 12.2.0 to 12.3.0 appended one column to all 642 rows of `t_unit.csv`). Positional files are not gated by share: their rows have no identity, and small stage files are often rewritten whole. The three limits are parameters of `build.Context`.
+
+D30. The column-shift check (D4) looks for positive evidence: a wider row counts as shifted only when it equals the old row with columns inserted before the end. A widened row that also has real value changes is not a shift (JP 11.9.0 to 11.10.0: `unit678.csv` to `unit680.csv` were copies of `unit001.csv` and were filled with real, wider rows). The pair fails when more than half of the widened rows of a file are shifted.
+
+D31. Committed real outputs wait for M3. In M2 the engine was run over the whole history of the GitHub copy in the session scratchpad (results in PROGRESS.md), but `changes/` and `parity/` keep their empty-but-valid state: publishing is the update workflow's job (spec section 4 item 6), ship-check limits data files outside `fixtures/`, `samples/` and `data/` to 256 KB, and the first real publish should come from the live upstream once Forgejo is checked. Two small real excerpts (25 and 5 lines of two files, bytes unchanged, with PROVENANCE.json) are committed under `fixtures/real/` for tests.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.
