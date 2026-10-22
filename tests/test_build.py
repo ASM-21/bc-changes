@@ -54,6 +54,15 @@ def test_line_ending_rewrite_is_not_a_version_problem(repo):
     assert build.version_problems(git_h, git_h.versions({}), ctx()) == {}
 
 
+def test_split_upload_within_one_version_is_not_a_problem(repo):
+    commit_tree(repo, {"1.10.0en/DataLocal/" + KEYED: "0\n0\n1,5\n6,8\n",
+                       "1.10.0en/DataLocal/SYNTHETIC_unit001.csv": "1\n",
+                       "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC second half of the upload", "2020-03-02T00:00:00Z")
+    git_h = fetch.GitHistory(repo)
+    assert build.version_problems(git_h, git_h.versions({}), ctx()) == {}
+
+
 def test_content_change_within_one_version_fails_its_pairs(repo):
     commit_tree(repo, {"1.10.0en/DataLocal/" + KEYED: "0\n0\n1,5\n6,9\n",
                        "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
@@ -140,3 +149,17 @@ def test_appended_columns_only_do_not_count_as_mass_change():
     new = "".join(f"{i},1,0\n" for i in range(30))
     out = build.build_pair(snap({KEYED: old}), snap({KEYED: new}, version="1.1.0"), ctx())
     assert out.status == "published" and out.report["events"][0]["type"] == "columns_appended"
+
+
+def test_snapshot_is_stamped_with_the_commit_that_introduced_its_content(repo):
+    # A later commit that only touches another file must not change the stamp (D33).
+    commit_tree(repo, {"1.10.0en/DataLocal/" + KEYED: "0\n0\n1,5\n6,8\n",
+                       "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n",
+                       "README.md": "SYNTHETIC unrelated edit\n"},
+                "SYNTHETIC readme", "2021-01-01T00:00:00Z")
+    git_h = fetch.GitHistory(repo)
+    hist = git_h.versions({})
+    assert git_h.snapshot(hist[("en", "1.10.0")]).commit_date_utc == "2020-03-01T00:00:00Z"
+    assert hist[("en", "1.10.0")].last_date_utc == "2021-01-01T00:00:00Z"
+    # For 1.0.0 the CRLF rewrite is the final tree, so it carries the stamp.
+    assert git_h.snapshot(hist[("en", "1.0.0")]).commit_date_utc == "2020-01-02T00:00:00Z"

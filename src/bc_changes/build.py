@@ -132,8 +132,9 @@ def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
 
 def version_problems(git: GitHistory, histories: dict[tuple[str, str], VersionHistory],
                      ctx: Context, region: str | None = None) -> dict[tuple[str, str], str]:
-    """D3: a version with several DataLocal trees must have the same content
-    after normalization in all of them."""
+    """D3, D32: a version with several DataLocal trees must have the same
+    content after normalization in every file the trees share, and no file
+    may disappear from it."""
     found = {}
     for key, hist in sorted(histories.items()):
         if region and key[0] != region or len(hist.trees) < 2:
@@ -141,10 +142,13 @@ def version_problems(git: GitHistory, histories: dict[tuple[str, str], VersionHi
         final = git.snapshot(hist)
         for seen in hist.trees[:-1]:
             d = diff_snapshots(git.snapshot(hist, seen.tree), final, ctx.families, ctx.registry)
-            if d.files:
+            # Files only in the later tree are a split upload finishing (D32);
+            # anything else means the same version changed content.
+            conflicts = [f for f in d.files if f["change"] != "added"]
+            if conflicts:
                 found[key] = (f"{key[0]} {key[1]}: commit {seen.first_commit[:7]} and commit "
                               f"{hist.last_commit[:7]} hold different content in "
-                              f"{len(d.files)} files after normalization.")
+                              f"{len(conflicts)} files after normalization.")
                 break
     return found
 

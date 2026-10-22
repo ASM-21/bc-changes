@@ -81,6 +81,10 @@ D30. The column-shift check (D4) looks for positive evidence: a wider row counts
 
 D31. Committed real outputs wait for M3. In M2 the engine was run over the whole history of the GitHub copy in the session scratchpad (results in PROGRESS.md), but `changes/` and `parity/` keep their empty-but-valid state: publishing is the update workflow's job (spec section 4 item 6), ship-check limits data files outside `fixtures/`, `samples/` and `data/` to 256 KB, and the first real publish should come from the live upstream once Forgejo is checked. Two small real excerpts (25 and 5 lines of two files, bytes unchanged, with PROVENANCE.json) are committed under `fixtures/real/` for tests.
 
+D32. Refinement of D3 after the full-history run: EN 12.3.0 has two DataLocal trees because the upload was split (commit `f1225ca` added 96 files, `41c08d1` the full 6678). An earlier tree is consistent with the final one when every file they share is equal after normalization and no file disappears; files that only the final tree has are the rest of the upload. Any other difference still fails every pair that touches the version.
+
+D33. Refinement of D3: content is read from the folder's final DataLocal tree, but reports stamp the commit that first introduced that exact tree, with its date. "The last commit in which the folder exists" can be an unrelated later commit: for EN 14.7.0 it is `ce139aa` (2026-06-18, a README edit), while the data arrived in `f5303ad` (2025-10-21). The content is the same either way; the stamp is the honest upload date.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

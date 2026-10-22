@@ -180,11 +180,10 @@ class GitHistory:
     def snapshot(self, hist: VersionHistory, tree: str | None = None) -> Snapshot:
         tree = tree or hist.final_tree
         files = self.tree_files(tree)
-        commit = hist.last_commit
-        date = hist.last_date_utc
-        if tree != hist.final_tree:
-            seen = next(t for t in hist.trees if t.tree == tree)
-            commit, date = seen.first_commit, seen.first_date_utc
+        # Stamp the commit that introduced this exact content (D33), not a
+        # later commit that only touched other folders.
+        seen = next(t for t in reversed(hist.trees) if t.tree == tree)
+        commit, date = seen.first_commit, seen.first_date_utc
         return Snapshot(hist.name.region, hist.name.version, hist.name.folder, commit, date,
                         files, lambda name: self.read_blob(files[name]),
                         lambda oids: self.prefetch(tree, oids))
