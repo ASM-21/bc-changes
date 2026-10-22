@@ -1,25 +1,20 @@
-Status: STAGE 1 COMPLETE
+Status: STAGE 2 IN PROGRESS
+<!-- skeleton -->
 
 # PROGRESS
 
-Stage: 1 (recon). Milestone: none (Stage 2 not started).
-Last session: 2026-10-19 to 2026-10-21 (UTC), interrupted once by a usage limit and a sandbox restart; resumed and finished.
+Stage: 2 (build). Scope of this session, per Andrew (2026-10-21): M1 and M2 only. Current milestone: M2 (core). M1 done.
 
 ## Done
-- docs/RECON.md: reachability log, BCData layout and version mapping (GitHub copy at `ce139aa`), encoding scan, row-key evidence (BCU at `8920447`, tbcml at `9bb62d9`), seed checks, partial name check.
-- docs/DECISIONS.md: D1 to D14.
-- docs/OPEN_QUESTIONS.md: Q1 to Q15.
-- docs/STAGE1_REPORT.md: verdict GO WITH CHANGES, with Forgejo, licence, release dates and GitHub search inconclusive (blocked).
+- Stage 1: verdict GO WITH CHANGES (docs/STAGE1_REPORT.md). Andrew accepted all seven recommended defaults (DECISIONS D15).
+- M1 contracts (2026-10-22): schemas for change reports, the change index, parity, lag, the release date ledger, accepted mass changes, folder aliases, the file family table, the column registry and golden cases; docs/DATA_DICTIONARY.md regenerated; golden-test loader (tests/golden.py); claim producers (claims/bc_changes.py); empty-but-valid outputs (changes/index.json, lag/lag.json, labels/columns.json, data/release_dates.yml); docs/UPSTREAM.md started; template demo removed. `make verify` passes.
 
 ## Next
-- Andrew answers the seven decisions in docs/STAGE1_REPORT.md.
-- Rerun the blocked checks (Forgejo, Codeberg, Miraheze, release dates, GitHub repository search) with open network before Stage 2 M3.
-- Merge bc-template files (orchestrator), then Stage 2 M1.
-- When bc-dataset finishes, copy its outputs to docs/inputs/bc-dataset/ and do the recheck list in STAGE1_REPORT.
+- M2 core: fetch (git history to snapshots), keyed and positional diff, gates, layer 2 labels, Markdown reports, parity, real-sample fixtures.
 
 ## Blockers
-- Hosts blocked in this sandbox (list in STAGE1_REPORT).
-- bc-dataset outputs do not exist yet.
+- None for M1 and M2. M3 waits for the rerun of the blocked checks (Forgejo layout and licence, release dates, GitHub name search).
+- Labels and names wait for bc-dataset outputs in docs/inputs/bc-dataset/.
 
 ## Resume prompt
-"Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md, docs/STAGE1_REPORT.md and docs/DECISIONS.md. Andrew's decisions: <answers>. Start Stage 2 M1 for bc-changes."
+Paste the same Stage 2 prompt Andrew gave on 2026-10-21 (M1 and M2 only) in a new session.

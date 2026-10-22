@@ -1,0 +1,10 @@
+# Game release dates per region and version, each with a citation.
+# Upstream commit dates are NOT release dates. Add an entry only with a URL
+# that states the date (a wiki page revision link, a store listing or an
+# official announcement). Use the "Add a release date" issue form, or edit
+# this file in a pull request. See docs/LAG.md.
+#
+# Empty on purpose: no citable source could be read from the build sandbox
+# (DECISIONS D11).
+schema_version: "1.0.0"
+entries: []

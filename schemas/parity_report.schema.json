@@ -1,0 +1,292 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/parity_report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What is in the ahead region's data but not in the behind region's data, and what differs at the same row (parity/<ahead>_vs_<behind>.json). Always stamped with both data versions and commit dates, because a gap can mean the behind region has not shipped it OR that the source data for the behind region is stale.",
+  "properties": {
+    "ahead": {
+      "$ref": "https://github.com/ASM-21/bc-changes/schemas/change_report.schema.json#/$defs/snapshot",
+      "description": "Data version of the region expected to be ahead (default jp).",
+      "examples": [{"commit": null, "commit_date_utc": null, "folder": "15.0.0jp", "region": "jp", "version": "15.0.0"}],
+      "x-unit": null
+    },
+    "basis": {
+      "description": "Output basis (CLAUDE.md A3).",
+      "enum": ["derived"],
+      "examples": ["derived"],
+      "type": "string",
+      "x-unit": null
+    },
+    "behind": {
+      "$ref": "https://github.com/ASM-21/bc-changes/schemas/change_report.schema.json#/$defs/snapshot",
+      "description": "Data version of the region expected to be behind (default en).",
+      "examples": [{"commit": null, "commit_date_utc": null, "folder": "14.7.0en", "region": "en", "version": "14.7.0"}],
+      "x-unit": null
+    },
+    "files_content_differs": {
+      "description": "Files in both regions that are not keyed (positional or file_only) and whose normalized content differs. Values are not compared row by row for these.",
+      "examples": [[{"diff_mode": "file_only", "file": "example.csv"}]],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "diff_mode": {
+            "description": "positional or file_only.",
+            "enum": ["positional", "file_only"],
+            "examples": ["file_only"],
+            "type": "string",
+            "x-unit": null
+          },
+          "file": {
+            "description": "File name inside DataLocal.",
+            "examples": ["example.csv"],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": ["file", "diff_mode"],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "files_only_in_ahead": {
+      "description": "Files present only in the ahead region's data, sorted by name.",
+      "examples": [[{"diff_mode": "keyed", "file": "unit900.csv", "rows": 3}]],
+      "items": {"$ref": "#/$defs/file_presence"},
+      "type": "array",
+      "x-unit": null
+    },
+    "files_only_in_behind": {
+      "description": "Files present only in the behind region's data, sorted by name. Often language-specific files.",
+      "examples": [[]],
+      "items": {"$ref": "#/$defs/file_presence"},
+      "type": "array",
+      "x-unit": null
+    },
+    "regional_differences": {
+      "description": "Keyed files: the same file, row and column holds different values in the two regions (same ID, different values).",
+      "examples": [[]],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "ahead_value": {
+            "description": "Value in the ahead region, or null when its row is shorter.",
+            "examples": ["60"],
+            "type": ["string", "null"],
+            "x-unit": null
+          },
+          "behind_value": {
+            "description": "Value in the behind region, or null when its row is shorter.",
+            "examples": ["50"],
+            "type": ["string", "null"],
+            "x-unit": null
+          },
+          "column": {
+            "description": "Column label (col_<index> unless confirmed).",
+            "examples": ["col_57"],
+            "type": "string",
+            "x-unit": null
+          },
+          "column_index": {
+            "description": "Column index, 0-based.",
+            "examples": [57],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "file": {
+            "description": "File name inside DataLocal.",
+            "examples": ["unitbuy.csv"],
+            "type": "string",
+            "x-unit": null
+          },
+          "row_index": {
+            "description": "Row index, 0-based.",
+            "examples": [12],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          }
+        },
+        "required": ["file", "row_index", "column_index", "column", "ahead_value", "behind_value"],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "report_type": {
+      "description": "Always parity.",
+      "enum": ["parity"],
+      "examples": ["parity"],
+      "type": "string",
+      "x-unit": null
+    },
+    "rows_only_in_ahead": {
+      "description": "Keyed files in both regions: rows that exist only in the ahead region. Placeholder rows are left out and counted in summary.placeholder_rows_excluded.",
+      "examples": [[]],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "description": "File name inside DataLocal.",
+            "examples": ["t_unit.csv"],
+            "type": "string",
+            "x-unit": null
+          },
+          "row_index": {
+            "description": "Row index, 0-based.",
+            "examples": [752],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "values": {
+            "description": "Normalized values of the row.",
+            "examples": [["100", "0"]],
+            "items": {"type": "string"},
+            "type": "array",
+            "x-unit": null
+          }
+        },
+        "required": ["file", "row_index", "values"],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": ["1.0.0"],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "source": {
+      "additionalProperties": false,
+      "description": "Upstream data source.",
+      "examples": [{"name": "BCData", "repo_url": "https://github.com/fieryhenry/BCData.git", "scope": "DataLocal"}],
+      "properties": {
+        "name": {
+          "description": "Source name.",
+          "examples": ["BCData"],
+          "type": "string",
+          "x-unit": null
+        },
+        "repo_url": {
+          "description": "Repository the files were read from, or a local folder path for fixtures.",
+          "examples": ["https://github.com/fieryhenry/BCData.git"],
+          "type": "string",
+          "x-unit": null
+        },
+        "scope": {
+          "description": "Which part of each version folder is compared.",
+          "enum": ["DataLocal"],
+          "examples": ["DataLocal"],
+          "type": "string",
+          "x-unit": null
+        }
+      },
+      "required": ["name", "repo_url", "scope"],
+      "type": "object",
+      "x-unit": null
+    },
+    "staleness_note": {
+      "description": "Fixed text explaining what a gap does and does not mean, with both versions and commit dates filled in.",
+      "examples": ["In jp data 15.0.0 (committed 2025-11-06) but not in en data 14.7.0 ..."],
+      "type": "string",
+      "x-unit": null
+    },
+    "summary": {
+      "additionalProperties": false,
+      "description": "Counts.",
+      "examples": [{"cells_different": 0, "files_content_differs": 0, "files_only_in_ahead": 0, "files_only_in_behind": 0, "placeholder_rows_excluded": 0, "rows_only_in_ahead": 0, "rows_only_in_behind": 0}],
+      "properties": {
+        "cells_different": {
+          "description": "Entries in regional_differences.",
+          "examples": [273],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "values"
+        },
+        "files_content_differs": {
+          "description": "Entries in files_content_differs.",
+          "examples": [10],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "files"
+        },
+        "files_only_in_ahead": {
+          "description": "Entries in files_only_in_ahead.",
+          "examples": [7],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "files"
+        },
+        "files_only_in_behind": {
+          "description": "Entries in files_only_in_behind.",
+          "examples": [13],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "files"
+        },
+        "placeholder_rows_excluded": {
+          "description": "Rows only in the ahead region that were left out because they are placeholder rows.",
+          "examples": [2],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "rows"
+        },
+        "rows_only_in_ahead": {
+          "description": "Entries in rows_only_in_ahead.",
+          "examples": [12],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "rows"
+        },
+        "rows_only_in_behind": {
+          "description": "Rows in keyed files that exist only in the behind region (unusual; worth a look).",
+          "examples": [0],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "rows"
+        }
+      },
+      "required": ["files_only_in_ahead", "files_only_in_behind", "files_content_differs", "rows_only_in_ahead", "rows_only_in_behind", "placeholder_rows_excluded", "cells_different"],
+      "type": "object",
+      "x-unit": null
+    }
+  },
+  "$defs": {
+    "file_presence": {
+      "additionalProperties": false,
+      "description": "A file present on one side only.",
+      "properties": {
+        "diff_mode": {
+          "description": "keyed, positional or file_only.",
+          "enum": ["keyed", "positional", "file_only"],
+          "examples": ["keyed"],
+          "type": "string",
+          "x-unit": null
+        },
+        "file": {
+          "description": "File name inside DataLocal.",
+          "examples": ["unit900.csv"],
+          "type": "string",
+          "x-unit": null
+        },
+        "rows": {
+          "description": "Row count after normalization.",
+          "examples": [3],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "rows"
+        }
+      },
+      "required": ["file", "diff_mode", "rows"],
+      "type": "object"
+    }
+  },
+  "required": ["schema_version", "report_type", "ahead", "behind", "source", "basis", "staleness_note", "summary", "files_only_in_ahead", "files_only_in_behind", "files_content_differs", "rows_only_in_ahead", "regional_differences"],
+  "title": "Parity report",
+  "type": "object"
+}

@@ -1,13 +1,15 @@
 [project]
 name = "bc-changes"
 version = "0.1.0"
-description = "Shared starter folder for the Battle Cats community tool suite."
+description = "Structured diffs between Battle Cats game data versions per region, plus a JP versus EN parity report."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 authors = [{ name = "Andrew Morrissey" }]
-# Runtime dependencies of the tool itself go here. The template has none.
-dependencies = []
+# Runtime dependencies of the tool itself.
+dependencies = [
+    "pyyaml>=6.0",
+]
 
 [dependency-groups]
 # Used by the shared scripts in tools/ (schemas, data dictionary, social preview).
@@ -48,5 +50,5 @@ ignore = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "src"]
 addopts = "-q --strict-markers"

@@ -1,0 +1,26 @@
+{
+  "ahead_region": "jp",
+  "basis": "derived",
+  "behind_region": "en",
+  "forecast": {
+    "ahead_release_date": null,
+    "backtest_max_abs_error_days": null,
+    "backtest_n": 0,
+    "basis": "modeled",
+    "max_allowed_error_days": 7,
+    "predicted_behind_date": null,
+    "reason": "n is 0, below the minimum of 5.",
+    "shown": false,
+    "version": null
+  },
+  "ledger": "data/release_dates.yml",
+  "min_n_for_forecast": 5,
+  "pairs": [],
+  "schema_version": "1.0.0",
+  "stats": {
+    "max_days": null,
+    "median_days": null,
+    "min_days": null,
+    "n": 0
+  }
+}

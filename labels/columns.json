@@ -1,0 +1,11 @@
+{
+  "columns": [],
+  "provenance": {
+    "note": "Empty on purpose. bc-dataset has not published its column registry yet, and no column meaning has two independent sources (DECISIONS D9). Every column is shown as col_<index>, meaning not confirmed.",
+    "sha256": null,
+    "source_repo": null,
+    "source_tag": null,
+    "vendored_on": null
+  },
+  "schema_version": "1.0.0"
+}

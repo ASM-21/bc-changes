@@ -45,6 +45,30 @@ docs/inputs/bc-dataset/ is empty (RECON section 1). No differences between sibli
 D14. Name: keep `bc-changes`.
 No collision found in the partial checks that could run (RECON section 7). GitHub repository search was unavailable, so this is provisional.
 
+## Stage 2 (from 2026-10-21)
+
+D15. Andrew's decisions on the Stage 1 report (2026-10-21): all seven recommended defaults accepted. D4 (appended columns are a change type) and D6 (mass changes are held, not failed) are confirmed. Stage 2 starts on the BCData GitHub copy; the blocked checks (Forgejo layout and licence, release dates, GitHub name search) are rerun before M3. No layer 2 labels and no names until bc-dataset's outputs exist. Parity stays in v1 with both data versions and dates on every claim. Andrew asks fieryhenry about BCData use before launch. The name stays bc-changes. This session runs M1 and M2 only.
+
+D16. Only `DataLocal/` is compared. `resLocal*` holds localized text, including descriptions that must never be shipped (CLAUDE.md section 3), so it is never read. Names arrive later from bc-dataset (D10).
+
+D17. Values that are not plain numbers are never printed. A scan of `14.7.0en/DataLocal` at `ce139aa` (2026-10-22) with the normalizer found no such values in the keyed families, but found Japanese text outside `//` comments in 5 `MapStageData*` files and odd tokens in 2 `stage*` files. Comparison uses the real values; output shows `[text]` in place of any value that is not a plain number. Conservative fallback for a fact we cannot see: the change is still reported, only its text is withheld.
+
+D18. Numeric equality extends D8 to decimals: two plain numbers are equal when equal as decimals, so `010` and `10`, or `1.0` and `1`, are not a change (spec section 8, "numeric values that differ only by formatting"). A file whose rows all compare equal is unchanged even when its normalized hash differs.
+
+D19. `//` comments are stripped from `.csv` files only. Other text files (`.json`, `.tsv`, `.preset`) are compared whole after BOM, padding and newline normalization, because `//` can be part of a value there (for example a URL). Files that are not UTF-8 are compared by raw bytes. All of these are file_only: counts and hashes, no values.
+
+D20. Correction to RECON 3.6: `unitlevel.csv` is keyed by row in Battle Cats Ultimate (`PackData.java` L257-263 at `8920447`), but tbcml at `9bb62d9` does not read this file (`git grep`, 2026-10-22). Its key status in `labels/file_families.json` is single-source, not cross-checked.
+
+D21. Outputs carry no wall-clock retrieval time, because the spec requires byte-identical outputs for the same input. Provenance is the repository URL, the full commit sha and the commit date of each side, which pin the exact bytes read.
+
+D22. The lag output lives at `lag/lag.json` (the spec names the file but not its folder). The forecast's backtest is leave-one-out on the known pairs; the forecast is hidden when n is below 5 or the largest backtest error is above 7 days. The median is rounded half up to whole days for the prediction. Both limits are parameters and are printed in the output.
+
+D23. Parity is grouped by file and row, not by entity type. Mapping files and rows to units, enemies and stages belongs to bc-dataset's ID scheme (D10, Andrew's decision 4). The grouping is added when bc-dataset's outputs arrive.
+
+D24. Code lives in `src/bc_changes/` (spec section 10) and pytest finds it through `pythonpath`. The package is not installable yet; packaging and the CLI are M3. Writers that produce committed outputs use `tools/stable_json.py`, which exists only in a repo checkout; the pipeline always runs from a checkout.
+
+D25. A keyed file whose row count shrinks, or whose widest row loses columns, is not an ordinary change. Rows removed from a keyed file hold the pair (like D6) because history shows rows only appended. Columns removed, or old values shifted to new indexes, is a format change: the pair fails and is not built (spec section 5).
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

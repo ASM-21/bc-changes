@@ -1,3 +1,12 @@
 # Data files to validate: glob pattern (relative to the repo root) -> schema.
-# Used by tools/validate_schemas.py. Delete the template_demo line in M1.
-"template_demo/output/*.json": schemas/template_demo_output.schema.json
+# Used by tools/validate_schemas.py.
+"labels/file_families.json": schemas/file_families.schema.json
+"labels/columns.json": schemas/column_registry.schema.json
+"data/release_dates.yml": schemas/release_dates.schema.json
+"data/accepted_mass_changes.yml": schemas/accepted_mass_changes.schema.json
+"data/folder_aliases.yml": schemas/folder_aliases.schema.json
+"changes/index.json": schemas/change_index.schema.json
+"changes/*/*.json": schemas/change_report.schema.json
+"parity/*.json": schemas/parity_report.schema.json
+"lag/lag.json": schemas/lag.schema.json
+"tests/golden/*.yml": schemas/golden_case.schema.json

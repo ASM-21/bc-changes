@@ -1,0 +1,102 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/change_index.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "List of every version pair: published reports, and pairs held or failed by a sanity gate (changes/index.json).",
+  "properties": {
+    "pairs": {
+      "description": "Every pair the last build considered, sorted by region, then by version.",
+      "examples": [[]],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cells_changed": {
+            "description": "summary.cells_changed of the report, or null when not published.",
+            "examples": [6, null],
+            "minimum": 0,
+            "type": ["integer", "null"],
+            "x-unit": "values"
+          },
+          "failure_key": {
+            "description": "Stable key for the GitHub issue that tracks a held or failed pair (tools/gh_issue.py), or null when published.",
+            "examples": ["mass-change/en/14.3.0__14.4.0/unitbuy.csv", null],
+            "type": ["string", "null"],
+            "x-unit": null
+          },
+          "files_changed": {
+            "description": "Files added, removed or changed, or null when not published.",
+            "examples": [40, null],
+            "minimum": 0,
+            "type": ["integer", "null"],
+            "x-unit": "files"
+          },
+          "from_version": {
+            "description": "Older data version.",
+            "examples": ["14.6.0"],
+            "type": "string",
+            "x-unit": null
+          },
+          "json_path": {
+            "description": "Path of the JSON report relative to the repo root, or null when not published.",
+            "examples": ["changes/en/14.6.0__14.7.0.json", null],
+            "type": ["string", "null"],
+            "x-unit": null
+          },
+          "md_path": {
+            "description": "Path of the Markdown report relative to the repo root, or null when not published.",
+            "examples": ["changes/en/14.6.0__14.7.0.md", null],
+            "type": ["string", "null"],
+            "x-unit": null
+          },
+          "reasons": {
+            "description": "Why the pair is held or failed, one plain sentence each; empty when published.",
+            "examples": [["unitbuy.csv: 98.6 pct of rows changed, above the 50.0 pct limit."]],
+            "items": {"type": "string"},
+            "type": "array",
+            "x-unit": null
+          },
+          "region": {
+            "description": "Region code.",
+            "enum": ["en", "jp", "kr", "tw"],
+            "examples": ["en"],
+            "type": "string",
+            "x-unit": null
+          },
+          "status": {
+            "description": "published: report written. held: built but not published until a maintainer accepts it (mass change, rows removed from a keyed file). failed: not built (format change, or one version has commits whose content differs).",
+            "enum": ["published", "held", "failed"],
+            "examples": ["published"],
+            "type": "string",
+            "x-unit": null
+          },
+          "to_version": {
+            "description": "Newer data version.",
+            "examples": ["14.7.0"],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": ["region", "from_version", "to_version", "status", "json_path", "md_path", "files_changed", "cells_changed", "reasons", "failure_key"],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": ["1.0.0"],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "source_repo_url": {
+      "description": "Upstream repository the pairs were built from, or null before the first build.",
+      "examples": ["https://github.com/fieryhenry/BCData.git", null],
+      "type": ["string", "null"],
+      "x-unit": null
+    }
+  },
+  "required": ["schema_version", "source_repo_url", "pairs"],
+  "title": "Change index",
+  "type": "object"
+}

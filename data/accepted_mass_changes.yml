@@ -1,0 +1,6 @@
+# Maintainer releases for held version pairs (DECISIONS D6).
+# A pair is held when a file changes in more than the allowed share of its
+# rows, or when a keyed file loses rows. Before adding an entry, compare the
+# two raw upstream files by hand and say what you checked in "reason".
+schema_version: "1.0.0"
+entries: []

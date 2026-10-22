@@ -1,0 +1,91 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/file_families.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The reviewed table that says how each DataLocal file is diffed (labels/file_families.json). The first family whose regex matches a file name wins. A file that matches no family is compared only as a whole file, with no values shown.",
+  "properties": {
+    "families": {
+      "description": "Reviewed file families, in match order.",
+      "examples": [[]],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "diff_mode": {
+            "description": "How rows are matched. keyed: the row index is the row's identity, so a row is compared with the row at the same index. positional: rows are a list with no identity, so the diff reports inserted, removed or replaced runs of rows.",
+            "enum": ["keyed", "positional"],
+            "examples": ["keyed"],
+            "type": "string",
+            "x-unit": null
+          },
+          "family": {
+            "description": "Short name of the family.",
+            "examples": ["t_unit"],
+            "pattern": "^[a-z0-9_]+$",
+            "type": "string",
+            "x-unit": null
+          },
+          "file_regex": {
+            "description": "Python regular expression matched against the whole file name inside DataLocal.",
+            "examples": ["^t_unit\\.csv$"],
+            "type": "string",
+            "x-unit": null
+          },
+          "key_status": {
+            "description": "Verification status of the row-key rule (CLAUDE.md A3).",
+            "enum": ["verified-in-game", "cross-checked", "single-source", "unverified"],
+            "examples": ["cross-checked"],
+            "type": "string",
+            "x-unit": null
+          },
+          "note": {
+            "description": "Plain note on the evidence and its limits.",
+            "examples": ["tbcml credits Battle Cats Ultimate for CSV meanings, so the two sources are not fully independent."],
+            "type": "string",
+            "x-unit": null
+          },
+          "placeholder_status": {
+            "description": "Verification status of the placeholder rule, or null when the family has none.",
+            "enum": ["verified-in-game", "cross-checked", "single-source", "unverified", null],
+            "examples": ["single-source", null],
+            "x-unit": null
+          },
+          "placeholder_template_row": {
+            "description": "Row index (0-based) whose exact copies are tagged as placeholder rows, or null when the family has no placeholder rule. The template row itself is never a placeholder.",
+            "examples": [2, null],
+            "minimum": 0,
+            "type": ["integer", "null"],
+            "x-unit": null
+          },
+          "sources": {
+            "description": "Citations for the row-key rule: a file at a pinned commit, or a section of docs/RECON.md.",
+            "examples": [["battlecatsultimate/BCU_java_util_common@8920447e pack/PackData.java L155-159"]],
+            "items": {"type": "string"},
+            "minItems": 1,
+            "type": "array",
+            "x-unit": null
+          }
+        },
+        "required": ["family", "file_regex", "diff_mode", "key_status", "sources", "placeholder_template_row", "placeholder_status", "note"],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "note": {
+      "description": "What this table is and where its evidence lives.",
+      "examples": ["Reviewed in Stage 1; see docs/RECON.md section 3.6."],
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": ["1.0.0"],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": ["schema_version", "note", "families"],
+  "title": "File families",
+  "type": "object"
+}

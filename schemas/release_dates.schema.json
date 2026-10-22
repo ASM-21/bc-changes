@@ -1,0 +1,72 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/release_dates.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Curated ledger of game release dates per region and version (data/release_dates.yml). Every entry needs a citation URL. Upstream commit dates are never release dates.",
+  "properties": {
+    "entries": {
+      "description": "One entry per region and version.",
+      "examples": [[]],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "citation_accessed": {
+            "description": "Date the citation was read, YYYY-MM-DD.",
+            "examples": ["2026-10-21"],
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "type": "string",
+            "x-unit": null
+          },
+          "citation_url": {
+            "description": "Page that states the date: a wiki page revision (oldid link preferred), a store listing or an official announcement.",
+            "examples": ["https://battlecats.miraheze.org/w/index.php?title=Version_15.6_Update&oldid=1"],
+            "pattern": "^https://",
+            "type": "string",
+            "x-unit": null
+          },
+          "note": {
+            "description": "Optional note, for example how the source words the date.",
+            "examples": ["Date as the source states it; time zone not given."],
+            "type": "string",
+            "x-unit": null
+          },
+          "region": {
+            "description": "Region code.",
+            "enum": ["en", "jp", "kr", "tw"],
+            "examples": ["jp"],
+            "type": "string",
+            "x-unit": null
+          },
+          "release_date": {
+            "description": "Release date as the source states it, YYYY-MM-DD. The time zone is usually not stated, so lags can be off by a day.",
+            "examples": ["2026-08-24"],
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "type": "string",
+            "x-unit": null
+          },
+          "version": {
+            "description": "Game version, as published.",
+            "examples": ["15.6.0"],
+            "pattern": "^[0-9]+(\\.[0-9]+)*$",
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": ["region", "version", "release_date", "citation_url", "citation_accessed"],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": ["1.0.0"],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": ["schema_version", "entries"],
+  "title": "Release date ledger",
+  "type": "object"
+}

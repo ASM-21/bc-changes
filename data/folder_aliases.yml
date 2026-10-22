@@ -1,0 +1,36 @@
+# Upstream folders whose names carry no region suffix (DECISIONS D2).
+# Every other folder is named <version><region>, for example 14.7.0en.
+# Region here comes from the commit message that added the folder, so each
+# entry is single-source. Commits are in https://github.com/fieryhenry/BCData.
+schema_version: "1.0.0"
+aliases:
+  - folder: "11.7.1"
+    region: en
+    version: "11.7.1"
+    status: single-source
+    evidence: 'commit c302ca9 (2022-07-27) "en 11.7.1" added the folder'
+  - folder: "11.8.0"
+    region: en
+    version: "11.8.0"
+    status: single-source
+    evidence: 'commit 3fac305 (2022-09-03) "en 11.8.0 data" added the folder'
+  - folder: "11.9.0"
+    region: en
+    version: "11.9.0"
+    status: single-source
+    evidence: 'commit 054e908 (2022-10-19) "Added 11.9 en data" added the folder'
+  - folder: "11.10.0"
+    region: en
+    version: "11.10.0"
+    status: single-source
+    evidence: 'commit f89911a (2022-11-26) "Added en 11.10 data" added the folder'
+  - folder: "12.0.0"
+    region: en
+    version: "12.0.0"
+    status: single-source
+    evidence: 'commit 58ed07a (2023-01-10) "Added 12.0.0 en data" added 12.0.0en; commit d307543 "Renamed" renamed it to 12.0.0'
+  - folder: "12.1.0"
+    region: en
+    version: "12.1.0"
+    status: single-source
+    evidence: 'commit 52736dd (2023-02-17) "Added en 12.1.0 data" added the folder'

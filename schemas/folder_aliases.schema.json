@@ -1,0 +1,64 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/folder_aliases.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Upstream folders without a region suffix, with the region each one belongs to and the evidence (data/folder_aliases.yml).",
+  "properties": {
+    "aliases": {
+      "description": "One entry per unsuffixed folder.",
+      "examples": [[]],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "description": "Where the region comes from.",
+            "examples": ["commit c302ca9 (2022-07-27) \"en 11.7.1\" added the folder"],
+            "type": "string",
+            "x-unit": null
+          },
+          "folder": {
+            "description": "Upstream folder name.",
+            "examples": ["11.7.1"],
+            "type": "string",
+            "x-unit": null
+          },
+          "region": {
+            "description": "Region code.",
+            "enum": ["en", "jp", "kr", "tw"],
+            "examples": ["en"],
+            "type": "string",
+            "x-unit": null
+          },
+          "status": {
+            "description": "Verification status of the mapping (CLAUDE.md A3).",
+            "enum": ["verified-in-game", "cross-checked", "single-source", "unverified"],
+            "examples": ["single-source"],
+            "type": "string",
+            "x-unit": null
+          },
+          "version": {
+            "description": "Game data version.",
+            "examples": ["11.7.1"],
+            "pattern": "^[0-9]+(\\.[0-9]+)*$",
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": ["folder", "region", "version", "status", "evidence"],
+        "type": "object"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": ["1.0.0"],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": ["schema_version", "aliases"],
+  "title": "Folder aliases",
+  "type": "object"
+}
