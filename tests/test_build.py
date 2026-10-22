@@ -1,0 +1,142 @@
+"""Gates, determinism and idempotence on SYNTHETIC data, end to end through a
+SYNTHETIC git repository laid out like the upstream (folders <version><region>
+with DataLocal inside, old versions only in history)."""
+
+import json
+
+import pytest
+
+from bc_changes import build, fetch, versions
+from tests.synthetic import EMPTY_REGISTRY, FAMILIES, commit_tree, git, snap
+
+KEYED = "SYNTHETIC_keyed.csv"
+
+
+def ctx(accepted=()):
+    return build.Context(FAMILIES, EMPTY_REGISTRY, list(accepted), repo_url="SYNTHETIC")
+
+
+@pytest.fixture
+def repo(tmp_path):
+    r = tmp_path / "SYNTHETIC_upstream"
+    r.mkdir()
+    git(r, "init", "-q")
+    # v1.0.0 en, then 1.1.0 en added and 1.0.0 removed (head keeps only the newest).
+    commit_tree(r, {"1.0.0en/DataLocal/" + KEYED: "0\n0\n1,2\n",
+                    "1.0.0en/resLocal/SYNTHETIC_text.csv": "ignored\n",
+                    "en_server/SYNTHETIC_x.txt": "ignored\n",
+                    "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC en 1.0.0", "2020-01-01T00:00:00+09:00")
+    # Same version, line endings rewritten only (must not be an anomaly).
+    commit_tree(r, {"1.0.0en/DataLocal/" + KEYED: "0\r\n0\r\n1,2\r\n",
+                    "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC rewrite", "2020-01-02T00:00:00Z")
+    commit_tree(r, {"1.1.0en/DataLocal/" + KEYED: "0\n0\n1,5\n6,7\n",
+                    "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC wrong message 9.9.9", "2020-02-01T00:00:00Z")
+    commit_tree(r, {"1.10.0en/DataLocal/" + KEYED: "0\n0\n1,5\n6,8\n",
+                    "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC en 1.10.0", "2020-03-01T00:00:00Z")
+    return r
+
+
+def test_history_finds_versions_by_folder_not_message(repo):
+    hist = fetch.GitHistory(repo).versions({})
+    assert sorted(hist) == [("en", "1.0.0"), ("en", "1.1.0"), ("en", "1.10.0"), ("jp", "1.0.0")]
+    assert [h.name.version for h in fetch.ordered(hist, "en")] == ["1.0.0", "1.1.0", "1.10.0"]
+    h = hist[("en", "1.0.0")]
+    assert len(h.trees) == 2 and h.last_date_utc == "2020-01-02T00:00:00Z"
+    assert hist[("en", "1.0.0")].trees[0].first_date_utc == "2019-12-31T15:00:00Z"
+
+
+def test_line_ending_rewrite_is_not_a_version_problem(repo):
+    git_h = fetch.GitHistory(repo)
+    assert build.version_problems(git_h, git_h.versions({}), ctx()) == {}
+
+
+def test_content_change_within_one_version_fails_its_pairs(repo):
+    commit_tree(repo, {"1.10.0en/DataLocal/" + KEYED: "0\n0\n1,5\n6,9\n",
+                       "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC silent change", "2020-03-02T00:00:00Z")
+    git_h = fetch.GitHistory(repo)
+    hist = git_h.versions({})
+    problems = build.version_problems(git_h, hist, ctx())
+    assert list(problems) == [("en", "1.10.0")]
+    outcomes = build.build_region(git_h, hist, "en", ctx(), problems)
+    assert [o.status for o in outcomes] == ["published", "failed"]
+    assert outcomes[1].failure_key == "repeat-commit/en/1.1.0__1.10.0"
+
+
+def test_renamed_folder_and_alias(repo):
+    commit_tree(repo, {"1.10.0/DataLocal/" + KEYED: "0\n0\n1,5\n6,8\n",
+                       "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC Renamed", "2020-03-03T00:00:00Z")
+    alias = {"1.10.0": versions.FolderName("1.10.0", "en", "1.10.0", "single-source")}
+    hist = fetch.GitHistory(repo).versions(alias)
+    assert hist[("en", "1.10.0")].folders == ["1.10.0en", "1.10.0"]
+    assert hist[("en", "1.10.0")].name.folder == "1.10.0"
+    assert ("en", "1.10.0") in hist and len(hist[("en", "1.10.0")].trees) == 1
+
+
+def test_region_with_one_version_has_no_pairs(repo):
+    git_h = fetch.GitHistory(repo)
+    assert build.build_region(git_h, git_h.versions({}), "jp", ctx(), {}) == []
+    assert build.build_region(git_h, git_h.versions({}), "kr", ctx(), {}) == []
+
+
+def test_outputs_are_deterministic_and_idempotent(repo, tmp_path):
+    def run(root):
+        git_h = fetch.GitHistory(repo)
+        hist = git_h.versions({})
+        out = build.build_region(git_h, hist, "en", ctx(), {})
+        return build.write_outputs(root, out, "SYNTHETIC")
+
+    a, b = tmp_path / "SYNTHETIC_a", tmp_path / "SYNTHETIC_b"
+    assert run(a) and run(b)
+    files_a = sorted(p.relative_to(a) for p in a.rglob("*") if p.is_file())
+    assert files_a == sorted(p.relative_to(b) for p in b.rglob("*") if p.is_file())
+    for rel in files_a:
+        assert (a / rel).read_bytes() == (b / rel).read_bytes()
+    assert run(a) == []  # second run changes nothing
+    index = json.loads((a / "changes" / "index.json").read_text())
+    assert [(p["from_version"], p["to_version"]) for p in index["pairs"]] == [
+        ("1.0.0", "1.1.0"), ("1.1.0", "1.10.0")]
+
+
+def _mass():
+    old = "".join(f"{i},1\n" for i in range(30))
+    new = "".join(f"{i},10\n" for i in range(30))
+    return snap({KEYED: old}), snap({KEYED: new}, version="1.1.0")
+
+
+def test_mass_change_holds_until_accepted():
+    old, new = _mass()
+    held = build.build_pair(old, new, ctx())
+    assert held.status == "held" and held.report is None
+    assert held.failure_key == "held/en/1.0.0__1.1.0"
+    assert "100.0% of rows changed" in held.reasons[0]
+    entry = {"region": "en", "from_version": "1.0.0", "to_version": "1.1.0", "file": KEYED,
+             "reviewed_by": "SYNTHETIC", "reviewed_on": "2020-01-01",
+             "reason": "SYNTHETIC reviewed by hand"}
+    ok = build.build_pair(old, new, ctx([entry]))
+    assert ok.status == "published"
+    assert ok.report["accepted_mass_changes"][0]["changed_rows_pct"] == 100.0
+
+
+def test_rows_removed_from_keyed_file_hold_the_pair():
+    out = build.build_pair(snap({KEYED: "0\n0\n1\n2\n"}),
+                           snap({KEYED: "0\n0\n1\n"}, version="1.1.0"), ctx())
+    assert out.status == "held" and "rows removed" in out.reasons[0]
+
+
+def test_format_change_fails_the_pair():
+    out = build.build_pair(snap({KEYED: "0,0\n0,0\n1,2\n"}),
+                           snap({KEYED: "0\n0\n1\n"}, version="1.1.0"), ctx())
+    assert out.status == "failed" and out.failure_key == "format-change/en/1.0.0__1.1.0"
+
+
+def test_appended_columns_only_do_not_count_as_mass_change():
+    old = "".join(f"{i},1\n" for i in range(30))
+    new = "".join(f"{i},1,0\n" for i in range(30))
+    out = build.build_pair(snap({KEYED: old}), snap({KEYED: new}, version="1.1.0"), ctx())
+    assert out.status == "published" and out.report["events"][0]["type"] == "columns_appended"

@@ -260,6 +260,11 @@ def diff_snapshots(old: Snapshot, new: Snapshot, families: FamilyTable, registry
                    *, mass_share_pct: float = 50.0, mass_min_rows: int = 20) -> PairDiff:
     out = PairDiff()
     names = sorted(set(old.files) | set(new.files))
+    for snapshot in (old, new):
+        if snapshot.prefetch:
+            other = new if snapshot is old else old
+            snapshot.prefetch({oid for n, oid in snapshot.files.items()
+                               if other.files.get(n) != oid})
     for name in names:
         oid_a, oid_b = old.files.get(name), new.files.get(name)
         if oid_a is not None and oid_a == oid_b:

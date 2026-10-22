@@ -42,6 +42,7 @@ class Snapshot:
     commit_date_utc: str | None
     files: dict[str, str]  # file name inside DataLocal -> content id (git blob id)
     reader: Callable[[str], bytes] = field(repr=False)
+    prefetch: Callable[[set[str]], None] | None = field(default=None, repr=False)
     _cache: dict[str, bytes] = field(default_factory=dict, repr=False)
 
     def read(self, name: str) -> bytes:
@@ -162,6 +163,17 @@ class GitHistory:
                 files[name] = oid
         return files
 
+    def prefetch(self, tree: str, oids: set[str]) -> None:
+        """Fetch, in one request, the blobs a partial clone does not have yet.
+        Without this, git fetches each missing blob in its own request."""
+        listing = self._git("rev-list", "--objects", "--missing=print", tree).decode()
+        missing = sorted({line[1:].split()[0] for line in listing.splitlines()
+                          if line.startswith("?")} & oids)
+        if missing:
+            self._git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "origin",
+                      "--no-tags", "--no-write-fetch-head", "--recurse-submodules=no",
+                      "--filter=blob:none", "--stdin", data="\n".join(missing).encode() + b"\n")
+
     def read_blob(self, oid: str) -> bytes:
         return self._git("cat-file", "blob", oid)
 
@@ -174,7 +186,8 @@ class GitHistory:
             seen = next(t for t in hist.trees if t.tree == tree)
             commit, date = seen.first_commit, seen.first_date_utc
         return Snapshot(hist.name.region, hist.name.version, hist.name.folder, commit, date,
-                        files, lambda name: self.read_blob(files[name]))
+                        files, lambda name: self.read_blob(files[name]),
+                        lambda oids: self.prefetch(tree, oids))
 
 
 def ordered(histories: dict[tuple[str, str], VersionHistory], region: str
