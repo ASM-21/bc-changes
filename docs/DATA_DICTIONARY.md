@@ -62,7 +62,7 @@ Layer 1 and layer 2 diff between two consecutive data versions of one region (ch
 | `events[].file` | string | yes | no | none | File name inside DataLocal. | `"t_unit.csv"` |
 | `events[].new_max_columns` | integer | yes | no | columns | Widest row after the change. | `110` |
 | `events[].old_max_columns` | integer | yes | no | columns | Widest row before the change. | `105` |
-| `events[].type` | string | yes | no | none | Event type. columns_appended: rows gained columns at the end and every old column kept its index. | `"columns_appended"` |
+| `events[].type` | string | yes | no | none | Event type. columns_appended: the widest row grew, and no row shows old values moved to other indexes (DECISIONS D4). | `"columns_appended"` |
 | `files` | array | yes | no | none | One entry per file that differs after normalization, sorted by file name. | `[]` |
 | `from` | ref #/$defs/snapshot | yes | no | none | The older data version. | `{"commit": null, "commit_date_utc": null, "folder": "14.6...` |
 | `labels` | object | yes | no | none | Which column registry was used for layer 2. | `{"confirmed_columns": 0, "registry_note": "bc-dataset reg...` |

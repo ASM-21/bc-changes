@@ -1,5 +1,4 @@
 Status: STAGE 2 IN PROGRESS
-<!-- skeleton -->
 
 # PROGRESS
 

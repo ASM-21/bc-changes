@@ -376,7 +376,7 @@
             "x-unit": "columns"
           },
           "type": {
-            "description": "Event type. columns_appended: rows gained columns at the end and every old column kept its index.",
+            "description": "Event type. columns_appended: the widest row grew, and no row shows old values moved to other indexes (DECISIONS D4).",
             "enum": ["columns_appended"],
             "examples": ["columns_appended"],
             "type": "string",
