@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from bc_changes import build, fetch, versions
-from tests.synthetic import EMPTY_REGISTRY, FAMILIES, commit_tree, git, snap
+from bc_changes import build, fetch, pipeline, versions
+from tests.synthetic import EMPTY_REGISTRY, FAMILIES, commit_tree, git, make_root, snap
 
 KEYED = "SYNTHETIC_keyed.csv"
 
@@ -94,22 +94,50 @@ def test_region_with_one_version_has_no_pairs(repo):
 
 
 def test_outputs_are_deterministic_and_idempotent(repo, tmp_path):
-    def run(root):
-        git_h = fetch.GitHistory(repo)
-        hist = git_h.versions({})
-        out = build.build_region(git_h, hist, "en", ctx(), {})
-        return build.write_outputs(root, out, "SYNTHETIC")
+    def run_once(root):
+        return pipeline.run(root, fetch.GitHistory(repo), log=lambda _m: None).changed
 
-    a, b = tmp_path / "SYNTHETIC_a", tmp_path / "SYNTHETIC_b"
-    assert run(a) and run(b)
+    a = make_root(tmp_path / "SYNTHETIC_a")
+    b = make_root(tmp_path / "SYNTHETIC_b")
+    assert run_once(a) and run_once(b)
     files_a = sorted(p.relative_to(a) for p in a.rglob("*") if p.is_file())
     assert files_a == sorted(p.relative_to(b) for p in b.rglob("*") if p.is_file())
     for rel in files_a:
         assert (a / rel).read_bytes() == (b / rel).read_bytes()
-    assert run(a) == []  # second run changes nothing
+    assert run_once(a) == []  # second run changes nothing and rebuilds nothing
     index = json.loads((a / "changes" / "index.json").read_text())
     assert [(p["from_version"], p["to_version"]) for p in index["pairs"]] == [
         ("1.0.0", "1.1.0"), ("1.1.0", "1.10.0")]
+    assert (a / "changes" / "en" / "1.0.0__1.1.0" / f"{KEYED}.jsonl").is_file()
+    assert (a / "parity" / "jp_vs_en.json").is_file()
+
+
+def test_incremental_run_rebuilds_only_new_pairs(repo, tmp_path):
+    root = make_root(tmp_path / "SYNTHETIC_root")
+    first = pipeline.run(root, fetch.GitHistory(repo), log=lambda _m: None)
+    assert len(first.built) == 2 and first.reused == 0
+    commit_tree(repo, {"1.11.0en/DataLocal/" + KEYED: "0\n0\n1,5\n6,9\n",
+                       "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC en 1.11.0", "2020-04-01T00:00:00Z")
+    second = pipeline.run(root, fetch.GitHistory(repo), log=lambda _m: None)
+    assert [o.stem for o in second.built] == ["1.10.0__1.11.0"] and second.reused == 2
+
+
+def test_held_rebuild_keeps_the_last_good_output(repo, tmp_path):
+    root = make_root(tmp_path / "SYNTHETIC_root")
+    pipeline.run(root, fetch.GitHistory(repo), log=lambda _m: None)
+    report = root / "changes" / "en" / "1.1.0__1.10.0.json"
+    before = report.read_bytes()
+    # Rewrite history so the newest version's content changes inside one version.
+    commit_tree(repo, {"1.10.0en/DataLocal/" + KEYED: "0\n0\n1,5\n6,9\n",
+                       "1.0.0jp/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC silent change", "2020-03-02T00:00:00Z")
+    result = pipeline.run(root, fetch.GitHistory(repo), log=lambda _m: None)
+    assert [o.status for o in result.problems] == ["failed"]
+    assert report.read_bytes() == before
+    entry = [p for p in json.loads((root / "changes" / "index.json").read_text())["pairs"]
+             if p["to_version"] == "1.10.0"][0]
+    assert entry["status"] == "published" and entry["failure_key"].startswith("repeat-commit/")
 
 
 def _mass():

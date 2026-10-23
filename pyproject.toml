@@ -11,6 +11,19 @@ dependencies = [
     "pyyaml>=6.0",
 ]
 
+[project.scripts]
+bc-changes = "bc_changes.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ASM-21/bc-changes"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [dependency-groups]
 # Used by the shared scripts in tools/ (schemas, data dictionary, social preview).
 tools = [
@@ -24,9 +37,9 @@ dev = [
 ]
 
 [tool.uv]
-# Not an installable package in the template. A tool repo that ships a
-# library sets this to true and adds a [build-system] table.
-package = false
+# Installable: the bc-changes command (DECISIONS D48). Installed from a git
+# tag, never from PyPI (CLAUDE.md section 2).
+package = true
 default-groups = ["dev", "tools"]
 # Resolve only releases at least two weeks old on the day the lock was made.
 # Bump this date on purpose when refreshing the lock (see docs/MAINTAINING.md).

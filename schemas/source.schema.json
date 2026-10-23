@@ -1,0 +1,145 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/source.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Where the pipeline reads game data from (data/source.yml; DECISIONS D34, D41).",
+  "properties": {
+    "branch": {
+      "description": "Branch to read.",
+      "examples": [
+        "main"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "live_upstream": {
+      "additionalProperties": false,
+      "description": "The live upstream, switched off until checked.",
+      "examples": [
+        {
+          "enabled": false,
+          "reason": "Not checked.",
+          "url": "https://git.battlecatsmodding.org/fieryhenry/BCData"
+        }
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Must stay false until the checks in docs/FIRST_RUN_CHECKLIST.md are done; the build refuses true.",
+          "enum": [
+            false
+          ],
+          "examples": [
+            false
+          ],
+          "type": "boolean",
+          "x-unit": null
+        },
+        "reason": {
+          "description": "Why it is off.",
+          "examples": [
+            "Not checked."
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "url": {
+          "description": "Its URL.",
+          "examples": [
+            "https://git.battlecatsmodding.org/fieryhenry/BCData"
+          ],
+          "type": "string",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "enabled",
+        "reason",
+        "url"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "name": {
+      "description": "Source name.",
+      "examples": [
+        "BCData"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "parity": {
+      "additionalProperties": false,
+      "description": "Regions the parity report compares.",
+      "examples": [
+        {
+          "ahead": "en",
+          "behind": "en"
+        }
+      ],
+      "properties": {
+        "ahead": {
+          "description": "Region code.",
+          "enum": [
+            "en",
+            "jp",
+            "kr",
+            "tw"
+          ],
+          "examples": [
+            "en"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "behind": {
+          "description": "Region code.",
+          "enum": [
+            "en",
+            "jp",
+            "kr",
+            "tw"
+          ],
+          "examples": [
+            "en"
+          ],
+          "type": "string",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "ahead",
+        "behind"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "repo_url": {
+      "description": "Git URL the pipeline clones.",
+      "examples": [
+        "https://github.com/fieryhenry/BCData.git"
+      ],
+      "pattern": "^https://",
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "branch",
+    "live_upstream",
+    "name",
+    "parity",
+    "repo_url",
+    "schema_version"
+  ],
+  "title": "Upstream source config",
+  "type": "object"
+}

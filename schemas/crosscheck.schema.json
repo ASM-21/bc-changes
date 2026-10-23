@@ -1,0 +1,207 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/crosscheck.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A human-filled list of what a wiki version page says was new in one update (data/crosscheck/<region>_<to_version>.yml), compared with the report's content by `bc-changes crosscheck` (spec section 9).",
+  "properties": {
+    "expected": {
+      "description": "Items the wiki page lists. Empty while status is template.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "description": "One new unit, form or enemy that the wiki page lists for this update.",
+        "examples": [
+          {
+            "enemy_id": 600,
+            "form": 3,
+            "name": "(a name)",
+            "type": "unit",
+            "unit_id": 42,
+            "wiki_url": "https://battlecats.miraheze.org/w/index.php?oldid=1"
+          }
+        ],
+        "properties": {
+          "enemy_id": {
+            "description": "Enemy ID (bc-dataset ID scheme) for type enemy, else null.",
+            "examples": [
+              600
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "form": {
+            "description": "Form index for type form, else null.",
+            "examples": [
+              3
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "name": {
+            "description": "Name as the wiki page shows it.",
+            "examples": [
+              "(a name)"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "type": {
+            "description": "unit: a new unit. form: a new form of an existing unit. enemy: a new enemy.",
+            "enum": [
+              "unit",
+              "form",
+              "enemy"
+            ],
+            "examples": [
+              "unit"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "unit_id": {
+            "description": "Unit ID for type unit or form, else null.",
+            "examples": [
+              42
+            ],
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "wiki_url": {
+            "description": "Wiki page revision URL that lists it (oldid link preferred).",
+            "examples": [
+              "https://battlecats.miraheze.org/w/index.php?oldid=1"
+            ],
+            "pattern": "^https://",
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "type",
+          "unit_id",
+          "form",
+          "enemy_id",
+          "name",
+          "wiki_url"
+        ],
+        "type": "object",
+        "x-unit": null
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "filled_by": {
+      "description": "GitHub user who filled the list, or null.",
+      "examples": [
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-unit": null
+    },
+    "filled_on": {
+      "description": "Date the list was filled, YYYY-MM-DD, or null.",
+      "examples": [
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-unit": null
+    },
+    "from_version": {
+      "description": "Older data version of the pair.",
+      "examples": [
+        "14.6.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)*$",
+      "type": "string",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "status": {
+      "description": "template: not filled yet, skipped by the harness. filled: compared.",
+      "enum": [
+        "template",
+        "filled"
+      ],
+      "examples": [
+        "template"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "to_version": {
+      "description": "Newer data version of the pair.",
+      "examples": [
+        "14.7.0"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)*$",
+      "type": "string",
+      "x-unit": null
+    },
+    "wiki_page": {
+      "description": "Wiki version page revision URL the list was taken from, or null.",
+      "examples": [
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "region",
+    "from_version",
+    "to_version",
+    "status",
+    "wiki_page",
+    "filled_by",
+    "filled_on",
+    "expected"
+  ],
+  "title": "Wiki cross-check list",
+  "type": "object"
+}

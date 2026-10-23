@@ -1,342 +1,520 @@
 {
   "$defs": {
-    "cell": {
+    "file_entry": {
       "additionalProperties": false,
-      "description": "One changed, added or removed value in a keyed row.",
-      "properties": {
-        "column": {
-          "description": "Column label: col_<index> unless the registry marks the column confirmed.",
-          "examples": ["col_14"],
-          "type": "string",
-          "x-unit": null
-        },
-        "column_index": {
-          "description": "Column index, 0-based, after normalization.",
-          "examples": [14],
-          "minimum": 0,
-          "type": "integer",
-          "x-unit": null
-        },
-        "direction": {
-          "description": "buff, nerf or neutral only when the column is confirmed and the registry says whether higher is better; otherwise unknown.",
-          "enum": ["buff", "nerf", "neutral", "unknown"],
-          "examples": ["unknown"],
-          "type": "string",
-          "x-unit": null
-        },
-        "filled_placeholder": {
-          "description": "true when the old row was a placeholder row (see the family's placeholder rule).",
-          "examples": [false],
-          "type": "boolean",
-          "x-unit": null
-        },
-        "kind": {
-          "description": "changed: both sides have a value. added: the new row is longer and this column is new for the row. removed: the old row was longer.",
-          "enum": ["changed", "added", "removed"],
-          "examples": ["changed"],
-          "type": "string",
-          "x-unit": null
-        },
-        "label_status": {
-          "description": "confirmed when the label comes from a confirmed registry entry; not_confirmed otherwise (meaning not confirmed).",
-          "enum": ["confirmed", "not_confirmed"],
-          "examples": ["not_confirmed"],
-          "type": "string",
-          "x-unit": null
-        },
-        "new": {
-          "description": "New value as normalized text, or null when kind is removed.",
-          "examples": ["20"],
-          "type": ["string", "null"],
-          "x-unit": null
-        },
-        "old": {
-          "description": "Old value as normalized text, or null when kind is added.",
-          "examples": ["2"],
-          "type": ["string", "null"],
-          "x-unit": null
-        },
-        "row_index": {
-          "description": "Row index, 0-based, counting every line of the file (line number in a text editor minus 1).",
-          "examples": [3],
-          "minimum": 0,
-          "type": "integer",
-          "x-unit": null
+      "description": "One file that differs after normalization. Row-level values are in the files listed in detail_paths.",
+      "examples": [
+        {
+          "appended_columns": [],
+          "change": "changed",
+          "counts": {
+            "cells": 3,
+            "hunks": 0,
+            "rows_added": 1,
+            "rows_removed": 0
+          },
+          "detail_paths": [
+            "changes/en/14.6.0__14.7.0/t_unit.csv.jsonl"
+          ],
+          "diff_mode": "keyed",
+          "family": "unitbuy",
+          "file": "unitbuy.csv",
+          "key_status": "cross-checked",
+          "new_max_columns": 110,
+          "new_rows": 752,
+          "new_sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+          "old_max_columns": 105,
+          "old_rows": 746,
+          "old_sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+          "placeholder_status": "single-source",
+          "values_withheld": null
         }
-      },
-      "required": ["row_index", "column_index", "column", "label_status", "kind", "old", "new", "direction", "filled_placeholder"],
-      "type": "object"
-    },
-    "file_change": {
-      "additionalProperties": false,
-      "description": "Everything that changed in one file.",
+      ],
       "properties": {
-        "cells": {
-          "description": "Changed values in rows present on both sides (keyed files only), sorted by row then column.",
-          "examples": [[]],
-          "items": {"$ref": "#/$defs/cell"},
+        "appended_columns": {
+          "description": "Columns appended to this file (index at or past the old widest row), summarized: rows that gained the column and are not listed as cells hold common_value (DECISIONS D50).",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "One appended column.",
+            "examples": [
+              {
+                "column": "col_105",
+                "column_index": 105,
+                "common_value": "0",
+                "label_status": "not_confirmed",
+                "rows_with_column": 750,
+                "rows_with_common_value": 748
+              }
+            ],
+            "properties": {
+              "column": {
+                "description": "Column label: col_<index> unless the registry marks the column confirmed.",
+                "examples": [
+                  "col_105"
+                ],
+                "type": "string",
+                "x-unit": null
+              },
+              "column_index": {
+                "description": "Column index, 0-based.",
+                "examples": [
+                  105
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "common_value": {
+                "description": "Most common value in the new column (ties: the smallest text).",
+                "examples": [
+                  "0"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "label_status": {
+                "description": "confirmed or not_confirmed.",
+                "enum": [
+                  "confirmed",
+                  "not_confirmed"
+                ],
+                "examples": [
+                  "not_confirmed"
+                ],
+                "type": "string",
+                "x-unit": null
+              },
+              "rows_with_column": {
+                "description": "Rows that gained this column.",
+                "examples": [
+                  750
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "rows_with_common_value": {
+                "description": "Of those, rows holding common_value.",
+                "examples": [
+                  748
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "column",
+              "column_index",
+              "common_value",
+              "label_status",
+              "rows_with_column",
+              "rows_with_common_value"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
           "type": "array",
           "x-unit": null
         },
         "change": {
           "description": "added: file only in the new version. removed: file only in the old version. changed: in both, content differs after normalization.",
-          "enum": ["added", "removed", "changed"],
-          "examples": ["changed"],
+          "enum": [
+            "added",
+            "removed",
+            "changed"
+          ],
+          "examples": [
+            "changed"
+          ],
           "type": "string",
+          "x-unit": null
+        },
+        "counts": {
+          "additionalProperties": false,
+          "description": "Counts of row-level records in the detail files.",
+          "examples": [
+            {
+              "cells": 3,
+              "hunks": 0,
+              "rows_added": 1,
+              "rows_removed": 0
+            }
+          ],
+          "properties": {
+            "cells": {
+              "description": "Values changed, added or removed in rows on both sides (keyed files).",
+              "examples": [
+                3
+              ],
+              "minimum": 0,
+              "type": "integer",
+              "x-unit": null
+            },
+            "hunks": {
+              "description": "Runs of changed rows (positional files).",
+              "examples": [
+                0
+              ],
+              "minimum": 0,
+              "type": "integer",
+              "x-unit": null
+            },
+            "rows_added": {
+              "description": "Rows added (keyed files).",
+              "examples": [
+                1
+              ],
+              "minimum": 0,
+              "type": "integer",
+              "x-unit": null
+            },
+            "rows_removed": {
+              "description": "Rows removed (keyed files).",
+              "examples": [
+                0
+              ],
+              "minimum": 0,
+              "type": "integer",
+              "x-unit": null
+            }
+          },
+          "required": [
+            "cells",
+            "hunks",
+            "rows_added",
+            "rows_removed"
+          ],
+          "type": "object",
+          "x-unit": null
+        },
+        "detail_paths": {
+          "description": "Repo-relative paths of the JSONL files that hold this file's row-level records, in order. Empty when there are none.",
+          "examples": [
+            [
+              "changes/en/14.6.0__14.7.0/t_unit.csv.jsonl"
+            ]
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
           "x-unit": null
         },
         "diff_mode": {
           "description": "keyed, positional, or file_only (the file matches no reviewed family, so only counts and hashes are shown, never values).",
-          "enum": ["keyed", "positional", "file_only"],
-          "examples": ["keyed"],
+          "enum": [
+            "keyed",
+            "positional",
+            "file_only"
+          ],
+          "examples": [
+            "keyed"
+          ],
           "type": "string",
           "x-unit": null
         },
         "family": {
           "description": "File family name from labels/file_families.json, or null for file_only.",
-          "examples": ["unitbuy", null],
-          "type": ["string", "null"],
+          "examples": [
+            "unitbuy",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "file": {
           "description": "File name inside DataLocal.",
-          "examples": ["unitbuy.csv"],
+          "examples": [
+            "unitbuy.csv"
+          ],
           "type": "string",
-          "x-unit": null
-        },
-        "hunks": {
-          "description": "Positional files only: runs of rows that were inserted, removed or replaced. Rows outside a hunk are unchanged.",
-          "examples": [[]],
-          "items": {"$ref": "#/$defs/hunk"},
-          "type": "array",
           "x-unit": null
         },
         "key_status": {
           "description": "Verification status of the family's row-key rule, or null for file_only.",
-          "enum": ["verified-in-game", "cross-checked", "single-source", "unverified", null],
-          "examples": ["cross-checked"],
+          "enum": [
+            "verified-in-game",
+            "cross-checked",
+            "single-source",
+            "unverified",
+            null
+          ],
+          "examples": [
+            "cross-checked"
+          ],
           "x-unit": null
         },
         "new_max_columns": {
           "description": "Widest row in the new file, after normalization; null when the file is absent or file_only.",
-          "examples": [110],
+          "examples": [
+            110
+          ],
           "minimum": 0,
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "x-unit": "columns"
         },
         "new_rows": {
           "description": "Row count of the new file after normalization; null when absent.",
-          "examples": [752],
+          "examples": [
+            752
+          ],
           "minimum": 0,
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "x-unit": "rows"
         },
         "new_sha256": {
           "description": "sha256 of the new file's normalized text; null when absent.",
-          "examples": ["9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"],
-          "type": ["string", "null"],
+          "examples": [
+            "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "old_max_columns": {
           "description": "Widest row in the old file, after normalization; null when the file is absent or file_only.",
-          "examples": [105],
+          "examples": [
+            105
+          ],
           "minimum": 0,
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "x-unit": "columns"
         },
         "old_rows": {
           "description": "Row count of the old file after normalization; null when absent.",
-          "examples": [746],
+          "examples": [
+            746
+          ],
           "minimum": 0,
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "x-unit": "rows"
         },
         "old_sha256": {
           "description": "sha256 of the old file's normalized text; null when absent.",
-          "examples": ["9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"],
-          "type": ["string", "null"],
+          "examples": [
+            "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "placeholder_status": {
           "description": "Verification status of the placeholder rule used to tag rows in this file, or null when no rule applies.",
-          "enum": ["verified-in-game", "cross-checked", "single-source", "unverified", null],
-          "examples": ["single-source", null],
+          "enum": [
+            "verified-in-game",
+            "cross-checked",
+            "single-source",
+            "unverified",
+            null
+          ],
+          "examples": [
+            "single-source",
+            null
+          ],
           "x-unit": null
         },
-        "rows_added": {
-          "description": "Keyed files only: rows present only in the new file.",
-          "examples": [[]],
-          "items": {"$ref": "#/$defs/row"},
-          "type": "array",
-          "x-unit": null
-        },
-        "rows_removed": {
-          "description": "Keyed files only: rows present only in the old file.",
-          "examples": [[]],
-          "items": {"$ref": "#/$defs/row"},
-          "type": "array",
+        "values_withheld": {
+          "description": "Why no row values are given for this file: whole_file_added or whole_file_removed for list files added or removed as a whole (their rows would copy the upstream file; DECISIONS D49), or null.",
+          "enum": [
+            "whole_file_added",
+            "whole_file_removed",
+            null
+          ],
+          "examples": [
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         }
       },
-      "required": ["file", "change", "diff_mode", "family", "key_status", "placeholder_status", "old_rows", "new_rows", "old_max_columns", "new_max_columns", "old_sha256", "new_sha256", "rows_added", "rows_removed", "cells", "hunks"],
-      "type": "object"
-    },
-    "hunk": {
-      "additionalProperties": false,
-      "description": "A run of rows in a positional file that differs between versions.",
-      "properties": {
-        "new_count": {
-          "description": "Number of rows in the new file covered by this hunk (0 for a pure removal).",
-          "examples": [1],
-          "minimum": 0,
-          "type": "integer",
-          "x-unit": "rows"
-        },
-        "new_rows": {
-          "description": "The new rows, each a list of normalized values.",
-          "examples": [[["1", "2"]]],
-          "items": {"items": {"type": "string"}, "type": "array"},
-          "type": "array",
-          "x-unit": null
-        },
-        "new_start": {
-          "description": "First row index of the hunk in the new file, 0-based.",
-          "examples": [4],
-          "minimum": 0,
-          "type": "integer",
-          "x-unit": null
-        },
-        "old_count": {
-          "description": "Number of rows in the old file covered by this hunk (0 for a pure insertion).",
-          "examples": [0],
-          "minimum": 0,
-          "type": "integer",
-          "x-unit": "rows"
-        },
-        "old_rows": {
-          "description": "The old rows, each a list of normalized values.",
-          "examples": [[]],
-          "items": {"items": {"type": "string"}, "type": "array"},
-          "type": "array",
-          "x-unit": null
-        },
-        "old_start": {
-          "description": "First row index of the hunk in the old file, 0-based.",
-          "examples": [4],
-          "minimum": 0,
-          "type": "integer",
-          "x-unit": null
-        }
-      },
-      "required": ["old_start", "old_count", "new_start", "new_count", "old_rows", "new_rows"],
-      "type": "object"
-    },
-    "row": {
-      "additionalProperties": false,
-      "description": "A whole row added or removed in a keyed file.",
-      "properties": {
-        "placeholder": {
-          "description": "true when the row is an exact copy of the family's placeholder template row.",
-          "examples": [false],
-          "type": "boolean",
-          "x-unit": null
-        },
-        "row_index": {
-          "description": "Row index, 0-based.",
-          "examples": [751],
-          "minimum": 0,
-          "type": "integer",
-          "x-unit": null
-        },
-        "values": {
-          "description": "Normalized values of the row.",
-          "examples": [["100", "0", "5"]],
-          "items": {"type": "string"},
-          "type": "array",
-          "x-unit": null
-        }
-      },
-      "required": ["row_index", "values", "placeholder"],
-      "type": "object"
+      "required": [
+        "appended_columns",
+        "change",
+        "counts",
+        "detail_paths",
+        "diff_mode",
+        "family",
+        "file",
+        "key_status",
+        "new_max_columns",
+        "new_rows",
+        "new_sha256",
+        "old_max_columns",
+        "old_rows",
+        "old_sha256",
+        "placeholder_status",
+        "values_withheld"
+      ],
+      "type": "object",
+      "x-unit": null
     },
     "snapshot": {
       "additionalProperties": false,
       "description": "One data version of one region in the upstream repository.",
+      "examples": [
+        {
+          "commit": "f5303ad56baf7c3fa390040045c2d1aa695c1f38",
+          "commit_date_utc": "2025-10-21T14:21:45Z",
+          "folder": "14.7.0en",
+          "game_version": "14.7.0",
+          "region": "en"
+        }
+      ],
       "properties": {
         "commit": {
-          "description": "Upstream commit the files were read from (full sha), or null for a local folder.",
-          "examples": ["f5303ad0000000000000000000000000000000000"],
-          "type": ["string", "null"],
+          "description": "Upstream commit that first held this exact content (full sha), or null for a local folder (DECISIONS D33).",
+          "examples": [
+            "f5303ad56baf7c3fa390040045c2d1aa695c1f38"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "commit_date_utc": {
           "description": "Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date.",
-          "examples": ["2025-11-06T10:00:00Z"],
-          "type": ["string", "null"],
-          "x-unit": null
+          "examples": [
+            "2025-10-21T14:21:45Z"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": "UTC"
         },
         "folder": {
           "description": "Upstream folder name, for example 14.7.0en.",
-          "examples": ["14.7.0en"],
+          "examples": [
+            "14.7.0en"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "game_version": {
+          "description": "Game data version as published in the upstream folder name; compare as integer tuples.",
+          "examples": [
+            "14.7.0"
+          ],
+          "pattern": "^[0-9]+(\\.[0-9]+)*$",
           "type": "string",
           "x-unit": null
         },
         "region": {
           "description": "Region code.",
-          "enum": ["en", "jp", "kr", "tw"],
-          "examples": ["en"],
-          "type": "string",
-          "x-unit": null
-        },
-        "version": {
-          "description": "Game data version as published in the folder name.",
-          "examples": ["14.7.0"],
-          "pattern": "^[0-9]+(\\.[0-9]+)*$",
+          "enum": [
+            "en",
+            "jp",
+            "kr",
+            "tw"
+          ],
+          "examples": [
+            "en"
+          ],
           "type": "string",
           "x-unit": null
         }
       },
-      "required": ["region", "version", "folder", "commit", "commit_date_utc"],
-      "type": "object"
+      "required": [
+        "commit",
+        "commit_date_utc",
+        "folder",
+        "game_version",
+        "region"
+      ],
+      "type": "object",
+      "x-unit": null
     }
   },
   "$id": "https://github.com/ASM-21/bc-changes/schemas/change_report.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Layer 1 and layer 2 diff between two consecutive data versions of one region (changes/<region>/<from>__<to>.json). Values are never interpreted; columns keep col_<index> unless confirmed.",
+  "description": "Diff between two consecutive data versions of one region (changes/<region>/<from>__<to>.json): summary, new and removed content by ID and name, and one entry per changed file with counts and hashes. Row-level values are in the detail files (change_detail). Values are never interpreted; column labels apply only to confirmed registry columns.",
   "properties": {
     "accepted_mass_changes": {
       "description": "Files whose share of changed rows passed the mass-change limit and were released by a maintainer (data/accepted_mass_changes.yml).",
-      "examples": [[]],
+      "examples": [
+        []
+      ],
       "items": {
         "additionalProperties": false,
+        "examples": [
+          {
+            "changed_rows_pct": 98.6,
+            "file": "unitbuy.csv",
+            "reason": "Checked by hand: one column multiplied by 10 in every row.",
+            "reviewed_by": "ASM-21"
+          }
+        ],
         "properties": {
           "changed_rows_pct": {
             "description": "Share of old rows that changed, in percent, rounded to 0.1.",
-            "examples": [98.6],
+            "examples": [
+              98.6
+            ],
             "type": "number",
             "x-unit": "pct"
           },
           "file": {
             "description": "File name inside DataLocal.",
-            "examples": ["unitbuy.csv"],
+            "examples": [
+              "unitbuy.csv"
+            ],
             "type": "string",
             "x-unit": null
           },
           "reason": {
             "description": "Reviewer's reason, copied from the ledger.",
-            "examples": ["Checked by hand: one column multiplied by 10 in every row."],
+            "examples": [
+              "Checked by hand: one column multiplied by 10 in every row."
+            ],
             "type": "string",
             "x-unit": null
           },
           "reviewed_by": {
             "description": "GitHub user name of the reviewer.",
-            "examples": ["ASM-21"],
+            "examples": [
+              "ASM-21"
+            ],
             "type": "string",
             "x-unit": null
           }
         },
-        "required": ["file", "changed_rows_pct", "reviewed_by", "reason"],
+        "required": [
+          "file",
+          "changed_rows_pct",
+          "reviewed_by",
+          "reason"
+        ],
         "type": "object"
       },
       "type": "array",
@@ -344,46 +522,553 @@
     },
     "basis": {
       "description": "Output basis (CLAUDE.md A3). Diffs are a deterministic computation from upstream files.",
-      "enum": ["derived"],
-      "examples": ["derived"],
+      "enum": [
+        "derived"
+      ],
+      "examples": [
+        "derived"
+      ],
       "type": "string",
+      "x-unit": null
+    },
+    "content": {
+      "additionalProperties": false,
+      "description": "New and removed content by ID and name (spec section 5, layer 3). Placeholder enemy rows are listed with placeholder true.",
+      "examples": [
+        {
+          "enemies_added": [],
+          "enemies_removed": [],
+          "forms_added": [],
+          "forms_removed": [],
+          "placeholders_filled": [],
+          "units_added": [],
+          "units_removed": []
+        }
+      ],
+      "properties": {
+        "enemies_added": {
+          "description": "Enemy rows added.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "An enemy.",
+            "examples": [
+              {
+                "enemy_id": 600,
+                "name": "(a name)",
+                "placeholder": false
+              }
+            ],
+            "properties": {
+              "enemy_id": {
+                "description": "Enemy ID.",
+                "examples": [
+                  600
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name from bc-dataset's names table, or null when it has none.",
+                "examples": [
+                  "(a name)"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "placeholder": {
+                "description": "true when the row is an exact copy of the placeholder template row (single-source rule).",
+                "examples": [
+                  false
+                ],
+                "type": "boolean",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "enemy_id",
+              "name",
+              "placeholder"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "enemies_removed": {
+          "description": "Enemy rows removed.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "An enemy.",
+            "examples": [
+              {
+                "enemy_id": 600,
+                "name": "(a name)",
+                "placeholder": false
+              }
+            ],
+            "properties": {
+              "enemy_id": {
+                "description": "Enemy ID.",
+                "examples": [
+                  600
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name from bc-dataset's names table, or null when it has none.",
+                "examples": [
+                  "(a name)"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "placeholder": {
+                "description": "true when the row is an exact copy of the placeholder template row (single-source rule).",
+                "examples": [
+                  false
+                ],
+                "type": "boolean",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "enemy_id",
+              "name",
+              "placeholder"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "forms_added": {
+          "description": "Rows added to unit stats files that exist in both versions.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "A form of a unit.",
+            "examples": [
+              {
+                "form": 2,
+                "name": "(a name)",
+                "unit_id": 42
+              }
+            ],
+            "properties": {
+              "form": {
+                "description": "Form index.",
+                "examples": [
+                  2
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name from bc-dataset's names table, or null when it has none.",
+                "examples": [
+                  "(a name)"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "unit_id": {
+                "description": "Unit ID.",
+                "examples": [
+                  42
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "form",
+              "name",
+              "unit_id"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "forms_removed": {
+          "description": "Rows removed from unit stats files that exist in both versions.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "A form of a unit.",
+            "examples": [
+              {
+                "form": 2,
+                "name": "(a name)",
+                "unit_id": 42
+              }
+            ],
+            "properties": {
+              "form": {
+                "description": "Form index.",
+                "examples": [
+                  2
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name from bc-dataset's names table, or null when it has none.",
+                "examples": [
+                  "(a name)"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "unit_id": {
+                "description": "Unit ID.",
+                "examples": [
+                  42
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "form",
+              "name",
+              "unit_id"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "placeholders_filled": {
+          "description": "Enemy rows that were a placeholder copy and now hold other values.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "An enemy.",
+            "examples": [
+              {
+                "enemy_id": 600,
+                "name": "(a name)"
+              }
+            ],
+            "properties": {
+              "enemy_id": {
+                "description": "Enemy ID.",
+                "examples": [
+                  600
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name from bc-dataset's names table, or null when it has none.",
+                "examples": [
+                  "(a name)"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              }
+            },
+            "required": [
+              "enemy_id",
+              "name"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "units_added": {
+          "description": "Units with a stats file added or a row added to a file keyed by unit_id.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "A unit.",
+            "examples": [
+              {
+                "evidence": [
+                  "unit043.csv added"
+                ],
+                "name": "(a name)",
+                "unit_id": 42
+              }
+            ],
+            "properties": {
+              "evidence": {
+                "description": "Which files and rows show it.",
+                "examples": [
+                  [
+                    "unit043.csv added"
+                  ]
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name of form 0 from bc-dataset's names table, or null.",
+                "examples": [
+                  "(a name)"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "unit_id": {
+                "description": "Unit ID.",
+                "examples": [
+                  42
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "evidence",
+              "name",
+              "unit_id"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "units_removed": {
+          "description": "Units with a stats file removed or a row removed from a file keyed by unit_id.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "A unit.",
+            "examples": [
+              {
+                "evidence": [
+                  "unit043.csv added"
+                ],
+                "name": "(a name)",
+                "unit_id": 42
+              }
+            ],
+            "properties": {
+              "evidence": {
+                "description": "Which files and rows show it.",
+                "examples": [
+                  [
+                    "unit043.csv added"
+                  ]
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name of form 0 from bc-dataset's names table, or null.",
+                "examples": [
+                  "(a name)"
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "unit_id": {
+                "description": "Unit ID.",
+                "examples": [
+                  42
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "evidence",
+              "name",
+              "unit_id"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "enemies_added",
+        "enemies_removed",
+        "forms_added",
+        "forms_removed",
+        "placeholders_filled",
+        "units_added",
+        "units_removed"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "entities_touched": {
+      "additionalProperties": false,
+      "description": "IDs with a listed change in this pair (used by the site's search).",
+      "examples": [
+        {
+          "enemy_ids": [
+            0,
+            5
+          ],
+          "unit_ids": [
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "enemy_ids": {
+          "description": "Enemy IDs.",
+          "examples": [
+            [
+              0,
+              5
+            ]
+          ],
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "unit_ids": {
+          "description": "Unit IDs.",
+          "examples": [
+            [
+              42
+            ]
+          ],
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "enemy_ids",
+        "unit_ids"
+      ],
+      "type": "object",
       "x-unit": null
     },
     "events": {
       "description": "File-level events worth a line of their own, such as appended columns.",
-      "examples": [[]],
+      "examples": [
+        []
+      ],
       "items": {
         "additionalProperties": false,
+        "examples": [
+          {
+            "file": "t_unit.csv",
+            "new_max_columns": 110,
+            "old_max_columns": 105,
+            "type": "columns_appended"
+          }
+        ],
         "properties": {
           "file": {
             "description": "File name inside DataLocal.",
-            "examples": ["t_unit.csv"],
+            "examples": [
+              "t_unit.csv"
+            ],
             "type": "string",
             "x-unit": null
           },
           "new_max_columns": {
             "description": "Widest row after the change.",
-            "examples": [110],
+            "examples": [
+              110
+            ],
             "minimum": 0,
             "type": "integer",
             "x-unit": "columns"
           },
           "old_max_columns": {
             "description": "Widest row before the change.",
-            "examples": [105],
+            "examples": [
+              105
+            ],
             "minimum": 0,
             "type": "integer",
             "x-unit": "columns"
           },
           "type": {
             "description": "Event type. columns_appended: the widest row grew, and no row shows old values moved to other indexes (DECISIONS D4).",
-            "enum": ["columns_appended"],
-            "examples": ["columns_appended"],
+            "enum": [
+              "columns_appended"
+            ],
+            "examples": [
+              "columns_appended"
+            ],
             "type": "string",
             "x-unit": null
           }
         },
-        "required": ["type", "file", "old_max_columns", "new_max_columns"],
+        "required": [
+          "type",
+          "file",
+          "old_max_columns",
+          "new_max_columns"
+        ],
         "type": "object"
       },
       "type": "array",
@@ -391,64 +1076,245 @@
     },
     "files": {
       "description": "One entry per file that differs after normalization, sorted by file name.",
-      "examples": [[]],
-      "items": {"$ref": "#/$defs/file_change"},
+      "examples": [
+        []
+      ],
+      "items": {
+        "$ref": "#/$defs/file_entry"
+      },
       "type": "array",
       "x-unit": null
     },
     "from": {
       "$ref": "#/$defs/snapshot",
       "description": "The older data version.",
-      "examples": [{"commit": null, "commit_date_utc": null, "folder": "14.6.0en", "region": "en", "version": "14.6.0"}],
+      "examples": [
+        {
+          "commit": null,
+          "commit_date_utc": null,
+          "folder": "14.6.0en",
+          "game_version": "14.6.0",
+          "region": "en"
+        }
+      ],
       "x-unit": null
     },
     "labels": {
       "additionalProperties": false,
       "description": "Which column registry was used for layer 2.",
-      "examples": [{"confirmed_columns": 0, "registry_note": "bc-dataset registry not available yet."}],
+      "examples": [
+        {
+          "confirmed_columns": 0,
+          "registry_note": "bc-dataset registry not available yet."
+        }
+      ],
       "properties": {
         "confirmed_columns": {
           "description": "Number of confirmed registry entries available when the report was built.",
-          "examples": [0],
+          "examples": [
+            0
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "columns"
         },
         "registry_note": {
           "description": "The registry's provenance note.",
-          "examples": ["bc-dataset registry not available yet."],
+          "examples": [
+            "bc-dataset registry not available yet."
+          ],
           "type": "string",
+          "x-unit": null
+        },
+        "registry_source_commit": {
+          "description": "bc-dataset commit the registry slice was read from, or null.",
+          "examples": [
+            "17e53266ed28a26d561f740e82436f2a8b1d763b"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "vendored_columns": {
+          "description": "Registry columns in the vendored slice, confirmed or not.",
+          "examples": [
+            79
+          ],
+          "minimum": 0,
+          "type": "integer",
           "x-unit": null
         }
       },
-      "required": ["confirmed_columns", "registry_note"],
+      "required": [
+        "confirmed_columns",
+        "registry_note",
+        "registry_source_commit",
+        "vendored_columns"
+      ],
       "type": "object",
+      "x-unit": null
+    },
+    "names": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Where the names came from.",
+          "examples": [
+            {
+              "game_version": "14.7.0",
+              "lang": "en",
+              "region": "en",
+              "registry_status": "single-source",
+              "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+              "source_repo": "https://github.com/ASM-21/bc-dataset",
+              "verification": "cross-checked"
+            }
+          ],
+          "properties": {
+            "game_version": {
+              "description": "Game data version as published in the upstream folder name; compare as integer tuples.",
+              "examples": [
+                "14.7.0"
+              ],
+              "pattern": "^[0-9]+(\\.[0-9]+)*$",
+              "type": "string",
+              "x-unit": null
+            },
+            "lang": {
+              "description": "Language code of the names.",
+              "examples": [
+                "en"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "region": {
+              "description": "Region code.",
+              "enum": [
+                "en",
+                "jp",
+                "kr",
+                "tw"
+              ],
+              "examples": [
+                "en"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "registry_status": {
+              "description": "bc-dataset registry status of the name column.",
+              "examples": [
+                "single-source"
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": null
+            },
+            "source_commit": {
+              "description": "bc-dataset commit the names slice was read from.",
+              "examples": [
+                "17e53266ed28a26d561f740e82436f2a8b1d763b"
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": null
+            },
+            "source_repo": {
+              "description": "bc-dataset repository.",
+              "examples": [
+                "https://github.com/ASM-21/bc-dataset"
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": null
+            },
+            "verification": {
+              "description": "Suite verification label of the names (CLAUDE.md A3).",
+              "examples": [
+                "cross-checked"
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": null
+            }
+          },
+          "required": [
+            "game_version",
+            "lang",
+            "region",
+            "registry_status",
+            "source_commit",
+            "source_repo",
+            "verification"
+          ],
+          "type": "object",
+          "x-unit": null
+        }
+      ],
+      "description": "Names used in this report, or null when the region has no names file.",
+      "examples": [
+        null
+      ],
       "x-unit": null
     },
     "normalization": {
       "description": "Normalization steps applied to both sides before comparing, in order (src/bc_changes/normalize.py).",
-      "examples": [["strip_bom", "unify_newlines"]],
-      "items": {"type": "string"},
+      "examples": [
+        [
+          "strip_bom",
+          "unify_newlines"
+        ]
+      ],
+      "items": {
+        "type": "string"
+      },
       "type": "array",
       "x-unit": null
     },
     "region": {
       "description": "Region code.",
-      "enum": ["en", "jp", "kr", "tw"],
-      "examples": ["en"],
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
       "type": "string",
       "x-unit": null
     },
     "report_type": {
       "description": "Always version_change.",
-      "enum": ["version_change"],
-      "examples": ["version_change"],
+      "enum": [
+        "version_change"
+      ],
+      "examples": [
+        "version_change"
+      ],
       "type": "string",
       "x-unit": null
     },
     "schema_version": {
       "description": "Version of this schema, SemVer.",
-      "examples": ["1.0.0"],
+      "examples": [
+        "1.0.0"
+      ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",
       "x-unit": null
@@ -456,106 +1322,195 @@
     "source": {
       "additionalProperties": false,
       "description": "Upstream data source.",
-      "examples": [{"name": "BCData", "repo_url": "https://github.com/fieryhenry/BCData.git", "scope": "DataLocal"}],
+      "examples": [
+        {
+          "name": "BCData",
+          "repo_url": "https://github.com/fieryhenry/BCData.git",
+          "scope": "DataLocal"
+        }
+      ],
       "properties": {
         "name": {
           "description": "Source name.",
-          "examples": ["BCData"],
+          "examples": [
+            "BCData"
+          ],
           "type": "string",
           "x-unit": null
         },
         "repo_url": {
           "description": "Repository the files were read from, or a local folder path for fixtures.",
-          "examples": ["https://github.com/fieryhenry/BCData.git"],
+          "examples": [
+            "https://github.com/fieryhenry/BCData.git"
+          ],
           "type": "string",
           "x-unit": null
         },
         "scope": {
           "description": "Which part of each version folder is compared. v1 compares DataLocal only.",
-          "enum": ["DataLocal"],
-          "examples": ["DataLocal"],
+          "enum": [
+            "DataLocal"
+          ],
+          "examples": [
+            "DataLocal"
+          ],
           "type": "string",
           "x-unit": null
         }
       },
-      "required": ["name", "repo_url", "scope"],
+      "required": [
+        "name",
+        "repo_url",
+        "scope"
+      ],
       "type": "object",
       "x-unit": null
     },
     "summary": {
       "additionalProperties": false,
       "description": "Counts over the whole pair.",
-      "examples": [{"cells_changed": 0, "files_added": 0, "files_changed": 0, "files_compared": 0, "files_removed": 0, "hunks": 0, "rows_added": 0, "rows_removed": 0}],
+      "examples": [
+        {
+          "cells_changed": 0,
+          "files_added": 0,
+          "files_changed": 0,
+          "files_compared": 0,
+          "files_removed": 0,
+          "hunks": 0,
+          "rows_added": 0,
+          "rows_removed": 0
+        }
+      ],
       "properties": {
+        "appended_values": {
+          "description": "Values in appended columns, summarized per column in appended_columns.",
+          "examples": [
+            750
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
         "cells_changed": {
-          "description": "Values changed, added or removed in rows present on both sides.",
-          "examples": [6],
+          "description": "Values changed, added or removed in rows present on both sides, not counting appended-column values that equal the column's common value.",
+          "examples": [
+            6
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "values"
         },
         "files_added": {
           "description": "Files only in the new version.",
-          "examples": [2],
+          "examples": [
+            2
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "files"
         },
         "files_changed": {
           "description": "Files in both versions whose normalized content differs.",
-          "examples": [40],
+          "examples": [
+            40
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "files"
         },
         "files_compared": {
           "description": "Files present in either version.",
-          "examples": [8295],
+          "examples": [
+            8295
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "files"
         },
         "files_removed": {
           "description": "Files only in the old version.",
-          "examples": [0],
+          "examples": [
+            0
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "files"
         },
         "hunks": {
           "description": "Hunks in positional files.",
-          "examples": [3],
+          "examples": [
+            3
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "hunks"
         },
         "rows_added": {
           "description": "Rows added in keyed files, including rows of added keyed files.",
-          "examples": [6],
+          "examples": [
+            6
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "rows"
         },
         "rows_removed": {
           "description": "Rows removed in keyed files, including rows of removed keyed files.",
-          "examples": [0],
+          "examples": [
+            0
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "rows"
         }
       },
-      "required": ["files_compared", "files_added", "files_removed", "files_changed", "rows_added", "rows_removed", "cells_changed", "hunks"],
+      "required": [
+        "appended_values",
+        "cells_changed",
+        "files_added",
+        "files_changed",
+        "files_compared",
+        "files_removed",
+        "hunks",
+        "rows_added",
+        "rows_removed"
+      ],
       "type": "object",
       "x-unit": null
     },
     "to": {
       "$ref": "#/$defs/snapshot",
       "description": "The newer data version.",
-      "examples": [{"commit": null, "commit_date_utc": null, "folder": "14.7.0en", "region": "en", "version": "14.7.0"}],
+      "examples": [
+        {
+          "commit": null,
+          "commit_date_utc": null,
+          "folder": "14.7.0en",
+          "game_version": "14.7.0",
+          "region": "en"
+        }
+      ],
       "x-unit": null
     }
   },
-  "required": ["schema_version", "report_type", "region", "from", "to", "source", "basis", "normalization", "labels", "summary", "events", "accepted_mass_changes", "files"],
+  "required": [
+    "accepted_mass_changes",
+    "basis",
+    "content",
+    "entities_touched",
+    "events",
+    "files",
+    "from",
+    "labels",
+    "names",
+    "normalization",
+    "region",
+    "report_type",
+    "schema_version",
+    "source",
+    "summary",
+    "to"
+  ],
   "title": "Version change report",
   "type": "object"
 }

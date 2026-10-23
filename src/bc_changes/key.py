@@ -18,6 +18,7 @@ class Family:
     key_status: str
     placeholder_template_row: int | None
     placeholder_status: str | None
+    entity_kind: str | None = None  # rule name for bc_changes.entity, or None
 
 
 class FamilyTable:
@@ -29,7 +30,8 @@ class FamilyTable:
         data = json.loads(path.read_text(encoding="utf-8"))
         return cls([Family(f["family"], re.compile(f["file_regex"]), f["diff_mode"],
                            f["key_status"], f["placeholder_template_row"],
-                           f["placeholder_status"]) for f in data["families"]])
+                           f["placeholder_status"],
+                           (f.get("entity") or {}).get("kind")) for f in data["families"]])
 
     def match(self, name: str) -> Family | None:
         for fam in self.families:

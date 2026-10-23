@@ -6,51 +6,144 @@
   "properties": {
     "columns": {
       "description": "Registry entries.",
-      "examples": [[]],
+      "examples": [
+        []
+      ],
       "items": {
         "additionalProperties": false,
+        "examples": [
+          {
+            "column_index": 14,
+            "file_regex": "^unitbuy\\.csv$",
+            "higher_is_better": "true",
+            "label": "example_field",
+            "registry_name": "hp",
+            "registry_table": "unit_form_stats",
+            "sources": [
+              "registry/columns.yml entry"
+            ],
+            "status": "confirmed",
+            "transform": "raw",
+            "verification": "cross-checked"
+          }
+        ],
         "properties": {
           "column_index": {
             "description": "Column index, 0-based, after normalization.",
-            "examples": [14],
+            "examples": [
+              14
+            ],
             "minimum": 0,
             "type": "integer",
             "x-unit": null
           },
           "file_regex": {
             "description": "Python regular expression matched against the whole DataLocal file name.",
-            "examples": ["^unitbuy\\.csv$"],
+            "examples": [
+              "^unitbuy\\.csv$"
+            ],
             "type": "string",
             "x-unit": null
           },
           "higher_is_better": {
-            "description": "true when a higher value helps the player, false when a lower value helps, null when not known or not meaningful. Drives the buff and nerf direction; null gives unknown.",
-            "examples": [true, null],
-            "type": ["boolean", "null"],
+            "description": "Registry value: true when a higher value helps the player, false when lower helps, neutral when neither; null when not given. Drives buff, nerf and neutral; anything else gives unknown (DECISIONS D36).",
+            "enum": [
+              "true",
+              "false",
+              "neutral",
+              null
+            ],
+            "examples": [
+              "true",
+              "neutral"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
             "x-unit": null
           },
           "label": {
-            "description": "Field name from the registry, used instead of col_<index> when the status is confirmed.",
-            "examples": ["example_field"],
+            "description": "Label used instead of col_<index> when the status is confirmed: the registry name, with _raw appended when bc-dataset transforms the raw value (D36).",
+            "examples": [
+              "example_field"
+            ],
             "pattern": "^[a-z][a-z0-9_]*$",
             "type": "string",
             "x-unit": null
           },
+          "registry_name": {
+            "description": "Column name in bc-dataset's registry.",
+            "examples": [
+              "hp"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "registry_table": {
+            "description": "bc-dataset table the column belongs to.",
+            "examples": [
+              "unit_form_stats"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
           "sources": {
             "description": "Citations carried over from the registry.",
-            "examples": [["registry/columns.yml entry"]],
-            "items": {"type": "string"},
+            "examples": [
+              [
+                "registry/columns.yml entry"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
             "type": "array",
             "x-unit": null
           },
           "status": {
-            "description": "Registry status. Only confirmed is applied.",
-            "examples": ["confirmed"],
+            "description": "Registry status: confirmed (two sources plus a passing wiki sample check) or single-source. Only confirmed is applied.",
+            "examples": [
+              "confirmed"
+            ],
             "type": "string",
+            "x-unit": null
+          },
+          "transform": {
+            "description": "bc-dataset's transform from the raw value (raw, x2, flag).",
+            "examples": [
+              "raw"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "verification": {
+            "description": "Suite verification label from the registry.",
+            "examples": [
+              "cross-checked"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
             "x-unit": null
           }
         },
-        "required": ["file_regex", "column_index", "label", "status", "higher_is_better", "sources"],
+        "required": [
+          "column_index",
+          "file_regex",
+          "higher_is_better",
+          "label",
+          "registry_name",
+          "registry_table",
+          "sources",
+          "status",
+          "transform",
+          "verification"
+        ],
         "type": "object"
       },
       "type": "array",
@@ -59,52 +152,110 @@
     "provenance": {
       "additionalProperties": false,
       "description": "Where the slice came from (CLAUDE.md section 8).",
-      "examples": [{"note": "bc-dataset registry not available yet.", "sha256": null, "source_repo": null, "source_tag": null, "vendored_on": null}],
+      "examples": [
+        {
+          "note": "Vendored from bc-dataset.",
+          "sha256": null,
+          "source_commit": null,
+          "source_repo": null,
+          "source_tag": null,
+          "vendored_on": null
+        }
+      ],
       "properties": {
         "note": {
           "description": "Plain note on the source and its state.",
-          "examples": ["bc-dataset has not published a registry yet (DECISIONS D9)."],
+          "examples": [
+            "bc-dataset has not published a registry yet (DECISIONS D9)."
+          ],
           "type": "string",
           "x-unit": null
         },
         "sha256": {
           "description": "sha256 of the source registry file, or null when there is none.",
-          "examples": [null],
-          "type": ["string", "null"],
+          "examples": [
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "source_commit": {
+          "description": "bc-dataset commit the slice was read from, or null.",
+          "examples": [
+            "17e53266ed28a26d561f740e82436f2a8b1d763b"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "source_repo": {
           "description": "Source repository URL, or null when there is none.",
-          "examples": ["https://github.com/ASM-21/bc-dataset", null],
-          "type": ["string", "null"],
+          "examples": [
+            "https://github.com/ASM-21/bc-dataset",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "source_tag": {
           "description": "Release tag of the source, or null.",
-          "examples": ["v1.0.0", null],
-          "type": ["string", "null"],
+          "examples": [
+            "v1.0.0",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "vendored_on": {
           "description": "Date the slice was copied, YYYY-MM-DD, or null.",
-          "examples": ["2026-11-01", null],
-          "type": ["string", "null"],
+          "examples": [
+            "2026-11-01",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         }
       },
-      "required": ["source_repo", "source_tag", "sha256", "vendored_on", "note"],
+      "required": [
+        "note",
+        "sha256",
+        "source_commit",
+        "source_repo",
+        "source_tag",
+        "vendored_on"
+      ],
       "type": "object",
       "x-unit": null
     },
     "schema_version": {
       "description": "Version of this schema, SemVer.",
-      "examples": ["1.0.0"],
+      "examples": [
+        "1.0.0"
+      ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",
       "x-unit": null
     }
   },
-  "required": ["schema_version", "provenance", "columns"],
+  "required": [
+    "schema_version",
+    "provenance",
+    "columns"
+  ],
   "title": "Column registry slice",
   "type": "object"
 }

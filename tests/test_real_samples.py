@@ -60,5 +60,8 @@ def test_real_appended_column_is_an_event():
     assert out.status == "published"
     assert out.report["events"] == [{"file": "t_unit.csv", "new_max_columns": 103,
                                      "old_max_columns": 102, "type": "columns_appended"}]
-    cells = out.report["files"][0]["cells"]
-    assert {(c["kind"], c["column_index"], c["new"]) for c in cells} == {("added", 102, "0")}
+    f = out.report["files"][0]
+    # Every row gained column 102 with value 0: summarized, no single cells (D50).
+    assert f["cells"] == []
+    assert [(a["column_index"], a["common_value"], a["rows_with_column"],
+             a["rows_with_common_value"]) for a in f["appended_columns"]] == [(102, "0", 5, 5)]

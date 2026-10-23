@@ -40,7 +40,7 @@ def load_ledger(path: Path) -> list[dict[str, Any]]:
 def check_entries(entries: list[dict[str, Any]]) -> None:
     seen: set[tuple[str, str]] = set()
     for entry in entries:
-        key = (entry["region"], entry["version"])
+        key = (entry["region"], entry["game_version"])
         if key in seen:
             raise LedgerError(f"duplicate entry for region {key[0]} version {key[1]}")
         seen.add(key)
@@ -66,7 +66,7 @@ def compute(entries: list[dict[str, Any]], *, ahead: str = "jp", behind: str = "
             max_error_days: int = DEFAULT_MAX_ERROR_DAYS) -> dict[str, Any]:
     by_region: dict[str, dict[str, dict[str, Any]]] = {}
     for entry in entries:
-        by_region.setdefault(entry["region"], {})[entry["version"]] = entry
+        by_region.setdefault(entry["region"], {})[entry["game_version"]] = entry
     a_side = by_region.get(ahead, {})
     b_side = by_region.get(behind, {})
     pairs = []
@@ -77,8 +77,8 @@ def compute(entries: list[dict[str, Any]], *, ahead: str = "jp", behind: str = "
             "ahead_release_date": a["release_date"],
             "behind_citation_url": b["citation_url"],
             "behind_release_date": b["release_date"],
+            "game_version": version,
             "lag_days": _days(a["release_date"], b["release_date"]),
-            "version": version,
         })
     lags = [p["lag_days"] for p in pairs]
     n = len(lags)
@@ -99,7 +99,8 @@ def compute(entries: list[dict[str, Any]], *, ahead: str = "jp", behind: str = "
 
     pending = [v for v in a_side if v not in b_side]
     target = max(pending, key=version_key) if pending else None
-    if target is not None and pairs and version_key(target) < version_key(pairs[-1]["version"]):
+    newest = pairs[-1]["game_version"] if pairs else None
+    if target is not None and newest and version_key(target) < version_key(newest):
         target = None  # only forecast a version newer than every known pair
 
     forecast = {
@@ -107,11 +108,11 @@ def compute(entries: list[dict[str, Any]], *, ahead: str = "jp", behind: str = "
         "backtest_max_abs_error_days": backtest_max,
         "backtest_n": len(errors),
         "basis": "modeled",
+        "game_version": target,
         "max_allowed_error_days": max_error_days,
         "predicted_behind_date": None,
         "reason": "",
         "shown": False,
-        "version": target,
     }
     if n < min_n:
         forecast["reason"] = f"n is {n}, below the minimum of {min_n}."

@@ -6,32 +6,48 @@ Gates, per pair:
 - held (built, not published): a keyed file changed in more than the allowed
   share of its rows, or lost rows (D6, D25), unless every such file has an
   entry in data/accepted_mass_changes.yml.
-- published: written to changes/<region>/<from>__<to>.json and .md.
+- published: written to changes/<region>/<from>__<to>.json, .md and the
+  detail folder (bc_changes.output).
 
-Held and failed pairs carry a stable failure key for tools/gh_issue.py. The
-workflow that opens issues is M3. Writing never deletes an earlier report, so
-a failed rebuild keeps the last good output.
+Held and failed pairs carry a stable failure key for tools/gh_issue.py.
+Writing never deletes an earlier report, so a failed rebuild keeps the last
+good output.
 """
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 import yaml
 
+from bc_changes import __version__
 from bc_changes import normalize as nz
 from bc_changes.diff import diff_snapshots
-from bc_changes.fetch import GitHistory, Snapshot, VersionHistory, ordered
+from bc_changes.entity import Names, entity_for
+from bc_changes.fetch import GitHistory, Snapshot, VersionHistory
 from bc_changes.key import FamilyTable
 from bc_changes.label import Registry
+from bc_changes.output import content_of, split, write_details
 from bc_changes.report import change_markdown
-from bc_changes.versions import version_key
 
 SCHEMA_VERSION = "1.0.0"
+# Bump when the meaning or shape of written outputs changes, so every pair
+# is rebuilt on the next run.
+REPORT_FORMAT = "2"
 DEFAULT_MASS_SHARE_PCT = 50.0
 DEFAULT_MASS_MIN_ROWS = 20
+# A report file above this size fails its pair instead of being written: the
+# size limit for data files is 256 KB (tools/ship_check.toml, DECISIONS D49).
+REPORT_MAX_BYTES = 248 * 1024
+INPUT_FILES = ("labels/file_families.json", "labels/columns.json",
+               "data/accepted_mass_changes.yml", "data/folder_aliases.yml")
+
+
+class ReportTooLarge(RuntimeError):
+    """A report would pass the size limit for one data file."""
 
 
 @dataclass
@@ -43,6 +59,8 @@ class Context:
     repo_url: str = ""
     mass_share_pct: float = DEFAULT_MASS_SHARE_PCT
     mass_min_rows: int = DEFAULT_MASS_MIN_ROWS
+    root: Path | None = None
+    _names: dict[str, Names] = field(default_factory=dict, repr=False)
 
     @classmethod
     def load(cls, root: Path, repo_url: str = "") -> Context:
@@ -50,10 +68,34 @@ class Context:
                                   .read_text(encoding="utf-8")) or {}
         return cls(FamilyTable.load(root / "labels" / "file_families.json"),
                    Registry.load(root / "labels" / "columns.json"),
-                   accepted.get("entries") or [], repo_url=repo_url)
+                   accepted.get("entries") or [], repo_url=repo_url, root=root)
+
+    def names(self, region: str) -> Names:
+        if region not in self._names:
+            self._names[region] = (Names.load(self.root / "labels" / "names", region)
+                                   if self.root else Names(region))
+        return self._names[region]
+
+    def fingerprint(self, region: str, *extra_regions: str) -> str:
+        """sha256 over every input that shapes a region's outputs, so a pair
+        is rebuilt when any of them changes."""
+        h = hashlib.sha256(f"format {REPORT_FORMAT} code {__version__}\n".encode())
+        paths = [*INPUT_FILES, *(f"labels/names/{r}.json" for r in (region, *extra_regions))]
+        for rel in paths if self.root else ():
+            path = self.root / rel
+            h.update(rel.encode() + b"\n")
+            h.update(path.read_bytes() if path.exists() else b"(missing)")
+        return h.hexdigest()
 
     def source(self) -> dict:
         return {"name": self.source_name, "repo_url": self.repo_url, "scope": "DataLocal"}
+
+    def labels_block(self) -> dict:
+        prov = self.registry.provenance
+        return {"confirmed_columns": self.registry.confirmed_count,
+                "registry_note": self.registry.note,
+                "registry_source_commit": prov.get("source_commit"),
+                "vendored_columns": self.registry.vendored_count}
 
     def accepted_for(self, region: str, old: str, new: str, file: str) -> dict | None:
         for entry in self.accepted:
@@ -71,17 +113,49 @@ class Outcome:
     status: str  # published, held or failed
     reasons: list[str] = field(default_factory=list)
     failure_key: str | None = None
-    report: dict | None = None
+    report: dict | None = None  # full report, with row-level values
+    from_commit: str | None = None
+    to_commit: str | None = None
+    inputs_sha256: str | None = None
 
     @property
     def stem(self) -> str:
         return f"{self.from_version}__{self.to_version}"
 
 
+def touched(files: list[dict], families: FamilyTable) -> dict:
+    """Unit and enemy IDs with a listed change in this pair, for the site's
+    search. Rows whose only change is an appended column holding that
+    column's common value are not counted (see output.content_of)."""
+    units, enemies = set(), set()
+    for f in files:
+        fam = families.match(f["file"])
+        kind = fam.entity_kind if fam else None
+        if kind is None:
+            continue
+        rows = ([r["row_index"] for r in f["rows_added"] + f["rows_removed"]]
+                + [c["row_index"] for c in f["cells"]])
+        if kind == "unit_form_by_file":
+            ent = entity_for(kind, f["file"], 0)
+            if ent is not None:
+                units.add(ent["unit_id"])
+            continue
+        for i in rows:
+            ent = entity_for(kind, f["file"], i)
+            if ent is None:
+                continue
+            if ent["type"] == "enemy":
+                enemies.add(ent["enemy_id"])
+            else:
+                units.add(ent["unit_id"])
+    return {"enemy_ids": sorted(enemies), "unit_ids": sorted(units)}
+
+
 def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
                version_problems: dict[tuple[str, str], str] | None = None) -> Outcome:
     region = new.region
-    out = Outcome(region, old.version, new.version, "published")
+    out = Outcome(region, old.version, new.version, "published", from_commit=old.commit,
+                  to_commit=new.commit, inputs_sha256=ctx.fingerprint(region))
     pair = f"{region}/{out.stem}"
     problems = version_problems or {}
     bad = [problems[k] for k in ((region, old.version), (region, new.version)) if k in problems]
@@ -111,14 +185,17 @@ def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
         out.status, out.reasons = "held", sorted(held)
         out.failure_key = f"held/{pair}"
         return out
+    names = ctx.names(region)
     out.report = {
         "accepted_mass_changes": accepted,
         "basis": "derived",
+        "content": content_of(d.files, ctx.families, names),
+        "entities_touched": touched(d.files, ctx.families),
         "events": d.events,
         "files": d.files,
         "from": old.ref(),
-        "labels": {"confirmed_columns": ctx.registry.confirmed_count,
-                   "registry_note": ctx.registry.note},
+        "labels": ctx.labels_block(),
+        "names": names.meta(),
         "normalization": list(nz.STEPS),
         "region": region,
         "report_type": "version_change",
@@ -131,13 +208,16 @@ def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
 
 
 def version_problems(git: GitHistory, histories: dict[tuple[str, str], VersionHistory],
-                     ctx: Context, region: str | None = None) -> dict[tuple[str, str], str]:
+                     ctx: Context, region: str | None = None,
+                     only: set[tuple[str, str]] | None = None) -> dict[tuple[str, str], str]:
     """D3, D32: a version with several DataLocal trees must have the same
     content after normalization in every file the trees share, and no file
     may disappear from it."""
     found = {}
     for key, hist in sorted(histories.items()):
         if region and key[0] != region or len(hist.trees) < 2:
+            continue
+        if only is not None and key not in only:
             continue
         final = git.snapshot(hist)
         for seen in hist.trees[:-1]:
@@ -156,49 +236,55 @@ def version_problems(git: GitHistory, histories: dict[tuple[str, str], VersionHi
 def build_region(git: GitHistory, histories: dict[tuple[str, str], VersionHistory],
                  region: str, ctx: Context, problems: dict[tuple[str, str], str]
                  ) -> list[Outcome]:
+    """Build every consecutive pair of one region (no incremental logic)."""
+    from bc_changes.fetch import ordered
+
     versions = ordered(histories, region)
-    outcomes = []
-    for older, newer in zip(versions, versions[1:], strict=False):
-        outcomes.append(build_pair(git.snapshot(older), git.snapshot(newer), ctx, problems))
-    return outcomes
+    return [build_pair(git.snapshot(a), git.snapshot(b), ctx, problems)
+            for a, b in zip(versions, versions[1:], strict=False)]
 
 
 def index_entry(o: Outcome) -> dict:
     published = o.status == "published"
     summary = o.report["summary"] if published else None
+    content = o.report["content"] if published else None
     return {
         "cells_changed": summary["cells_changed"] if summary else None,
+        "enemies_added": len(content["enemies_added"]) if content else None,
         "failure_key": o.failure_key,
         "files_changed": (summary["files_added"] + summary["files_removed"]
                           + summary["files_changed"]) if summary else None,
+        "from_commit": o.from_commit,
         "from_version": o.from_version,
+        "inputs_sha256": o.inputs_sha256,
         "json_path": f"changes/{o.region}/{o.stem}.json" if published else None,
         "md_path": f"changes/{o.region}/{o.stem}.md" if published else None,
         "reasons": o.reasons,
         "region": o.region,
         "status": o.status,
+        "to_commit": o.to_commit,
         "to_version": o.to_version,
+        "units_added": len(content["units_added"]) if content else None,
     }
 
 
-def write_outputs(root: Path, outcomes: list[Outcome], repo_url: str) -> list[Path]:
-    """Write published reports and changes/index.json. Returns changed paths."""
-    from tools.stable_json import write_if_changed, write_text_if_changed
+def write_pair(root: Path, o: Outcome, ctx: Context) -> list[Path]:
+    """Write one published pair: report JSON, detail files, Markdown."""
+    from tools.stable_json import dumps, write_if_changed, write_text_if_changed
 
-    changed = []
-    for o in outcomes:
-        if o.status != "published":
-            continue
-        base = root / "changes" / o.region
-        if write_if_changed(base / f"{o.stem}.json", o.report):
-            changed.append(base / f"{o.stem}.json")
-        md = change_markdown(o.report, f"{o.stem}.json")
-        if write_text_if_changed(base / f"{o.stem}.md", md):
-            changed.append(base / f"{o.stem}.md")
-    entries = sorted((index_entry(o) for o in outcomes),
-                     key=lambda e: (e["region"], version_key(e["from_version"]),
-                                    version_key(e["to_version"])))
-    index = {"pairs": entries, "schema_version": SCHEMA_VERSION, "source_repo_url": repo_url}
-    if write_if_changed(root / "changes" / "index.json", index):
-        changed.append(root / "changes" / "index.json")
+    if o.status != "published":
+        return []
+    base = f"changes/{o.region}/{o.stem}"
+    names = ctx.names(o.region)
+    report, details = split(o.report, base, ctx.families, names)
+    size = len(dumps(report).encode("utf-8"))
+    if size > REPORT_MAX_BYTES:
+        raise ReportTooLarge(f"{base}.json would be {size // 1024} KB, above the "
+                             f"{REPORT_MAX_BYTES // 1024} KB limit for one report file.")
+    changed = write_details(root, base, details)
+    if write_if_changed(root / f"{base}.json", report):
+        changed.append(root / f"{base}.json")
+    md = change_markdown(o.report, f"{o.stem}.json", ctx.families, names)
+    if write_text_if_changed(root / f"{base}.md", md):
+        changed.append(root / f"{base}.md")
     return changed

@@ -2,11 +2,17 @@
 # Used by tools/validate_schemas.py.
 "labels/file_families.json": schemas/file_families.schema.json
 "labels/columns.json": schemas/column_registry.schema.json
+"labels/names/*.json": schemas/names.schema.json
+"data/source.yml": schemas/source.schema.json
 "data/release_dates.yml": schemas/release_dates.schema.json
 "data/accepted_mass_changes.yml": schemas/accepted_mass_changes.schema.json
 "data/folder_aliases.yml": schemas/folder_aliases.schema.json
+"data/crosscheck/*.yml": schemas/crosscheck.schema.json
 "changes/index.json": schemas/change_index.schema.json
-"changes/*/*.json": schemas/change_report.schema.json
+"changes/*/entities.json": schemas/entity_index.schema.json
+"changes/*/[0-9]*__*.json": schemas/change_report.schema.json
+"changes/*/*/*.jsonl": schemas/change_detail.schema.json
 "parity/*.json": schemas/parity_report.schema.json
+"parity/*/*.jsonl": schemas/parity_detail.schema.json
 "lag/lag.json": schemas/lag.schema.json
 "tests/golden/*.yml": schemas/golden_case.schema.json

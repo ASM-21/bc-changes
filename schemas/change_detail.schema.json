@@ -1,0 +1,643 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/change_detail.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One line of a detail file (changes/<region>/<from>__<to>/<file>.jsonl): a changed value, an added or removed row, or a changed run of rows in a list file. Records are in a fixed order: removed rows, added rows, values, runs.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "First line of every detail file: which file it covers and which part this is.",
+      "examples": [
+        {
+          "file": "t_unit.csv",
+          "part": 1,
+          "parts": 1,
+          "record": "header",
+          "schema_version": "1.0.0"
+        }
+      ],
+      "properties": {
+        "file": {
+          "description": "File name inside DataLocal.",
+          "examples": [
+            "t_unit.csv"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "part": {
+          "description": "Part number, from 1.",
+          "examples": [
+            1
+          ],
+          "minimum": 1,
+          "type": "integer",
+          "x-unit": null
+        },
+        "parts": {
+          "description": "Number of parts for this file.",
+          "examples": [
+            1
+          ],
+          "minimum": 1,
+          "type": "integer",
+          "x-unit": null
+        },
+        "record": {
+          "description": "Record type.",
+          "enum": [
+            "header"
+          ],
+          "examples": [
+            "header"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "schema_version": {
+          "description": "Version of this schema, SemVer. Carried by the header record.",
+          "examples": [
+            "1.0.0"
+          ],
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "file",
+        "part",
+        "parts",
+        "record",
+        "schema_version"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    {
+      "additionalProperties": false,
+      "description": "A changed, added or removed value in a row present in both versions (keyed files).",
+      "examples": [
+        {
+          "column": "col_14",
+          "column_index": 14,
+          "direction": "unknown",
+          "entity": null,
+          "file": "t_unit.csv",
+          "filled_placeholder": false,
+          "kind": "changed",
+          "label_status": "not_confirmed",
+          "new": "20",
+          "old": "2",
+          "record": "cell",
+          "row_index": 3
+        }
+      ],
+      "properties": {
+        "column": {
+          "description": "Column label: col_<index> unless the registry marks the column confirmed.",
+          "examples": [
+            "col_14"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "column_index": {
+          "description": "Column index, 0-based, after normalization.",
+          "examples": [
+            14
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "direction": {
+          "description": "buff, nerf or neutral only when the column is confirmed and the registry says whether higher is better; otherwise unknown.",
+          "enum": [
+            "buff",
+            "nerf",
+            "neutral",
+            "unknown"
+          ],
+          "examples": [
+            "unknown"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "entity": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "description": "The unit, form or enemy this row belongs to under bc-dataset's ID scheme (DECISIONS D37), with its name from bc-dataset's names table when there is one.",
+              "examples": [
+                {
+                  "enemy_id": 0,
+                  "form": 1,
+                  "name": "(a name)",
+                  "type": "unit_form",
+                  "unit_id": 42
+                }
+              ],
+              "properties": {
+                "enemy_id": {
+                  "description": "Enemy ID (t_unit.csv row minus 2), or null.",
+                  "examples": [
+                    0
+                  ],
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "form": {
+                  "description": "Form index (row of unitNNN.csv: 0 normal, 1 evolved, 2 true, 3 ultra), or null.",
+                  "examples": [
+                    1
+                  ],
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "name": {
+                  "description": "Name from bc-dataset's names table, or null when it has none.",
+                  "examples": [
+                    "(a name)"
+                  ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "type": {
+                  "description": "unit_form: a row of a unit stats file. unit: a row of a file keyed by unit_id. enemy: a row of the enemy table.",
+                  "enum": [
+                    "unit_form",
+                    "unit",
+                    "enemy"
+                  ],
+                  "examples": [
+                    "unit_form"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "unit_id": {
+                  "description": "Unit ID (unitNNN.csv number minus 1, or the row of unitbuy.csv or unitlevel.csv), or null.",
+                  "examples": [
+                    42
+                  ],
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "enemy_id",
+                "form",
+                "name",
+                "type",
+                "unit_id"
+              ],
+              "type": "object",
+              "x-unit": null
+            }
+          ],
+          "description": "Entity of the row, or null for files without one (stages and maps have no stage_id).",
+          "examples": [
+            null
+          ],
+          "x-unit": null
+        },
+        "file": {
+          "description": "File name inside DataLocal.",
+          "examples": [
+            "t_unit.csv"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "filled_placeholder": {
+          "description": "true when the old row was a placeholder row (see the family's placeholder rule).",
+          "examples": [
+            false
+          ],
+          "type": "boolean",
+          "x-unit": null
+        },
+        "kind": {
+          "description": "changed: both sides have a value. added: the new row is longer and this column is new for the row. removed: the old row was longer.",
+          "enum": [
+            "changed",
+            "added",
+            "removed"
+          ],
+          "examples": [
+            "changed"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "label_status": {
+          "description": "confirmed when the label comes from a confirmed registry entry; not_confirmed otherwise (meaning not confirmed).",
+          "enum": [
+            "confirmed",
+            "not_confirmed"
+          ],
+          "examples": [
+            "not_confirmed"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "new": {
+          "description": "New value as normalized text, or null when kind is removed.",
+          "examples": [
+            "20"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "old": {
+          "description": "Old value as normalized text, or null when kind is added.",
+          "examples": [
+            "2"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "record": {
+          "description": "Record type.",
+          "enum": [
+            "cell"
+          ],
+          "examples": [
+            "cell"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "row_index": {
+          "description": "Row index, 0-based, counting every line of the file (line number in a text editor minus 1).",
+          "examples": [
+            3
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "column",
+        "column_index",
+        "direction",
+        "entity",
+        "file",
+        "filled_placeholder",
+        "kind",
+        "label_status",
+        "new",
+        "old",
+        "record",
+        "row_index"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    {
+      "additionalProperties": false,
+      "description": "A whole row added or removed in a keyed file.",
+      "examples": [
+        {
+          "entity": null,
+          "file": "t_unit.csv",
+          "placeholder": false,
+          "record": "row_added",
+          "row_index": 3,
+          "values": [
+            "10",
+            "",
+            "[text]"
+          ]
+        }
+      ],
+      "properties": {
+        "entity": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "description": "The unit, form or enemy this row belongs to under bc-dataset's ID scheme (DECISIONS D37), with its name from bc-dataset's names table when there is one.",
+              "examples": [
+                {
+                  "enemy_id": 0,
+                  "form": 1,
+                  "name": "(a name)",
+                  "type": "unit_form",
+                  "unit_id": 42
+                }
+              ],
+              "properties": {
+                "enemy_id": {
+                  "description": "Enemy ID (t_unit.csv row minus 2), or null.",
+                  "examples": [
+                    0
+                  ],
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "form": {
+                  "description": "Form index (row of unitNNN.csv: 0 normal, 1 evolved, 2 true, 3 ultra), or null.",
+                  "examples": [
+                    1
+                  ],
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "name": {
+                  "description": "Name from bc-dataset's names table, or null when it has none.",
+                  "examples": [
+                    "(a name)"
+                  ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "type": {
+                  "description": "unit_form: a row of a unit stats file. unit: a row of a file keyed by unit_id. enemy: a row of the enemy table.",
+                  "enum": [
+                    "unit_form",
+                    "unit",
+                    "enemy"
+                  ],
+                  "examples": [
+                    "unit_form"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "unit_id": {
+                  "description": "Unit ID (unitNNN.csv number minus 1, or the row of unitbuy.csv or unitlevel.csv), or null.",
+                  "examples": [
+                    42
+                  ],
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "enemy_id",
+                "form",
+                "name",
+                "type",
+                "unit_id"
+              ],
+              "type": "object",
+              "x-unit": null
+            }
+          ],
+          "description": "Entity of the row, or null for files without one (stages and maps have no stage_id).",
+          "examples": [
+            null
+          ],
+          "x-unit": null
+        },
+        "file": {
+          "description": "File name inside DataLocal.",
+          "examples": [
+            "t_unit.csv"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "placeholder": {
+          "description": "true when the row is an exact copy of the family's placeholder template row.",
+          "examples": [
+            false
+          ],
+          "type": "boolean",
+          "x-unit": null
+        },
+        "record": {
+          "description": "Record type.",
+          "enum": [
+            "row_added",
+            "row_removed"
+          ],
+          "examples": [
+            "row_added"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "row_index": {
+          "description": "Row index, 0-based, counting every line of the file (line number in a text editor minus 1).",
+          "examples": [
+            3
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "values": {
+          "description": "Normalized values of the row. Values that are not plain numbers are shown as [text].",
+          "examples": [
+            [
+              "10",
+              "",
+              "[text]"
+            ]
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": "array",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "entity",
+        "file",
+        "placeholder",
+        "record",
+        "row_index",
+        "values"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    {
+      "additionalProperties": false,
+      "description": "A run of rows in a positional (list) file that differs between versions. Rows outside a run are unchanged.",
+      "examples": [
+        {
+          "file": "t_unit.csv",
+          "new_count": 1,
+          "new_rows": [
+            [
+              "1",
+              "2"
+            ]
+          ],
+          "new_start": 4,
+          "old_count": 0,
+          "old_rows": [],
+          "old_start": 4,
+          "record": "hunk"
+        }
+      ],
+      "properties": {
+        "file": {
+          "description": "File name inside DataLocal.",
+          "examples": [
+            "t_unit.csv"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "new_count": {
+          "description": "Number of rows in the new file covered by this hunk (0 for a pure removal).",
+          "examples": [
+            1
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "rows"
+        },
+        "new_rows": {
+          "description": "The new rows, each a list of normalized values.",
+          "examples": [
+            [
+              [
+                "1",
+                "2"
+              ]
+            ]
+          ],
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "new_start": {
+          "description": "First row index of the hunk in the new file, 0-based.",
+          "examples": [
+            4
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "old_count": {
+          "description": "Number of rows in the old file covered by this hunk (0 for a pure insertion).",
+          "examples": [
+            0
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "rows"
+        },
+        "old_rows": {
+          "description": "The old rows, each a list of normalized values.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "old_start": {
+          "description": "First row index of the hunk in the old file, 0-based.",
+          "examples": [
+            4
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "record": {
+          "description": "Record type.",
+          "enum": [
+            "hunk"
+          ],
+          "examples": [
+            "hunk"
+          ],
+          "type": "string",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "file",
+        "new_count",
+        "new_rows",
+        "new_start",
+        "old_count",
+        "old_rows",
+        "old_start",
+        "record"
+      ],
+      "type": "object",
+      "x-unit": null
+    }
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Version of this schema, SemVer. Carried by the header record.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [],
+  "title": "Change detail record",
+  "type": "object"
+}

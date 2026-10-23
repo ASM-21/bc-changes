@@ -52,7 +52,7 @@ class Snapshot:
 
     def ref(self) -> dict:
         return {"commit": self.commit, "commit_date_utc": self.commit_date_utc,
-                "folder": self.folder, "region": self.region, "version": self.version}
+                "folder": self.folder, "game_version": self.version, "region": self.region}
 
 
 def dir_snapshot(path: Path, region: str, version: str, folder: str | None = None) -> Snapshot:
@@ -176,6 +176,15 @@ class GitHistory:
 
     def read_blob(self, oid: str) -> bytes:
         return self._git("cat-file", "blob", oid)
+
+    def rev_parse(self, rev: str = "HEAD") -> str:
+        return self._git("rev-parse", "--verify", f"{rev}^{{commit}}").decode().strip()
+
+    @staticmethod
+    def snapshot_commit(hist: VersionHistory) -> str:
+        """The commit a snapshot of the final tree is stamped with (D33)."""
+        tree = hist.final_tree
+        return next(t for t in reversed(hist.trees) if t.tree == tree).first_commit
 
     def snapshot(self, hist: VersionHistory, tree: str | None = None) -> Snapshot:
         tree = tree or hist.final_tree

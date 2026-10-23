@@ -6,66 +6,203 @@
   "properties": {
     "families": {
       "description": "Reviewed file families, in match order.",
-      "examples": [[]],
+      "examples": [
+        []
+      ],
       "items": {
         "additionalProperties": false,
+        "examples": [
+          {
+            "diff_mode": "keyed",
+            "entity": null,
+            "family": "t_unit",
+            "file_regex": "^t_unit\\.csv$",
+            "key_status": "cross-checked",
+            "note": "tbcml credits Battle Cats Ultimate for CSV meanings, so the two sources are not fully independent.",
+            "placeholder_status": "single-source",
+            "placeholder_template_row": 2,
+            "sources": [
+              "battlecatsultimate/BCU_java_util_common@8920447e pack/PackData.java L155-159"
+            ]
+          }
+        ],
         "properties": {
           "diff_mode": {
             "description": "How rows are matched. keyed: the row index is the row's identity, so a row is compared with the row at the same index. positional: rows are a list with no identity, so the diff reports inserted, removed or replaced runs of rows.",
-            "enum": ["keyed", "positional"],
-            "examples": ["keyed"],
+            "enum": [
+              "keyed",
+              "positional"
+            ],
+            "examples": [
+              "keyed"
+            ],
             "type": "string",
+            "x-unit": null
+          },
+          "entity": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "description": "How a row maps to an entity (bc-dataset's ID scheme).",
+                "examples": [
+                  {
+                    "kind": "enemy_by_row",
+                    "rule": "enemy_id = row index - 2",
+                    "source": "docs/inputs/bc-dataset/ID_SCHEME.md",
+                    "status": "cross-checked"
+                  }
+                ],
+                "properties": {
+                  "kind": {
+                    "description": "Rule name: unit_form_by_file, unit_by_row or enemy_by_row (src/bc_changes/entity.py).",
+                    "enum": [
+                      "unit_form_by_file",
+                      "unit_by_row",
+                      "enemy_by_row"
+                    ],
+                    "examples": [
+                      "enemy_by_row"
+                    ],
+                    "type": "string",
+                    "x-unit": null
+                  },
+                  "rule": {
+                    "description": "The rule in words.",
+                    "examples": [
+                      "enemy_id = row index - 2"
+                    ],
+                    "type": "string",
+                    "x-unit": null
+                  },
+                  "source": {
+                    "description": "Where the rule comes from.",
+                    "examples": [
+                      "docs/inputs/bc-dataset/ID_SCHEME.md"
+                    ],
+                    "type": "string",
+                    "x-unit": null
+                  },
+                  "status": {
+                    "description": "Verification status of the rule.",
+                    "examples": [
+                      "cross-checked"
+                    ],
+                    "type": "string",
+                    "x-unit": null
+                  }
+                },
+                "required": [
+                  "kind",
+                  "rule",
+                  "source",
+                  "status"
+                ],
+                "type": "object",
+                "x-unit": null
+              }
+            ],
+            "description": "Entity rule for rows of this family, or null (stages have no stage_id).",
+            "examples": [
+              null
+            ],
             "x-unit": null
           },
           "family": {
             "description": "Short name of the family.",
-            "examples": ["t_unit"],
+            "examples": [
+              "t_unit"
+            ],
             "pattern": "^[a-z0-9_]+$",
             "type": "string",
             "x-unit": null
           },
           "file_regex": {
             "description": "Python regular expression matched against the whole file name inside DataLocal.",
-            "examples": ["^t_unit\\.csv$"],
+            "examples": [
+              "^t_unit\\.csv$"
+            ],
             "type": "string",
             "x-unit": null
           },
           "key_status": {
             "description": "Verification status of the row-key rule (CLAUDE.md A3).",
-            "enum": ["verified-in-game", "cross-checked", "single-source", "unverified"],
-            "examples": ["cross-checked"],
+            "enum": [
+              "verified-in-game",
+              "cross-checked",
+              "single-source",
+              "unverified"
+            ],
+            "examples": [
+              "cross-checked"
+            ],
             "type": "string",
             "x-unit": null
           },
           "note": {
             "description": "Plain note on the evidence and its limits.",
-            "examples": ["tbcml credits Battle Cats Ultimate for CSV meanings, so the two sources are not fully independent."],
+            "examples": [
+              "tbcml credits Battle Cats Ultimate for CSV meanings, so the two sources are not fully independent."
+            ],
             "type": "string",
             "x-unit": null
           },
           "placeholder_status": {
             "description": "Verification status of the placeholder rule, or null when the family has none.",
-            "enum": ["verified-in-game", "cross-checked", "single-source", "unverified", null],
-            "examples": ["single-source", null],
+            "enum": [
+              "verified-in-game",
+              "cross-checked",
+              "single-source",
+              "unverified",
+              null
+            ],
+            "examples": [
+              "single-source",
+              null
+            ],
             "x-unit": null
           },
           "placeholder_template_row": {
             "description": "Row index (0-based) whose exact copies are tagged as placeholder rows, or null when the family has no placeholder rule. The template row itself is never a placeholder.",
-            "examples": [2, null],
+            "examples": [
+              2,
+              null
+            ],
             "minimum": 0,
-            "type": ["integer", "null"],
+            "type": [
+              "integer",
+              "null"
+            ],
             "x-unit": null
           },
           "sources": {
             "description": "Citations for the row-key rule: a file at a pinned commit, or a section of docs/RECON.md.",
-            "examples": [["battlecatsultimate/BCU_java_util_common@8920447e pack/PackData.java L155-159"]],
-            "items": {"type": "string"},
+            "examples": [
+              [
+                "battlecatsultimate/BCU_java_util_common@8920447e pack/PackData.java L155-159"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
             "minItems": 1,
             "type": "array",
             "x-unit": null
           }
         },
-        "required": ["family", "file_regex", "diff_mode", "key_status", "sources", "placeholder_template_row", "placeholder_status", "note"],
+        "required": [
+          "diff_mode",
+          "entity",
+          "family",
+          "file_regex",
+          "key_status",
+          "note",
+          "placeholder_status",
+          "placeholder_template_row",
+          "sources"
+        ],
         "type": "object"
       },
       "type": "array",
@@ -73,19 +210,27 @@
     },
     "note": {
       "description": "What this table is and where its evidence lives.",
-      "examples": ["Reviewed in Stage 1; see docs/RECON.md section 3.6."],
+      "examples": [
+        "Reviewed in Stage 1; see docs/RECON.md section 3.6."
+      ],
       "type": "string",
       "x-unit": null
     },
     "schema_version": {
       "description": "Version of this schema, SemVer.",
-      "examples": ["1.0.0"],
+      "examples": [
+        "1.0.0"
+      ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",
       "x-unit": null
     }
   },
-  "required": ["schema_version", "note", "families"],
+  "required": [
+    "schema_version",
+    "note",
+    "families"
+  ],
   "title": "File families",
   "type": "object"
 }

@@ -22,6 +22,16 @@ Maintainer releases for held pairs (data/accepted_mass_changes.yml). A pair held
 | `entries[].to_version` | string | yes | no | none | Newer data version of the pair. | `"14.4.0"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
 
+## Change detail record
+
+File: `schemas/change_detail.schema.json`
+
+One line of a detail file (changes/<region>/<from>__<to>/<file>.jsonl): a changed value, an added or removed row, or a changed run of rows in a list file. Records are in a fixed order: removed rows, added rows, values, runs.
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `schema_version` | string | no | no | none | Version of this schema, SemVer. Carried by the header record. | `"1.0.0"` |
+
 ## Change index
 
 File: `schemas/change_index.schema.json`
@@ -32,23 +42,31 @@ List of every version pair: published reports, and pairs held or failed by a san
 |---|---|---|---|---|---|---|
 | `pairs` | array | yes | no | none | Every pair the last build considered, sorted by region, then by version. | `[]` |
 | `pairs[].cells_changed` | integer or null | yes | yes | values | summary.cells_changed of the report, or null when not published. | `6` |
+| `pairs[].enemies_added` | integer or null | yes | yes | none | New enemy rows in the pair (placeholder rows included), or null when not published. | `2` |
 | `pairs[].failure_key` | string or null | yes | yes | none | Stable key for the GitHub issue that tracks a held or failed pair (tools/gh_issue.py), or null when published. | `"mass-change/en/14.3.0__14.4.0/unitbuy.csv"` |
 | `pairs[].files_changed` | integer or null | yes | yes | files | Files added, removed or changed, or null when not published. | `40` |
+| `pairs[].from_commit` | string or null | yes | yes | none | Upstream commit of the older side, or null. | `"1aea13d2"` |
 | `pairs[].from_version` | string | yes | no | none | Older data version. | `"14.6.0"` |
+| `pairs[].inputs_sha256` | string or null | yes | yes | none | Fingerprint of the inputs that shaped this pair; a change triggers a rebuild. | `"00000000000000000000000000000000000000000000000000000000...` |
 | `pairs[].json_path` | string or null | yes | yes | none | Path of the JSON report relative to the repo root, or null when not published. | `"changes/en/14.6.0__14.7.0.json"` |
 | `pairs[].md_path` | string or null | yes | yes | none | Path of the Markdown report relative to the repo root, or null when not published. | `"changes/en/14.6.0__14.7.0.md"` |
 | `pairs[].reasons` | array | yes | no | none | Why the pair is held or failed, one plain sentence each; empty when published. | `["unitbuy.csv: 98.6 pct of rows changed, above the 50.0 p...` |
 | `pairs[].region` | string | yes | no | none | Region code. | `"en"` |
 | `pairs[].status` | string | yes | no | none | published: report written. held: built but not published until a maintainer accepts it (mass change, rows removed from a keyed file). failed: not built (format change, or one version has commits whose content differs). | `"published"` |
+| `pairs[].to_commit` | string or null | yes | yes | none | Upstream commit of the newer side, or null. | `"f5303ad5"` |
 | `pairs[].to_version` | string | yes | no | none | Newer data version. | `"14.7.0"` |
+| `pairs[].units_added` | integer or null | yes | yes | none | New units in the pair, or null when not published. | `3` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
-| `source_repo_url` | string or null | yes | yes | none | Upstream repository the pairs were built from, or null before the first build. | `"https://github.com/fieryhenry/BCData.git"` |
+| `source` | object | yes | no | none | Upstream used by the last run. | `{"head_commit": null, "name": "BCData", "repo_url": "http...` |
+| `source.head_commit` | string or null | yes | yes | none | Upstream commit the last run read (full sha), or null before the first run. | `null` |
+| `source.name` | string or null | yes | yes | none | Source name. | `"BCData"` |
+| `source.repo_url` | string or null | yes | yes | none | Upstream repository. | `"https://github.com/fieryhenry/BCData.git"` |
 
 ## Version change report
 
 File: `schemas/change_report.schema.json`
 
-Layer 1 and layer 2 diff between two consecutive data versions of one region (changes/<region>/<from>__<to>.json). Values are never interpreted; columns keep col_<index> unless confirmed.
+Diff between two consecutive data versions of one region (changes/<region>/<from>__<to>.json): summary, new and removed content by ID and name, and one entry per changed file with counts and hashes. Row-level values are in the detail files (change_detail). Values are never interpreted; column labels apply only to confirmed registry columns.
 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
@@ -58,6 +76,37 @@ Layer 1 and layer 2 diff between two consecutive data versions of one region (ch
 | `accepted_mass_changes[].reason` | string | yes | no | none | Reviewer's reason, copied from the ledger. | `"Checked by hand: one column multiplied by 10 in every row."` |
 | `accepted_mass_changes[].reviewed_by` | string | yes | no | none | GitHub user name of the reviewer. | `"ASM-21"` |
 | `basis` | string | yes | no | none | Output basis (CLAUDE.md A3). Diffs are a deterministic computation from upstream files. | `"derived"` |
+| `content` | object | yes | no | none | New and removed content by ID and name (spec section 5, layer 3). Placeholder enemy rows are listed with placeholder true. | `{"enemies_added": [], "enemies_removed": [], "forms_added...` |
+| `content.enemies_added` | array | yes | no | none | Enemy rows added. | `[]` |
+| `content.enemies_added[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
+| `content.enemies_added[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
+| `content.enemies_added[].placeholder` | boolean | yes | no | none | true when the row is an exact copy of the placeholder template row (single-source rule). | `false` |
+| `content.enemies_removed` | array | yes | no | none | Enemy rows removed. | `[]` |
+| `content.enemies_removed[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
+| `content.enemies_removed[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
+| `content.enemies_removed[].placeholder` | boolean | yes | no | none | true when the row is an exact copy of the placeholder template row (single-source rule). | `false` |
+| `content.forms_added` | array | yes | no | none | Rows added to unit stats files that exist in both versions. | `[]` |
+| `content.forms_added[].form` | integer | yes | no | none | Form index. | `2` |
+| `content.forms_added[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
+| `content.forms_added[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
+| `content.forms_removed` | array | yes | no | none | Rows removed from unit stats files that exist in both versions. | `[]` |
+| `content.forms_removed[].form` | integer | yes | no | none | Form index. | `2` |
+| `content.forms_removed[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
+| `content.forms_removed[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
+| `content.placeholders_filled` | array | yes | no | none | Enemy rows that were a placeholder copy and now hold other values. | `[]` |
+| `content.placeholders_filled[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
+| `content.placeholders_filled[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
+| `content.units_added` | array | yes | no | none | Units with a stats file added or a row added to a file keyed by unit_id. | `[]` |
+| `content.units_added[].evidence` | array | yes | no | none | Which files and rows show it. | `["unit043.csv added"]` |
+| `content.units_added[].name` | string or null | yes | yes | none | Name of form 0 from bc-dataset's names table, or null. | `"(a name)"` |
+| `content.units_added[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
+| `content.units_removed` | array | yes | no | none | Units with a stats file removed or a row removed from a file keyed by unit_id. | `[]` |
+| `content.units_removed[].evidence` | array | yes | no | none | Which files and rows show it. | `["unit043.csv added"]` |
+| `content.units_removed[].name` | string or null | yes | yes | none | Name of form 0 from bc-dataset's names table, or null. | `"(a name)"` |
+| `content.units_removed[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
+| `entities_touched` | object | yes | no | none | IDs with a listed change in this pair (used by the site's search). | `{"enemy_ids": [0, 5], "unit_ids": [42]}` |
+| `entities_touched.enemy_ids` | array | yes | no | none | Enemy IDs. | `[0, 5]` |
+| `entities_touched.unit_ids` | array | yes | no | none | Unit IDs. | `[42]` |
 | `events` | array | yes | no | none | File-level events worth a line of their own, such as appended columns. | `[]` |
 | `events[].file` | string | yes | no | none | File name inside DataLocal. | `"t_unit.csv"` |
 | `events[].new_max_columns` | integer | yes | no | columns | Widest row after the change. | `110` |
@@ -68,6 +117,16 @@ Layer 1 and layer 2 diff between two consecutive data versions of one region (ch
 | `labels` | object | yes | no | none | Which column registry was used for layer 2. | `{"confirmed_columns": 0, "registry_note": "bc-dataset reg...` |
 | `labels.confirmed_columns` | integer | yes | no | columns | Number of confirmed registry entries available when the report was built. | `0` |
 | `labels.registry_note` | string | yes | no | none | The registry's provenance note. | `"bc-dataset registry not available yet."` |
+| `labels.registry_source_commit` | string or null | yes | yes | none | bc-dataset commit the registry slice was read from, or null. | `"17e53266ed28a26d561f740e82436f2a8b1d763b"` |
+| `labels.vendored_columns` | integer | yes | no | none | Registry columns in the vendored slice, confirmed or not. | `79` |
+| `names` | null or object | yes | yes | none | Names used in this report, or null when the region has no names file. | `null` |
+| `names.game_version` | string | yes | no | none | Game data version as published in the upstream folder name; compare as integer tuples. | `"14.7.0"` |
+| `names.lang` | string | yes | no | none | Language code of the names. | `"en"` |
+| `names.region` | string | yes | no | none | Region code. | `"en"` |
+| `names.registry_status` | string or null | yes | yes | none | bc-dataset registry status of the name column. | `"single-source"` |
+| `names.source_commit` | string or null | yes | yes | none | bc-dataset commit the names slice was read from. | `"17e53266ed28a26d561f740e82436f2a8b1d763b"` |
+| `names.source_repo` | string or null | yes | yes | none | bc-dataset repository. | `"https://github.com/ASM-21/bc-dataset"` |
+| `names.verification` | string or null | yes | yes | none | Suite verification label of the names (CLAUDE.md A3). | `"cross-checked"` |
 | `normalization` | array | yes | no | none | Normalization steps applied to both sides before comparing, in order (src/bc_changes/normalize.py). | `["strip_bom", "unify_newlines"]` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `report_type` | string | yes | no | none | Always version_change. | `"version_change"` |
@@ -77,7 +136,8 @@ Layer 1 and layer 2 diff between two consecutive data versions of one region (ch
 | `source.repo_url` | string | yes | no | none | Repository the files were read from, or a local folder path for fixtures. | `"https://github.com/fieryhenry/BCData.git"` |
 | `source.scope` | string | yes | no | none | Which part of each version folder is compared. v1 compares DataLocal only. | `"DataLocal"` |
 | `summary` | object | yes | no | none | Counts over the whole pair. | `{"cells_changed": 0, "files_added": 0, "files_changed": 0...` |
-| `summary.cells_changed` | integer | yes | no | values | Values changed, added or removed in rows present on both sides. | `6` |
+| `summary.appended_values` | integer | yes | no | none | Values in appended columns, summarized per column in appended_columns. | `750` |
+| `summary.cells_changed` | integer | yes | no | values | Values changed, added or removed in rows present on both sides, not counting appended-column values that equal the column's common value. | `6` |
 | `summary.files_added` | integer | yes | no | files | Files only in the new version. | `2` |
 | `summary.files_changed` | integer | yes | no | files | Files in both versions whose normalized content differs. | `40` |
 | `summary.files_compared` | integer | yes | no | files | Files present in either version. | `8295` |
@@ -86,45 +146,37 @@ Layer 1 and layer 2 diff between two consecutive data versions of one region (ch
 | `summary.rows_added` | integer | yes | no | rows | Rows added in keyed files, including rows of added keyed files. | `6` |
 | `summary.rows_removed` | integer | yes | no | rows | Rows removed in keyed files, including rows of removed keyed files. | `0` |
 | `to` | ref #/$defs/snapshot | yes | no | none | The newer data version. | `{"commit": null, "commit_date_utc": null, "folder": "14.7...` |
-| `$defs.cell.column` | string | yes | no | none | Column label: col_<index> unless the registry marks the column confirmed. | `"col_14"` |
-| `$defs.cell.column_index` | integer | yes | no | none | Column index, 0-based, after normalization. | `14` |
-| `$defs.cell.direction` | string | yes | no | none | buff, nerf or neutral only when the column is confirmed and the registry says whether higher is better; otherwise unknown. | `"unknown"` |
-| `$defs.cell.filled_placeholder` | boolean | yes | no | none | true when the old row was a placeholder row (see the family's placeholder rule). | `false` |
-| `$defs.cell.kind` | string | yes | no | none | changed: both sides have a value. added: the new row is longer and this column is new for the row. removed: the old row was longer. | `"changed"` |
-| `$defs.cell.label_status` | string | yes | no | none | confirmed when the label comes from a confirmed registry entry; not_confirmed otherwise (meaning not confirmed). | `"not_confirmed"` |
-| `$defs.cell.new` | string or null | yes | yes | none | New value as normalized text, or null when kind is removed. | `"20"` |
-| `$defs.cell.old` | string or null | yes | yes | none | Old value as normalized text, or null when kind is added. | `"2"` |
-| `$defs.cell.row_index` | integer | yes | no | none | Row index, 0-based, counting every line of the file (line number in a text editor minus 1). | `3` |
-| `$defs.file_change.cells` | array | yes | no | none | Changed values in rows present on both sides (keyed files only), sorted by row then column. | `[]` |
-| `$defs.file_change.change` | string | yes | no | none | added: file only in the new version. removed: file only in the old version. changed: in both, content differs after normalization. | `"changed"` |
-| `$defs.file_change.diff_mode` | string | yes | no | none | keyed, positional, or file_only (the file matches no reviewed family, so only counts and hashes are shown, never values). | `"keyed"` |
-| `$defs.file_change.family` | string or null | yes | yes | none | File family name from labels/file_families.json, or null for file_only. | `"unitbuy"` |
-| `$defs.file_change.file` | string | yes | no | none | File name inside DataLocal. | `"unitbuy.csv"` |
-| `$defs.file_change.hunks` | array | yes | no | none | Positional files only: runs of rows that were inserted, removed or replaced. Rows outside a hunk are unchanged. | `[]` |
-| `$defs.file_change.key_status` | null | yes | yes | none | Verification status of the family's row-key rule, or null for file_only. | `"cross-checked"` |
-| `$defs.file_change.new_max_columns` | integer or null | yes | yes | columns | Widest row in the new file, after normalization; null when the file is absent or file_only. | `110` |
-| `$defs.file_change.new_rows` | integer or null | yes | yes | rows | Row count of the new file after normalization; null when absent. | `752` |
-| `$defs.file_change.new_sha256` | string or null | yes | yes | none | sha256 of the new file's normalized text; null when absent. | `"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15...` |
-| `$defs.file_change.old_max_columns` | integer or null | yes | yes | columns | Widest row in the old file, after normalization; null when the file is absent or file_only. | `105` |
-| `$defs.file_change.old_rows` | integer or null | yes | yes | rows | Row count of the old file after normalization; null when absent. | `746` |
-| `$defs.file_change.old_sha256` | string or null | yes | yes | none | sha256 of the old file's normalized text; null when absent. | `"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15...` |
-| `$defs.file_change.placeholder_status` | null | yes | yes | none | Verification status of the placeholder rule used to tag rows in this file, or null when no rule applies. | `"single-source"` |
-| `$defs.file_change.rows_added` | array | yes | no | none | Keyed files only: rows present only in the new file. | `[]` |
-| `$defs.file_change.rows_removed` | array | yes | no | none | Keyed files only: rows present only in the old file. | `[]` |
-| `$defs.hunk.new_count` | integer | yes | no | rows | Number of rows in the new file covered by this hunk (0 for a pure removal). | `1` |
-| `$defs.hunk.new_rows` | array | yes | no | none | The new rows, each a list of normalized values. | `[["1", "2"]]` |
-| `$defs.hunk.new_start` | integer | yes | no | none | First row index of the hunk in the new file, 0-based. | `4` |
-| `$defs.hunk.old_count` | integer | yes | no | rows | Number of rows in the old file covered by this hunk (0 for a pure insertion). | `0` |
-| `$defs.hunk.old_rows` | array | yes | no | none | The old rows, each a list of normalized values. | `[]` |
-| `$defs.hunk.old_start` | integer | yes | no | none | First row index of the hunk in the old file, 0-based. | `4` |
-| `$defs.row.placeholder` | boolean | yes | no | none | true when the row is an exact copy of the family's placeholder template row. | `false` |
-| `$defs.row.row_index` | integer | yes | no | none | Row index, 0-based. | `751` |
-| `$defs.row.values` | array | yes | no | none | Normalized values of the row. | `["100", "0", "5"]` |
-| `$defs.snapshot.commit` | string or null | yes | yes | none | Upstream commit the files were read from (full sha), or null for a local folder. | `"f5303ad0000000000000000000000000000000000"` |
-| `$defs.snapshot.commit_date_utc` | string or null | yes | yes | none | Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date. | `"2025-11-06T10:00:00Z"` |
+| `$defs.file_entry.appended_columns` | array | yes | no | none | Columns appended to this file (index at or past the old widest row), summarized: rows that gained the column and are not listed as cells hold common_value (DECISIONS D50). | `[]` |
+| `$defs.file_entry.appended_columns[].column` | string | yes | no | none | Column label: col_<index> unless the registry marks the column confirmed. | `"col_105"` |
+| `$defs.file_entry.appended_columns[].column_index` | integer | yes | no | none | Column index, 0-based. | `105` |
+| `$defs.file_entry.appended_columns[].common_value` | string or null | yes | yes | none | Most common value in the new column (ties: the smallest text). | `"0"` |
+| `$defs.file_entry.appended_columns[].label_status` | string | yes | no | none | confirmed or not_confirmed. | `"not_confirmed"` |
+| `$defs.file_entry.appended_columns[].rows_with_column` | integer | yes | no | none | Rows that gained this column. | `750` |
+| `$defs.file_entry.appended_columns[].rows_with_common_value` | integer | yes | no | none | Of those, rows holding common_value. | `748` |
+| `$defs.file_entry.change` | string | yes | no | none | added: file only in the new version. removed: file only in the old version. changed: in both, content differs after normalization. | `"changed"` |
+| `$defs.file_entry.counts` | object | yes | no | none | Counts of row-level records in the detail files. | `{"cells": 3, "hunks": 0, "rows_added": 1, "rows_removed": 0}` |
+| `$defs.file_entry.counts.cells` | integer | yes | no | none | Values changed, added or removed in rows on both sides (keyed files). | `3` |
+| `$defs.file_entry.counts.hunks` | integer | yes | no | none | Runs of changed rows (positional files). | `0` |
+| `$defs.file_entry.counts.rows_added` | integer | yes | no | none | Rows added (keyed files). | `1` |
+| `$defs.file_entry.counts.rows_removed` | integer | yes | no | none | Rows removed (keyed files). | `0` |
+| `$defs.file_entry.detail_paths` | array | yes | no | none | Repo-relative paths of the JSONL files that hold this file's row-level records, in order. Empty when there are none. | `["changes/en/14.6.0__14.7.0/t_unit.csv.jsonl"]` |
+| `$defs.file_entry.diff_mode` | string | yes | no | none | keyed, positional, or file_only (the file matches no reviewed family, so only counts and hashes are shown, never values). | `"keyed"` |
+| `$defs.file_entry.family` | string or null | yes | yes | none | File family name from labels/file_families.json, or null for file_only. | `"unitbuy"` |
+| `$defs.file_entry.file` | string | yes | no | none | File name inside DataLocal. | `"unitbuy.csv"` |
+| `$defs.file_entry.key_status` | null | yes | yes | none | Verification status of the family's row-key rule, or null for file_only. | `"cross-checked"` |
+| `$defs.file_entry.new_max_columns` | integer or null | yes | yes | columns | Widest row in the new file, after normalization; null when the file is absent or file_only. | `110` |
+| `$defs.file_entry.new_rows` | integer or null | yes | yes | rows | Row count of the new file after normalization; null when absent. | `752` |
+| `$defs.file_entry.new_sha256` | string or null | yes | yes | none | sha256 of the new file's normalized text; null when absent. | `"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15...` |
+| `$defs.file_entry.old_max_columns` | integer or null | yes | yes | columns | Widest row in the old file, after normalization; null when the file is absent or file_only. | `105` |
+| `$defs.file_entry.old_rows` | integer or null | yes | yes | rows | Row count of the old file after normalization; null when absent. | `746` |
+| `$defs.file_entry.old_sha256` | string or null | yes | yes | none | sha256 of the old file's normalized text; null when absent. | `"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15...` |
+| `$defs.file_entry.placeholder_status` | null | yes | yes | none | Verification status of the placeholder rule used to tag rows in this file, or null when no rule applies. | `"single-source"` |
+| `$defs.file_entry.values_withheld` | string or null | yes | yes | none | Why no row values are given for this file: whole_file_added or whole_file_removed for list files added or removed as a whole (their rows would copy the upstream file; DECISIONS D49), or null. | `null` |
+| `$defs.snapshot.commit` | string or null | yes | yes | none | Upstream commit that first held this exact content (full sha), or null for a local folder (DECISIONS D33). | `"f5303ad56baf7c3fa390040045c2d1aa695c1f38"` |
+| `$defs.snapshot.commit_date_utc` | string or null | yes | yes | UTC | Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date. | `"2025-10-21T14:21:45Z"` |
 | `$defs.snapshot.folder` | string | yes | no | none | Upstream folder name, for example 14.7.0en. | `"14.7.0en"` |
+| `$defs.snapshot.game_version` | string | yes | no | none | Game data version as published in the upstream folder name; compare as integer tuples. | `"14.7.0"` |
 | `$defs.snapshot.region` | string | yes | no | none | Region code. | `"en"` |
-| `$defs.snapshot.version` | string | yes | no | none | Game data version as published in the folder name. | `"14.7.0"` |
 
 ## Column registry slice
 
@@ -137,17 +189,59 @@ Column labels used by layer 2 (labels/columns.json). A vendored slice of bc-data
 | `columns` | array | yes | no | none | Registry entries. | `[]` |
 | `columns[].column_index` | integer | yes | no | none | Column index, 0-based, after normalization. | `14` |
 | `columns[].file_regex` | string | yes | no | none | Python regular expression matched against the whole DataLocal file name. | `"^unitbuy\\.csv$"` |
-| `columns[].higher_is_better` | boolean or null | yes | yes | none | true when a higher value helps the player, false when a lower value helps, null when not known or not meaningful. Drives the buff and nerf direction; null gives unknown. | `true` |
-| `columns[].label` | string | yes | no | none | Field name from the registry, used instead of col_<index> when the status is confirmed. | `"example_field"` |
+| `columns[].higher_is_better` | string or null | yes | yes | none | Registry value: true when a higher value helps the player, false when lower helps, neutral when neither; null when not given. Drives buff, nerf and neutral; anything else gives unknown (DECISIONS D36). | `"true"` |
+| `columns[].label` | string | yes | no | none | Label used instead of col_<index> when the status is confirmed: the registry name, with _raw appended when bc-dataset transforms the raw value (D36). | `"example_field"` |
+| `columns[].registry_name` | string | yes | no | none | Column name in bc-dataset's registry. | `"hp"` |
+| `columns[].registry_table` | string or null | yes | yes | none | bc-dataset table the column belongs to. | `"unit_form_stats"` |
 | `columns[].sources` | array | yes | no | none | Citations carried over from the registry. | `["registry/columns.yml entry"]` |
-| `columns[].status` | string | yes | no | none | Registry status. Only confirmed is applied. | `"confirmed"` |
-| `provenance` | object | yes | no | none | Where the slice came from (CLAUDE.md section 8). | `{"note": "bc-dataset registry not available yet.", "sha25...` |
+| `columns[].status` | string | yes | no | none | Registry status: confirmed (two sources plus a passing wiki sample check) or single-source. Only confirmed is applied. | `"confirmed"` |
+| `columns[].transform` | string | yes | no | none | bc-dataset's transform from the raw value (raw, x2, flag). | `"raw"` |
+| `columns[].verification` | string or null | yes | yes | none | Suite verification label from the registry. | `"cross-checked"` |
+| `provenance` | object | yes | no | none | Where the slice came from (CLAUDE.md section 8). | `{"note": "Vendored from bc-dataset.", "sha256": null, "so...` |
 | `provenance.note` | string | yes | no | none | Plain note on the source and its state. | `"bc-dataset has not published a registry yet (DECISIONS D...` |
 | `provenance.sha256` | string or null | yes | yes | none | sha256 of the source registry file, or null when there is none. | `null` |
+| `provenance.source_commit` | string or null | yes | yes | none | bc-dataset commit the slice was read from, or null. | `"17e53266ed28a26d561f740e82436f2a8b1d763b"` |
 | `provenance.source_repo` | string or null | yes | yes | none | Source repository URL, or null when there is none. | `"https://github.com/ASM-21/bc-dataset"` |
 | `provenance.source_tag` | string or null | yes | yes | none | Release tag of the source, or null. | `"v1.0.0"` |
 | `provenance.vendored_on` | string or null | yes | yes | none | Date the slice was copied, YYYY-MM-DD, or null. | `"2026-11-01"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
+
+## Wiki cross-check list
+
+File: `schemas/crosscheck.schema.json`
+
+A human-filled list of what a wiki version page says was new in one update (data/crosscheck/<region>_<to_version>.yml), compared with the report's content by `bc-changes crosscheck` (spec section 9).
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `expected` | array | yes | no | none | Items the wiki page lists. Empty while status is template. | `[]` |
+| `expected[].enemy_id` | integer or null | yes | yes | none | Enemy ID (bc-dataset ID scheme) for type enemy, else null. | `600` |
+| `expected[].form` | integer or null | yes | yes | none | Form index for type form, else null. | `3` |
+| `expected[].name` | string | yes | no | none | Name as the wiki page shows it. | `"(a name)"` |
+| `expected[].type` | string | yes | no | none | unit: a new unit. form: a new form of an existing unit. enemy: a new enemy. | `"unit"` |
+| `expected[].unit_id` | integer or null | yes | yes | none | Unit ID for type unit or form, else null. | `42` |
+| `expected[].wiki_url` | string | yes | no | none | Wiki page revision URL that lists it (oldid link preferred). | `"https://battlecats.miraheze.org/w/index.php?oldid=1"` |
+| `filled_by` | string or null | yes | yes | none | GitHub user who filled the list, or null. | `null` |
+| `filled_on` | string or null | yes | yes | none | Date the list was filled, YYYY-MM-DD, or null. | `null` |
+| `from_version` | string | yes | no | none | Older data version of the pair. | `"14.6.0"` |
+| `region` | string | yes | no | none | Region code. | `"en"` |
+| `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
+| `status` | string | yes | no | none | template: not filled yet, skipped by the harness. filled: compared. | `"template"` |
+| `to_version` | string | yes | no | none | Newer data version of the pair. | `"14.7.0"` |
+| `wiki_page` | string or null | yes | yes | none | Wiki version page revision URL the list was taken from, or null. | `null` |
+
+## Entity index
+
+File: `schemas/entity_index.schema.json`
+
+Which published version pairs touch each unit and enemy, per region (changes/<region>/entities.json). Built from the reports' entities_touched for the site's search.
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `enemies` | object | yes | no | none | Enemy ID (as text) to pairs. | `{"0": ["14.6.0__14.7.0"]}` |
+| `region` | string | yes | no | none | Region code. | `"en"` |
+| `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
+| `units` | object | yes | no | none | Unit ID (as text) to pairs. | `{"42": ["14.6.0__14.7.0"]}` |
 
 ## File families
 
@@ -159,6 +253,11 @@ The reviewed table that says how each DataLocal file is diffed (labels/file_fami
 |---|---|---|---|---|---|---|
 | `families` | array | yes | no | none | Reviewed file families, in match order. | `[]` |
 | `families[].diff_mode` | string | yes | no | none | How rows are matched. keyed: the row index is the row's identity, so a row is compared with the row at the same index. positional: rows are a list with no identity, so the diff reports inserted, removed or replaced runs of rows. | `"keyed"` |
+| `families[].entity` | null or object | yes | yes | none | Entity rule for rows of this family, or null (stages have no stage_id). | `null` |
+| `families[].entity.kind` | string | yes | no | none | Rule name: unit_form_by_file, unit_by_row or enemy_by_row (src/bc_changes/entity.py). | `"enemy_by_row"` |
+| `families[].entity.rule` | string | yes | no | none | The rule in words. | `"enemy_id = row index - 2"` |
+| `families[].entity.source` | string | yes | no | none | Where the rule comes from. | `"docs/inputs/bc-dataset/ID_SCHEME.md"` |
+| `families[].entity.status` | string | yes | no | none | Verification status of the rule. | `"cross-checked"` |
 | `families[].family` | string | yes | no | none | Short name of the family. | `"t_unit"` |
 | `families[].file_regex` | string | yes | no | none | Python regular expression matched against the whole file name inside DataLocal. | `"^t_unit\\.csv$"` |
 | `families[].key_status` | string | yes | no | none | Verification status of the row-key rule (CLAUDE.md A3). | `"cross-checked"` |
@@ -227,11 +326,11 @@ Release lag between two regions, computed from data/release_dates.yml (lag/lag.j
 | `forecast.backtest_max_abs_error_days` | integer or null | yes | yes | days | Largest absolute error of leave-one-out forecasts over the known pairs, or null when not computed. | `5` |
 | `forecast.backtest_n` | integer | yes | no | none | Number of leave-one-out forecasts in the backtest. | `0` |
 | `forecast.basis` | string | yes | no | none | Always modeled (CLAUDE.md A11). | `"modeled"` |
+| `forecast.game_version` | string or null | yes | yes | none | Version the forecast is for, or null when there is none. | `"15.7.0"` |
 | `forecast.max_allowed_error_days` | integer | yes | no | days | The forecast is hidden when the backtest's largest error is above this. | `7` |
 | `forecast.predicted_behind_date` | string or null | yes | yes | none | Ahead date plus the median lag, YYYY-MM-DD, or null when hidden. | `null` |
 | `forecast.reason` | string | yes | no | none | Why the forecast is shown or hidden, in one sentence. | `"n is 0, below the minimum of 5."` |
 | `forecast.shown` | boolean | yes | no | none | true only when n is at least min_n_for_forecast and the backtest passes. | `false` |
-| `forecast.version` | string or null | yes | yes | none | Version the forecast is for, or null when there is none. | `"15.7.0"` |
 | `ledger` | string | yes | no | none | Path of the ledger the numbers come from. | `"data/release_dates.yml"` |
 | `min_n_for_forecast` | integer | yes | no | none | Minimum number of version pairs before a forecast may be shown (spec section 6). | `5` |
 | `pairs` | array | yes | no | none | Versions with a cited date in both regions, sorted by version. | `[]` |
@@ -239,8 +338,8 @@ Release lag between two regions, computed from data/release_dates.yml (lag/lag.j
 | `pairs[].ahead_release_date` | string | yes | no | none | Ahead region's release date. | `"2026-08-24"` |
 | `pairs[].behind_citation_url` | string | yes | no | none | Citation of the behind date. | `"https://example.org/b"` |
 | `pairs[].behind_release_date` | string | yes | no | none | Behind region's release date. | `"2026-09-14"` |
+| `pairs[].game_version` | string | yes | no | none | Game version. | `"15.6.0"` |
 | `pairs[].lag_days` | integer | yes | no | days | Behind date minus ahead date, in whole days. Can be off by one because sources rarely state a time zone. | `21` |
-| `pairs[].version` | string | yes | no | none | Game version. | `"15.6.0"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
 | `stats` | object | yes | no | none | Lag statistics over pairs. Null values when n is 0. | `{"max_days": null, "median_days": null, "min_days": null,...` |
 | `stats.max_days` | integer or null | yes | yes | days | Longest lag, or null when n is 0. | `30` |
@@ -248,51 +347,110 @@ Release lag between two regions, computed from data/release_dates.yml (lag/lag.j
 | `stats.min_days` | integer or null | yes | yes | days | Shortest lag, or null when n is 0. | `14` |
 | `stats.n` | integer | yes | no | none | Number of version pairs. | `0` |
 
+## Names slice
+
+File: `schemas/names.schema.json`
+
+Unit form and enemy names for one region, vendored from bc-dataset's names table (labels/names/<region>.json; DECISIONS D39). Names only, never descriptions.
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `enemies` | object | yes | no | none | Enemy ID (as text) to name. | `{"0": "(a name)"}` |
+| `game_version` | string | yes | no | none | Game data version as published in the upstream folder name; compare as integer tuples. | `"14.7.0"` |
+| `lang` | string | yes | no | none | Language code of the names file (bc-dataset's lang). | `"en"` |
+| `provenance` | object | yes | no | none | Where the slice came from (CLAUDE.md section 8). | `{"asset_name": "bc-dataset-en-14.7.0.zip", "asset_sha256"...` |
+| `provenance.asset_name` | string | yes | no | none | bc-dataset release asset the names were read from. | `"bc-dataset-en-14.7.0.zip"` |
+| `provenance.asset_sha256` | string or null | yes | yes | none | sha256 of that asset, or null for an unpacked folder. | `null` |
+| `provenance.audited` | boolean | yes | no | none | Whether bc-dataset's Stage 3 audit had finished for this snapshot. | `false` |
+| `provenance.note` | string | yes | no | none | Plain note on the source and its state. | `"Names only."` |
+| `provenance.published` | boolean | yes | no | none | Whether the asset is a published bc-dataset release. | `false` |
+| `provenance.source_commit` | string | yes | no | none | bc-dataset commit. | `"17e53266ed28a26d561f740e82436f2a8b1d763b"` |
+| `provenance.source_repo` | string | yes | no | none | bc-dataset repository. | `"https://github.com/ASM-21/bc-dataset"` |
+| `provenance.vendored_on` | string | yes | no | none | Date the slice was copied, YYYY-MM-DD. | `"2026-10-23"` |
+| `region` | string | yes | no | none | Region code. | `"en"` |
+| `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
+| `status` | object | yes | no | none | Status of the names. | `{"registry_status": "single-source", "verification": "cro...` |
+| `status.registry_status` | string | yes | no | none | bc-dataset registry status of the name column. | `"single-source"` |
+| `status.verification` | string | yes | no | none | Suite verification label (CLAUDE.md A3). | `"cross-checked"` |
+| `units` | object | yes | no | none | Unit ID (as text) to names by form index; null where bc-dataset has no name. | `{"0": ["(form 0 name)", "(form 1 name)", null]}` |
+
+## Parity detail record
+
+File: `schemas/parity_detail.schema.json`
+
+One line of a parity detail file: a row only in the ahead data, or a value that differs for the same row.
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `schema_version` | string | no | no | none | Version of this schema, SemVer. Carried by the header record. | `"1.0.0"` |
+
 ## Parity report
 
 File: `schemas/parity_report.schema.json`
 
-What is in the ahead region's data but not in the behind region's data, and what differs at the same row (parity/<ahead>_vs_<behind>.json). Always stamped with both data versions and commit dates, because a gap can mean the behind region has not shipped it OR that the source data for the behind region is stale.
+Content in one region's data but not another's (parity/<ahead>_vs_<behind>.json), with both data versions, both commits and a staleness note on every report. Row-level records are in parity/<ahead>_vs_<behind>/<file>.jsonl (parity_detail).
 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
-| `ahead` | ref https://github.com/ASM-21/bc-changes/schemas/change_report.schema.json#/$defs/snapshot | yes | no | none | Data version of the region expected to be ahead (default jp). | `{"commit": null, "commit_date_utc": null, "folder": "15.0...` |
+| `ahead` | ref #/$defs/snapshot | yes | no | none | Data version of the region expected to be ahead (default jp). | `{"commit": null, "commit_date_utc": null, "folder": "15.0...` |
 | `basis` | string | yes | no | none | Output basis (CLAUDE.md A3). | `"derived"` |
-| `behind` | ref https://github.com/ASM-21/bc-changes/schemas/change_report.schema.json#/$defs/snapshot | yes | no | none | Data version of the region expected to be behind (default en). | `{"commit": null, "commit_date_utc": null, "folder": "14.7...` |
+| `behind` | ref #/$defs/snapshot | yes | no | none | Data version of the region expected to be behind (default en). | `{"commit": null, "commit_date_utc": null, "folder": "14.7...` |
+| `entities_only_in_ahead` | object | yes | no | none | Units, forms and enemies in the ahead region's data but not the behind region's (bc-dataset ID scheme). Stages are not grouped: there is no stage_id. Names are the ahead region's. | `{"enemies": [], "forms": [], "units": []}` |
+| `entities_only_in_ahead.enemies` | array | yes | no | none | Enemy rows only in the ahead data, placeholder rows left out. | `[]` |
+| `entities_only_in_ahead.enemies[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
+| `entities_only_in_ahead.enemies[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
+| `entities_only_in_ahead.forms` | array | yes | no | none | Rows of unit stats files present in both regions that only the ahead data has. | `[]` |
+| `entities_only_in_ahead.forms[].form` | integer | yes | no | none | Form index. | `2` |
+| `entities_only_in_ahead.forms[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
+| `entities_only_in_ahead.forms[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
+| `entities_only_in_ahead.units` | array | yes | no | none | Units whose stats file or unitbuy or unitlevel row only the ahead data has. | `[]` |
+| `entities_only_in_ahead.units[].evidence` | array | yes | no | none | Which files and rows show it. | `["unit043.csv added"]` |
+| `entities_only_in_ahead.units[].name` | string or null | yes | yes | none | Name of form 0 from bc-dataset's names table, or null. | `"(a name)"` |
+| `entities_only_in_ahead.units[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
 | `files_content_differs` | array | yes | no | none | Files in both regions that are not keyed (positional or file_only) and whose normalized content differs. Values are not compared row by row for these. | `[{"diff_mode": "file_only", "file": "example.csv"}]` |
 | `files_content_differs[].diff_mode` | string | yes | no | none | positional or file_only. | `"file_only"` |
 | `files_content_differs[].file` | string | yes | no | none | File name inside DataLocal. | `"example.csv"` |
 | `files_only_in_ahead` | array | yes | no | none | Files present only in the ahead region's data, sorted by name. | `[{"diff_mode": "keyed", "file": "unit900.csv", "rows": 3}]` |
 | `files_only_in_behind` | array | yes | no | none | Files present only in the behind region's data, sorted by name. Often language-specific files. | `[]` |
-| `regional_differences` | array | yes | no | none | Keyed files: the same file, row and column holds different values in the two regions (same ID, different values). | `[]` |
-| `regional_differences[].ahead_value` | string or null | yes | yes | none | Value in the ahead region, or null when its row is shorter. | `"60"` |
-| `regional_differences[].behind_value` | string or null | yes | yes | none | Value in the behind region, or null when its row is shorter. | `"50"` |
-| `regional_differences[].column` | string | yes | no | none | Column label (col_<index> unless confirmed). | `"col_57"` |
-| `regional_differences[].column_index` | integer | yes | no | none | Column index, 0-based. | `57` |
-| `regional_differences[].file` | string | yes | no | none | File name inside DataLocal. | `"unitbuy.csv"` |
-| `regional_differences[].row_index` | integer | yes | no | none | Row index, 0-based. | `12` |
+| `files_rows_differ` | array | yes | no | none | Row-keyed files present in both regions whose rows differ. Row-level records are in the detail files. | `[]` |
+| `files_rows_differ[].counts` | object | yes | no | none | Counts of detail records. | `{"cells_different": 3, "rows_only_in_ahead": 1}` |
+| `files_rows_differ[].counts.cells_different` | integer | yes | no | none | Values that differ for the same row. | `3` |
+| `files_rows_differ[].counts.rows_only_in_ahead` | integer | yes | no | none | Rows only in the ahead data, placeholders left out. | `1` |
+| `files_rows_differ[].detail_paths` | array | yes | no | none | Repo-relative paths of the JSONL detail files, in order. | `["parity/jp_vs_en/unitbuy.csv.jsonl"]` |
+| `files_rows_differ[].diff_mode` | string | yes | no | none | Always keyed. | `"keyed"` |
+| `files_rows_differ[].file` | string | yes | no | none | File name inside DataLocal. | `"t_unit.csv"` |
+| `inputs_sha256` | string | yes | no | none | Fingerprint of the inputs that shaped this report (labels, names, file families); a change triggers a rebuild. | `"00000000000000000000000000000000000000000000000000000000...` |
+| `names` | null or object | yes | yes | none | Names used in this report, or null when the region has no names file. | `null` |
+| `names.game_version` | string | yes | no | none | Game data version as published in the upstream folder name; compare as integer tuples. | `"14.7.0"` |
+| `names.lang` | string | yes | no | none | Language code of the names. | `"en"` |
+| `names.region` | string | yes | no | none | Region code. | `"en"` |
+| `names.registry_status` | string or null | yes | yes | none | bc-dataset registry status of the name column. | `"single-source"` |
+| `names.source_commit` | string or null | yes | yes | none | bc-dataset commit the names slice was read from. | `"17e53266ed28a26d561f740e82436f2a8b1d763b"` |
+| `names.source_repo` | string or null | yes | yes | none | bc-dataset repository. | `"https://github.com/ASM-21/bc-dataset"` |
+| `names.verification` | string or null | yes | yes | none | Suite verification label of the names (CLAUDE.md A3). | `"cross-checked"` |
 | `report_type` | string | yes | no | none | Always parity. | `"parity"` |
-| `rows_only_in_ahead` | array | yes | no | none | Keyed files in both regions: rows that exist only in the ahead region. Placeholder rows are left out and counted in summary.placeholder_rows_excluded. | `[]` |
-| `rows_only_in_ahead[].file` | string | yes | no | none | File name inside DataLocal. | `"t_unit.csv"` |
-| `rows_only_in_ahead[].row_index` | integer | yes | no | none | Row index, 0-based. | `752` |
-| `rows_only_in_ahead[].values` | array | yes | no | none | Normalized values of the row. | `["100", "0"]` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
 | `source` | object | yes | no | none | Upstream data source. | `{"name": "BCData", "repo_url": "https://github.com/fieryh...` |
 | `source.name` | string | yes | no | none | Source name. | `"BCData"` |
 | `source.repo_url` | string | yes | no | none | Repository the files were read from, or a local folder path for fixtures. | `"https://github.com/fieryhenry/BCData.git"` |
-| `source.scope` | string | yes | no | none | Which part of each version folder is compared. | `"DataLocal"` |
+| `source.scope` | string | yes | no | none | Which part of each version folder is compared. v1 compares DataLocal only. | `"DataLocal"` |
 | `staleness_note` | string | yes | no | none | Fixed text explaining what a gap does and does not mean, with both versions and commit dates filled in. | `"In jp data 15.0.0 (committed 2025-11-06) but not in en d...` |
 | `summary` | object | yes | no | none | Counts. | `{"cells_different": 0, "files_content_differs": 0, "files...` |
-| `summary.cells_different` | integer | yes | no | values | Entries in regional_differences. | `273` |
+| `summary.cells_different` | integer | yes | no | values | Values that differ for the same row, over all files in files_rows_differ. | `273` |
 | `summary.files_content_differs` | integer | yes | no | files | Entries in files_content_differs. | `10` |
 | `summary.files_only_in_ahead` | integer | yes | no | files | Entries in files_only_in_ahead. | `7` |
 | `summary.files_only_in_behind` | integer | yes | no | files | Entries in files_only_in_behind. | `13` |
 | `summary.placeholder_rows_excluded` | integer | yes | no | rows | Rows only in the ahead region that were left out because they are placeholder rows. | `2` |
-| `summary.rows_only_in_ahead` | integer | yes | no | rows | Entries in rows_only_in_ahead. | `12` |
+| `summary.rows_only_in_ahead` | integer | yes | no | rows | Rows only in the ahead region's data, over all files in files_rows_differ, placeholders left out. | `12` |
 | `summary.rows_only_in_behind` | integer | yes | no | rows | Rows in keyed files that exist only in the behind region (unusual; worth a look). | `0` |
 | `$defs.file_presence.diff_mode` | string | yes | no | none | keyed, positional or file_only. | `"keyed"` |
 | `$defs.file_presence.file` | string | yes | no | none | File name inside DataLocal. | `"unit900.csv"` |
 | `$defs.file_presence.rows` | integer | yes | no | rows | Row count after normalization. | `3` |
+| `$defs.snapshot.commit` | string or null | yes | yes | none | Upstream commit that first held this exact content (full sha), or null for a local folder (DECISIONS D33). | `"f5303ad56baf7c3fa390040045c2d1aa695c1f38"` |
+| `$defs.snapshot.commit_date_utc` | string or null | yes | yes | UTC | Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date. | `"2025-10-21T14:21:45Z"` |
+| `$defs.snapshot.folder` | string | yes | no | none | Upstream folder name, for example 14.7.0en. | `"14.7.0en"` |
+| `$defs.snapshot.game_version` | string | yes | no | none | Game data version as published in the upstream folder name; compare as integer tuples. | `"14.7.0"` |
+| `$defs.snapshot.region` | string | yes | no | none | Region code. | `"en"` |
 
 ## Release date ledger
 
@@ -303,10 +461,30 @@ Curated ledger of game release dates per region and version (data/release_dates.
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
 | `entries` | array | yes | no | none | One entry per region and version. | `[]` |
-| `entries[].citation_accessed` | string | yes | no | none | Date the citation was read, YYYY-MM-DD. | `"2026-10-21"` |
-| `entries[].citation_url` | string | yes | no | none | Page that states the date: a wiki page revision (oldid link preferred), a store listing or an official announcement. | `"https://battlecats.miraheze.org/w/index.php?title=Versio...` |
+| `entries[].citation_accessed` | string | yes | no | none | Date the citation was read, YYYY-MM-DD. | `"2020-02-01"` |
+| `entries[].citation_url` | string | yes | no | none | Page that states the date: a wiki page revision (oldid link preferred), a store listing or an official announcement. | `"https://example.org/version-1.2.0-notes"` |
+| `entries[].game_version` | string | yes | no | none | Game version, as published. | `"1.2.0"` |
 | `entries[].note` | string | no | no | none | Optional note, for example how the source words the date. | `"Date as the source states it; time zone not given."` |
 | `entries[].region` | string | yes | no | none | Region code. | `"jp"` |
-| `entries[].release_date` | string | yes | no | none | Release date as the source states it, YYYY-MM-DD. The time zone is usually not stated, so lags can be off by a day. | `"2026-08-24"` |
-| `entries[].version` | string | yes | no | none | Game version, as published. | `"15.6.0"` |
+| `entries[].release_date` | string | yes | no | none | Release date as the source states it, YYYY-MM-DD. The time zone is usually not stated, so lags can be off by a day. | `"2020-01-31"` |
+| `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
+
+## Upstream source config
+
+File: `schemas/source.schema.json`
+
+Where the pipeline reads game data from (data/source.yml; DECISIONS D34, D41).
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `branch` | string | yes | no | none | Branch to read. | `"main"` |
+| `live_upstream` | object | yes | no | none | The live upstream, switched off until checked. | `{"enabled": false, "reason": "Not checked.", "url": "http...` |
+| `live_upstream.enabled` | boolean | yes | no | none | Must stay false until the checks in docs/FIRST_RUN_CHECKLIST.md are done; the build refuses true. | `false` |
+| `live_upstream.reason` | string | yes | no | none | Why it is off. | `"Not checked."` |
+| `live_upstream.url` | string | yes | no | none | Its URL. | `"https://git.battlecatsmodding.org/fieryhenry/BCData"` |
+| `name` | string | yes | no | none | Source name. | `"BCData"` |
+| `parity` | object | yes | no | none | Regions the parity report compares. | `{"ahead": "en", "behind": "en"}` |
+| `parity.ahead` | string | yes | no | none | Region code. | `"en"` |
+| `parity.behind` | string | yes | no | none | Region code. | `"en"` |
+| `repo_url` | string | yes | no | none | Git URL the pipeline clones. | `"https://github.com/fieryhenry/BCData.git"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |

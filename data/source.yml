@@ -1,0 +1,22 @@
+# Where bc-changes reads game data from (DECISIONS D1, D34, D41).
+# Read at run time by `bc-changes fetch` and `bc-changes build`. Only the
+# DataLocal tables are compared; nothing raw is ever committed here.
+schema_version: "1.0.0"
+name: BCData
+# The GitHub copy of fieryhenry's BCData. It stopped receiving data in
+# November 2025 (docs/UPSTREAM.md), but it is reachable with plain git.
+repo_url: https://github.com/fieryhenry/BCData.git
+branch: main
+# The live upstream moved to a Forgejo instance. It is switched off: its
+# layout differs (game_data/<lang>/<version>/, lead only), its robots.txt
+# reportedly disallows raw and release downloads, and the maintainer has not
+# been asked yet. Do not switch it on before the checks in
+# docs/FIRST_RUN_CHECKLIST.md are done.
+live_upstream:
+  enabled: false
+  url: https://git.battlecatsmodding.org/fieryhenry/BCData
+  reason: "Layout, licence and robots.txt not checked (OPEN_QUESTIONS Q1 to Q3, Q17); waiting for fieryhenry's answer (DECISIONS D34, D41)."
+# The parity report compares the newest data version of these two regions.
+parity:
+  ahead: jp
+  behind: en

@@ -54,3 +54,29 @@ def commit_tree(repo: Path, tree: dict[str, bytes | str], message: str, date: st
                     "commit", "-q", "--allow-empty", "-m", message],
                    check=True, env={**os.environ, "GIT_COMMITTER_DATE": date,
                                     "GIT_AUTHOR_DATE": date})
+
+
+def make_root(path: Path) -> Path:
+    """A SYNTHETIC repository root for pipeline tests: the SYNTHETIC family
+    table, an empty registry slice, no names, and the real data/ ledgers."""
+    import json
+
+    repo = Path(__file__).resolve().parent.parent
+    (path / "labels").mkdir(parents=True)
+    fams = [{"diff_mode": f.diff_mode, "entity": None, "family": f.family,
+             "file_regex": f.regex.pattern, "key_status": f.key_status, "note": "SYNTHETIC",
+             "placeholder_status": f.placeholder_status,
+             "placeholder_template_row": f.placeholder_template_row, "sources": []}
+            for f in FAMILIES.families]
+    (path / "labels" / "file_families.json").write_text(json.dumps(
+        {"families": fams, "note": "SYNTHETIC", "schema_version": "1.0.0"}))
+    (path / "labels" / "columns.json").write_text(json.dumps(
+        {"columns": [], "provenance": {"note": "SYNTHETIC empty registry", "sha256": None,
+                                       "source_commit": None, "source_repo": None,
+                                       "source_tag": None, "vendored_on": None},
+         "schema_version": "1.0.0"}))
+    (path / "data").mkdir()
+    for name in ("accepted_mass_changes.yml", "release_dates.yml", "source.yml"):
+        shutil.copy(repo / "data" / name, path / "data" / name)
+    (path / "data" / "folder_aliases.yml").write_text("schema_version: '1.0.0'\naliases: []\n")
+    return path

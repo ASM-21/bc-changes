@@ -6,149 +6,259 @@
   "properties": {
     "ahead_region": {
       "description": "Region that usually releases first.",
-      "enum": ["en", "jp", "kr", "tw"],
-      "examples": ["jp"],
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "jp"
+      ],
       "type": "string",
       "x-unit": null
     },
     "basis": {
       "description": "Basis of pairs and stats (CLAUDE.md A3). The forecast has its own basis.",
-      "enum": ["derived"],
-      "examples": ["derived"],
+      "enum": [
+        "derived"
+      ],
+      "examples": [
+        "derived"
+      ],
       "type": "string",
       "x-unit": null
     },
     "behind_region": {
       "description": "Region that usually releases later.",
-      "enum": ["en", "jp", "kr", "tw"],
-      "examples": ["en"],
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
       "type": "string",
       "x-unit": null
     },
     "forecast": {
       "additionalProperties": false,
       "description": "Forecast of the behind region's release date for the newest ahead-only version.",
-      "examples": [{"ahead_release_date": null, "backtest_max_abs_error_days": null, "backtest_n": 0, "basis": "modeled", "max_allowed_error_days": 7, "predicted_behind_date": null, "reason": "n is 0, below the minimum of 5.", "shown": false, "version": null}],
+      "examples": [
+        {
+          "ahead_release_date": null,
+          "backtest_max_abs_error_days": null,
+          "backtest_n": 0,
+          "basis": "modeled",
+          "game_version": null,
+          "max_allowed_error_days": 7,
+          "predicted_behind_date": null,
+          "reason": "n is 0, below the minimum of 5.",
+          "shown": false
+        }
+      ],
       "properties": {
         "ahead_release_date": {
           "description": "Ahead region's release date of that version, or null.",
-          "examples": ["2026-08-24", null],
-          "type": ["string", "null"],
+          "examples": [
+            "2026-08-24",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "backtest_max_abs_error_days": {
           "description": "Largest absolute error of leave-one-out forecasts over the known pairs, or null when not computed.",
-          "examples": [5, null],
-          "type": ["integer", "null"],
+          "examples": [
+            5,
+            null
+          ],
+          "type": [
+            "integer",
+            "null"
+          ],
           "x-unit": "days"
         },
         "backtest_n": {
           "description": "Number of leave-one-out forecasts in the backtest.",
-          "examples": [0],
+          "examples": [
+            0
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": null
         },
         "basis": {
           "description": "Always modeled (CLAUDE.md A11).",
-          "enum": ["modeled"],
-          "examples": ["modeled"],
+          "enum": [
+            "modeled"
+          ],
+          "examples": [
+            "modeled"
+          ],
           "type": "string",
+          "x-unit": null
+        },
+        "game_version": {
+          "description": "Version the forecast is for, or null when there is none.",
+          "examples": [
+            "15.7.0",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "max_allowed_error_days": {
           "description": "The forecast is hidden when the backtest's largest error is above this.",
-          "examples": [7],
+          "examples": [
+            7
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "days"
         },
         "predicted_behind_date": {
           "description": "Ahead date plus the median lag, YYYY-MM-DD, or null when hidden.",
-          "examples": [null],
-          "type": ["string", "null"],
+          "examples": [
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
           "x-unit": null
         },
         "reason": {
           "description": "Why the forecast is shown or hidden, in one sentence.",
-          "examples": ["n is 0, below the minimum of 5."],
+          "examples": [
+            "n is 0, below the minimum of 5."
+          ],
           "type": "string",
           "x-unit": null
         },
         "shown": {
           "description": "true only when n is at least min_n_for_forecast and the backtest passes.",
-          "examples": [false],
+          "examples": [
+            false
+          ],
           "type": "boolean",
-          "x-unit": null
-        },
-        "version": {
-          "description": "Version the forecast is for, or null when there is none.",
-          "examples": ["15.7.0", null],
-          "type": ["string", "null"],
           "x-unit": null
         }
       },
-      "required": ["shown", "basis", "reason", "version", "ahead_release_date", "predicted_behind_date", "backtest_n", "backtest_max_abs_error_days", "max_allowed_error_days"],
+      "required": [
+        "ahead_release_date",
+        "backtest_max_abs_error_days",
+        "backtest_n",
+        "basis",
+        "game_version",
+        "max_allowed_error_days",
+        "predicted_behind_date",
+        "reason",
+        "shown"
+      ],
       "type": "object",
       "x-unit": null
     },
     "ledger": {
       "description": "Path of the ledger the numbers come from.",
-      "examples": ["data/release_dates.yml"],
+      "examples": [
+        "data/release_dates.yml"
+      ],
       "type": "string",
       "x-unit": null
     },
     "min_n_for_forecast": {
       "description": "Minimum number of version pairs before a forecast may be shown (spec section 6).",
-      "examples": [5],
+      "examples": [
+        5
+      ],
       "minimum": 1,
       "type": "integer",
       "x-unit": null
     },
     "pairs": {
       "description": "Versions with a cited date in both regions, sorted by version.",
-      "examples": [[]],
+      "examples": [
+        []
+      ],
       "items": {
         "additionalProperties": false,
+        "examples": [
+          {
+            "ahead_citation_url": "https://example.org/a",
+            "ahead_release_date": "2026-08-24",
+            "behind_citation_url": "https://example.org/b",
+            "behind_release_date": "2026-09-14",
+            "game_version": "15.6.0",
+            "lag_days": 21
+          }
+        ],
         "properties": {
           "ahead_citation_url": {
             "description": "Citation of the ahead date.",
-            "examples": ["https://example.org/a"],
+            "examples": [
+              "https://example.org/a"
+            ],
             "type": "string",
             "x-unit": null
           },
           "ahead_release_date": {
             "description": "Ahead region's release date.",
-            "examples": ["2026-08-24"],
+            "examples": [
+              "2026-08-24"
+            ],
             "type": "string",
             "x-unit": null
           },
           "behind_citation_url": {
             "description": "Citation of the behind date.",
-            "examples": ["https://example.org/b"],
+            "examples": [
+              "https://example.org/b"
+            ],
             "type": "string",
             "x-unit": null
           },
           "behind_release_date": {
             "description": "Behind region's release date.",
-            "examples": ["2026-09-14"],
+            "examples": [
+              "2026-09-14"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "game_version": {
+            "description": "Game version.",
+            "examples": [
+              "15.6.0"
+            ],
             "type": "string",
             "x-unit": null
           },
           "lag_days": {
             "description": "Behind date minus ahead date, in whole days. Can be off by one because sources rarely state a time zone.",
-            "examples": [21],
+            "examples": [
+              21
+            ],
             "type": "integer",
             "x-unit": "days"
-          },
-          "version": {
-            "description": "Game version.",
-            "examples": ["15.6.0"],
-            "type": "string",
-            "x-unit": null
           }
         },
-        "required": ["version", "ahead_release_date", "behind_release_date", "lag_days", "ahead_citation_url", "behind_citation_url"],
+        "required": [
+          "ahead_citation_url",
+          "ahead_release_date",
+          "behind_citation_url",
+          "behind_release_date",
+          "game_version",
+          "lag_days"
+        ],
         "type": "object"
       },
       "type": "array",
@@ -156,7 +266,9 @@
     },
     "schema_version": {
       "description": "Version of this schema, SemVer.",
-      "examples": ["1.0.0"],
+      "examples": [
+        "1.0.0"
+      ],
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "type": "string",
       "x-unit": null
@@ -164,40 +276,82 @@
     "stats": {
       "additionalProperties": false,
       "description": "Lag statistics over pairs. Null values when n is 0.",
-      "examples": [{"max_days": null, "median_days": null, "min_days": null, "n": 0}],
+      "examples": [
+        {
+          "max_days": null,
+          "median_days": null,
+          "min_days": null,
+          "n": 0
+        }
+      ],
       "properties": {
         "max_days": {
           "description": "Longest lag, or null when n is 0.",
-          "examples": [30, null],
-          "type": ["integer", "null"],
+          "examples": [
+            30,
+            null
+          ],
+          "type": [
+            "integer",
+            "null"
+          ],
           "x-unit": "days"
         },
         "median_days": {
           "description": "Median lag (mean of the two middle values when n is even), or null when n is 0.",
-          "examples": [21, null],
-          "type": ["number", "null"],
+          "examples": [
+            21,
+            null
+          ],
+          "type": [
+            "number",
+            "null"
+          ],
           "x-unit": "days"
         },
         "min_days": {
           "description": "Shortest lag, or null when n is 0.",
-          "examples": [14, null],
-          "type": ["integer", "null"],
+          "examples": [
+            14,
+            null
+          ],
+          "type": [
+            "integer",
+            "null"
+          ],
           "x-unit": "days"
         },
         "n": {
           "description": "Number of version pairs.",
-          "examples": [0],
+          "examples": [
+            0
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": null
         }
       },
-      "required": ["n", "median_days", "min_days", "max_days"],
+      "required": [
+        "n",
+        "median_days",
+        "min_days",
+        "max_days"
+      ],
       "type": "object",
       "x-unit": null
     }
   },
-  "required": ["schema_version", "basis", "ledger", "ahead_region", "behind_region", "min_n_for_forecast", "pairs", "stats", "forecast"],
+  "required": [
+    "schema_version",
+    "basis",
+    "ledger",
+    "ahead_region",
+    "behind_region",
+    "min_n_for_forecast",
+    "pairs",
+    "stats",
+    "forecast"
+  ],
   "title": "Release lag",
   "type": "object"
 }

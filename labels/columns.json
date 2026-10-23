@@ -1,11 +1,1242 @@
 {
-  "columns": [],
+  "columns": [
+    {
+      "column_index": 0,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "hp",
+      "registry_name": "hp",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L29",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L55",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 1,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "knockbacks",
+      "registry_name": "knockbacks",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L30",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L56",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 2,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "speed",
+      "registry_name": "speed",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L31",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L57",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 3,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "attack_1_damage",
+      "registry_name": "attack_1_damage",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L32",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L58",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 4,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "time_between_attacks_frames_raw",
+      "registry_name": "time_between_attacks_frames",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L33",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L59",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "x2",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 5,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "range",
+      "registry_name": "range",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L34",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L60",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 6,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "money_drop_raw",
+      "registry_name": "money_drop_raw",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L35",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L61",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 10,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_red_raw",
+      "registry_name": "trait_red",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L38",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L65"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 11,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "area_attack_raw",
+      "registry_name": "area_attack",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L41",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L66"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 12,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "foreswing_frames",
+      "registry_name": "foreswing_frames",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L42",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L67",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 13,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_floating_raw",
+      "registry_name": "trait_floating",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L43",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L68"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 14,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_black_raw",
+      "registry_name": "trait_black",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L46",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L69"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 15,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_metal_raw",
+      "registry_name": "trait_metal",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L49",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L70"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 16,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_traitless_raw",
+      "registry_name": "trait_traitless",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L52",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L71"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 17,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_angel_raw",
+      "registry_name": "trait_angel",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L55",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L72"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 18,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_alien_raw",
+      "registry_name": "trait_alien",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L58",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L73"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 19,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_zombie_raw",
+      "registry_name": "trait_zombie",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L61",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L74"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 35,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "long_distance_start",
+      "registry_name": "long_distance_start",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L88",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L90"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 36,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "long_distance_width",
+      "registry_name": "long_distance_width",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L89",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L91"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 48,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_witch_raw",
+      "registry_name": "trait_witch",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L107",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L103"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 55,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "attack_2_damage",
+      "registry_name": "attack_2_damage",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L119",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L110"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 56,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "attack_3_damage",
+      "registry_name": "attack_3_damage",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L120",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L111"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 57,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "attack_2_foreswing_frames",
+      "registry_name": "attack_2_foreswing_frames",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L121",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L112"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 58,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "attack_3_foreswing_frames",
+      "registry_name": "attack_3_foreswing_frames",
+      "registry_table": "enemy_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L122",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L113"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 71,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_eva_raw",
+      "registry_name": "trait_eva",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L134",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L126"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 72,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_relic_raw",
+      "registry_name": "trait_relic",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L137",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L127"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 93,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_aku_raw",
+      "registry_name": "trait_aku",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L169",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L148"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 94,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_colossus_raw",
+      "registry_name": "trait_colossus",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L171",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L149"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 101,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_behemoth_raw",
+      "registry_name": "trait_behemoth",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L194",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L156"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 104,
+      "file_regex": "^t_unit\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "trait_sage_raw",
+      "registry_name": "trait_sage",
+      "registry_table": "enemies",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataEnemy.java#L198",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/enemy/unit/t_unit.rs#L159"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 0,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "true",
+      "label": "hp",
+      "registry_name": "hp",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L27",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L33",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 1,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "knockbacks",
+      "registry_name": "knockbacks",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L28",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L34",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 2,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "speed",
+      "registry_name": "speed",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L29",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L35",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 3,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "true",
+      "label": "attack_1_damage",
+      "registry_name": "attack_1_damage",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L30",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L36",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 4,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "false",
+      "label": "time_between_attacks_frames_raw",
+      "registry_name": "time_between_attacks_frames",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L31",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L37",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "x2",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 5,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "range",
+      "registry_name": "range",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L32",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L38",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 6,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "false",
+      "label": "cost_eoc1_raw",
+      "registry_name": "cost_eoc1_raw",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L33",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L39",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 7,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "false",
+      "label": "recharge_frames_raw",
+      "registry_name": "recharge_frames",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L34",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L40",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "x2",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 10,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_red_raw",
+      "registry_name": "targets_red",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L37",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L43"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 12,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "area_attack_raw",
+      "registry_name": "area_attack",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L39",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L45"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 13,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "foreswing_frames",
+      "registry_name": "foreswing_frames",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L40",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L46",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 16,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_floating_raw",
+      "registry_name": "targets_floating",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L43",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L49"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 17,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_black_raw",
+      "registry_name": "targets_black",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L45",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L50"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 18,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_metal_raw",
+      "registry_name": "targets_metal",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L47",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L51"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 19,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_traitless_raw",
+      "registry_name": "targets_traitless",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L49",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L52"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 20,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_angel_raw",
+      "registry_name": "targets_angel",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L51",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L53"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 21,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_alien_raw",
+      "registry_name": "targets_alien",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L53",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L54"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 22,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_zombie_raw",
+      "registry_name": "targets_zombie",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L55",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L55"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 44,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "long_distance_start",
+      "registry_name": "long_distance_start",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L93",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L77"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 45,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "long_distance_width",
+      "registry_name": "long_distance_width",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L94",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L78"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 59,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "true",
+      "label": "attack_2_damage",
+      "registry_name": "attack_2_damage",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L121",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L92",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 60,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "true",
+      "label": "attack_3_damage",
+      "registry_name": "attack_3_damage",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L122",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L93",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 61,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "attack_2_foreswing_frames",
+      "registry_name": "attack_2_foreswing_frames",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L123",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L94",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 62,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "attack_3_foreswing_frames",
+      "registry_name": "attack_3_foreswing_frames",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L124",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L95",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 78,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_relic_raw",
+      "registry_name": "targets_relic",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L134",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L111"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 96,
+      "file_regex": "^unit[0-9]{3,}\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "targets_aku_raw",
+      "registry_name": "targets_aku",
+      "registry_table": "unit_form_stats",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/data/DataUnit.java#L165",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitid.rs#L129"
+      ],
+      "status": "single-source",
+      "transform": "flag",
+      "verification": "single-source"
+    },
+    {
+      "column_index": 13,
+      "file_regex": "^unitbuy\\.csv$",
+      "higher_is_better": "neutral",
+      "label": "rarity_code",
+      "registry_name": "rarity_code",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L229",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L297",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 50,
+      "file_regex": "^unitbuy\\.csv$",
+      "higher_is_better": "true",
+      "label": "max_level",
+      "registry_name": "max_level",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L230",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L334",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 51,
+      "file_regex": "^unitbuy\\.csv$",
+      "higher_is_better": "true",
+      "label": "max_plus_level",
+      "registry_name": "max_plus_level",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L231",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitbuy.rs#L335",
+        "battlecatsinfo_xcheck: registry/checks/battlecatsinfo_crosscheck.yml"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 0,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv001_010",
+      "registry_name": "growth_pct_lv001_010",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 1,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv011_020",
+      "registry_name": "growth_pct_lv011_020",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 2,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv021_030",
+      "registry_name": "growth_pct_lv021_030",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 3,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv031_040",
+      "registry_name": "growth_pct_lv031_040",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 4,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv041_050",
+      "registry_name": "growth_pct_lv041_050",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 5,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv051_060",
+      "registry_name": "growth_pct_lv051_060",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 6,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv061_070",
+      "registry_name": "growth_pct_lv061_070",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 7,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv071_080",
+      "registry_name": "growth_pct_lv071_080",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 8,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv081_090",
+      "registry_name": "growth_pct_lv081_090",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 9,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv091_100",
+      "registry_name": "growth_pct_lv091_100",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 10,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv101_110",
+      "registry_name": "growth_pct_lv101_110",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 11,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv111_120",
+      "registry_name": "growth_pct_lv111_120",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 12,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv121_130",
+      "registry_name": "growth_pct_lv121_130",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 13,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv131_140",
+      "registry_name": "growth_pct_lv131_140",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 14,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv141_150",
+      "registry_name": "growth_pct_lv141_150",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 15,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv151_160",
+      "registry_name": "growth_pct_lv151_160",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 16,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv161_170",
+      "registry_name": "growth_pct_lv161_170",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 17,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv171_180",
+      "registry_name": "growth_pct_lv171_180",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 18,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv181_190",
+      "registry_name": "growth_pct_lv181_190",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    },
+    {
+      "column_index": 19,
+      "file_regex": "^unitlevel\\.csv$",
+      "higher_is_better": "true",
+      "label": "growth_pct_lv191_200",
+      "registry_name": "growth_pct_lv191_200",
+      "registry_table": "units",
+      "sources": [
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/pack/PackData.java#L264",
+        "bcu: https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/UnitLevel.java#L75",
+        "nyanko: https://github.com/Battle-Cats-Complete/Battle-Cats-Complete/blob/9597acbc7e3ef8e277b691dc376a108a886b41c8/data/src/cat/unit/unitlevel.rs#L67"
+      ],
+      "status": "single-source",
+      "transform": "raw",
+      "verification": "cross-checked"
+    }
+  ],
   "provenance": {
-    "note": "Empty on purpose. bc-dataset has not published its column registry yet, and no column meaning has two independent sources (DECISIONS D9). Every column is shown as col_<index>, meaning not confirmed.",
-    "sha256": null,
-    "source_repo": null,
+    "note": "Vendored from bc-dataset registry/columns.yml at commit 17e5326. 79 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "sha256": "e2c005bd8957d6d40a627bdff7a46422bad3474ffeddada53df088dd93b1bf10",
+    "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "source_repo": "https://github.com/ASM-21/bc-dataset",
     "source_tag": null,
-    "vendored_on": null
+    "vendored_on": "2026-10-23"
   },
   "schema_version": "1.0.0"
 }

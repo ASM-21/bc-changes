@@ -1,0 +1,95 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/entity_index.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Which published version pairs touch each unit and enemy, per region (changes/<region>/entities.json). Built from the reports' entities_touched for the site's search.",
+  "properties": {
+    "enemies": {
+      "additionalProperties": {
+        "description": "Pair stems <from>__<to>, oldest first.",
+        "examples": [
+          [
+            "14.6.0__14.7.0"
+          ]
+        ],
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-unit": null
+      },
+      "description": "Enemy ID (as text) to pairs.",
+      "examples": [
+        {
+          "0": [
+            "14.6.0__14.7.0"
+          ]
+        }
+      ],
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
+      "type": "object",
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "units": {
+      "additionalProperties": {
+        "description": "Pair stems <from>__<to>, oldest first.",
+        "examples": [
+          [
+            "14.6.0__14.7.0"
+          ]
+        ],
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "x-unit": null
+      },
+      "description": "Unit ID (as text) to pairs.",
+      "examples": [
+        {
+          "42": [
+            "14.6.0__14.7.0"
+          ]
+        }
+      ],
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
+      "type": "object",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "enemies",
+    "region",
+    "schema_version",
+    "units"
+  ],
+  "title": "Entity index",
+  "type": "object"
+}

@@ -71,6 +71,7 @@ class PairDiff:
 
 def _entry(name: str, change: str, mode: str, fam: Family | None) -> dict:
     return {
+        "appended_columns": [],
         "cells": [], "change": change, "diff_mode": mode,
         "family": fam.family if fam else None,
         "file": name, "hunks": [],
@@ -79,6 +80,7 @@ def _entry(name: str, change: str, mode: str, fam: Family | None) -> dict:
         "old_max_columns": None, "old_rows": None, "old_sha256": None,
         "placeholder_status": fam.placeholder_status if fam else None,
         "rows_added": [], "rows_removed": [],
+        "values_withheld": None,
     }
 
 
@@ -212,7 +214,34 @@ def _keyed(name: str, old: bytes | None, new: bytes | None, fam: Family,
         else:
             res.event = {"file": name, "new_max_columns": new_w, "old_max_columns": old_w,
                          "type": "columns_appended"}
+            _compact_appended(e, old_w)
     return res
+
+
+def _compact_appended(e: dict, old_w: int) -> None:
+    """Values of appended columns (index at or past the old widest row) are
+    summarized per column as their most common value and how many rows have
+    it; only rows with another value stay listed as cells (DECISIONS D50).
+    Lossless: every row that gained the column either has the common value
+    or is listed."""
+    groups: dict[int, list[dict]] = {}
+    for c in e["cells"]:
+        if c["column_index"] >= old_w and c["kind"] == "added":
+            groups.setdefault(c["column_index"], []).append(c)
+    if not groups:
+        return
+    drop = set()
+    for index, cells in sorted(groups.items()):
+        counts: dict[str, int] = {}
+        for c in cells:
+            counts[_canon(c["new"] or "")] = counts.get(_canon(c["new"] or ""), 0) + 1
+        common = min(counts, key=lambda v: (-counts[v], v))
+        e["appended_columns"].append({
+            "column": cells[0]["column"], "column_index": index,
+            "common_value": shown(common), "label_status": cells[0]["label_status"],
+            "rows_with_column": len(cells), "rows_with_common_value": counts[common]})
+        drop.update(id(c) for c in cells if _canon(c["new"] or "") == common)
+    e["cells"] = [c for c in e["cells"] if id(c) not in drop]
 
 
 def _positional(name: str, old: bytes | None, new: bytes | None, fam: Family
@@ -233,6 +262,12 @@ def _positional(name: str, old: bytes | None, new: bytes | None, fam: Family
     if new is not None:
         e["new_rows"], e["new_max_columns"] = len(b), _width(b)
         e["new_sha256"] = nz.sha256_text(nz.table_text(b))
+    if old is None or new is None:
+        # A whole list file added or removed: its rows would be a copy of the
+        # upstream file, not a diff (CLAUDE.md section 3), so only counts and
+        # hashes are kept (DECISIONS D49).
+        e["values_withheld"] = "whole_file_added" if old is None else "whole_file_removed"
+        return FileResult(e)
     matcher = difflib.SequenceMatcher(None, ka, kb, autojunk=False)
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
@@ -241,7 +276,7 @@ def _positional(name: str, old: bytes | None, new: bytes | None, fam: Family
             "new_count": j2 - j1, "new_rows": [[shown(v) for v in r] for r in b[j1:j2]],
             "new_start": j1, "old_count": i2 - i1,
             "old_rows": [[shown(v) for v in r] for r in a[i1:i2]], "old_start": i1})
-    if not e["hunks"] and old is not None and new is not None:
+    if not e["hunks"]:
         return None
     return FileResult(e)
 
@@ -289,6 +324,8 @@ def diff_snapshots(old: Snapshot, new: Snapshot, families: FamilyTable, registry
     files = out.files
     keyed = [f for f in files if f["diff_mode"] == "keyed"]
     out.summary = {
+        "appended_values": sum(a["rows_with_column"] for f in files
+                               for a in f["appended_columns"]),
         "cells_changed": sum(len(f["cells"]) for f in files),
         "files_added": sum(1 for f in files if f["change"] == "added"),
         "files_changed": sum(1 for f in files if f["change"] == "changed"),

@@ -62,7 +62,8 @@ def test_appended_columns_are_an_event_not_a_failure():
     assert d.format_problems == []
     assert d.events == [{"file": KEYED, "new_max_columns": 3, "old_max_columns": 2,
                          "type": "columns_appended"}]
-    assert {c["kind"] for c in one(d)["cells"]} == {"added"}
+    assert one(d)["cells"] == []  # every new value is the common value 0
+    assert one(d)["appended_columns"][0]["rows_with_common_value"] == 4
 
 
 def test_removed_columns_are_a_format_change():
@@ -134,10 +135,35 @@ def test_unconfirmed_columns_are_never_labeled():
 
 
 def test_direction_logic():
-    up = Label("x", "confirmed", True)
-    down = Label("x", "confirmed", False)
+    up = Label("x", "confirmed", "true")
+    down = Label("x", "confirmed", "false")
     assert direction(up, "1", "2") == "buff" and direction(up, "2", "1") == "nerf"
     assert direction(down, "1", "2") == "nerf" and direction(down, "2", "1") == "buff"
+    assert direction(Label("x", "confirmed", "neutral"), "1", "2") == "neutral"
     assert direction(Label("x", "confirmed", None), "1", "2") == "unknown"
-    assert direction(Label("col_1", "not_confirmed", True), "1", "2") == "unknown"
+    assert direction(Label("col_1", "not_confirmed", "true"), "1", "2") == "unknown"
     assert direction(up, None, "2") == "unknown" and direction(up, "a", "b") == "unknown"
+
+
+def test_conflicting_confirmed_labels_cancel():
+    entry = {"file_regex": "^SYNTHETIC_keyed\\.csv$", "column_index": 0, "status": "confirmed",
+             "higher_is_better": "true", "sources": []}
+    reg = Registry([{**entry, "label": "SYNTHETIC_a"}, {**entry, "label": "SYNTHETIC_b"}])
+    assert reg.confirmed_count == 0 and reg.label("SYNTHETIC_keyed.csv", 0).name == "col_0"
+
+
+def test_appended_columns_are_summarized_losslessly():
+    old = "".join(f"{i},1\n" for i in range(5))
+    new = "".join(f"{i},1,{9 if i == 3 else 0}\n" for i in range(5))
+    f = one(run({KEYED: old}, {KEYED: new}))
+    assert f["appended_columns"] == [{"column": "col_2", "column_index": 2, "common_value": "0",
+                                      "label_status": "not_confirmed", "rows_with_column": 5,
+                                      "rows_with_common_value": 4}]
+    assert [(c["row_index"], c["new"]) for c in f["cells"]] == [(3, "9")]
+
+
+def test_whole_list_file_added_keeps_counts_not_values():
+    name = "SYNTHETIC_stage_2.csv"
+    f = one(run({}, {name: "1,2\n3,4\n"}))
+    assert f["values_withheld"] == "whole_file_added" and f["hunks"] == []
+    assert f["new_rows"] == 2 and f["new_sha256"]
