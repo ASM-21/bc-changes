@@ -200,3 +200,25 @@ Not verified. Miraheze version pages, store listings (Apple, Google Play), APKMi
 ## 9. Column meanings (layer 2)
 
 No column label can be marked `confirmed` in this stage. BCU (`battle/data/DataUnit.java` lines 27 to 40 at `8920447`) and tbcml (`cats.py` lines 211 to 226 at `9bb62d9`) agree on several unit-stat column positions, but tbcml credits BCU for column meanings, so they are not independent (A3). The registry slice must come from bc-dataset (spec, "Inputs from sibling repos").
+
+## 10. Top-up after bc-dataset inputs (2026-10-23)
+
+Read: everything in docs/inputs/bc-dataset/ (snapshot of bc-dataset at `17e5326`, not yet audited by bc-dataset's Stage 3), plus the dev-only release zips its PROVENANCE.json lists (sha256 matched, unpacked in the session scratchpad, never committed). One new upstream read: the nyanko crate in Battle-Cats-Complete at `9597acbc7e3ef8e277b691dc376a108a886b41c8` (blobless git clone, 2026-10-23), files `data/src/cat/unit/unitbuy.rs`, `unitlevel.rs`, `unitid.rs` and `data/src/enemy/unit/t_unit.rs`, read for row keying only. Network: unchanged from section 2 (Forgejo, Codeberg and Miraheze still blocked; GitHub search still answers 403).
+
+Each item that docs/STAGE1_REPORT.md listed for recheck:
+
+| Item | What the inputs say | Effect here |
+|---|---|---|
+| `registry/columns.yml` labels | 120 columns and 47 abilities; none has registry status `confirmed` (that needs a wiki sample check, not yet recorded) | No layer 2 label is applied (DECISIONS D35, D36) |
+| Placeholder rows (Q4) | Not addressed for rows; names drop the placeholder name ダミー | Rule stays single-source (D45) |
+| Mass-change columns (Q12) | `unitbuy.csv` index 50 is `max_level` (single-source); index 14 unpublished | Both stay `col_<index>` (D46) |
+| `docs/ID_SCHEME.md` | `unit_id` = file number minus 1; `form` = row; `enemy_id` = `t_unit.csv` row after 2 header lines; no `stage_id` | Matches this recon's 2-row offset and tbcml's `unit{id+1}` numbering. Adopted (D37); stages stay ungrouped |
+| `docs/RECON.md` layout and versions | Same GitHub copy layout, same HEAD `ce139aa`, same last data commits; adds that `f5303ad` added `14.7.2jp` | Agrees (D44) |
+| `docs/RECON.md` Forgejo | Leads: `game_data/<lang>/<version>/DataLocal/`, tags and tar.xz releases, robots.txt disallowing raw files, archives, release downloads, API and source views | Differs from D1's working assumption; Forgejo stays off and no adapter is built (D34, D41) |
+| `docs/RECON.md` licences | BCData none found (agrees); adds nyanko (Apache-2.0) and battlecatsinfo (MIT) as sources | nyanko read here for row keys (D38) |
+| `LATEST.json` | en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0 from `ce139aa`; not published | Agrees with `latest.txt` (D42) |
+| Name sources (Q11) | `names` table: unit form and enemy names per region, names only | Vendored with provenance (D39) |
+
+Row keys from nyanko at `9597acb` (S2): `unitbuy.rs` L479-513 and `unitlevel.rs` L85-110 key rows by line position ("A line's position in the file is that unit's identifier, which blank lines do not disturb"); `t_unit.rs` L10 `HEADER_LINES: usize = 2`; `unitid.rs` L12-13 "each row describes one form in ascending order beginning with the normal form". This makes `unitlevel.csv` row keying cross-checked (Battle Cats Ultimate and nyanko).
+
+Verdict check: the Stage 1 verdict GO WITH CHANGES still holds. No NO-GO condition and no stop condition from CLAUDE.md section 0 is triggered by the inputs (D47).

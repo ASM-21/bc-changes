@@ -101,3 +101,13 @@ Partial. `ASM-21/bc-changes`, `ASM-21/bc-diff` and `ASM-21/bc-patchnotes` do not
 | M4 docs and handoff | README, HOW_TO_READ_A_DIFF, PARITY, LAG, UPSTREAM, ACCURACY, HUMAN_VERIFICATION, FIRST_RUN and LAUNCH checklists, 5-record self-check | 1 |
 
 Total: about 5 to 6 sessions, plus a short Stage 1 rerun for the blocked checks before M3, plus the bc-dataset integration pass when its outputs exist.
+
+## Top-up after bc-dataset inputs (2026-10-23)
+
+The bc-dataset snapshot at `17e5326` (not yet audited) was read and every item in "Items to recheck" above was rechecked; details in docs/RECON.md section 10 and DECISIONS D34 to D47.
+
+- Verdict: **GO WITH CHANGES still holds.** No NO-GO or stop condition is triggered.
+- Labels: the registry exists but has no `confirmed` entry, so v1 still applies no layer 2 label. The labels switch on by re-vendoring once bc-dataset records its wiki checks.
+- IDs and names: available now. Reports show `unit_id`, `form` and `enemy_id` with names from bc-dataset's names table. Stages stay ungrouped, because bc-dataset defines no `stage_id`.
+- Forgejo: bc-dataset's leads say its layout differs from the GitHub copy and its robots.txt disallows raw and release downloads. Per the orchestrator's decision of 2026-10-22 (D34), the live Forgejo source stays off; the GitHub copy is the source.
+- Row keys: `unitlevel.csv` keying is now cross-checked (nyanko read at `9597acb`).
