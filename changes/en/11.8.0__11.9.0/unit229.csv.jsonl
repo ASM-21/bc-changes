@@ -1,0 +1,2 @@
+{"file":"unit229.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"column":"col_47","column_index":47,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"Costumed Witchy Neneko","type":"unit_form","unit_id":228},"file":"unit229.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"1","old":"0","record":"cell","row_index":2}

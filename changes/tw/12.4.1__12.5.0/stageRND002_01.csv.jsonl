@@ -1,0 +1,2 @@
+{"file":"stageRND002_01.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"stageRND002_01.csv","new_count":1,"new_rows":[["605","3","400","30","60","100","1","9","0","200"]],"new_start":10,"old_count":1,"old_rows":[["605","3","4200","30","60","100","1","9","0","200"]],"old_start":10,"record":"hunk"}

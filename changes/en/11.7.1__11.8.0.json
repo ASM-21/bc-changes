@@ -1,0 +1,4756 @@
+{
+  "accepted_mass_changes": [],
+  "basis": "derived",
+  "content": {
+    "enemies_added": [
+      {
+        "enemy_id": 614,
+        "name": "Formicidaean Ariant",
+        "placeholder": false
+      },
+      {
+        "enemy_id": 615,
+        "name": "Great Angel Chibinel",
+        "placeholder": false
+      },
+      {
+        "enemy_id": 616,
+        "name": "Spiritual Yulala",
+        "placeholder": false
+      }
+    ],
+    "enemies_removed": [],
+    "forms_added": [],
+    "forms_removed": [],
+    "placeholders_filled": [],
+    "units_added": [
+      {
+        "evidence": [
+          "unit675.csv added",
+          "unitbuy.csv row 674 added",
+          "unitlevel.csv row 674 added"
+        ],
+        "name": "Mighty Carrowsell",
+        "unit_id": 674
+      },
+      {
+        "evidence": [
+          "unit676.csv added",
+          "unitbuy.csv row 675 added",
+          "unitlevel.csv row 675 added"
+        ],
+        "name": "Ancient Egg: N105",
+        "unit_id": 675
+      },
+      {
+        "evidence": [
+          "unit677.csv added",
+          "unitbuy.csv row 676 added",
+          "unitlevel.csv row 676 added"
+        ],
+        "name": "Ancient Egg: N106",
+        "unit_id": 676
+      }
+    ],
+    "units_removed": []
+  },
+  "entities_touched": {
+    "enemy_ids": [
+      614,
+      615,
+      616
+    ],
+    "unit_ids": [
+      188,
+      282,
+      383,
+      506,
+      619,
+      643,
+      674,
+      675,
+      676
+    ]
+  },
+  "events": [
+    {
+      "file": "unit189.csv",
+      "new_max_columns": 108,
+      "old_max_columns": 52,
+      "type": "columns_appended"
+    },
+    {
+      "file": "unit283.csv",
+      "new_max_columns": 108,
+      "old_max_columns": 52,
+      "type": "columns_appended"
+    },
+    {
+      "file": "unit384.csv",
+      "new_max_columns": 108,
+      "old_max_columns": 76,
+      "type": "columns_appended"
+    },
+    {
+      "file": "unit507.csv",
+      "new_max_columns": 108,
+      "old_max_columns": 86,
+      "type": "columns_appended"
+    },
+    {
+      "file": "unit620.csv",
+      "new_max_columns": 108,
+      "old_max_columns": 97,
+      "type": "columns_appended"
+    }
+  ],
+  "files": [
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "CC_AllParts_growth.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 55,
+      "new_sha256": "23e97fa743770bae0a6d42afc13c354f5a67fb57b688d23d26407145fac57885",
+      "old_max_columns": null,
+      "old_rows": 54,
+      "old_sha256": "00944fc0e92cb4353d3dd1d20afd6f3954277f58cdb387da43b2d56518104099",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "CC_Castle_growth.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 4,
+      "new_sha256": "2fb9fc70ed26008ec6349d56beb14f5dbadd93bcbe98ab580c13dd470a7d84ea",
+      "old_max_columns": null,
+      "old_rows": 3,
+      "old_sha256": "3f0f0db60f15d12ba61cd8c1b68a904e6dd8d8686aa4099fe7127ada23f3b135",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "CastleRecipeUnlock.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 24,
+      "new_sha256": "0ff6885703f0c0f57f731d3082fc46b3be18a6796d471639854f04d21e8d09bd",
+      "old_max_columns": null,
+      "old_rows": 23,
+      "old_sha256": "c0cebf4db56e839e1f44b38080222cee098000c7da013a9d6bc1fd1fed11a2dd",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "CastleRecipe_000.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 32,
+      "new_sha256": "675c6449d28e183e996e63b7e87dca86e2a0326d92d59998c0f8c2c6f810a498",
+      "old_max_columns": null,
+      "old_rows": 22,
+      "old_sha256": "59e6e681fda6592adcdf3896633c77400ca327f8d261421ef0fde9fe7be94398",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "DailyLoginEventData.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 69,
+      "new_sha256": "9f8b99306dd47919793129b577c2c757c2a7d1a7fc4d1c73dafc5eed078f5b62",
+      "old_max_columns": null,
+      "old_rows": 68,
+      "old_sha256": "f642742289a6b1b03c7dc13bb9c0a8a10aea53bde2e48145640c4b49a087a1ed",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "DropItem.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 97,
+      "new_sha256": "31d4328f3ac296afacc49951742763376d9bc18593c774162a4c3daa8da31cde",
+      "old_max_columns": null,
+      "old_rows": 96,
+      "old_sha256": "b23f02f38ff3db403e60df42e9935c07a260bc1b92af7020b6bcab59a5c2347b",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "FilterStage_Setting.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 70,
+      "new_sha256": "768397ae87d1a6c8bbb3f6561ad7737c11902737cd2e484137402dee38dd25b4",
+      "old_max_columns": null,
+      "old_rows": 69,
+      "old_sha256": "cbe2e550a3312633f577a6f84d1767d46a92ed88417309ba40063134eb579124",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "GatyaDataSetR1.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 759,
+      "new_sha256": "154a9346e0122a68eac9cb2914ce36f0d2ce1311262414d5622792ca71e233e9",
+      "old_max_columns": null,
+      "old_rows": 751,
+      "old_sha256": "fe19ab6668ce06f8a0e75698ebc2b617ad7913a19b5d5ca4f81e422fc17b1094",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "GatyaDataSetR2.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 759,
+      "new_sha256": "f80077223b1ab6aa62043eb6e442998dc187e9eceff77f06fc2e24115afe2b45",
+      "old_max_columns": null,
+      "old_rows": 751,
+      "old_sha256": "96db3d4f1e40fc45918750bd92b0c7b0bba675677d4b3b37da690d20702122cf",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "GatyaDataSetR3.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 759,
+      "new_sha256": "f80077223b1ab6aa62043eb6e442998dc187e9eceff77f06fc2e24115afe2b45",
+      "old_max_columns": null,
+      "old_rows": 751,
+      "old_sha256": "96db3d4f1e40fc45918750bd92b0c7b0bba675677d4b3b37da690d20702122cf",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "GatyaData_Option_SetR.tsv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 760,
+      "new_sha256": "ee665497d9b253ce810e6722fda6f08780ef3cb56160a67d57fdcb2b16d07e6c",
+      "old_max_columns": null,
+      "old_rows": 752,
+      "old_sha256": "a0ee1460735cb7af7179765b54ecea5f36b4458ac1afba6e04a858bc6d6cb434",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "MainMenuTextSetting.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 43,
+      "new_sha256": "90a427cda69ad73501e29098be4ffb4816faf493238fa110fd1d7f2c9f04bcfa",
+      "old_max_columns": null,
+      "old_rows": 42,
+      "old_sha256": "a3cb1a41d23745995b025207518f2caabe78e6915844adaa57a84fbb5388ed6b",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "MapData_028.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 82,
+      "new_sha256": "e4d95db30c2bac2d425937954ce7a1838d5e8b78ce41d5c6a261a831ff312eca",
+      "old_max_columns": null,
+      "old_rows": 49,
+      "old_sha256": "280670cfe435b354eee3d9ec5198dc98f0a92c05cd495e49091469680c13c47f",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "MapData_032.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 42,
+      "new_sha256": "0bca0f9390befd20d7b701d741fdf400263982055f9ee7b3a3b029d5bf369932",
+      "old_max_columns": null,
+      "old_rows": 32,
+      "old_sha256": "bcac78eb16683cd1895ab817522fa637f86e96a9a4a640fc083f337ba4ed5d1a",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "MapData_035.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 62,
+      "new_sha256": "0f18752684fc296d75b29a5f7b34689b757b62a896f018c795ea209f733baaf4",
+      "old_max_columns": null,
+      "old_rows": 53,
+      "old_sha256": "664e493ee033fbdda3c05e37bfd4a3cd0dde2bb1c879e75583a25b597bcb8339",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataA_055.csv",
+      "key_status": "single-source",
+      "new_max_columns": 34,
+      "new_rows": 23,
+      "new_sha256": "1f44e3df1e00d280e2bc6af211a10f1bd0557a91853052ed179dc66a10ee07ad",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataC_185.csv",
+      "key_status": "single-source",
+      "new_max_columns": 13,
+      "new_rows": 3,
+      "new_sha256": "ef7c5013b13c77e6d4acf9874b94beb7c975d0c8633f9e935a6ef28fb90fea46",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataNA_045.csv",
+      "key_status": "single-source",
+      "new_max_columns": 9,
+      "new_rows": 8,
+      "new_sha256": "2ede37d8288fa6ea8046e16fac4f956477e73f9452f525da4a7327b9e980a6ce",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/MapStageDataQ_000.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataQ_000.csv",
+      "key_status": "single-source",
+      "new_max_columns": 19,
+      "new_rows": 13,
+      "new_sha256": "a24004d086cb7dcc079c44bcff4ae3851fffa9dfca93fb605573689dbc53c14f",
+      "old_max_columns": 19,
+      "old_rows": 10,
+      "old_sha256": "d664a9c39b4b1070d47b90161591548c33dea611e8f6e996cea3c1a2a4aed199",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/MapStageDataQ_001.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataQ_001.csv",
+      "key_status": "single-source",
+      "new_max_columns": 25,
+      "new_rows": 13,
+      "new_sha256": "cd846b4c64408fb6b2e8a11ecedef231dd32e375bc4fb8e905a760ada3d0bab0",
+      "old_max_columns": 25,
+      "old_rows": 10,
+      "old_sha256": "0ff45f68cfaf4b91de1ed5cd1a0fb85adec916add693ed81bb4bedb73f6f1466",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/MapStageDataQ_002.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataQ_002.csv",
+      "key_status": "single-source",
+      "new_max_columns": 31,
+      "new_rows": 13,
+      "new_sha256": "aaa7fb81ba817aa7919e17ab0047a22d392d26e7134c4a4553d70b14d8e224d6",
+      "old_max_columns": 31,
+      "old_rows": 10,
+      "old_sha256": "bf2b5508799bcd59abd2e3b1fe97672b0497409d6cc64321be40518d3d7dc51e",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/MapStageDataS_293.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataS_293.csv",
+      "key_status": "single-source",
+      "new_max_columns": 13,
+      "new_rows": 3,
+      "new_sha256": "0f8f80296ca71cac9f07853a3473fa573ca6dd64e429c68ec69272a181fd8299",
+      "old_max_columns": 9,
+      "old_rows": 5,
+      "old_sha256": "04d666128cda16e3019c71ab357e5e230a60215ecc656368e7d67aea5c587842",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataS_319.csv",
+      "key_status": "single-source",
+      "new_max_columns": 16,
+      "new_rows": 5,
+      "new_sha256": "20fd6c271e53bbd893cd8cb24bb345469d46de34141d8f66144bb5d1d5780526",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/MapStageDataV_006.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataV_006.csv",
+      "key_status": "single-source",
+      "new_max_columns": 31,
+      "new_rows": 42,
+      "new_sha256": "866189f34ca865a86f37c015d8a943f19fa6893d345cde680d10dea0d4e330fc",
+      "old_max_columns": 31,
+      "old_rows": 32,
+      "old_sha256": "39a7e3c344d7bbbf16fe1ce25d59cdc2baaa641583ed5136b380a3a14ee74fa6",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "Map_option.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 855,
+      "new_sha256": "032a428a9d6e4e70f5bb7c8be200a36e2d36fb371a9ff2ce908fd99b7983818a",
+      "old_max_columns": null,
+      "old_rows": 851,
+      "old_sha256": "95b2bab7321f54bba911c1782a423d74d9721ba07d82a2daedb296c963f3b243",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "Mission_Condition.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 801,
+      "new_sha256": "f67d815b4c15ee66f9f375b550de6e599ec14caa2b637acf4efeb75b94734b7a",
+      "old_max_columns": null,
+      "old_rows": 794,
+      "old_sha256": "4e27cafbdfe3ff4445aa7dc920d1bd1e6f179cd953e91466ec4f062e5f6d1c13",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "Mission_Data.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 801,
+      "new_sha256": "14822f72f57815a17f65a497a0bc67c3545879151d5bec5acd95df8e39d5290e",
+      "old_max_columns": null,
+      "old_rows": 794,
+      "old_sha256": "0b63cb4fc4c851573b1e3ab59ed50ac6303030a1d487a32a64d4b904c4736636",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "Mission_Unlock_Condition.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 58,
+      "new_sha256": "e341ca89d2449e14eecf6dbe065bfd710d1670e2811093df89b798e436de1837",
+      "old_max_columns": null,
+      "old_rows": 55,
+      "old_sha256": "f92f5d4d95d102d63178c24c00b691e9f185caec6e8664cf825dd5842eac7ff5",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "NyancomboData.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 347,
+      "new_sha256": "56f9d193d9916bc7fd3f3b3596ee436271d29f7f5052d300b2da8f901d707854",
+      "old_max_columns": null,
+      "old_rows": 345,
+      "old_sha256": "4c10d9bae563b0d5a049d28ffa0d042ca465fb5f738db49d3c94ef6cc0ee4a97",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "PlayStageLimit.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 11,
+      "new_sha256": "6abc7cbd0f7eedf68b07f6dfd2df4ef6530445a2d7c880f85fb0147acaf872d7",
+      "old_max_columns": null,
+      "old_rows": 11,
+      "old_sha256": "2ef4260cbe2a8c0798fff89fab31399a06e3782e65072bb984e032f78e274f52",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "Stage_option.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 397,
+      "new_sha256": "07fcee95d315c66692f2a71c4f60466f9b4534ee5ecc5da77aa5a08acd64f65a",
+      "old_max_columns": null,
+      "old_rows": 386,
+      "old_sha256": "772d0811438830affe6ae2e309b0eac90f133653b52ee97b23bcafeedb1b9937",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "Stageskip_setting.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 7,
+      "new_sha256": "9269376ca461ae5b45ace358ee32cdfc65ad682b0026d8b26e00685713f74ac3",
+      "old_max_columns": null,
+      "old_rows": 6,
+      "old_sha256": "d11236052f5bca38124f759a14dcb917b3b73886dbc57808cf8ec8d4e25dbee4",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "battleshake_setting.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 2,
+      "new_sha256": "bf8a21977663aca02ecde3d6266fd3d0d546703b58007b6be09acfb0b3cad058",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "bg.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 199,
+      "new_sha256": "a203b5a1e8aad664cff94fc4435bb2e4b340ce0d19da1701414eeecb8ca8eb39",
+      "old_max_columns": null,
+      "old_rows": 198,
+      "old_sha256": "e2ba3b7d513f703b0f7a4f2f3597f0677dd26c2c49840503a3a3a01a125013f0",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "drop_chara.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 199,
+      "new_sha256": "23c0aa58fc889c84005812afece5bc7fa9c3ec7ebabb0de4e180bf6904753132",
+      "old_max_columns": null,
+      "old_rows": 197,
+      "old_sha256": "ca764125557df91ce87abd00ccab79dbb228d428ddfe7a957e83c97737b9da40",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "enemyCastleDataLegend.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 163,
+      "new_sha256": "e82acd5d443b53b1edac91594950de9527a0256e98a57ee1bcd0a57453e1a489",
+      "old_max_columns": null,
+      "old_rows": 161,
+      "old_sha256": "eb229f76b45cacc0df68f111987ca8d12f817053b81a10136ad42288d5addefc",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "enemy_dictionary_list.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 237,
+      "new_sha256": "43cfdccff2cdd27123e79a1508af908131a970999a2efa63d85e2d103f83e1fa",
+      "old_max_columns": null,
+      "old_rows": 235,
+      "old_sha256": "de1ff2faedcf0ac4982a4d49f5a22df344690671c6cebab418f56a1290fdc211",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "medallist.json",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 1296,
+      "new_sha256": "64ff2d09b705f581612c4425b2e5aae16b628cbde8cd360103c6d5adcd133c3d",
+      "old_max_columns": null,
+      "old_rows": 1282,
+      "old_sha256": "7dce9c1fa723fc24d96c3d8cc62792689ba9853a5cd82feba99a8b90920fe428",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "nyankoPictureBookData.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 677,
+      "new_sha256": "3222f755913637ce2d92bae63cc6a0a7adcc6d2a93862351eaeea05824ac63d7",
+      "old_max_columns": null,
+      "old_rows": 674,
+      "old_sha256": "afeeb78378f282257fa732e0274ed2c9ac3b5077e36d16349c0167ac6135f231",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "param.tsv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 22,
+      "new_sha256": "d1819d9e73d592946d3f74ab4712f7c415f6a5eb253c7220a96d6bed91ea1e4a",
+      "old_max_columns": null,
+      "old_rows": 21,
+      "old_sha256": "49e85c0d0674c9e28a68033f73f08c85b6ffc9db76a37451e436242adb3bd5d1",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "rankGift.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 238,
+      "new_sha256": "4738f04a42affc7a39c143f42e332f5f5aad7f7e5717bdaeb5e545f525ecafb5",
+      "old_max_columns": null,
+      "old_rows": 234,
+      "old_sha256": "f71e44d0070fdf7b6599b93c9533474c79ace1b7f04dfd3ef3e6fef029911f2e",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stage47.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stage47.csv",
+      "key_status": "single-source",
+      "new_max_columns": 9,
+      "new_rows": 21,
+      "new_sha256": "cd288e62747cb6236f727241cea7de5cbf873712efab9f0a56d398835cc86f07",
+      "old_max_columns": 9,
+      "old_rows": 21,
+      "old_sha256": "1630d3c096f921a328ac23301df2ce7bd61a2a2b0a0188898ec4e6f5500438db",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stage49.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stage49.csv",
+      "key_status": "single-source",
+      "new_max_columns": 9,
+      "new_rows": 21,
+      "new_sha256": "b338b87243c0e1b812b9fdfc3f3d8adeaeeb18cd539cec3e7ca3f55ddd7eff8a",
+      "old_max_columns": 9,
+      "old_rows": 21,
+      "old_sha256": "8b686cb1f88ff345381013776ee83058cf661b5e03264671d4508416b958d5c7",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stage50.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stage50.csv",
+      "key_status": "single-source",
+      "new_max_columns": 9,
+      "new_rows": 21,
+      "new_sha256": "71712d60c1c86463b1852383a3c37dcc95a7b84f4785b78272c2d61c82d17576",
+      "old_max_columns": 9,
+      "old_rows": 21,
+      "old_sha256": "6ee31551ac8ae87cc1cf607174fd617011f5fedee12c56d8e3ae542e5aee3133",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageDM000_29.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageDM000_29.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 10,
+      "new_sha256": "d00ba1d0b1e80d35f4764102ca5e4b12fa00ca5e76b0cbe942567e8bd1f76f7b",
+      "old_max_columns": 10,
+      "old_rows": 10,
+      "old_sha256": "807e205172426c1bd6da09e093d908a36d43ad63788a054bce02c672c5fcbe84",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageDM000_48.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageDM000_48.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 12,
+      "new_sha256": "5a97a53dfe9561e4f92a861fa25c7760b29e7a35b890f21a4162c4d769cdb965",
+      "old_max_columns": 10,
+      "old_rows": 12,
+      "old_sha256": "96386770e5b937a6d930025843f7a365f30fb7e0baeb30e6ed96c8f9c90fe1ad",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageEX026_00.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageEX026_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 20,
+      "new_sha256": "328c309853dbb309ebd8a2fb33f23fc8b33fb68241fc68378fc3ffea66517210",
+      "old_max_columns": 10,
+      "old_rows": 20,
+      "old_sha256": "0b151b5900330ebd3f8bfa96817bb2e0634bffd044d66cb039935b953a67458a",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageEX042_00.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageEX042_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 10,
+      "new_sha256": "419d26fe3320593bfd883717e280b37537b6345a4f5ea7b87c191aeff2ca230d",
+      "old_max_columns": 10,
+      "old_rows": 10,
+      "old_sha256": "5cadaa9ef1a52d29843534fae3c3884dbec4aa0a340ceee11fd80e9308569cc7",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "3689fb5cf0646490c7f5cfc8a213c78bb6001701d021e13fdb8ca43e3da5f18f",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_01.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "bdc2cdb2d44ce3ec2d3c83c5963fadd66274f6e89326d9d2640ac49798eb4119",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_02.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "c032e270442e09b741ab709d183e03f168815ee7bde99fe52eba4d040bc23474",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_03.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "88c26a698ebeca2d3e59b70100680b1b7f695f467a99ff4612d52adfa2ddf98c",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_04.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "24b0a54ac18a31e380e3f0358c7c7816befa0e4428fe8700310ec06e12e973a4",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "b21b707d72a181749b0a863ac5df02bdfd18527c584fefe76dcbde0dfe43b359",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_06.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "c34f0e76e9a96c80cde1e3ddabfcc8599d2a1144472dc97ef72001c5c1d6515d",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_07.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "0b260f9f0162eecf5f6b2145384f269472c4c46c5fe281a6d2ebc7bce4ff23aa",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_08.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "e87eff7764a98968cdf1c43d3298c410d26cb96d8dc505886d412fc4986eba6c",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_09.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "b293320c58701eda91fb696e3e85887681327fa01e538dfa8f5f8dd8ecc3f346",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_10.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "61e5ae18a7dc95482f798a300e2ef45f8c26e25639ab2e9c893993fb47d58a09",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_11.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "2e998bbd4af903b16e9b72d944ce8887a1efa9c2d019e139c2a2f35f5d46ecec",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_12.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "c0d946ee224fb502579403cf3d1091fa43c5bc150615c01afffc650bc2ea4758",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_13.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "4cc5c119295a584e65021ea86808bf038ff18c4db07dd00263b7897d50296a83",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_14.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "a5e41c131cff723bba141a090143064dbacee38834947e0dd98022a4b41bf8bf",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_15.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "2fd2be4e0f6360176a8adf4b0f4ebe2fef946164b3d59588be4d3f431a4cfa4f",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_16.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "06cb8b62cf85d7f0863e80e93fb55f4888d0a48b39a4fb8d68fdf89ef1b1d5e0",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_17.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "4b656f2eccaf5c27e0055146ea640548a3cc7ddbaa391ded6a262103884bbb9b",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_18.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "b5cfcded9126f0b861ee7691b768e44b6ab53c94ada8b5c301d56bc0d0a32a45",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_19.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "021f4569012cfadfb8eed2ba2b5ad2e8a37c638ea602527a464055f795039a68",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRA055_20.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "eaa86692a5eddb2239822f2ec3bf06b73f29d8067b339eb72874878a2095eb74",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRC008_00.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRC008_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 23,
+      "new_sha256": "591ef0f28f2daafa95e51f44f047c973d223f8aa0e95106c31ab5e2e8d5ce2b3",
+      "old_max_columns": 10,
+      "old_rows": 23,
+      "old_sha256": "5ca79777c74d8da01a678ba2d8c9bd5113f58397c01396e819ebc627df9b2287",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRC185_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 27,
+      "new_sha256": "1c71a1356adf5f333e53cca3b440c69ed66eb741a9e4f59dd09b62190f06736a",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRN017_05.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRN017_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 36,
+      "new_sha256": "d3695b3127eea93269dcdf94224eb11859d5e35a9ee6fd3f969ec29941752a35",
+      "old_max_columns": 10,
+      "old_rows": 36,
+      "old_sha256": "21bbf865e70a624d53299f1a3f7dc468b134fa88ea1636750c9eea29468aa2b9",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRN022_05.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRN022_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 44,
+      "new_sha256": "bc9407d12b09ba1a29acb024acd83dd9959763c2921c1dc33e19807ee63ef365",
+      "old_max_columns": 10,
+      "old_rows": 44,
+      "old_sha256": "a5d8c8fcc0db0600a8f87df701ca11a5b71351e4a7395e08f59236a31943469c",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRN027_05.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRN027_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "b0427733b71d861bd208d2805432b46db25e5981e8735beee31e92768f471da0",
+      "old_max_columns": 10,
+      "old_rows": 25,
+      "old_sha256": "1937e968ff8ded55d474e2b4e88fb296e6eab51f966bc0c25c66d5b47b6dea78",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRN036_05.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRN036_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "c903391d1f92f1d4cbf25d98c027277be530ba615653e2add5b77b2d19fdd622",
+      "old_max_columns": 10,
+      "old_rows": 25,
+      "old_sha256": "372fea18c647bec67158237afb42faf4a56d4f6a2f12c92620644ab92f0a2107",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRN048_00.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRN048_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 35,
+      "new_sha256": "aea01375b4219722a2c3174c5c22c1a370f814512cfdd6e7de40f75b2c973b8e",
+      "old_max_columns": 10,
+      "old_rows": 35,
+      "old_sha256": "c15f0c6316b63e230d2e577916df417371c6a3c634c0b9e091077b013d5c2d40",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRNA020_05.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA020_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 11,
+      "new_sha256": "2c5d8c8f6860e7596f1a0d9073b951d4ee1b44cca437ddbc47ca63a88e685d96",
+      "old_max_columns": 10,
+      "old_rows": 11,
+      "old_sha256": "be4498141830005d22b9644c57491c56799ec0800109a0e18f9297c2a21ba6f0",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRNA035_05.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA035_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 10,
+      "new_sha256": "e194554c5cf7d0803286159f0b43d6f8de2228aab90056825beaef3b6aaba4e6",
+      "old_max_columns": 10,
+      "old_rows": 10,
+      "old_sha256": "0f2c8959f7e721d4fd0b3237663608c7ddce0e4224949622ce6508c708308b1e",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRNA042_05.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA042_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 12,
+      "new_sha256": "d2fd94c8354c7ca616921bb69eef82ea3531b0685f6cb6f6c25b0dc4f0010039",
+      "old_max_columns": 10,
+      "old_rows": 12,
+      "old_sha256": "709cc381c84ed7f2ed00f799d51df167da827559f5813dad2d247b43528d9cea",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA045_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 19,
+      "new_sha256": "2cab30308bf5bdcb6c845342c5b2367331edc244ffb96990325abc48507b2869",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA045_01.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 16,
+      "new_sha256": "0a8544a03bf6e3be050b3ca98f1a713194ee08f47d6ea3f5462b56d0554162da",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA045_02.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 16,
+      "new_sha256": "a9aa753ea673bfad23af87e2a6c396392eb0c6098c70c3e43e1828dac698a670",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA045_03.csv",
+      "key_status": "single-source",
+      "new_max_columns": 13,
+      "new_rows": 15,
+      "new_sha256": "a7fad7a130a098f56e26241c78cf9dfc82cec11a74d7adf66664e9641d5c6be8",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA045_04.csv",
+      "key_status": "single-source",
+      "new_max_columns": 13,
+      "new_rows": 15,
+      "new_sha256": "ac536bd675452472b7fb437d113e74d38f59e6b24ed057b8726899edc51c2744",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRNA045_05.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 11,
+      "new_sha256": "894854c37e6d434daaa696dc1e0972d1166d5281446b048b05d660d717c9536f",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRQ000_07.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ000_07.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 15,
+      "new_sha256": "aa5103429683f4a6a55f4169596a5d2fba4bc2a8399b6eb66f8e54accf1df21c",
+      "old_max_columns": 10,
+      "old_rows": 7,
+      "old_sha256": "8de04da266218224be7185679746b914f43df8f3c29d0ea68246e1b706b7deb9",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ000_08.csv",
+      "key_status": "single-source",
+      "new_max_columns": 13,
+      "new_rows": 14,
+      "new_sha256": "2826a85ab806979755d67202fc997f9fc754a2114eab18b00804fb240b661036",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ000_09.csv",
+      "key_status": "single-source",
+      "new_max_columns": 14,
+      "new_rows": 15,
+      "new_sha256": "2832b0cf213b0081562228f8597000fbb67b39dbbc99ff5f7d3e61db20589359",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ000_10.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 7,
+      "new_sha256": "8de04da266218224be7185679746b914f43df8f3c29d0ea68246e1b706b7deb9",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRQ001_07.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ001_07.csv",
+      "key_status": "single-source",
+      "new_max_columns": 13,
+      "new_rows": 17,
+      "new_sha256": "bdf7b391825e6830cee70ab534e7b956994facd72795f9543509190529808042",
+      "old_max_columns": 10,
+      "old_rows": 7,
+      "old_sha256": "225c062d999aa45d3772f1ed4b51b2beb47e58379a8c8b1cdf3ea2282ea38b83",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ001_08.csv",
+      "key_status": "single-source",
+      "new_max_columns": 11,
+      "new_rows": 18,
+      "new_sha256": "6a124741713d61123b14884053e393918bbda5859bac3116cc4f9a1dc469140b",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ001_09.csv",
+      "key_status": "single-source",
+      "new_max_columns": 11,
+      "new_rows": 19,
+      "new_sha256": "a910646c6f64fb83670a0ec7494a78de140ade94b5d6af80683f705dfa18ea19",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ001_10.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 7,
+      "new_sha256": "baf7d1ab9b9de0f2476dba8f640843e87b2966cef660919f51e951b0f8788abe",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 2,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRQ002_07.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ002_07.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 19,
+      "new_sha256": "ebb0615deed42a33a15adecf4e07b68b5aca86ec63ea5b2d0ce35b45aa3b7edb",
+      "old_max_columns": 10,
+      "old_rows": 7,
+      "old_sha256": "4d345cc27bcc5a58f4ea273837f10e38199e03637efa7360775fd2f5f680e370",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ002_08.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 19,
+      "new_sha256": "d209848037cda0b9e5a07c7dbb74525c0b33d925a263719037bca9994492c36d",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ002_09.csv",
+      "key_status": "single-source",
+      "new_max_columns": 13,
+      "new_rows": 23,
+      "new_sha256": "6d3c05a17cee5e5042c6cbefd77e0f7e8ab8fcfad5800e452caacd7b7faab4d3",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRQ002_10.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 7,
+      "new_sha256": "4d345cc27bcc5a58f4ea273837f10e38199e03637efa7360775fd2f5f680e370",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageRS293_00.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRS293_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 10,
+      "new_sha256": "7784b934a2c20d077c6f2dc69fc22da0fed4dc097567832b5d517a04157e4a99",
+      "old_max_columns": 10,
+      "old_rows": 20,
+      "old_sha256": "728a13d505393394782b92b3bbf93e683d590fd667e44d9e9e6adba326478e4f",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "removed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRS293_01.csv",
+      "key_status": "single-source",
+      "new_max_columns": null,
+      "new_rows": null,
+      "new_sha256": null,
+      "old_max_columns": 10,
+      "old_rows": 20,
+      "old_sha256": "728a13d505393394782b92b3bbf93e683d590fd667e44d9e9e6adba326478e4f",
+      "placeholder_status": null,
+      "values_withheld": "whole_file_removed"
+    },
+    {
+      "appended_columns": [],
+      "change": "removed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRS293_02.csv",
+      "key_status": "single-source",
+      "new_max_columns": null,
+      "new_rows": null,
+      "new_sha256": null,
+      "old_max_columns": 10,
+      "old_rows": 20,
+      "old_sha256": "728a13d505393394782b92b3bbf93e683d590fd667e44d9e9e6adba326478e4f",
+      "placeholder_status": null,
+      "values_withheld": "whole_file_removed"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRS319_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 14,
+      "new_sha256": "99bfcf6afbbb4cf62efe2d33fee9afbbdaea3d4ee88dfdc39f5cb6d26dc2cb1a",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRS319_01.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 13,
+      "new_sha256": "d580a2d866021f422685308dad7c9416c5751272571f34dc2c20ffc8c6785310",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRS319_02.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "812441559fa83a58d56c5140207327eb35afd4bd47d1bb4c43ca8045d2272588",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_30.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 9,
+      "new_sha256": "671dde1bffad80acc3306644d3077d30a4f543943430e5e1af58dbd033a32951",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_31.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 8,
+      "new_sha256": "2fe5b5e76b3effbfa73de8a6ff6e1ab9bec3e03ad34400b5d1f130da787bc000",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_32.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 12,
+      "new_sha256": "a78015ba48ca5b0c3b2202bc2eea9e5b3784c398eb5956214c6b972403efc360",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_33.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 31,
+      "new_sha256": "ff4f67710ccbd4ebd6b0bd711a904c007f7e7ad567c8a266f3bd1765b43e0b5f",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_34.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 18,
+      "new_sha256": "cda622ea70dca0bd2b7f24313d560b61352fbbf597cdb90165e4f5790b5eea2f",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_35.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 12,
+      "new_sha256": "0e14ad7d6909fb4b611d3fadd0d6671639864935d83a3351c1eb0b64f3dd0b61",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_36.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 22,
+      "new_sha256": "7c0ebbe4f273ffbacdeb53df0ef5b5124f9d931c7b200e2c683e5d51126dd2cc",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_37.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 27,
+      "new_sha256": "7e0747b047f1a66dac4bef741ef359eea7e05b3cffdd095b37db6b0e7d66c450",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_38.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 24,
+      "new_sha256": "4af25c5c782ac28e033a70332fc9fcd2099d7e57061366f7eabf1424814e7130",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageRV006_39.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 28,
+      "new_sha256": "c408059058029c4d43a9c50e3a83748ac3791a87fdb39ae8bb740b0ba3fdf71d",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": "whole_file_added"
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageSpace07_47.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageSpace07_47.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 35,
+      "new_sha256": "4c6cd0925c05f803a3ce3c2dd811c8badcec8e1624968d90534045e137632d7f",
+      "old_max_columns": 10,
+      "old_rows": 35,
+      "old_sha256": "ebabd0533fa8247427101f7816502b95abc201cb4fa62e2f2dd3b165b790ddb6",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageSpace08_47.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageSpace08_47.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "42e9d9d55b734662175b011627dc83f099da7478bcba91ab0284bf4f66142dbb",
+      "old_max_columns": 10,
+      "old_rows": 25,
+      "old_sha256": "517bd27bcca1e6eb543676a6d7957fa5ead8a45cecaacd6a3569edc76adb091b",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageSpace09_47.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageSpace09_47.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 25,
+      "new_sha256": "2fd369e2aed29973242a7c82a087bb59cd1d7ede1a8f380ae833f4b851fb7ade",
+      "old_max_columns": 10,
+      "old_rows": 25,
+      "old_sha256": "17cc3566c0cc4349c0e576c181a08457bdbf3697fbb33a01510c49040d4db209",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageSpace09_Invasion_00.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageSpace09_Invasion_00.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 30,
+      "new_sha256": "fcb3dba104aa53a744d0b7cbc2f23585d84aa9fdd2a2cef0582dbe694ad7ba9d",
+      "old_max_columns": 10,
+      "old_rows": 30,
+      "old_sha256": "bdd994f023383ce2531bbb47592835a8311e4294e7f0f4facb36d51fb55f8215",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageW04_47.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageW04_47.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 30,
+      "new_sha256": "85db2a46595c3847bbd73ee001f5279b9f21099ba0e17f508f7394c68c74455b",
+      "old_max_columns": 10,
+      "old_rows": 30,
+      "old_sha256": "5da289e39a8bf9a670afa266d0900ead05b8d0b04bc48e0de2c2d574fbb84970",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageW05_47.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageW05_47.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 30,
+      "new_sha256": "e6a865b5cc90ff473a10f93b025fc5a081317714fa5386ba0991e35f608dca68",
+      "old_max_columns": 10,
+      "old_rows": 30,
+      "old_sha256": "b25252f475ada7ce9cd8a0cdd9c671736fdd5cf7880538fcb72baf4595cd9206",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 1,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/stageW06_47.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "stage",
+      "file": "stageW06_47.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 30,
+      "new_sha256": "b1ddcac1b55f3469231c4ca9f6fe4ab4647af19494e6ef452d26b44a831c9b94",
+      "old_max_columns": 10,
+      "old_rows": 30,
+      "old_sha256": "2562ec22d660cb5b449f8d399b31b4cd4ef5988bf926072d1de05d636a5f7434",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 3,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/t_unit.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "t_unit",
+      "file": "t_unit.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 102,
+      "new_rows": 619,
+      "new_sha256": "b71e9468d922b8ecd1103aae7f0050d968278d518a57c001a927a12905a248fb",
+      "old_max_columns": 102,
+      "old_rows": 616,
+      "old_sha256": "30daf94106c9b38e9d91d028226907ddf132378585640337e48186dce1fce63e",
+      "placeholder_status": "single-source",
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "tower_layout.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 10,
+      "new_sha256": "fd1a356874d8d4c2dde789d90d095104fc46fc74cc3a95fe0f4c565f19a9693f",
+      "old_max_columns": null,
+      "old_rows": 10,
+      "old_sha256": "980b6a4db45cf4cd65cf67c5359a4169a57f856b7c9cb047887ba8ac17fac9bb",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [
+        {
+          "column": "col_52",
+          "column_index": 52,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_53",
+          "column_index": 53,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_54",
+          "column_index": 54,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_55",
+          "column_index": 55,
+          "common_value": "-1",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_56",
+          "column_index": 56,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_57",
+          "column_index": 57,
+          "common_value": "-1",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_58",
+          "column_index": 58,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_59",
+          "column_index": 59,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_60",
+          "column_index": 60,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_61",
+          "column_index": 61,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_62",
+          "column_index": 62,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_63",
+          "column_index": 63,
+          "common_value": "1",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_64",
+          "column_index": 64,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_65",
+          "column_index": 65,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_66",
+          "column_index": 66,
+          "common_value": "-1",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_67",
+          "column_index": 67,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_68",
+          "column_index": 68,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_69",
+          "column_index": 69,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_70",
+          "column_index": 70,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_71",
+          "column_index": 71,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_72",
+          "column_index": 72,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_73",
+          "column_index": 73,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_74",
+          "column_index": 74,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_75",
+          "column_index": 75,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_76",
+          "column_index": 76,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_77",
+          "column_index": 77,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_78",
+          "column_index": 78,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_79",
+          "column_index": 79,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_80",
+          "column_index": 80,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_81",
+          "column_index": 81,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_82",
+          "column_index": 82,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_83",
+          "column_index": 83,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_84",
+          "column_index": 84,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_85",
+          "column_index": 85,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_86",
+          "column_index": 86,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_87",
+          "column_index": 87,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_88",
+          "column_index": 88,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_89",
+          "column_index": 89,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_90",
+          "column_index": 90,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_91",
+          "column_index": 91,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_92",
+          "column_index": 92,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_93",
+          "column_index": 93,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_94",
+          "column_index": 94,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_95",
+          "column_index": 95,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_96",
+          "column_index": 96,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 2
+        },
+        {
+          "column": "col_97",
+          "column_index": 97,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_98",
+          "column_index": 98,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_99",
+          "column_index": 99,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_100",
+          "column_index": 100,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_101",
+          "column_index": 101,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_102",
+          "column_index": 102,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_103",
+          "column_index": 103,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_104",
+          "column_index": 104,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_105",
+          "column_index": 105,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_106",
+          "column_index": 106,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_107",
+          "column_index": 107,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        }
+      ],
+      "change": "changed",
+      "counts": {
+        "cells": 6,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unit189.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unit_stats",
+      "file": "unit189.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 108,
+      "new_rows": 3,
+      "new_sha256": "1517dcccf2ecb737bbc446af8dc0276451ca659b4101292085be684749e3f9ce",
+      "old_max_columns": 52,
+      "old_rows": 3,
+      "old_sha256": "a1bd817b3bd752a019ee45e1a90f1c40ed8fa755b9a566f4f7874892a2e60e1d",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [
+        {
+          "column": "col_52",
+          "column_index": 52,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_53",
+          "column_index": 53,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_54",
+          "column_index": 54,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_55",
+          "column_index": 55,
+          "common_value": "-1",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_56",
+          "column_index": 56,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_57",
+          "column_index": 57,
+          "common_value": "-1",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_58",
+          "column_index": 58,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_59",
+          "column_index": 59,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_60",
+          "column_index": 60,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_61",
+          "column_index": 61,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_62",
+          "column_index": 62,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_63",
+          "column_index": 63,
+          "common_value": "1",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_64",
+          "column_index": 64,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_65",
+          "column_index": 65,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_66",
+          "column_index": 66,
+          "common_value": "-1",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_67",
+          "column_index": 67,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_68",
+          "column_index": 68,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_69",
+          "column_index": 69,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_70",
+          "column_index": 70,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_71",
+          "column_index": 71,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_72",
+          "column_index": 72,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_73",
+          "column_index": 73,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_74",
+          "column_index": 74,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_75",
+          "column_index": 75,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_76",
+          "column_index": 76,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_77",
+          "column_index": 77,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_78",
+          "column_index": 78,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_79",
+          "column_index": 79,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_80",
+          "column_index": 80,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_81",
+          "column_index": 81,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_82",
+          "column_index": 82,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_83",
+          "column_index": 83,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_84",
+          "column_index": 84,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_85",
+          "column_index": 85,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_86",
+          "column_index": 86,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_87",
+          "column_index": 87,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_88",
+          "column_index": 88,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_89",
+          "column_index": 89,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_90",
+          "column_index": 90,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_91",
+          "column_index": 91,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_92",
+          "column_index": 92,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_93",
+          "column_index": 93,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_94",
+          "column_index": 94,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_95",
+          "column_index": 95,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_96",
+          "column_index": 96,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_97",
+          "column_index": 97,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_98",
+          "column_index": 98,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_99",
+          "column_index": 99,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_100",
+          "column_index": 100,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_101",
+          "column_index": 101,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_102",
+          "column_index": 102,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_103",
+          "column_index": 103,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_104",
+          "column_index": 104,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_105",
+          "column_index": 105,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 2
+        },
+        {
+          "column": "col_106",
+          "column_index": 106,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 2
+        },
+        {
+          "column": "col_107",
+          "column_index": 107,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 2
+        }
+      ],
+      "change": "changed",
+      "counts": {
+        "cells": 5,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unit283.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unit_stats",
+      "file": "unit283.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 108,
+      "new_rows": 3,
+      "new_sha256": "edad2470b38ccc83009fb3e6ba703dbee8a2d89ba4132830e164bb0c1e1b3e7b",
+      "old_max_columns": 52,
+      "old_rows": 3,
+      "old_sha256": "d9a071788c5d80d851b8440b531c608a05d611beda35197d7e10792818daff46",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [
+        {
+          "column": "col_76",
+          "column_index": 76,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_77",
+          "column_index": 77,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_78",
+          "column_index": 78,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 2
+        },
+        {
+          "column": "col_79",
+          "column_index": 79,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 2
+        },
+        {
+          "column": "col_80",
+          "column_index": 80,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_81",
+          "column_index": 81,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_82",
+          "column_index": 82,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_83",
+          "column_index": 83,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_84",
+          "column_index": 84,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_85",
+          "column_index": 85,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_86",
+          "column_index": 86,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_87",
+          "column_index": 87,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_88",
+          "column_index": 88,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_89",
+          "column_index": 89,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_90",
+          "column_index": 90,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_91",
+          "column_index": 91,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_92",
+          "column_index": 92,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_93",
+          "column_index": 93,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_94",
+          "column_index": 94,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_95",
+          "column_index": 95,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_96",
+          "column_index": 96,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_97",
+          "column_index": 97,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_98",
+          "column_index": 98,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_99",
+          "column_index": 99,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_100",
+          "column_index": 100,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_101",
+          "column_index": 101,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_102",
+          "column_index": 102,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_103",
+          "column_index": 103,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_104",
+          "column_index": 104,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_105",
+          "column_index": 105,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_106",
+          "column_index": 106,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_107",
+          "column_index": 107,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        }
+      ],
+      "change": "changed",
+      "counts": {
+        "cells": 5,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unit384.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unit_stats",
+      "file": "unit384.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 108,
+      "new_rows": 3,
+      "new_sha256": "8d0e34e3572be8e5fbe4342fd8d7fc4a7517ad5581cccfb87fcba8bb35ac76f6",
+      "old_max_columns": 76,
+      "old_rows": 3,
+      "old_sha256": "ac50489ece50ec9f4b1eb2aa136ba31a4e67fdf32d8984e3b70d5a3c2c9d0287",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [
+        {
+          "column": "col_86",
+          "column_index": 86,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_87",
+          "column_index": 87,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_88",
+          "column_index": 88,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_89",
+          "column_index": 89,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_90",
+          "column_index": 90,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_91",
+          "column_index": 91,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_92",
+          "column_index": 92,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_93",
+          "column_index": 93,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_94",
+          "column_index": 94,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_95",
+          "column_index": 95,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_96",
+          "column_index": 96,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_97",
+          "column_index": 97,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_98",
+          "column_index": 98,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_99",
+          "column_index": 99,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_100",
+          "column_index": 100,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_101",
+          "column_index": 101,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_102",
+          "column_index": 102,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_103",
+          "column_index": 103,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_104",
+          "column_index": 104,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_105",
+          "column_index": 105,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_106",
+          "column_index": 106,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_107",
+          "column_index": 107,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        }
+      ],
+      "change": "changed",
+      "counts": {
+        "cells": 4,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unit507.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unit_stats",
+      "file": "unit507.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 108,
+      "new_rows": 3,
+      "new_sha256": "0c523b9e76cb89d5c398afa05ae382cb440532e068f96d4c41476ca0c42db93d",
+      "old_max_columns": 86,
+      "old_rows": 3,
+      "old_sha256": "41e85651d36dea8daf878d3db3301ed88eff6285a588ea6924083edac5885a1c",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [
+        {
+          "column": "col_97",
+          "column_index": 97,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_98",
+          "column_index": 98,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_99",
+          "column_index": 99,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_100",
+          "column_index": 100,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_101",
+          "column_index": 101,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_102",
+          "column_index": 102,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_103",
+          "column_index": 103,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_104",
+          "column_index": 104,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_105",
+          "column_index": 105,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_106",
+          "column_index": 106,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        },
+        {
+          "column": "col_107",
+          "column_index": 107,
+          "common_value": "0",
+          "label_status": "not_confirmed",
+          "rows_with_column": 3,
+          "rows_with_common_value": 3
+        }
+      ],
+      "change": "changed",
+      "counts": {
+        "cells": 17,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unit620.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unit_stats",
+      "file": "unit620.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 108,
+      "new_rows": 3,
+      "new_sha256": "dc668f89a64f140461bfe327aeb16964ae37c348b6c890e9634dada160e82f8e",
+      "old_max_columns": 97,
+      "old_rows": 3,
+      "old_sha256": "6e675b662eda17163cb028179642689055363cb30fdcc86b0adf04f643c85704",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 3,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unit675.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unit_stats",
+      "file": "unit675.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 108,
+      "new_rows": 3,
+      "new_sha256": "e271f567967dcf63da87b48983e4bfaa7e337bd39db096ee1b9ea2f5224da34c",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 3,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unit676.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unit_stats",
+      "file": "unit676.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 108,
+      "new_rows": 3,
+      "new_sha256": "cfb12db3c8ff59c74ea154946477a96bf56228cfe8df86210059ca580364d8ba",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "added",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 3,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unit677.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unit_stats",
+      "file": "unit677.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 108,
+      "new_rows": 3,
+      "new_sha256": "6ab3007015b9de782f283fb921a0fec4489ade5d41db014c4493bf66c754ac8a",
+      "old_max_columns": null,
+      "old_rows": null,
+      "old_sha256": null,
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 18,
+        "hunks": 0,
+        "rows_added": 3,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unitbuy.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unitbuy",
+      "file": "unitbuy.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 63,
+      "new_rows": 677,
+      "new_sha256": "a3b4e9f264bc6bcda6b8d4c6ee7444da942dfed5be3694c3be372c1ae72f7480",
+      "old_max_columns": 63,
+      "old_rows": 674,
+      "old_sha256": "0ececc7106f5154d9aaa69a3184b6b26d2e77cad406c7b429f0777546ca0db18",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "unitexp.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 677,
+      "new_sha256": "7a74e647b43200de6be452baa3214495f50b5d90d880130849e720d651b0f213",
+      "old_max_columns": null,
+      "old_rows": 674,
+      "old_sha256": "0c7c66bc99ef19279eef1b7702e5edc48235d32f971e01d5fb4173713f214e13",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 3,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/11.7.1__11.8.0/unitlevel.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "family": "unitlevel",
+      "file": "unitlevel.csv",
+      "key_status": "cross-checked",
+      "new_max_columns": 20,
+      "new_rows": 677,
+      "new_sha256": "daa28399b0d24d92434c42bf3fa88ddd01276d1b046ceaffb6a7cc6547840e0e",
+      "old_max_columns": 20,
+      "old_rows": 674,
+      "old_sha256": "480cff85126e6c409804cc40e06117c8e41570742b3e728f4b35aadd60fa1095",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "unitlimit.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 677,
+      "new_sha256": "9ab7cab9d56beaf78ff48c3b3880710dfae5f9d146f048a00b234e7db9c168b0",
+      "old_max_columns": null,
+      "old_rows": 674,
+      "old_sha256": "b631032e7def1a0e27c8010f11794c681aeb22b1bfe4e14e876952a4b8a59ce3",
+      "placeholder_status": null,
+      "values_withheld": null
+    }
+  ],
+  "from": {
+    "commit": "a786fbc35fb2643f2413f785772c8fffba435f67",
+    "commit_date_utc": "2022-07-27T09:20:08Z",
+    "folder": "11.7.1",
+    "game_version": "11.7.1",
+    "region": "en"
+  },
+  "labels": {
+    "confirmed_columns": 0,
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 17e5326. 79 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "vendored_columns": 79
+  },
+  "names": {
+    "game_version": "14.7.0",
+    "lang": "en",
+    "region": "en",
+    "registry_status": "single-source",
+    "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "source_repo": "https://github.com/ASM-21/bc-dataset",
+    "verification": "cross-checked"
+  },
+  "normalization": [
+    "strip_bom",
+    "strip_padding",
+    "unify_newlines",
+    "strip_comment",
+    "decode_utf8",
+    "split_fields",
+    "drop_trailing_empty_fields",
+    "strip_trailing_blank_lines"
+  ],
+  "region": "en",
+  "report_type": "version_change",
+  "schema_version": "1.0.0",
+  "source": {
+    "name": "BCData",
+    "repo_url": "https://github.com/fieryhenry/BCData.git",
+    "scope": "DataLocal"
+  },
+  "summary": {
+    "appended_values": 531,
+    "cells_changed": 55,
+    "files_added": 58,
+    "files_changed": 74,
+    "files_compared": 6098,
+    "files_removed": 2,
+    "hunks": 33,
+    "rows_added": 18,
+    "rows_removed": 0
+  },
+  "to": {
+    "commit": "6f58efb0ae2ead420ab7ccb11b224905f28cabb9",
+    "commit_date_utc": "2022-09-03T19:06:55Z",
+    "folder": "11.8.0",
+    "game_version": "11.8.0",
+    "region": "en"
+  }
+}

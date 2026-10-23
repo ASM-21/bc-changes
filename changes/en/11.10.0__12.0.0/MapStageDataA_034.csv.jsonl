@@ -1,0 +1,3 @@
+{"file":"MapStageDataA_034.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"MapStageDataA_034.csv","new_count":0,"new_rows":[],"new_start":18,"old_count":1,"old_rows":[["200","3800","30","99","33","1","6","2000000","-3","-1"]],"old_start":18,"record":"hunk"}
+{"file":"MapStageDataA_034.csv","new_count":1,"new_rows":[["200","3800","30","99","33","1","58","1","-3","-1"]],"new_start":21,"old_count":0,"old_rows":[],"old_start":22,"record":"hunk"}

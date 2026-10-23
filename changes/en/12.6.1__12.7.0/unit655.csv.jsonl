@@ -1,0 +1,2 @@
+{"file":"unit655.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"column":"col_89","column_index":89,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"Brainwashed Macho Legs Cat","type":"unit_form","unit_id":654},"file":"unit655.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"4","old":"3","record":"cell","row_index":2}

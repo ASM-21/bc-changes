@@ -1,0 +1,77 @@
+{
+  "accepted_mass_changes": [],
+  "basis": "derived",
+  "content": {
+    "enemies_added": [],
+    "enemies_removed": [],
+    "forms_added": [],
+    "forms_removed": [],
+    "placeholders_filled": [],
+    "units_added": [],
+    "units_removed": []
+  },
+  "entities_touched": {
+    "enemy_ids": [],
+    "unit_ids": []
+  },
+  "events": [],
+  "files": [],
+  "from": {
+    "commit": "208ea22411518abfd17e70665070bcda88c4a676",
+    "commit_date_utc": "2024-06-14T16:43:03Z",
+    "folder": "13.4.0en",
+    "game_version": "13.4.0",
+    "region": "en"
+  },
+  "labels": {
+    "confirmed_columns": 0,
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 17e5326. 79 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "vendored_columns": 79
+  },
+  "names": {
+    "game_version": "14.7.0",
+    "lang": "en",
+    "region": "en",
+    "registry_status": "single-source",
+    "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "source_repo": "https://github.com/ASM-21/bc-dataset",
+    "verification": "cross-checked"
+  },
+  "normalization": [
+    "strip_bom",
+    "strip_padding",
+    "unify_newlines",
+    "strip_comment",
+    "decode_utf8",
+    "split_fields",
+    "drop_trailing_empty_fields",
+    "strip_trailing_blank_lines"
+  ],
+  "region": "en",
+  "report_type": "version_change",
+  "schema_version": "1.0.0",
+  "source": {
+    "name": "BCData",
+    "repo_url": "https://github.com/fieryhenry/BCData.git",
+    "scope": "DataLocal"
+  },
+  "summary": {
+    "appended_values": 0,
+    "cells_changed": 0,
+    "files_added": 0,
+    "files_changed": 0,
+    "files_compared": 7269,
+    "files_removed": 0,
+    "hunks": 0,
+    "rows_added": 0,
+    "rows_removed": 0
+  },
+  "to": {
+    "commit": "9505c112381f3417a1b918cc6cf15f384213fdbd",
+    "commit_date_utc": "2024-07-01T05:17:29Z",
+    "folder": "13.4.1en",
+    "game_version": "13.4.1",
+    "region": "en"
+  }
+}

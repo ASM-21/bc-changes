@@ -1,0 +1,4 @@
+{"file":"unit669.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"column":"col_0","column_index":0,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"大神仙ネコ天狗","type":"unit_form","unit_id":668},"file":"unit669.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"3100","old":"2400","record":"cell","row_index":2}
+{"column":"col_24","column_index":24,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"大神仙ネコ天狗","type":"unit_form","unit_id":668},"file":"unit669.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"50","old":"30","record":"cell","row_index":2}
+{"column":"col_40","column_index":40,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"大神仙ネコ天狗","type":"unit_form","unit_id":668},"file":"unit669.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"50","old":"33","record":"cell","row_index":2}

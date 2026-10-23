@@ -1,0 +1,2 @@
+{"file":"stage32.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"stage32.csv","new_count":1,"new_rows":[["4000","18000","15","90","0","6","0","0","0"]],"new_start":0,"old_count":1,"old_rows":[["4000","18000","15","90","1020","6","0","0","0"]],"old_start":0,"record":"hunk"}

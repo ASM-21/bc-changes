@@ -1,0 +1,2 @@
+{"file":"stageL000_41.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"stageL000_41.csv","new_count":1,"new_rows":[["558","2","850","1000","1000","100","2","4","0","200"]],"new_start":5,"old_count":1,"old_rows":[["558","2","850","1000","150","100","2","4","0","200"]],"old_start":5,"record":"hunk"}

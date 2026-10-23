@@ -1,0 +1,4 @@
+{"file":"unitlevel.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"entity":{"enemy_id":null,"form":null,"name":"周遊芸団カルーセルズ","type":"unit","unit_id":674},"file":"unitlevel.csv","placeholder":false,"record":"row_added","row_index":674,"values":["20","20","20","20","20","20","10","10","5","5","5","5","5","5","5","5","5","5","5","5"]}
+{"entity":{"enemy_id":null,"form":null,"name":"古びたタマゴ:N105","type":"unit","unit_id":675},"file":"unitlevel.csv","placeholder":false,"record":"row_added","row_index":675,"values":["20","20","20","20","20","20","20","10","10","5","5","5","5","5","5","5","5","5","5","5"]}
+{"entity":{"enemy_id":null,"form":null,"name":"古びたタマゴ:N106","type":"unit","unit_id":676},"file":"unitlevel.csv","placeholder":false,"record":"row_added","row_index":676,"values":["20","20","20","20","20","20","20","10","10","5","5","5","5","5","5","5","5","5","5","5"]}

@@ -1,0 +1,2 @@
+{"file":"stageRS299_02.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"stageRS299_02.csv","new_count":1,"new_rows":[["158","0","17","051","02","02"]],"new_start":0,"old_count":1,"old_rows":[["158","0","12","051","02","02"]],"old_start":0,"record":"hunk"}

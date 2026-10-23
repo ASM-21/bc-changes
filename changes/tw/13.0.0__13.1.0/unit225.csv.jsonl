@@ -1,0 +1,2 @@
+{"file":"unit225.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"column":"col_19","column_index":19,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"黃金惡魔化身・莫丁CC","type":"unit_form","unit_id":224},"file":"unit225.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"1","old":"0","record":"cell","row_index":2}

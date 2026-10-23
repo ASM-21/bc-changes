@@ -1,0 +1,124 @@
+{
+  "accepted_mass_changes": [],
+  "basis": "derived",
+  "content": {
+    "enemies_added": [],
+    "enemies_removed": [],
+    "forms_added": [],
+    "forms_removed": [],
+    "placeholders_filled": [],
+    "units_added": [],
+    "units_removed": []
+  },
+  "entities_touched": {
+    "enemy_ids": [],
+    "unit_ids": []
+  },
+  "events": [],
+  "files": [
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "SkillAcquisition.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 158,
+      "new_sha256": "ede8c85fc1e3d01c2460e18fd72daf8780fb1a2190f7070e2b4bd8c8398d239c",
+      "old_max_columns": null,
+      "old_rows": 155,
+      "old_sha256": "37d50af059fdcc119a9ffa957548c83bdd259fc42b1bbf1b436aa35234029b82",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 0,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [],
+      "diff_mode": "file_only",
+      "family": null,
+      "file": "equipmentslot.csv",
+      "key_status": null,
+      "new_max_columns": null,
+      "new_rows": 158,
+      "new_sha256": "e1e1e1307bc6d3b7653a628bca0bf576c4e7882d4e128d6a3fd2f0745d5057c2",
+      "old_max_columns": null,
+      "old_rows": 155,
+      "old_sha256": "8ad20d8ebc24db9e95bd8357fdea9f085c7d39dd74fbe8957a9f3b83bdf60f68",
+      "placeholder_status": null,
+      "values_withheld": null
+    }
+  ],
+  "from": {
+    "commit": "94f229dc62fd780c54dade07eb762bffdf489637",
+    "commit_date_utc": "2024-08-19T11:14:57Z",
+    "folder": "13.6.0jp",
+    "game_version": "13.6.0",
+    "region": "jp"
+  },
+  "labels": {
+    "confirmed_columns": 0,
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 17e5326. 79 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "vendored_columns": 79
+  },
+  "names": {
+    "game_version": "15.0.0",
+    "lang": "ja",
+    "region": "jp",
+    "registry_status": "single-source",
+    "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "source_repo": "https://github.com/ASM-21/bc-dataset",
+    "verification": "cross-checked"
+  },
+  "normalization": [
+    "strip_bom",
+    "strip_padding",
+    "unify_newlines",
+    "strip_comment",
+    "decode_utf8",
+    "split_fields",
+    "drop_trailing_empty_fields",
+    "strip_trailing_blank_lines"
+  ],
+  "region": "jp",
+  "report_type": "version_change",
+  "schema_version": "1.0.0",
+  "source": {
+    "name": "BCData",
+    "repo_url": "https://github.com/fieryhenry/BCData.git",
+    "scope": "DataLocal"
+  },
+  "summary": {
+    "appended_values": 0,
+    "cells_changed": 0,
+    "files_added": 0,
+    "files_changed": 2,
+    "files_compared": 7371,
+    "files_removed": 0,
+    "hunks": 0,
+    "rows_added": 0,
+    "rows_removed": 0
+  },
+  "to": {
+    "commit": "dd743d39653722dec08c82491de2b937660e7908",
+    "commit_date_utc": "2024-09-15T16:50:36Z",
+    "folder": "13.6.1jp",
+    "game_version": "13.6.1",
+    "region": "jp"
+  }
+}

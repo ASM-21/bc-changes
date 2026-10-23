@@ -1,0 +1,4 @@
+{"file":"unit528.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"column":"col_2","column_index":2,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"涼圓貓","type":"unit_form","unit_id":527},"file":"unit528.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"20","old":"15","record":"cell","row_index":2}
+{"column":"col_5","column_index":5,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"涼圓貓","type":"unit_form","unit_id":527},"file":"unit528.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"180","old":"140","record":"cell","row_index":2}
+{"column":"col_36","column_index":36,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"涼圓貓","type":"unit_form","unit_id":527},"file":"unit528.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"7","old":"5","record":"cell","row_index":2}

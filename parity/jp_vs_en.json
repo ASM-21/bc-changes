@@ -1,0 +1,1510 @@
+{
+  "ahead": {
+    "commit": "17c393589350249d5e68e31e448947034753c262",
+    "commit_date_utc": "2025-11-06T14:08:17Z",
+    "folder": "15.0.0jp",
+    "game_version": "15.0.0",
+    "region": "jp"
+  },
+  "basis": "derived",
+  "behind": {
+    "commit": "f5303ad56baf7c3fa390040045c2d1aa695c1f38",
+    "commit_date_utc": "2025-10-21T14:21:45Z",
+    "folder": "14.7.0en",
+    "game_version": "14.7.0",
+    "region": "en"
+  },
+  "entities_only_in_ahead": {
+    "enemies": [
+      {
+        "enemy_id": 750,
+        "name": "怪人わんこ"
+      },
+      {
+        "enemy_id": 751,
+        "name": "ワルザベス"
+      },
+      {
+        "enemy_id": 752,
+        "name": "ミセス・ペン"
+      },
+      {
+        "enemy_id": 753,
+        "name": "カオ男爵"
+      },
+      {
+        "enemy_id": 754,
+        "name": "ビッグカオ男爵"
+      },
+      {
+        "enemy_id": 755,
+        "name": "コワラッキョ夫人"
+      },
+      {
+        "enemy_id": 756,
+        "name": "ダイコワラッキョ夫人"
+      },
+      {
+        "enemy_id": 757,
+        "name": "極悪大帝ワルモーン"
+      },
+      {
+        "enemy_id": 758,
+        "name": "超極悪大帝ワルモーン"
+      },
+      {
+        "enemy_id": 759,
+        "name": "13周年記念ケーキわんこ"
+      }
+    ],
+    "forms": [
+      {
+        "form": 3,
+        "name": "ウルトラかさじぞう",
+        "unit_id": 137
+      }
+    ],
+    "units": [
+      {
+        "evidence": [
+          "unit831.csv only in jp",
+          "unitbuy.csv row 830 only in jp",
+          "unitlevel.csv row 830 only in jp"
+        ],
+        "name": "獅子番長ラクレス",
+        "unit_id": 830
+      },
+      {
+        "evidence": [
+          "unit832.csv only in jp",
+          "unitbuy.csv row 831 only in jp",
+          "unitlevel.csv row 831 only in jp"
+        ],
+        "name": "スカーフにゃんこ",
+        "unit_id": 831
+      },
+      {
+        "evidence": [
+          "unit833.csv only in jp",
+          "unitbuy.csv row 832 only in jp",
+          "unitlevel.csv row 832 only in jp"
+        ],
+        "name": "ハットにゃんこ",
+        "unit_id": 832
+      },
+      {
+        "evidence": [
+          "unit834.csv only in jp",
+          "unitbuy.csv row 833 only in jp",
+          "unitlevel.csv row 833 only in jp"
+        ],
+        "name": "ヘルメットにゃんこ",
+        "unit_id": 833
+      },
+      {
+        "evidence": [
+          "unit835.csv only in jp",
+          "unitbuy.csv row 834 only in jp",
+          "unitlevel.csv row 834 only in jp"
+        ],
+        "name": "ゴーグルにゃんこ",
+        "unit_id": 834
+      },
+      {
+        "evidence": [
+          "unit836.csv only in jp",
+          "unitbuy.csv row 835 only in jp",
+          "unitlevel.csv row 835 only in jp"
+        ],
+        "name": "リボンにゃんこ",
+        "unit_id": 835
+      },
+      {
+        "evidence": [
+          "unit837.csv only in jp",
+          "unitbuy.csv row 836 only in jp",
+          "unitlevel.csv row 836 only in jp"
+        ],
+        "name": "ニャンコオー",
+        "unit_id": 836
+      }
+    ]
+  },
+  "files_content_differs": [
+    {
+      "diff_mode": "file_only",
+      "file": "Charagroup.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "DailyLoginEventData.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "DropItem.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "EX_option.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "FilterStage_Setting.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GamatotoCollabo.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GamatotoExpedition_Stage_EVENT.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GamatotoUnlockData.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaDataSetE1.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaDataSetE2.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaDataSetE3.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaDataSetN1.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaDataSetN2.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaDataSetR1.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaDataSetR2.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaDataSetR3.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaData_Option_SetE.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GatyaData_Option_SetR.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Gatyaitembuy.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "LockSkipData.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapConditions.json"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_005.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_016.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_030.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_048.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_Image.tsv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataA_041.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataCA_006.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataCA_009.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataCA_016.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataC_101.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataC_105.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataC_178.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataC_214.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataC_215.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataS_224.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataS_364.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Map_option.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Mission_Condition.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Mission_Data.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Mission_LimitOption.json"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Mission_Unlock_Condition.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "NyancomboData.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "NyancomboFilter.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "NyancomboParam.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "PlayStageLimit.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "ScoreBonusMap.json"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "SkillAcquisition.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Sound_setting.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "SpecialRulesMap.json"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "TapjoyStagePlacements.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "TreasureBox.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "autoset_chara_rating.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "bg.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "collaboSendData.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "difficulty_level.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "drop_chara.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "enemy_dictionary_list.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "equipment_EffectAbility.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "equipment_option.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "equipmentlist.json"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "equipmentslot.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "eventDisplayData.json"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "itemPack.tsv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "mapCordData0.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "nyankoPictureBookData.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "nyankoPictureBookData_Attribute.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "rankGift.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "schemeItemData.tsv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage04.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage05.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage09.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage10.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage11.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage12.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage13.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage14.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage15.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage16.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage17.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage18.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage19.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage20.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage21.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage22.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage23.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage24.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage26.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage27.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage29.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage30.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage33.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage34.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage35.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage38.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage39.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage41.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage42.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage43.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage44.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage46.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage47.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage49.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stage50.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC090_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC101_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC101_01.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC105_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC105_01.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC105_02.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC105_03.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC105_04.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC214_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC214_01.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC214_02.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC214_03.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC214_04.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC215_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC215_01.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC215_02.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC215_03.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC215_04.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_01.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_02.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_03.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_04.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_05.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_06.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_07.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_08.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRCA016_09.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRR010_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS224_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS267_02.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "unitexp.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "unitlimit.csv"
+    }
+  ],
+  "files_only_in_ahead": [
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Gacha_ja.tsv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_LegendStageClear_ja.tsv",
+      "rows": 4
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Purchase_ja.tsv",
+      "rows": 87
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_StageClear_ja.tsv",
+      "rows": 40
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_UserRank_ja.tsv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "BeaconEventData.csv",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "BeaconSetting.csv",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "GamatotoExpedition_SpecialDropItem.csv",
+      "rows": 2
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_049.csv",
+      "rows": 46
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_050.csv",
+      "rows": 7
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataA_075.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataA_076.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataND_025.csv",
+      "rows": 8
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataRE_077.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataR_038.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataR_039.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataSR_017.csv",
+      "rows": 7
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataS_412.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataS_413.csv",
+      "rows": 7
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataS_414.csv",
+      "rows": 7
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataS_415.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataS_416.csv",
+      "rows": 7
+    },
+    {
+      "diff_mode": "positional",
+      "file": "MapStageDataS_417.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Slot_pattern_007.csv",
+      "rows": 4
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "bg1096.json",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "nyankoPictureBookData_CharaGet.csv",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "slot_imagegroup_007.csv",
+      "rows": 6
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_00.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_01.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_02.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_03.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_04.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_05.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_06.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_07.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_08.csv",
+      "rows": 27
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageEX077_09.csv",
+      "rows": 27
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_00.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_01.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_02.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_03.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_04.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_05.csv",
+      "rows": 28
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_06.csv",
+      "rows": 28
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_07.csv",
+      "rows": 28
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_08.csv",
+      "rows": 28
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA075_09.csv",
+      "rows": 28
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_00.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_01.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_02.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_03.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_04.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_05.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_06.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_07.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_08.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRA076_09.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRND025_00.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRND025_01.csv",
+      "rows": 27
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRND025_02.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRND025_03.csv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRND025_04.csv",
+      "rows": 8
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRND025_05.csv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRR038_00.csv",
+      "rows": 56
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRR039_00.csv",
+      "rows": 218
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS364_03.csv",
+      "rows": 25
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_00.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_01.csv",
+      "rows": 16
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_02.csv",
+      "rows": 17
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_03.csv",
+      "rows": 9
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_04.csv",
+      "rows": 17
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_05.csv",
+      "rows": 26
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_06.csv",
+      "rows": 28
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_07.csv",
+      "rows": 25
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_08.csv",
+      "rows": 24
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS412_09.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS413_00.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS413_01.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS413_02.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS413_03.csv",
+      "rows": 31
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS413_04.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS414_00.csv",
+      "rows": 9
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS414_01.csv",
+      "rows": 24
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS414_02.csv",
+      "rows": 26
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS414_03.csv",
+      "rows": 31
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS414_04.csv",
+      "rows": 29
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_00.csv",
+      "rows": 25
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_01.csv",
+      "rows": 24
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_02.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_03.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_04.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_05.csv",
+      "rows": 17
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_06.csv",
+      "rows": 22
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_07.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_08.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS415_09.csv",
+      "rows": 9
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS416_00.csv",
+      "rows": 17
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS416_01.csv",
+      "rows": 18
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS416_02.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS416_03.csv",
+      "rows": 19
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS416_04.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS417_00.csv",
+      "rows": 25
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR017_00.csv",
+      "rows": 19
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR017_01.csv",
+      "rows": 19
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR017_02.csv",
+      "rows": 19
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR017_03.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR017_04.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit831.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit832.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit833.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit834.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit835.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit836.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit837.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "zombie_lottery.csv",
+      "rows": 6
+    }
+  ],
+  "files_only_in_behind": [
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Gacha_de.tsv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Gacha_en.tsv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Gacha_es.tsv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Gacha_fr.tsv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Gacha_it.tsv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Gacha_th.tsv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_LegendStageClear_en.tsv",
+      "rows": 4
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Purchase_en.tsv",
+      "rows": 64
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_StageClear_en.tsv",
+      "rows": 79
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_UserRank_en.tsv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC030_02.csv",
+      "rows": 25
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS116_01.csv",
+      "rows": 25
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS116_02.csv",
+      "rows": 25
+    }
+  ],
+  "files_rows_differ": [
+    {
+      "counts": {
+        "cells_different": 752,
+        "rows_only_in_ahead": 10
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/t_unit.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "t_unit.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 111,
+        "rows_only_in_ahead": 1
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit138.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit138.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 115,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit498.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit498.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 132,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit499.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit499.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 126,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit500.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit500.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 126,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit501.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit501.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 45,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit741.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit741.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 45,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit742.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit742.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 39,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit743.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit743.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 39,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit744.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit744.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 30,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit745.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit745.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 30,
+        "rows_only_in_ahead": 0
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unit746.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unit746.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 339,
+        "rows_only_in_ahead": 7
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unitbuy.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unitbuy.csv"
+    },
+    {
+      "counts": {
+        "cells_different": 0,
+        "rows_only_in_ahead": 7
+      },
+      "detail_paths": [
+        "parity/jp_vs_en/unitlevel.csv.jsonl"
+      ],
+      "diff_mode": "keyed",
+      "file": "unitlevel.csv"
+    }
+  ],
+  "inputs_sha256": "67976c369d5c11c207499e395b5549699236cd2dad2845c7ab7152bbfce065ad",
+  "names": {
+    "game_version": "15.0.0",
+    "lang": "ja",
+    "region": "jp",
+    "registry_status": "single-source",
+    "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "source_repo": "https://github.com/ASM-21/bc-dataset",
+    "verification": "cross-checked"
+  },
+  "report_type": "parity",
+  "schema_version": "1.0.0",
+  "source": {
+    "name": "BCData",
+    "repo_url": "https://github.com/fieryhenry/BCData.git",
+    "scope": "DataLocal"
+  },
+  "staleness_note": "Rows and files listed here are in jp data 15.0.0 (folder 15.0.0jp, upstream commit 17c3935, committed 2025-11-06) but not in en data 14.7.0 (folder 14.7.0en, upstream commit f5303ad, committed 2025-10-21). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. Commit dates are when the data was uploaded, not release dates. Rows that are exact copies of a family's placeholder row are left out; that rule rests on one source.",
+  "summary": {
+    "cells_different": 1929,
+    "files_content_differs": 137,
+    "files_only_in_ahead": 115,
+    "files_only_in_behind": 13,
+    "placeholder_rows_excluded": 0,
+    "rows_only_in_ahead": 25,
+    "rows_only_in_behind": 0
+  }
+}

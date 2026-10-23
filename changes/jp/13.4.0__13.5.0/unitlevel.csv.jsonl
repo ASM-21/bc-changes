@@ -1,0 +1,4 @@
+{"file":"unitlevel.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"entity":{"enemy_id":null,"form":null,"name":"サマーフェスサンディア","type":"unit","unit_id":759},"file":"unitlevel.csv","placeholder":false,"record":"row_added","row_index":759,"values":["20","20","20","20","20","20","10","10","5","5","5","5","5","5","5","5","5","5","5","5"]}
+{"entity":{"enemy_id":null,"form":null,"name":"砲龍ガンドロス","type":"unit","unit_id":760},"file":"unitlevel.csv","placeholder":false,"record":"row_added","row_index":760,"values":["20","20","20","20","20","20","10","10","5","5","5","5","5","5","5","5","5","5","5","5"]}
+{"entity":{"enemy_id":null,"form":null,"name":null,"type":"unit","unit_id":761},"file":"unitlevel.csv","placeholder":false,"record":"row_added","row_index":761,"values":["20","20","20","20","20","20","10","10","5","5","5","5","5","5","5","5","5","5","5","5"]}

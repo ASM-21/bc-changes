@@ -1,0 +1,3 @@
+{"file":"unit689.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"column":"col_46","column_index":46,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"洗脳されしネコキングドラゴン","type":"unit_form","unit_id":688},"file":"unit689.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"1","old":"0","record":"cell","row_index":2}
+{"column":"col_49","column_index":49,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"洗脳されしネコキングドラゴン","type":"unit_form","unit_id":688},"file":"unit689.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"1","old":"0","record":"cell","row_index":2}

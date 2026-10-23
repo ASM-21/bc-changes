@@ -1,0 +1,128 @@
+{
+  "accepted_mass_changes": [],
+  "basis": "derived",
+  "content": {
+    "enemies_added": [],
+    "enemies_removed": [],
+    "forms_added": [],
+    "forms_removed": [],
+    "placeholders_filled": [],
+    "units_added": [],
+    "units_removed": []
+  },
+  "entities_touched": {
+    "enemy_ids": [],
+    "unit_ids": []
+  },
+  "events": [],
+  "files": [
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 2,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/14.1.0__14.1.1/MapStageDataCA_009.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataCA_009.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 12,
+      "new_sha256": "59c5e215914bac245e92f21083ce3cc0beb6ab4d92d475062b0bd5a0dafaa361",
+      "old_max_columns": 20,
+      "old_rows": 12,
+      "old_sha256": "cabd22b77afd4e6b1355a95e36b5b1d9375dcd7649e4ae28dce5a29d5193167b",
+      "placeholder_status": null,
+      "values_withheld": null
+    },
+    {
+      "appended_columns": [],
+      "change": "changed",
+      "counts": {
+        "cells": 0,
+        "hunks": 2,
+        "rows_added": 0,
+        "rows_removed": 0
+      },
+      "detail_paths": [
+        "changes/en/14.1.0__14.1.1/MapStageDataC_178.csv.jsonl"
+      ],
+      "diff_mode": "positional",
+      "family": "map_stage_data",
+      "file": "MapStageDataC_178.csv",
+      "key_status": "single-source",
+      "new_max_columns": 10,
+      "new_rows": 7,
+      "new_sha256": "cfb31c07ad69eb9196cc5ad7947f2ddd063749c907d300691660f19ac315f752",
+      "old_max_columns": 20,
+      "old_rows": 7,
+      "old_sha256": "05d5598926d945f99003429647bfe738275c1d3d2d61dcdba5e23bf1d109076a",
+      "placeholder_status": null,
+      "values_withheld": null
+    }
+  ],
+  "from": {
+    "commit": "2b9ab365bd871745f5ade7f273fb2315eaa2e75b",
+    "commit_date_utc": "2025-01-24T16:56:59Z",
+    "folder": "14.1.0en",
+    "game_version": "14.1.0",
+    "region": "en"
+  },
+  "labels": {
+    "confirmed_columns": 0,
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 17e5326. 79 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "vendored_columns": 79
+  },
+  "names": {
+    "game_version": "14.7.0",
+    "lang": "en",
+    "region": "en",
+    "registry_status": "single-source",
+    "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "source_repo": "https://github.com/ASM-21/bc-dataset",
+    "verification": "cross-checked"
+  },
+  "normalization": [
+    "strip_bom",
+    "strip_padding",
+    "unify_newlines",
+    "strip_comment",
+    "decode_utf8",
+    "split_fields",
+    "drop_trailing_empty_fields",
+    "strip_trailing_blank_lines"
+  ],
+  "region": "en",
+  "report_type": "version_change",
+  "schema_version": "1.0.0",
+  "source": {
+    "name": "BCData",
+    "repo_url": "https://github.com/fieryhenry/BCData.git",
+    "scope": "DataLocal"
+  },
+  "summary": {
+    "appended_values": 0,
+    "cells_changed": 0,
+    "files_added": 0,
+    "files_changed": 2,
+    "files_compared": 7626,
+    "files_removed": 0,
+    "hunks": 4,
+    "rows_added": 0,
+    "rows_removed": 0
+  },
+  "to": {
+    "commit": "a5d9e324e7b07fdd1cbe559ba3b3e4d9adfcd11a",
+    "commit_date_utc": "2025-02-07T13:52:05Z",
+    "folder": "14.1.1en",
+    "game_version": "14.1.1",
+    "region": "en"
+  }
+}

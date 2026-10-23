@@ -1,0 +1,2 @@
+{"file":"stageRCA007_01.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"stageRCA007_01.csv","new_count":1,"new_rows":[["394","1","1","1","1","99","0","0","1","1500"]],"new_start":11,"old_count":1,"old_rows":[["394","1","1","1","1","99","0","0","1","2500"]],"old_start":11,"record":"hunk"}

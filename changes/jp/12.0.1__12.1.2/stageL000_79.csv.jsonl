@@ -1,0 +1,3 @@
+{"file":"stageL000_79.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"stageL000_79.csv","new_count":1,"new_rows":[["470","1","750","550","550","100","4","6","0","150"]],"new_start":4,"old_count":1,"old_rows":[["470","1","750","550","500","100","4","6","0","150"]],"old_start":4,"record":"hunk"}
+{"file":"stageL000_79.csv","new_count":1,"new_rows":[["470","3","150","550","550","99","4","6","0","150"]],"new_start":8,"old_count":1,"old_rows":[["470","3","150","550","500","99","4","6","0","150"]],"old_start":8,"record":"hunk"}
