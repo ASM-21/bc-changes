@@ -1,27 +1,38 @@
-Status: STAGE 2 IN PROGRESS
+Status: STAGE 2 COMPLETE
 
 # PROGRESS
 
-Stage: 2 (build). M1, M2 and M3 are done. **Next: M4 (docs and handoff).**
+Stage: 2 (build), complete on 2026-10-29. M1 to M4 done. `make verify` and `make ship-check` pass from a fresh clone (commit `9cb2b69`). Next: Stage 3, the independent audit, in a fresh session.
 
 ## Done
-- Stage 1: verdict GO WITH CHANGES (docs/STAGE1_REPORT.md). Andrew accepted all seven recommended defaults (DECISIONS D15).
-- M1 contracts (2026-10-22) and M2 core (2026-10-22): see git history and DECISIONS D16 to D33.
-- Top-up recon after bc-dataset inputs (2026-10-23): every recheck item done; verdict still GO WITH CHANGES; DECISIONS D34 to D47; RECON section 10; STAGE1_REPORT "Top-up" section.
-- M3 delivery (2026-10-23 to 2026-10-29), DECISIONS D48 to D57:
-  - Layer 2: `labels/columns.json` vendors bc-dataset's registry slice (79 columns, none `confirmed`, so no label is applied).
-  - IDs and names: entity rules from bc-dataset's ID scheme in `labels/file_families.json`; names from bc-dataset's names table in `labels/names/<region>.json`.
-  - Outputs: per-pair report JSON plus per-file JSONL detail parts (no data file over 256 KB), Markdown reports with new content by ID and name, parity by entity, `changes/<region>/entities.json`, lag.
-  - Pipeline: incremental `bc-changes build`, `fetch`, `diff`, `lag`, `vendor`, `crosscheck`, `issues`, `site`; `.github/workflows/update.yml`; "Add a release date" issue form; static site in `site/`.
-  - Real outputs committed from the BCData GitHub copy at `ce139aa`: 108 pairs published, 4 held (unitbuy.csv mass change in 14.4.0, all regions), parity JP 15.0.0 versus EN 14.7.0. A second run rebuilds nothing.
-  - `make verify` passes. `make ship-check` fails only on the 7 skeleton docs (M4).
+- Stage 1: GO WITH CHANGES; top-up after bc-dataset inputs (2026-10-23): verdict holds (STAGE1_REPORT, RECON section 10, DECISIONS D34 to D47).
+- M1 contracts, M2 core (2026-10-22): DECISIONS D16 to D33.
+- M3 delivery (2026-10-23 to 2026-10-29): DECISIONS D48 to D57. Registry slice and names vendored from bc-dataset `17e5326`; split reports under the size limit; incremental pipeline, CLI, update workflow, issue forms, site, cross-check harness; real outputs from the BCData GitHub copy at `ce139aa`.
+- M4 docs (2026-10-29): README, ACCURACY (status table and 5-record self-check), HOW_TO_READ_A_DIFF, PARITY, LAG, UPSTREAM, HUMAN_VERIFICATION, FIRST_RUN_CHECKLIST, LAUNCH_CHECKLIST, MAINTAINING, TAKEDOWN, NOTICE, CHANGELOG, ROADMAP, CONTRIBUTING. Blocked checks partly rerun on 2026-10-22 recorded (RECON section 11, D58).
 
-## Next: M4 (docs and handoff)
-README, docs/HOW_TO_READ_A_DIFF.md, docs/PARITY.md, docs/LAG.md, ACCURACY, HUMAN_VERIFICATION, FIRST_RUN_CHECKLIST, LAUNCH_CHECKLIST, MAINTAINING (pipeline sections), TAKEDOWN review, UPSTREAM update, NOTICE, CHANGELOG, CONTRIBUTING, ROADMAP; claims for README numbers; the 5-record self-check (not the audit); `make verify` and `make ship-check`.
+## Spec acceptance criteria
+1. `make verify` passes from a fresh clone: met.
+2. Layer 2 labels only from `confirmed` entries: met (none confirmed, none applied).
+3. Deterministic reports from fixed templates: met (tests; a second build changes nothing).
+4. Parity carries both data versions and the staleness note: met.
+5. Ledger entries cited and validated; lag shows n: met (0 entries, n = 0, forecast hidden).
+6. No raw upstream data in the repo or history: met (derived diffs; two small real samples in fixtures/real with provenance; whole added list files keep counts only).
+7. README numbers from `make claims`: met.
+Not verified here: the site in a browser, and the first run in GitHub Actions (FIRST_RUN_CHECKLIST).
 
-## Blockers and open items
-- Live Forgejo source stays off until Andrew has fieryhenry's answer and the blocked checks are rerun (D34, D41).
-- bc-dataset's Stage 3 audit had not finished when its snapshot was copied (Q16). If it changes the registry, IDs or names, re-vendor and rebuild.
+## Final report (CLAUDE.md section 10)
+
+1. Built: bc-changes, structured diffs of Battle Cats `DataLocal` tables between consecutive versions (EN, JP, KR, TW), Markdown reports with new units, forms and enemies by ID and name, a JP versus EN parity report, an empty cited release-date ledger with lag, a static site and a weekly update workflow. 108 pairs published, 4 held. One command: `bc-changes build --source <clone>` after `bc-changes fetch --dest <clone>`.
+2. Status table: verified-in-game 0, cross-checked 9, single-source 10, unverified 3 (docs/ACCURACY.md).
+3. Not verified: column meanings (no bc-dataset entry confirmed, so all columns show as `col_<index>` and direction is unknown); release dates (wiki unreachable); the live Forgejo source (layout and licence unread; off); bc-dataset's snapshot was not yet audited.
+4. Top human tasks: fill the wiki cross-check for EN 14.7.0; add five or more cited JP and EN release dates; review the four held 14.4.0 pairs; ask fieryhenry about BCData use and Forgejo; turn on Pages and run the update workflow once (FIRST_RUN_CHECKLIST).
+5. Decisions for Andrew: whether to accept the 14.4.0 mass change after review; when to message fieryhenry; whether parity names in JP (D53) are fine.
+6. Name collision: none (GitHub search API, 2026-10-22).
+7. The independent audit (Stage 3) has not been run. Only the 5-record self-check was run, and it is not the audit.
+
+## Open items
+- Live Forgejo source stays off until fieryhenry answers and its layout and licence are read (D34, D41, D58).
+- If bc-dataset's audit changes its registry, IDs or names, re-vendor and rebuild (Q16, MAINTAINING).
 
 ## Resume prompt
-Paste the same Stage 2 prompt from the orchestrator in a new session; it starts from this file.
+Stage 2 is complete. Start Stage 3 with its own audit prompt in a fresh session.
