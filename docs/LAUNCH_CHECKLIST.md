@@ -1,20 +1,31 @@
-<!-- skeleton -->
 # Launch checklist
 
-What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 6). Draft only: nothing here is posted by an AI session.
+What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 6). Draft only: nothing here is posted by an AI session. The Stage 3 audit comes first.
 
 ## Repo settings
 
-The repo description (160 characters or fewer), the topics (up to 20, starting with battle-cats, the-battle-cats, nyanko-daisensou, ponos), the social preview image upload, and the labels the issue forms use (wrong-value).
+- Description (153 characters): "What changed in every Battle Cats update, as structured diffs, plus what is in the JP version that has not reached EN yet. Auto-generated from game data."
+- Topics: `battle-cats`, `the-battle-cats`, `nyanko-daisensou`, `ponos`, `patch-notes`, `changelog`, `balance-changes`, `data-diff`, `jp-leaks`.
+- Social preview: upload `.github/social-preview.png`.
+- Labels: `wrong-value`, `release-date`, `pipeline-failure`.
+- GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The site is then at `https://asm-21.github.io/bc-changes/site/`. The `.nojekyll` file keeps GitHub from processing the repository.
+- Actions: allow the workflows to write (Settings, Actions, General, "Read and write permissions"), so the update workflow can commit outputs and open issues.
+- Tag `v1.0.0` after the audit, so `pip install git+https://github.com/ASM-21/bc-changes@v1.0.0` works.
+
+## Name check
+
+Done 2026-10-22 through the GitHub search API (docs/RECON.md section 11): no repository named `bc-changes`, `bc-diff` or `bc-patchnotes` exists, and no Battle Cats tool publishes per-version data diffs. Repeat the search for `bc-changes` just before announcing; if a Battle Cats project took the name since, use `bc-diff` or `bc-patchnotes`.
 
 ## Before announcing
 
-Who to coordinate with first: the maintainers of the upstream projects this tool depends on.
+- fieryhenry (BCData, tbcml): this tool depends on BCData. Ask whether the use is fine, whether a licence applies, and whether a scheduled `git clone` of the Forgejo repository would be welcome. The Forgejo robots.txt read on 2026-10-22 is Forgejo's default: it disallows bots on raw files, archives and release downloads, and does not mention git's clone paths (RECON section 11). Keep the live source off until he answers (data/source.yml).
+- bc-dataset: confirm its Stage 3 audit is done, then re-vendor `labels/` from its first published release (docs/MAINTAINING.md) and rebuild.
+- The Battle Cats Wiki editors (Miraheze community pages): reports may help version pages; ask whether linking from the wiki is welcome.
 
 ## Where to announce
 
-The places to post, such as r/battlecats, the Miraheze wiki community pages and Battle Cats Discord servers.
+r/battlecats, the Miraheze wiki community pages, and Battle Cats Discord servers whose rules allow tool announcements.
 
 ## Draft announcement
 
-One draft of 120 words or fewer, in a plain and non-salesy tone.
+> bc-changes is a free, open-source list of what changed in Battle Cats game data between versions, for EN, JP, KR and TW. Each update gets a plain report: new units, forms and enemies by ID and name, and every changed number. A second report lists what is in JP data but not yet in EN data, with both data dates, because a gap can also mean the source is behind. It reads fieryhenry's BCData and does not explain mechanics; the wiki does that. Column meanings are not confirmed yet, so changes show as column numbers. Corrections and release dates with sources are welcome through the issue forms. Unofficial fan project, not affiliated with PONOS.

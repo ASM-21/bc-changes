@@ -1,20 +1,74 @@
-<!-- skeleton -->
 # Accuracy
 
-How far each output of this tool can be trusted (CLAUDE.md A3).
+How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for every row is in [RECON.md](RECON.md) and [DECISIONS.md](DECISIONS.md). The independent audit (Stage 3) has not been run yet; the only check run so far is the 5-record self-check at the end of this page, which is not the audit.
 
 ## Status table
 
-A table of every formula, column, rule or feature with its status (verified-in-game, cross-checked, single-source, unverified), its basis (source, derived, modeled) and its source.
+| Rule or output | Status | Basis | Source | Shown |
+|---|---|---|---|---|
+| Values in a diff are the values in the upstream files after normalization | single-source | derived | BCData GitHub copy at the stamped commits (RECON 3) | yes |
+| A data version is the upstream folder name, not the commit message | single-source | source | BCData history (RECON 3.4, D2) | yes |
+| Unsuffixed early folders are EN | single-source | source | commit messages only (data/folder_aliases.yml) | yes |
+| Normalization (BOM, line endings, padding, `//` comments, spaces, trailing empties) removes formatting only | single-source | derived | data inspection; Battle Cats Ultimate strips `//` (RECON 3.3, 3.6) | yes |
+| `t_unit.csv` rows are keyed by position after 2 header lines | cross-checked | source | Battle Cats Ultimate, tbcml, nyanko (D38) | yes |
+| `unitbuy.csv` rows are keyed by position | cross-checked | source | Battle Cats Ultimate, tbcml, nyanko (D38) | yes |
+| `unitlevel.csv` rows are keyed by position | cross-checked | source | Battle Cats Ultimate, nyanko (D38) | yes |
+| `unitNNN.csv` has one row per form | cross-checked | source | Battle Cats Ultimate, tbcml, nyanko (D38) | yes |
+| Stage and map files are lists with no row identity | single-source | source | data inspection (D5) | yes |
+| A row that copies `t_unit.csv` row 2 is a placeholder | single-source | derived | data inspection (D7, Q4) | yes, tagged |
+| `unit_id` is the number in `unitNNN.csv` minus 1 | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
+| `form` is the row of `unitNNN.csv` | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
+| `enemy_id` is the `t_unit.csv` row minus 2 | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
+| `unitbuy.csv` and `unitlevel.csv` row is `unit_id` | cross-checked | source | bc-dataset registry; Battle Cats Ultimate; nyanko (D37) | yes |
+| Unit and enemy names | cross-checked | source | bc-dataset names table; registry status single-source, suite label cross-checked (D39) | yes, with status |
+| Column meanings (layer 2 labels) | single-source | source | bc-dataset registry: no entry `confirmed` (D35) | no: `col_<index>` |
+| Buff or nerf direction | single-source | derived | depends on column meanings (D36) | no: `unknown` |
+| Commit dates are upload dates, not release dates | single-source | source | git history (D33) | yes, labeled |
+| Parity: rows and files in JP data but not EN data | single-source | derived | the two newest folders (D12) | yes, with both versions and dates |
+| Release dates | unverified | source | none cited yet (D11) | no |
+| JP to EN lag statistics | unverified | derived | no cited dates, n is <!-- claim:lag-n -->0<!-- /claim --> (D11) | no |
+| EN arrival forecast | unverified | modeled | hidden below n <!-- claim:lag-min-n -->5<!-- /claim --> or on a failed backtest (D22) | no |
+
+Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 9, single-source 10, unverified 3<!-- /claim -->.
 
 ## What the statuses mean
 
-One plain line per status and per basis.
+- verified-in-game: matches something a player saw in the game, stored as a file in tests/golden/. Nothing has this status yet.
+- cross-checked: two independent sources agree.
+- single-source: one source only. Shown, with its status.
+- unverified: no source. Hidden.
+- source: read directly from upstream. derived: a fixed computation from sources. modeled: a forecast or heuristic.
 
 ## Unverified items
 
-Every unverified item. These ship disabled or hidden.
+All three are hidden:
+
+- Release dates: `data/release_dates.yml` has <!-- claim:release-date-entries -->0<!-- /claim --> entries. No citable source could be read from the build sandbox.
+- Lag statistics: shown only with n and only from cited dates.
+- Forecast: `modeled`, hidden while n is below the minimum or its backtest fails.
 
 ## Known limits
 
-Scope limits and caveats, each marked with a caveat marker listed in caveats.txt.
+<!-- caveat:accuracy-column-meanings -->No column meaning is applied. bc-dataset's registry has <!-- claim:vendored-label-count -->79<!-- /claim --> entries for the files compared here, all `single-source` in its own terms, because the wiki sample check that makes an entry `confirmed` has not been recorded. Until then a changed value says which column changed, not what it is.
+
+<!-- caveat:accuracy-names-newest -->Names are the newest version's names (<!-- claim:names-versions -->EN 14.7.0, JP 15.0.0, KR 14.7.0, TW 14.7.0<!-- /claim -->), shown for every older pair because IDs do not change. A unit renamed between versions shows its newer name. bc-dataset's snapshot used here had not finished its own audit (Q16).
+
+<!-- caveat:accuracy-apk-only -->Only the data tables shipped in the app (`DataLocal`) are compared. Server-delivered changes, text files and assets are not.
+
+<!-- caveat:accuracy-list-files -->Stage and map files have no row identity. Their changes are listed as runs of inserted, removed or replaced rows. A whole stage file added or removed is listed with its row count only, because its rows would copy the upstream file.
+
+<!-- caveat:accuracy-held-pairs -->Pairs where one row-keyed file changed in more than half its rows are held until a maintainer reviews them by hand. They have no report: <!-- claim:held-pairs -->4<!-- /claim --> pairs are held now.
+
+## Self-check (not the audit)
+
+On 2026-10-29, five records were picked with a fixed random seed from the committed outputs and re-derived from the raw upstream files with `git show` and a plain line and comma split, without the tool's own normalizer:
+
+| Record | Report | Raw files | Result |
+|---|---|---|---|
+| JP 13.1.1 to 13.2.0, `unitbuy.csv` row 674, column 27 (unit 674) | 0 to 1000000 | 0 to 1000000 | match |
+| JP 11.9.0 to 11.10.0, `unitbuy.csv` row 635, column 19 (unit 635) | 0 to 10 | 0 to 10 | match |
+| JP 14.0.0 to 14.1.0, `unit360.csv` row 3 added (unit 359 form 3) | values of the new row | same values; old file had 3 rows | match |
+| JP 14.1.1 to 14.2.0, `unit546.csv` row 2, column 3 (unit 545 form 2) | 210 to 580 | 210 to 580 | match |
+| Parity JP 15.0.0 versus EN 14.7.0, `unit499.csv` row 2, column 81 (unit 498 form 2) | JP none, EN 0 | JP row shorter, EN 0 | match |
+
+All five match. This shows the plumbing reads the right file, row and column for these records. It says nothing about what the values mean, and it is not the independent audit, which re-derives at least 20 records and tries to break each claim.

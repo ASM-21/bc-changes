@@ -1,0 +1,19 @@
+# Parity: in JP data, not in EN data
+
+`parity/jp_vs_en.md` compares the newest JP data version with the newest EN data version in the source. Right now that is <!-- claim:parity-versions -->JP 15.0.0 (uploaded 2025-11-06) versus EN 14.7.0 (uploaded 2025-10-21)<!-- /claim -->.
+
+## What it lists
+
+- Units, forms and enemies in JP data only, by ID and with their JP names: <!-- claim:parity-units -->7<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> forms, <!-- claim:parity-enemies -->10<!-- /claim --> enemies.
+- Files in JP data only, and files in EN data only (often language files).
+- Rows in JP data only, in tables where each row is one thing.
+- "Same row, different value": the same unit or enemy row has a different number in one region (<!-- claim:parity-cells -->1929<!-- /claim --> values). Regions do differ at the same version number.
+- Stage and map files are compared as whole files: there is no stage ID to group them by.
+
+Placeholder rows (exact copies of the template row) are left out.
+
+## What it does not mean
+
+<!-- caveat:parity-two-meanings -->"In JP data, not in EN data" means one of two things, and the report cannot tell which: EN has not received it yet, or the EN data in the source repository is older than the EN game. The source stopped receiving data in November 2025, so both sides are older than the game. Some JP content never comes to EN at all. Every parity report prints both data versions, both commits and both upload dates for this reason.
+
+It is not a list of what EN gets next, and it is not a schedule.

@@ -31,6 +31,8 @@ pull request should leave it passing.
 - Fix a typo or an unclear sentence in the README or docs/.
 - Add a FAQ entry, in the words players actually use, to the README.
 - Add a test for a case that is not covered yet.
+- Add a release date with the "Add a release date" form, with a source link.
+- Fill one wiki cross-check list in `data/crosscheck/` (docs/HUMAN_VERIFICATION.md, steps 1 and 2).
 
 ## How a wrong-value report becomes a fix
 
@@ -43,9 +45,12 @@ pull request should leave it passing.
    - a golden case in `tests/golden/` when it is something the player saw in
      the game (status `verified-in-game`), with the game version, region,
      date and a link to the issue; or
-   - a registry correction (the tool's own registry file, named in its README)
-     when it fixes how the tool reads or names upstream data, with the source
-     and a link to the issue.
+   - a correction upstream of this tool when it is about a column meaning, an
+     ID or a name: those come from bc-dataset (`labels/columns.json` and
+     `labels/names/` are vendored copies), so the fix goes to bc-dataset and is
+     then re-vendored here; or a change to `labels/file_families.json` (how a
+     file's rows are keyed) with its sources, when it is about how this tool
+     reads upstream files.
 4. The golden case or correction lands first, so the test fails. Then the fix
    lands and the test passes. Both go in the same pull request.
 5. docs/ACCURACY.md and the CHANGELOG are updated, and the issue is closed

@@ -1,26 +1,29 @@
 # Roadmap
 
 This roadmap is short on purpose. Scope grows only after the current version
-is accurate and passes its audit. Each tool repo replaces the sections below
-with its own plan from docs/SPEC.md.
+is accurate and passes its audit.
 
 ## Now
 
-- Stage 1 recon: confirm the sources named in docs/SPEC.md and check for
-  existing tools that already do this job.
+- Stage 3: an independent audit by a fresh session (re-derive at least 20
+  records from raw upstream files; try to break each claim).
+- Human checks in docs/HUMAN_VERIFICATION.md: wiki cross-checks, release
+  dates, the held 14.4.0 pairs.
 
 ## Next
 
-- Stage 2 build in four milestones: contracts, core, delivery, docs and
-  handoff (CLAUDE.md section 9).
-- Stage 3 independent audit by a fresh session.
+- Column names, as soon as bc-dataset confirms registry entries (re-vendor;
+  no code change).
+- The live upstream (Forgejo), only after fieryhenry agrees and its layout and
+  licence are read.
 
-## Later
+## Later (stretch, experimental)
 
-- Stretch items from the spec, marked experimental, only after the definition
-  of done is met.
+- Per-unit history pages: every change to one unit across versions.
+- An Atom feed of new reports.
 
 ## Not planned
 
 - Anything CLAUDE.md section 3 rules out: save editing, account access, game
   assets, raw game files, hosting or paid services.
+- Interpreting changes in prose or predicting content.

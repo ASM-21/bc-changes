@@ -9,14 +9,20 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
-- Shared tools in `tools/`: claims checker, console example runner, schema
-  validator, data dictionary generator, canonical JSON writer, polite HTTP
-  client, one-issue-per-failure GitHub issue tool, static site offline check,
-  social preview renderer, keepalive and ship check.
-- Makefile targets `verify`, `claims`, `examples`, `test`, `lint` and
-  `ship-check`.
-- CI and keepalive workflows with third-party actions pinned to commit SHAs.
-- "Report a wrong value" issue form.
-- Documentation skeletons, LICENSE, NOTICE, CITATION.cff, CONTRIBUTING.md and
-  ROADMAP.md.
-- A synthetic template demo that `make verify` runs through every tool.
+- Diff engine in three layers: keyed and positional diffs of the `DataLocal`
+  tables, column labels from bc-dataset's registry (confirmed entries only),
+  and fixed-template Markdown reports.
+- Sanity gates: repeat commits, format changes, mass changes (held for
+  review), removed rows, report size.
+- Reports for every consecutive version pair in the BCData GitHub copy, per
+  region, with new units, forms and enemies by ID and name.
+- Parity report (JP versus EN) grouped by unit, form and enemy, with both data
+  versions and a staleness note.
+- Release-date ledger with validation, lag statistics with n, and a modeled
+  forecast hidden until it has enough data and passes its backtest.
+- `bc-changes` command: fetch, build, diff, lag, vendor, crosscheck, issues,
+  site.
+- Update workflow, "Add a release date" issue form, static site, wiki
+  cross-check harness with empty templates.
+- Built on bc-template: shared tools, CI and keepalive workflows, "Report a
+  wrong value" issue form.

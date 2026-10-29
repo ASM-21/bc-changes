@@ -36,7 +36,7 @@ from bc_changes.report import change_markdown
 SCHEMA_VERSION = "1.0.0"
 # Bump when the meaning or shape of written outputs changes, so every pair
 # is rebuilt on the next run.
-REPORT_FORMAT = "3"
+REPORT_FORMAT = "4"
 DEFAULT_MASS_SHARE_PCT = 50.0
 DEFAULT_MASS_MIN_ROWS = 20
 # A report file above this size fails its pair instead of being written: the

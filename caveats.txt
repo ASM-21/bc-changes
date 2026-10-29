@@ -2,3 +2,14 @@
 # caveat marker comment. tools/claims.py fails if one is missing, so a caveat
 # paragraph cannot be deleted by accident.
 github-copy-stale
+readme-raw-diff
+readme-stale-source
+accuracy-column-meanings
+accuracy-names-newest
+accuracy-apk-only
+accuracy-list-files
+accuracy-held-pairs
+parity-two-meanings
+lag-commit-dates
+how-col-index
+how-dates

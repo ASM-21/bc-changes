@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "bc-changes"
 type: software
-abstract: "Shared starter folder for the Battle Cats community tool suite."
+abstract: "Structured diffs between Battle Cats game data versions per region (EN, JP, KR, TW), with a JP versus EN parity report, built from fieryhenry's BCData."
 authors:
   - family-names: Morrissey
     given-names: Andrew
@@ -14,3 +14,5 @@ keywords:
   - battle-cats
   - the-battle-cats
   - nyanko-daisensou
+  - ponos
+  - patch-notes

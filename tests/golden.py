@@ -57,16 +57,23 @@ def check_case(case: Case, root: Path = ROOT) -> str | None:
     entry = files.get(d["file"])
     if entry is None:
         return f"{d['file']} is not listed as changed"
+    records = [json.loads(line) for rel in entry["detail_paths"]
+               for line in (root / rel).read_text(encoding="utf-8").splitlines()]
     if d["column_index"] is None:
-        for row in entry["rows_added"]:
-            if row["row_index"] == d["row_index"]:
+        for rec in records:
+            if rec["record"] == "row_added" and rec["row_index"] == d["row_index"]:
                 return None
         return f"row {d['row_index']} is not listed as added"
-    for cell in entry["cells"]:
-        if cell["row_index"] == d["row_index"] and cell["column_index"] == d["column_index"]:
+    for cell in records:
+        if (cell["record"] == "cell" and cell["row_index"] == d["row_index"]
+                and cell["column_index"] == d["column_index"]):
             if cell["old"] == d["expected_old"] and cell["new"] == d["expected_new"]:
                 return None
             return (f"row {d['row_index']} column {d['column_index']}: report says "
                     f"{cell['old']!r} -> {cell['new']!r}, case expects "
                     f"{d['expected_old']!r} -> {d['expected_new']!r}")
+    for col in entry["appended_columns"]:
+        if (col["column_index"] == d["column_index"] and d["expected_old"] is None
+                and d["expected_new"] == col["common_value"]):
+            return None  # an appended column holding its common value (D50)
     return f"row {d['row_index']} column {d['column_index']} is not listed as changed"

@@ -139,6 +139,8 @@ D56. Supersedes D31: the real outputs of the whole GitHub-copy history (at `ce13
 
 D57. Wiki cross-check templates (spec section 9) are three pairs from the history that exists here: EN 14.6.0 to 14.7.0, JP 14.7.2 to 15.0.0, EN 13.6.3 to 13.7.0. The spec's suggestion of 15.6 is outside the GitHub copy. The templates ship with status `template`; the harness skips them until a human fills them from the wiki.
 
+D58. Partial rerun of the blocked checks (RECON section 11): the Forgejo robots.txt is Forgejo's default and disallows the web paths for raw files, source views, commits, tags, branches, archives, release downloads and the API, but does not list git's clone and fetch paths; the GitHub name search found no collision for bc-changes, bc-diff or bc-patchnotes. Neither changes a decision: the Forgejo layout and licence are still unread and fieryhenry has not been asked, so the live source stays off (D34); the name stays bc-changes (D14). The GitHub search item in LAUNCH_CHECKLIST is marked done with the date.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

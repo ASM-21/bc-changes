@@ -4,8 +4,8 @@ bc-changes reads game data tables from BCData, a repository of extracted game da
 
 ## Which copy is used
 
-- Live upstream: the Forgejo instance at git.battlecatsmodding.org (fieryhenry/BCData). The BCData README on GitHub says new data goes there. It could not be reached from the build sandbox, so its layout, its newest versions and its licence are not checked yet (OPEN_QUESTIONS Q1 to Q3).
-- What the build uses today: the GitHub copy, https://github.com/fieryhenry/BCData, read at commit `ce139aa` (2026-06-18).
+- What the build uses: the GitHub copy, https://github.com/fieryhenry/BCData, last read at commit `<!-- claim:upstream-head -->ce139aa<!-- /claim -->`. It is set in `data/source.yml`.
+- The live upstream is the Forgejo instance at git.battlecatsmodding.org (fieryhenry/BCData); the BCData README on GitHub says new data goes there. It is switched off (DECISIONS D34, D41, D58): it could not be reached from the build sandbox, its repository layout is reported to differ (`game_data/<lang>/<version>/`, a lead only), its licence is unread, and the maintainer has not been asked yet. Its robots.txt, read on 2026-10-22, is Forgejo's default and asks bots not to fetch raw files, archives or release downloads.
 
 <!-- caveat:github-copy-stale -->The GitHub copy stopped receiving data in November 2025. Its newest folders are EN 14.7.0, JP 15.0.0, KR 14.7.0 and TW 14.7.0, so every report built from it is older than the game. Each report prints the upstream commit and its date. A commit date is when the data was uploaded, not when the game update was released.
 
@@ -21,7 +21,7 @@ bc-changes reads game data tables from BCData, a repository of extracted game da
 
 ## Row keys: how a row is matched between versions
 
-Most tables have no ID column. Whether a row index is a stable identity was checked in two independent implementations that read these files (Battle Cats Ultimate and tbcml) and against three years of history, where rows were only ever appended. `labels/file_families.json` records the rule for each file family with its sources:
+Most tables have no ID column. Whether a row index is a stable identity was checked in implementations that read these files (Battle Cats Ultimate, tbcml and nyanko) and against three years of history, where rows were only ever appended. `labels/file_families.json` records the rule for each file family with its sources:
 
 - <!-- claim:keyed-family-count -->4<!-- /claim --> keyed families: the row index is the row's identity, so the diff reports added rows, removed rows and changed values.
 - <!-- claim:positional-family-count -->2<!-- /claim --> positional families (stage and map stage files): rows are a list with no identity, so the diff reports runs of inserted, removed or replaced rows and never claims that one row became another.
@@ -29,14 +29,20 @@ Most tables have no ID column. Whether a row index is a stable identity was chec
 
 Row indexes count from 0 and count every line of the file, so row 3 is line 4 in a text editor.
 
+## IDs and names
+
+IDs follow bc-dataset's ID scheme (DECISIONS D37): `unit_id` is the number in `unitNNN.csv` minus 1; `form` is the row of that file; `enemy_id` is the row of `t_unit.csv` minus 2 (rows 0 and 1 are header lines); rows of `unitbuy.csv` and `unitlevel.csv` are `unit_id`. Stage files have no ID: bc-dataset defines no `stage_id`. Names come from bc-dataset's names table, vendored in `labels/names/` (D39).
+
 ## Licence status
 
 | Source | Licence evidence | How it is used |
 |---|---|---|
 | BCData (GitHub copy) | none found anywhere in its history | read at build time; nothing copied into this repo |
-| BCData (Forgejo) | not checked (blocked) | planned live source |
+| BCData (Forgejo) | not read; robots.txt is Forgejo's default | switched off |
 | Battle Cats Ultimate common library | none found | read to learn how rows are keyed; no code copied |
 | tbcml | GPL-3.0-or-later | read to learn how rows are keyed; no code copied |
+| nyanko crate in Battle-Cats-Complete | Apache-2.0 (`data/LICENSE`) | read to learn how rows are keyed; no code copied |
+| bc-dataset (sibling) | Apache-2.0 | registry and names vendored with provenance |
 
 Game data belongs to PONOS. This repository holds only derived diffs and a few small samples used as test fixtures.
 
@@ -45,6 +51,6 @@ Game data belongs to PONOS. This repository holds only derived diffs and a few s
 The committed tables are stored in a fixed JSON format, so a rebuild that changes nothing changes no bytes:
 
 ```console example
-$ python tools/stable_json.py --check labels/file_families.json labels/columns.json changes/index.json lag/lag.json
-ok: 4 file(s) already canonical
+$ python tools/stable_json.py --check labels/file_families.json labels/columns.json changes/index.json lag/lag.json parity/jp_vs_en.json
+ok: 5 file(s) already canonical
 ```

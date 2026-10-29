@@ -1,7 +1,6 @@
-<!-- skeleton -->
 # Maintaining
 
-How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. Add this repo's own pipelines in the last section, then remove the skeleton marker at the top.
+How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. The last sections are this repo's own.
 
 ## Make targets
 
@@ -110,4 +109,40 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 
 ## This repo's pipelines
 
-Each workflow this repo adds: what it fetches, its schedule, its sanity gates, its failure keys, and how to rerun it by hand.
+### The update workflow
+
+`.github/workflows/update.yml` runs weekly (Monday 07:41 UTC) and by hand ("Run workflow"; tick "rebuild" to rebuild every pair). It:
+
+1. clones the upstream named in `data/source.yml` with `bc-changes fetch` (a blobless git clone in the runner's temp folder; nothing upstream enters the repo);
+2. runs `bc-changes build`, which builds only pairs that are new or whose upstream commit or inputs changed, then parity, lag, the entity index and the generated parts of `site/index.html`;
+3. rewrites claim markers and runs `make verify`; if anything fails, nothing is committed;
+4. commits `changes/`, `parity/`, `lag/`, `site/index.html`, README.md and docs/ as the GitHub Actions bot, only if a file changed;
+5. opens or updates one issue per held or failed pair (`bc-changes issues`), and one `pipeline:update` issue if the run failed.
+
+Gates (CLAUDE.md A7, DECISIONS D3 to D6, D25, D29, D49): a version whose commits hold different content fails its pairs (`repeat-commit/...`); a changed key scheme or removed or shifted columns fails the pair (`format-change/...`); a row-keyed file with more than half its rows changed, or with rows removed, holds the pair (`held/...`); a report larger than the size limit fails (`too-large/...`). A pair that was published keeps its files when a later rebuild is held or failed.
+
+To run the same locally: `bc-changes fetch --dest /tmp/bcdata`, then `bc-changes build --source /tmp/bcdata`. A second run with nothing new builds nothing.
+
+### When a pair is held or failed
+
+- `held/<region>/<from>__<to>`: compare the named file in both upstream versions by hand (five rows are enough to see the pattern). If the change is real, add one entry per file to `data/accepted_mass_changes.yml` with what you checked in `reason`; the next build publishes the pair with your note at the top of the report. If it looks broken, leave it held and say so in the issue.
+- `repeat-commit/...`: the same version folder changed content between upstream commits. Read both commits; decide which one is right and record it in docs/DECISIONS.md before changing anything.
+- `format-change/...`: columns were removed or moved, or a file stopped being text. Check the upstream file. If the format really changed, the file family rule in `labels/file_families.json` needs review, with sources, before the pair can be built.
+- `too-large/...`: one report would pass the 256 KB limit. Do not raise the limit without a line in docs/DECISIONS.md; the detail split in `src/bc_changes/output.py` is the place to look.
+- `pipeline:update`: read the run log linked in the issue. A fetch failure usually means the upstream moved or was unreachable; the last outputs are untouched.
+
+### Inputs from bc-dataset
+
+`labels/columns.json` (registry slice) and `labels/names/<region>.json` (names) come from bc-dataset (DECISIONS D35, D39). To refresh them after bc-dataset publishes a release or its audit changes something: copy its files into `docs/inputs/bc-dataset/` with a PROVENANCE.json listing their sha256 and the release assets, run `bc-changes vendor --inputs docs/inputs/bc-dataset`, then `bc-changes build --source <clone>`. Changed inputs change the fingerprint, so every affected pair is rebuilt. Labels switch on by themselves for any registry entry marked `confirmed`.
+
+### When the output format changes
+
+Raise `REPORT_FORMAT` in `src/bc_changes/build.py` in the same commit as any change to what a report contains, so the next build rebuilds every pair. Run `make dictionary` when a schema changes.
+
+### Release dates and the cross-check
+
+`data/release_dates.yml` takes entries from the "Add a release date" issue form after checking the link. `bc-changes lag` validates it and rewrites `lag/lag.json`. `data/crosscheck/*.yml` are filled by people from wiki version pages (docs/HUMAN_VERIFICATION.md); `bc-changes crosscheck` compares them with the reports, and `make verify` fails if a filled list disagrees.
+
+### The live upstream
+
+`data/source.yml` points at the GitHub copy of BCData. The live Forgejo instance is listed but switched off, and the build refuses to run with it on (DECISIONS D34, D41, D58). Switching it on needs fieryhenry's answer, a reading of the Forgejo repository's layout and licence, and a fetch adapter for that layout.

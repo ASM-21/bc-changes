@@ -1,44 +1,160 @@
-<!-- skeleton -->
-# bc-changes
+# bc-changes: what changed in each Battle Cats update
 
-One sentence: what this Battle Cats tool is and who it is for, using the words players search for (for example "Battle Cats", the tool's job, the regions).
+bc-changes shows what changed in The Battle Cats game data between versions, for EN, JP, KR and TW, as structured diffs and plain reports, plus what is in JP data but not yet in EN data. It is for players watching JP for upcoming content, wiki editors writing version pages, and anyone studying balance changes.
 
 > Warning: this tool never asks for, stores or sends transfer codes, confirmation codes or any account data. Never paste them anywhere.
 
+<!-- caveat:readme-raw-diff -->These are raw data diffs. No column meaning is confirmed yet, so every changed value is shown as a column number (`col_14`), not as "attack" or "health", and buff or nerf is always "unknown". Read a report together with the [Battle Cats Wiki](https://battlecats.miraheze.org/) for what a change means.
+
+<!-- caveat:readme-stale-source -->The data comes from the GitHub copy of fieryhenry's BCData, which stopped receiving data in November 2025. The newest versions here are older than the game: <!-- claim:coverage -->EN 11.7.1 to 14.7.0, JP 11.7.2 to 15.0.0, KR 12.4.1 to 14.7.0, TW 12.4.1 to 14.7.0<!-- /claim -->. The live upstream is switched off until its maintainer has been asked ([docs/UPSTREAM.md](docs/UPSTREAM.md)).
+
 ## Use it in 30 seconds
 
-Copy-paste steps that work from a fresh clone, written as `console example` blocks so `make examples` runs them.
+Open a report: every version pair has a Markdown file in `changes/<region>/`, for example [changes/en/14.6.0__14.7.0.md](changes/en/14.6.0__14.7.0.md). The list of all pairs is [changes/index.json](changes/index.json), and the JP versus EN report is [parity/jp_vs_en.md](parity/jp_vs_en.md). The site in `site/` shows the same reports with search by unit ID, enemy ID or name.
+
+Or, from a clone with [uv](https://docs.astral.sh/uv/) installed, run `uv sync` once and then `uv run bc-changes ...`. Inside the environment the command is just `bc-changes`:
+
+```console example
+$ bc-changes crosscheck
+data/crosscheck/en_13.7.0.yml: template, not filled yet (skipped)
+data/crosscheck/en_14.7.0.yml: template, not filled yet (skipped)
+data/crosscheck/jp_15.0.0.yml: template, not filled yet (skipped)
+```
+
+To diff two folders of data files yourself:
+
+```console example
+$ bc-changes diff fixtures/real/t_unit_appended_column/12.2.0en fixtures/real/t_unit_appended_column/12.3.0en --region en --old-version 12.2.0 --new-version 12.3.0
+# Battle Cats data changes: EN 12.2.0 to 12.3.0
+...
+```
 
 ## Example output
 
-Real output from the latest run. Every number sits inside a claim marker and is written by `make claims`.
+Real output from the newest EN report, copied here by `make claims`:<!-- claim:readme-example -->
+
+From [changes/en/14.6.0__14.7.0.md](changes/en/14.6.0__14.7.0.md):
+
+#### Summary
+
+| Count | Value |
+|---|---|
+| Files compared | 8295 |
+| Files added | 160 |
+| Files removed | 0 |
+| Files changed | 56 |
+| New units | 7 |
+| New enemy rows (placeholder rows included) | 6 |
+| Rows added (row-keyed files) | 40 |
+| Rows removed (row-keyed files) | 0 |
+| Values changed (row-keyed files) | 27 |
+| Values in appended columns | 198 |
+| Changed runs of rows (list files) | 8 |
+
+#### New units
+
+| unit_id | Name (form 0) | Evidence |
+|---|---|---|
+| 823 | (no name) | unit824.csv added; unitbuy.csv row 823 added; unitlevel.csv row 823 added |
+| 824 | Sorceress Sidmi | unit825.csv added; unitbuy.csv row 824 added; unitlevel.csv row 824 added |
+| 825 | (no name) | unit826.csv added; unitbuy.csv row 825 added; unitlevel.csv row 825 added |
+| 826 | (no name) | unit827.csv added; unitbuy.csv row 826 added; unitlevel.csv row 826 added |
+| 827 | (no name) | unit828.csv added; unitbuy.csv row 827 added; unitlevel.csv row 827 added |
+| 828 | (no name) | unit829.csv added; unitbuy.csv row 828 added; unitlevel.csv row 828 added |
+| 829 | (no name) | unit830.csv added; unitbuy.csv row 829 added; unitlevel.csv row 829 added |
+
+#### New forms of existing units
+
+| unit_id | form | Name |
+|---|---|---|
+| 360 | 3 | Mizunade |
+
+#### New enemies
+
+A placeholder row is an exact copy of the enemy table's template row (a single-source rule); it is listed but is not counted as new content by the cross-check.
+
+| enemy_id | Name | Placeholder row |
+|---|---|---|
+| 744 | Deathshund | no |
+| 745 | Darkmadillo | no |
+| 746 | (no name) | no |
+| 747 | (no name) | yes |
+| 748 | (no name) | no |
+| 749 | (no name) | no |
+
+<!-- /claim -->
+
+Reports have <!-- claim:published-pairs -->108<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->4<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
+
+The parity report compares <!-- claim:parity-versions -->JP 15.0.0 (uploaded 2025-11-06) versus EN 14.7.0 (uploaded 2025-10-21)<!-- /claim -->: <!-- claim:parity-units -->7<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> form and <!-- claim:parity-enemies -->10<!-- /claim --> enemies are in JP data only. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
 
 ## What it is not
 
-What this tool does not do, with links to the Battle Cats Wiki on Miraheze for explanations and to the sibling suite tools.
+- Not a wiki. For what a unit, enemy or stage does, use the [Battle Cats Wiki](https://battlecats.miraheze.org/).
+- Not patch notes from PONOS. It compares data files; it does not know why something changed.
+- Not a source of release dates. Upload dates of the data are not release dates. Release dates come only from cited sources in `data/release_dates.yml`, which is empty so far ([docs/LAG.md](docs/LAG.md)).
+- Not complete: it covers the data tables packed in the app (`DataLocal`). Changes the game downloads from its servers are not seen.
+- Not a save editor or account tool, and it never will be.
+
+Sibling tools in the same suite: bc-dataset (clean tables of units and enemies, the source of this tool's IDs and names), bc-events, bc-calc, bc-checklist and bc-counters.
 
 ## How accurate it is
 
-A status table (verified-in-game, cross-checked, single-source, unverified) with a link to [docs/ACCURACY.md](docs/ACCURACY.md).
+Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 9, single-source 10, unverified 3<!-- /claim -->.
+
+| Status | Meaning |
+|---|---|
+| verified-in-game | Matches something a player saw in the game, stored as a test file. |
+| cross-checked | Two independent sources agree. |
+| single-source | One source only. |
+| unverified | Plausible, no source. Hidden. |
+
+The values in each diff are copied from the source files, not interpreted. What they mean is the open question: <!-- claim:confirmed-label-count -->0<!-- /claim --> column meanings are confirmed. The independent audit of this repo has not been run yet.
 
 ## Install and usage
 
-Install from a git tag (`pip install git+https://github.com/ASM-21/<repo>@vX.Y.Z` style) and the main commands, each with `--help`.
+Install from a git tag (no PyPI): `pip install git+https://github.com/ASM-21/bc-changes@v1.0.0`. The commands read the tables in `labels/` and `data/`, so run them from a clone of this repository.
+
+| Command | What it does |
+|---|---|
+| `bc-changes fetch --dest DIR` | Clone the upstream data repository (blobless) into DIR. |
+| `bc-changes build --source DIR` | Build every new or changed version pair, the parity report, lag and site files. |
+| `bc-changes diff OLD NEW --region en` | Diff two local folders and print a report. |
+| `bc-changes lag` | Check `data/release_dates.yml` and recompute `lag/lag.json`. |
+| `bc-changes crosscheck` | Compare reports with the wiki lists in `data/crosscheck/`. |
+| `bc-changes issues`, `vendor`, `site` | Maintainer commands; see `--help`. |
+
+Every command has `--help` with examples. Exit codes: 0 done, 1 expected error (the message says what to do), 2 usage error, 3 some pairs held or failed.
+
+How to read a report: [docs/HOW_TO_READ_A_DIFF.md](docs/HOW_TO_READ_A_DIFF.md).
 
 ## Data dictionary
 
-Link to [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), generated from the JSON Schemas in `schemas/`.
+Every output file is described field by field in [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), generated from the JSON Schemas in `schemas/`.
 
 ## FAQ
 
-Questions in the community's own words, with short answers and wiki links.
+**Is this what is coming to EN next?** Partly. The parity report lists what JP data has and EN data lacks. Some of it may never come to EN, and the data here is older than the game. See [docs/PARITY.md](docs/PARITY.md).
+
+**Why does it say `col_14` instead of the stat name?** Column names are shown only when two sources and a wiki check agree on them. None has passed that check yet. [docs/HOW_TO_READ_A_DIFF.md](docs/HOW_TO_READ_A_DIFF.md) explains how to read numbers without names.
+
+**Why is buff or nerf always "unknown"?** Whether a higher number helps depends on what the column means, which is not confirmed yet.
+
+**Where do the unit and enemy names come from?** From bc-dataset's names table for the newest version of each region (<!-- claim:names-versions -->EN 14.7.0, JP 15.0.0, KR 14.7.0, TW 14.7.0<!-- /claim -->). Some forms have no name there and show "(no name)".
+
+**When does EN get the next JP update?** Unknown. No release date is cited yet, so no lag is shown. You can add one with the "Add a release date" issue form.
 
 ## Report a wrong value or contribute
 
-Use the "Report a wrong value" issue form. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Use the "Report a wrong value" issue form for anything that does not match the game or the wiki. To add a release date, use "Add a release date"; each date needs a source link. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits, license and non-affiliation
 
-Credits to the projects this tool builds on, once confirmed in Stage 1. Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+- Game data: [BCData](https://github.com/fieryhenry/BCData) by fieryhenry, read at build time. Nothing from it is copied in raw form.
+- IDs, names and the column registry: bc-dataset, a sibling tool in this suite.
+- How rows are keyed was learned by reading [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common), [tbcml](https://github.com/fieryhenry/tbcml) and the nyanko crate in [Battle-Cats-Complete](https://github.com/Battle-Cats-Complete/Battle-Cats-Complete). No code was copied.
+- Explanations of the game: the [Battle Cats Wiki](https://battlecats.miraheze.org/) on Miraheze.
+
+Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Takedown requests: [docs/TAKEDOWN.md](docs/TAKEDOWN.md).
 
 Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS.
