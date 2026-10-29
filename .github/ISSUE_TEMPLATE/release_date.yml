@@ -1,0 +1,47 @@
+name: Add a release date
+description: Add the date a game version was released in one region, with a source.
+title: "Release date: "
+labels: ["release-date"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Release dates feed the JP to EN lag statistics (docs/LAG.md). Every date needs a page that states it.
+        Upload dates of data repositories are not release dates. Never paste account data here.
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      options:
+        - en
+        - jp
+        - kr
+        - tw
+    validations:
+      required: true
+  - type: input
+    id: game_version
+    attributes:
+      label: Game version
+      description: As published, for example 15.6.0.
+    validations:
+      required: true
+  - type: input
+    id: release_date
+    attributes:
+      label: Release date
+      description: YYYY-MM-DD, as the source states it.
+    validations:
+      required: true
+  - type: input
+    id: citation_url
+    attributes:
+      label: Source URL
+      description: A page that states the date. For a wiki page, use a revision link (the page's history, then the date of the revision you read).
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Note
+      description: How the source words the date, and its time zone if it gives one.

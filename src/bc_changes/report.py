@@ -85,8 +85,9 @@ def content_sections(content: dict, cap: int, json_name: str) -> list[str]:
                     "|---|---|---|"], cap, json_name)
     out += _capped([f"| {e['enemy_id']} | {_name(e['name'])} | "
                     f"{'yes' if e['placeholder'] else 'no'} |" for e in content["enemies_added"]],
-                   ["## New enemies", "", "Placeholder rows copy another row and usually get "
-                    "real values in a later version; they are not new content yet.", "",
+                   ["## New enemies", "", "A placeholder row is an exact copy of the enemy "
+                    "table's template row (a single-source rule); it is listed but is not "
+                    "counted as new content by the cross-check.", "",
                     "| enemy_id | Name | Placeholder row |", "|---|---|---|"], cap, json_name)
     out += _capped([f"| {e['enemy_id']} | {_name(e['name'])} |"
                     for e in content["placeholders_filled"]],

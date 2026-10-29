@@ -38,10 +38,11 @@ class RunResult:
     reused: int = 0
     changed: list[Path] = field(default_factory=list)
     parity_built: bool = False
+    known: list[Outcome] = field(default_factory=list)  # held or failed, inputs unchanged
 
     @property
     def problems(self) -> list[Outcome]:
-        return [o for o in self.built if o.status != "published"]
+        return [o for o in self.built if o.status != "published"] + self.known
 
 
 def load_source(root: Path) -> dict:
@@ -79,10 +80,14 @@ def run(root: Path, git: GitHistory, *, regions: tuple[str, ...] = REGIONS,
             k = (region, older.name.version, newer.name.version)
             prev = old_index.get(k)
             a, b = git.snapshot_commit(older), git.snapshot_commit(newer)
-            if (not rebuild and prev and prev["status"] == "published"
-                    and prev.get("from_commit") == a and prev.get("to_commit") == b
+            if (not rebuild and prev and prev.get("from_commit") == a
+                    and prev.get("to_commit") == b
                     and prev.get("inputs_sha256") == ctx.fingerprint(region)):
                 result.reused += 1
+                if prev["status"] != "published":
+                    # Same inputs give the same verdict; keep its issue current.
+                    result.known.append(Outcome(region, k[1], k[2], prev["status"],
+                                                list(prev["reasons"]), prev["failure_key"]))
                 continue
             todo.append((older, newer))
         if not todo:

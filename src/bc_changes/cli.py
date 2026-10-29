@@ -1,9 +1,9 @@
 """Command line for bc-changes.
 
-Commands that write committed outputs (build, lag, vendor, site) run from a
-checkout of the repository, because they use the repository's tables in
-labels/ and data/ and its writer in tools/ (DECISIONS D24). `diff` works
-anywhere.
+Every command runs from a checkout of the repository, because they use the
+repository's tables in labels/ and data/ and its writer in tools/
+(DECISIONS D24). `diff` finds the checkout it was installed from, or takes
+--root.
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ EPILOG = """examples:
   bc-changes diff old/DataLocal new/DataLocal --region en
   bc-changes lag
   bc-changes crosscheck
+  bc-changes issues --problems problems.json --dry-run
 
 exit codes:
   0  done
@@ -239,6 +240,26 @@ def cmd_crosscheck(args: argparse.Namespace) -> int:
     return EXIT_ERROR if bad else EXIT_OK
 
 
+def cmd_issues(args: argparse.Namespace) -> int:
+    root = _root(args.root)
+    path = Path(args.problems)
+    if not path.exists():
+        raise CliError(f"{path} not found. It is written by `bc-changes build "
+                       "--problems-out FILE`.")
+    issues = json.loads(path.read_text(encoding="utf-8")).get("issues") or []
+    bad = 0
+    for issue in issues:
+        cmd = [sys.executable, str(root / "tools" / "gh_issue.py"), "--key", issue["key"],
+               "--title", issue["title"], "--body", issue["body"], "--label", "pipeline-failure"]
+        if args.dry_run:
+            cmd.append("--dry-run")
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        print((proc.stdout + proc.stderr).strip())
+        bad += proc.returncode != 0
+    print(f"issues: {len(issues)} problem(s), {bad} failed to file")
+    return EXIT_ERROR if bad else EXIT_OK
+
+
 def cmd_site(args: argparse.Namespace) -> int:
     from bc_changes.site import write_site
 
@@ -310,6 +331,13 @@ def parser() -> argparse.ArgumentParser:
     sp = add("crosscheck", "Compare reports with the human-filled lists in data/crosscheck/.",
              "  bc-changes crosscheck\n  bc-changes crosscheck --root path/to/bc-changes\n")
     sp.set_defaults(func=cmd_crosscheck)
+
+    sp = add("issues", "Open or update one GitHub issue per held or failed pair (workflow).",
+             "  bc-changes issues --problems problems.json --dry-run\n"
+             "  bc-changes issues --problems problems.json\n")
+    sp.add_argument("--problems", required=True, help="file written by build --problems-out")
+    sp.add_argument("--dry-run", action="store_true", help="print the plan, no network")
+    sp.set_defaults(func=cmd_issues)
 
     sp = add("site", "Regenerate the static site's generated files from the outputs.",
              "  bc-changes site\n  bc-changes site --root path/to/bc-changes\n")

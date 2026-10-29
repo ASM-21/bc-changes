@@ -1,0 +1,88 @@
+# Builds new version-pair reports from the upstream data repository.
+# Weekly and by hand. Fails closed: if the build or `make verify` fails,
+# nothing is committed, the last good outputs stay, and one issue is opened
+# or updated per failure key. Commits only when an output file changed.
+# Only derived outputs are committed; upstream files are read from a
+# blobless clone in the runner's temp folder and never added (CLAUDE.md
+# section 3). What to check after the first run: docs/FIRST_RUN_CHECKLIST.md.
+name: update
+
+on:
+  schedule:
+    # Weekly, Monday 07:41 UTC (off the hour on purpose).
+    - cron: "41 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Rebuild every pair, not only new or changed ones"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.32"
+          python-version: "3.12"
+      - name: Fetch upstream (blobless clone, outside the repo)
+        run: uv run --frozen bc-changes fetch --dest "$RUNNER_TEMP/bcdata"
+      - name: Build new and changed pairs
+        id: build
+        env:
+          REBUILD: ${{ inputs.rebuild && '--rebuild' || '' }}
+        run: |
+          set +e
+          uv run --frozen bc-changes build --source "$RUNNER_TEMP/bcdata" \
+            --problems-out "$RUNNER_TEMP/problems.json" $REBUILD
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 3 means some pairs were held or failed; the rest are fine.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+      - name: Refresh numbers quoted in the docs from the new outputs
+        run: uv run --frozen python tools/claims.py --write
+      - name: Check everything before committing (fail closed)
+        run: make verify
+      - name: Commit only if outputs changed
+        run: |
+          git add changes parity lag site/index.html README.md docs
+          if git diff --cached --quiet; then
+            echo "update: no output changed; nothing to commit"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update derived outputs from upstream"
+          git push origin "HEAD:${GITHUB_REF}"
+      - name: Open or update one issue per held or failed pair
+        if: steps.build.outputs.code == '3'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run --frozen bc-changes issues --problems "$RUNNER_TEMP/problems.json"
+      - name: Open or update an issue when this run fails
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python tools/gh_issue.py --key pipeline:update --label pipeline-failure \
+            --title "Update workflow failed" \
+            --body "The update workflow failed, so nothing was committed and the last good outputs are unchanged. Run log: $RUN_URL. What to do: docs/MAINTAINING.md."

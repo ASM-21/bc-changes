@@ -117,6 +117,28 @@ D46. Mass-change columns (Q12): in the registry, `unitbuy.csv` index 50 is `max_
 
 D47. No stop condition is triggered by the inputs: the source needs no secret or login, nothing is bypassed, no licence or terms evidence forbids the planned use of the GitHub copy, and the facts the tool needs (row keys, IDs) are sourced. The Forgejo robots.txt lead (D41) concerns a source that stays off.
 
+## M3 delivery (2026-10-23)
+
+D48. The package is installable (`[build-system]` with setuptools, `package = true` in uv) so `bc-changes` is a command and `pip install git+https://github.com/ASM-21/bc-changes@<tag>` works. uv.lock changed only in marking the project editable. Commands still run from a checkout, because they read labels/ and data/ and write through tools/stable_json.py (D24); the CLI says so when run elsewhere.
+
+D49. Report size. 89 of the 108 real JSON reports from M2 were over the 256 KB data-file limit in tools/ship_check.toml. The limit was not raised; the outputs were reshaped. (1) Each pair's JSON keeps the summary, content and one entry per file with counts and hashes; row-level records go to `changes/<region>/<pair>/<file>.jsonl`, split into numbered parts below 192 KB. (2) A list (positional) file added or removed as a whole keeps only row counts and hashes (`values_withheld`): its rows would be a copy of the upstream file, not a diff (CLAUDE.md section 3). This was 18 MB of the M2 output. (3) A pair whose report JSON would pass 248 KB fails with key `too-large/...` instead of being written. Result on the real history: no data file over 256 KB, about 12 MB of git objects.
+
+D50. Appended columns are summarized per column: the most common value (ties: the smallest text), how many rows gained the column, and how many hold that value. Only rows with another value stay listed as cells. This is lossless and removes most of the 13.7.0 bulk (2802 cells in `t_unit.csv`, nearly all appended zeros).
+
+D51. Every detail file starts with a header record carrying `schema_version`, the file name and the part number, so every output carries its schema version without repeating it on every line.
+
+D52. The pipeline is incremental. A pair is rebuilt only when it is new, when either side's stamped commit changed, or when an input fingerprint changed (file families, registry slice, names slice, accepted mass changes, folder aliases, and a REPORT_FORMAT number in the code). A held or failed rebuild of a pair already published keeps the published files and records the failure key next to them (CLAUDE.md A7). Upstream is read from a blobless clone (`--filter=blob:none`), not a shallow one, because old versions exist only in history (RECON 3.2); git fetches only the file contents a build reads.
+
+D53. Parity names come from the ahead region's names file, in its language (JP names for JP-only content), because the behind region by definition lacks names for that content.
+
+D54. The site is plain HTML, CSS and one ES module in `site/`, served by GitHub Pages from the repository root (branch deploy, `.nojekyll`), so it reads `../changes/`, `../parity/` and `../labels/names/` from its own origin with no copy step. The list of all reports, the parity summary and the lag summary are written into site/index.html by the pipeline, so they work without JavaScript. Turning Pages on is a launch-checklist item.
+
+D55. The update workflow refreshes claim markers (`tools/claims.py --write`) before `make verify`, so new outputs do not fail the docs check, and commits outputs, README and docs as the GitHub Actions bot only when something changed. Held or failed pairs become one issue each through `bc-changes issues`; a failed run opens one `pipeline:update` issue.
+
+D56. Supersedes D31: the real outputs of the whole GitHub-copy history (at `ce139aa`) are committed, built locally with the same command the workflow runs. Under D34 the GitHub copy is the source, so there is no later "live" first publish to wait for. The workflow's first run should find nothing to rebuild (FIRST_RUN_CHECKLIST).
+
+D57. Wiki cross-check templates (spec section 9) are three pairs from the history that exists here: EN 14.6.0 to 14.7.0, JP 14.7.2 to 15.0.0, EN 13.6.3 to 13.7.0. The spec's suggestion of 15.6 is outside the GitHub copy. The templates ship with status `template`; the harness skips them until a human fills them from the wiki.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

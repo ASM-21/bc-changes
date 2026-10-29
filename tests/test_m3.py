@@ -1,0 +1,158 @@
+"""M3 delivery: entity rules, vendoring, cross-check harness and the CLI.
+SYNTHETIC data only, except where a test reads the committed real slices."""
+
+import json
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+import pytest
+
+from bc_changes import cli, crosscheck, entity, vendor
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_entity_rules_follow_the_id_scheme():
+    assert entity.entity_for("unit_form_by_file", "unit001.csv", 2) == {
+        "enemy_id": None, "form": 2, "type": "unit_form", "unit_id": 0}
+    assert entity.entity_for("unit_form_by_file", "unit000.csv", 0) is None
+    assert entity.entity_for("unit_by_row", "unitbuy.csv", 5)["unit_id"] == 5
+    assert entity.entity_for("enemy_by_row", "t_unit.csv", 1) is None  # header line
+    assert entity.entity_for("enemy_by_row", "t_unit.csv", 2)["enemy_id"] == 0
+    assert entity.entity_for(None, "stage00.csv", 3) is None
+
+
+def test_names_lookup_and_description():
+    names = entity.Names("en", "1.0.0", "en", {3: ["SYNTHETIC A", None]}, {0: "SYNTHETIC E"})
+    ent = entity.entity_for("unit_form_by_file", "unit004.csv", 0)
+    assert entity.describe(entity.named(ent, names)) == "unit 3 form 0 (SYNTHETIC A)"
+    assert names.unit_form(3, 1) is None and names.unit_form(3, 7) is None
+    assert entity.describe(entity.named({"enemy_id": 0, "form": None, "type": "enemy",
+                                         "unit_id": None}, names)) == "enemy 0 (SYNTHETIC E)"
+
+
+def test_registry_file_regex_mapping():
+    assert vendor.file_regex("DataLocal/unitNNN.csv") == "^unit[0-9]{3,}\\.csv$"
+    assert vendor.file_regex("DataLocal/t_unit.csv") == "^t_unit\\.csv$"
+    assert vendor.file_regex("resLocal/x.csv") is None
+    assert vendor.file_regex("DataLocal/a.csv | DataLocal/b.csv") is None
+
+
+def test_columns_slice_keeps_status_and_never_confirms(tmp_path):
+    reg = tmp_path / "SYNTHETIC_columns.yml"
+    reg.write_text(
+        "columns:\n"
+        "- {table: t, name: syn_a, raw_file: DataLocal/unitNNN.csv, raw_index: 4,"
+        " transform: x2, higher_is_better: 'false', status: confirmed,"
+        " verification: cross-checked, sources: []}\n"
+        "- {table: t, name: syn_b, raw_file: null, raw_index: null, transform: derived,"
+        " higher_is_better: neutral, status: single-source, sources: []}\n")
+    data = vendor.columns_slice(reg, source_commit="0" * 40, expected_sha256=None,
+                                vendored_on="2020-01-01")
+    [col] = data["columns"]
+    assert (col["label"], col["status"], col["higher_is_better"]) == ("syn_a_raw", "confirmed",
+                                                                       "false")
+    with pytest.raises(vendor.VendorError):
+        vendor.columns_slice(reg, source_commit="0" * 40, expected_sha256="f" * 64,
+                             vendored_on="2020-01-01")
+
+
+def test_names_slice_from_a_zip(tmp_path):
+    z = tmp_path / "SYNTHETIC_release.zip"
+    rows = ("region,game_version,lang,entity_type,unit_id,form,enemy_id,name\n"
+            "en,1.0.0,en,enemy,,,0,SYNTHETIC E\n"
+            "en,1.0.0,en,unit_form,2,1,,SYNTHETIC U\n")
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("csv/names.csv", rows)
+    data = vendor.names_slice(z, "en", source_commit="0" * 40, asset_name=z.name,
+                              expected_sha256=None, vendored_on="2020-01-01", published=False,
+                              audited=False, registry_status="single-source",
+                              verification="cross-checked")
+    assert data["units"] == {"2": [None, "SYNTHETIC U"]} and data["enemies"] == {"0": "SYNTHETIC E"}
+    with pytest.raises(vendor.VendorError):
+        vendor.names_slice(z, "jp", source_commit="0" * 40, asset_name=z.name,
+                           expected_sha256=None, vendored_on="2020-01-01", published=False,
+                           audited=False, registry_status="x", verification="x")
+
+
+def test_committed_slices_match_their_provenance():
+    cols = json.loads((ROOT / "labels" / "columns.json").read_text(encoding="utf-8"))
+    prov = json.loads((ROOT / "docs/inputs/bc-dataset/PROVENANCE.json").read_text())
+    assert cols["provenance"]["sha256"] == prov["files_sha256"]["columns.yml"]
+    assert cols["provenance"]["source_commit"] == prov["source_commit"]
+    for path in sorted((ROOT / "labels" / "names").glob("*.json")):
+        names = json.loads(path.read_text(encoding="utf-8"))
+        assert names["provenance"]["source_commit"] == prov["source_commit"]
+        assert names["region"] == path.stem
+
+
+def _crosscheck_root(tmp_path, expected, status="filled"):
+    (tmp_path / "data" / "crosscheck").mkdir(parents=True)
+    (tmp_path / "changes" / "en").mkdir(parents=True)
+    content = {"enemies_added": [{"enemy_id": 5, "name": None, "placeholder": False},
+                                 {"enemy_id": 6, "name": None, "placeholder": True}],
+               "enemies_removed": [], "forms_added": [{"form": 3, "name": None, "unit_id": 1}],
+               "forms_removed": [], "placeholders_filled": [],
+               "units_added": [{"evidence": [], "name": None, "unit_id": 9}],
+               "units_removed": []}
+    (tmp_path / "changes/en/1.0.0__1.1.0.json").write_text(json.dumps({"content": content}))
+    spec = {"region": "en", "from_version": "1.0.0", "to_version": "1.1.0", "status": status,
+            "expected": expected}
+    (tmp_path / "data/crosscheck/SYNTHETIC_en_1.1.0.yml").write_text(json.dumps(spec))
+    return tmp_path
+
+
+def test_crosscheck_matches_and_reports_differences(tmp_path):
+    def item(t, **kw):
+        return {"type": t, "unit_id": kw.get("u"), "form": kw.get("f"),
+                "enemy_id": kw.get("e"), "name": "SYNTHETIC", "wiki_url": "https://example.org"}
+
+    ok = crosscheck.run_all(_crosscheck_root(tmp_path / "a", [
+        item("unit", u=9), item("form", u=1, f=3), item("enemy", e=5)]))
+    assert [r.status for r in ok] == ["ok"] and ok[0].matched == 3
+    bad = crosscheck.run_all(_crosscheck_root(tmp_path / "b", [item("unit", u=9),
+                                                               item("enemy", e=7)]))
+    assert bad[0].status == "mismatch" and bad[0].missing == ["enemy 7"]
+    assert bad[0].extra == ["enemy 5", "unit 1 form 3"]
+    skipped = crosscheck.run_all(_crosscheck_root(tmp_path / "c", [], status="template"))
+    assert skipped[0].status == "skipped" and skipped[0].failed == 0
+
+
+def test_committed_crosscheck_templates_are_valid():
+    assert all(r.failed == 0 for r in crosscheck.run_all(ROOT))
+
+
+def test_cli_help_has_examples_and_errors_are_messages(capsys):
+    for command in ("fetch", "build", "diff", "lag", "vendor", "crosscheck", "issues", "site"):
+        with pytest.raises(SystemExit) as exc:
+            cli.main([command, "--help"])
+        assert exc.value.code == 0
+        out = capsys.readouterr().out
+        assert out.count("bc-changes " + command) >= 2
+    assert cli.main(["build", "--source", "/nonexistent/SYNTHETIC", "--root", str(ROOT)]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error: ") and "bc-changes fetch" in err and "Traceback" not in err
+
+
+def test_cli_diff_on_local_folders(tmp_path, capsys):
+    old, new = tmp_path / "SYNTHETIC_old", tmp_path / "SYNTHETIC_new"
+    old.mkdir()
+    new.mkdir()
+    (old / "unitbuy.csv").write_text("1,2\n3,4\n")
+    (new / "unitbuy.csv").write_text("1,2\n3,5\n6,7\n")
+    assert cli.main(["diff", str(old), str(new), "--region", "en", "--root", str(ROOT)]) == 0
+    out = capsys.readouterr().out
+    assert "| `unitbuy.csv` | 1 | unit 1 | col_1 | `4` | `5` | unknown | |" in out
+
+
+def test_cli_issues_dry_run(tmp_path):
+    problems = tmp_path / "SYNTHETIC_problems.json"
+    problems.write_text(json.dumps({"issues": [{"key": "held/en/1.0.0__1.1.0",
+                                                "title": "SYNTHETIC", "body": "SYNTHETIC"}]}))
+    proc = subprocess.run([sys.executable, "-m", "bc_changes", "issues", "--problems",
+                           str(problems), "--dry-run", "--root", str(ROOT)],
+                          capture_output=True, text=True, cwd=ROOT, check=False)
+    assert proc.returncode == 0, proc.stderr
+    assert "1 problem(s), 0 failed" in proc.stdout
