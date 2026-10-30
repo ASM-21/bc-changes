@@ -446,6 +446,7 @@
           {
             "counts": {
               "cells_different": 3,
+              "cells_one_side_only": 0,
               "rows_only_in_ahead": 1
             },
             "detail_paths": [
@@ -462,14 +463,24 @@
             "examples": [
               {
                 "cells_different": 3,
+                "cells_one_side_only": 0,
                 "rows_only_in_ahead": 1
               }
             ],
             "properties": {
               "cells_different": {
-                "description": "Values that differ for the same row.",
+                "description": "Cells where both regions have a value and the values differ.",
                 "examples": [
                   3
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "cells_one_side_only": {
+                "description": "Cells where only one region's row has the column.",
+                "examples": [
+                  0
                 ],
                 "minimum": 0,
                 "type": "integer",
@@ -487,7 +498,8 @@
             },
             "required": [
               "cells_different",
-              "rows_only_in_ahead"
+              "rows_only_in_ahead",
+              "cells_one_side_only"
             ],
             "type": "object",
             "x-unit": null
@@ -742,6 +754,7 @@
       "examples": [
         {
           "cells_different": 0,
+          "cells_one_side_only": 0,
           "files_content_differs": 0,
           "files_only_in_ahead": 0,
           "files_only_in_behind": 0,
@@ -752,9 +765,18 @@
       ],
       "properties": {
         "cells_different": {
-          "description": "Values that differ for the same row, over all files in files_rows_differ.",
+          "description": "Cells of the same row where both regions have a value and the values differ, over all files in files_rows_differ.",
           "examples": [
             273
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "values"
+        },
+        "cells_one_side_only": {
+          "description": "Cells of the same row where only one region's row has the column (its file is wider), over all files in files_rows_differ. A format difference, not a regional value.",
+          "examples": [
+            752
           ],
           "minimum": 0,
           "type": "integer",
@@ -822,7 +844,8 @@
         "rows_only_in_ahead",
         "rows_only_in_behind",
         "placeholder_rows_excluded",
-        "cells_different"
+        "cells_different",
+        "cells_one_side_only"
       ],
       "type": "object",
       "x-unit": null

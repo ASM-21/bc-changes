@@ -7,7 +7,8 @@
 - Units, forms and enemies in JP data only, by ID and with their JP names: <!-- claim:parity-units -->7<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> forms, <!-- claim:parity-enemies -->10<!-- /claim --> enemies.
 - Files in JP data only, and files in EN data only (often language files).
 - Rows in JP data only, in tables where each row is one thing.
-- "Same row, different value": the same unit or enemy row has a different number in one region (<!-- claim:parity-cells -->1929<!-- /claim --> values). Regions do differ at the same version number.
+- "Same row, different value": the same unit or enemy row has a different number in each region (<!-- claim:parity-cells -->664<!-- /claim --> values). The two sides are different data versions, so a difference can be a regional difference or a change made between the two versions; the report cannot tell which.
+- "Same row, column in one region only": the row exists in both, but one region's file has more columns (<!-- claim:parity-cells-one-side -->1265<!-- /claim --> values). This is a format difference, not a value, and is counted apart.
 - Stage and map files are compared as whole files: there is no stage ID to group them by.
 
 Placeholder rows (exact copies of the template row) are left out.

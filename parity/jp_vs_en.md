@@ -25,7 +25,8 @@ Full data: `jp_vs_en.json` and its detail files.
 | Rows only in jp data (row-keyed files) | 25 |
 | Placeholder rows left out | 0 |
 | Rows only in en data (row-keyed files) | 0 |
-| Same row, different value | 1929 |
+| Same row, different value (both have the column) | 664 |
+| Same row, column in one region only | 1265 |
 | Other files whose content differs | 137 |
 
 ## Units only in jp data
@@ -211,7 +212,9 @@ Full data: `jp_vs_en.json` and its detail files.
 | `unitlevel.csv` | 835 | unit 835 (リボンにゃんこ) | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
 | `unitlevel.csv` | 836 | unit 836 (ニャンコオー) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
 
-## Same row, different value
+## Same row, different value or column in one region only
+
+`(none)` means that region's row does not have the column: its file is narrower, which is a format difference, not a value.
 
 | File | Row | Entity | Column | jp | en |
 |---|---|---|---|---|---|

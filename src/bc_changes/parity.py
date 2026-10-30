@@ -10,6 +10,10 @@ Scope (spec section 6, DECISIONS D7, D12, D37):
 - Row-level comparison only for keyed files. Positional and file_only files
   are compared as whole files.
 - Placeholder rows (family rule, single-source) are not counted as present.
+- A cell where only one region's row has the column (its file is wider) is
+  counted apart from a cell where both regions have a value and the values
+  differ, because a missing column is a format difference, not a regional
+  value (docs/AUDIT.md).
 - Names for content only in the ahead region come from the ahead region's
   names file, in that region's language.
 """
@@ -59,6 +63,11 @@ def staleness_note(ahead: Snapshot, behind: Snapshot) -> str:
         a_region=ahead.region, a_version=ahead.version, a_folder=ahead.folder, a_commit=c(ahead),
         a_date=d(ahead), b_region=behind.region, b_version=behind.version,
         b_folder=behind.folder, b_commit=c(behind), b_date=d(behind))
+
+
+def _both(cell: dict) -> bool:
+    """True when both regions have a value in this cell (they differ)."""
+    return cell["ahead_value"] is not None and cell["behind_value"] is not None
 
 
 def _same_text(name: str, a: bytes, b: bytes) -> bool:
@@ -170,7 +179,8 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
         "source": source,
         "staleness_note": staleness_note(ahead, behind),
         "summary": {
-            "cells_different": sum(len(f["cells"]) for f in rows_files),
+            "cells_different": sum(_both(c) for f in rows_files for c in f["cells"]),
+            "cells_one_side_only": sum(not _both(c) for f in rows_files for c in f["cells"]),
             "files_content_differs": len(content),
             "files_only_in_ahead": len(only_a),
             "files_only_in_behind": len(only_b),
@@ -197,7 +207,8 @@ def split(full: dict, base: str, families: FamilyTable, names: Names
                      "file": f["file"], "record": "value_differs"} for c in f["cells"]]
         paths = detail_files(base, f["file"], records)
         details.update(paths)
-        entries.append({"counts": {"cells_different": len(f["cells"]),
+        entries.append({"counts": {"cells_different": sum(_both(c) for c in f["cells"]),
+                                   "cells_one_side_only": sum(not _both(c) for c in f["cells"]),
                                    "rows_only_in_ahead": len(f["rows_only_in_ahead"])},
                         "detail_paths": sorted(paths), "diff_mode": f["diff_mode"],
                         "file": f["file"]})

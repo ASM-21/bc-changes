@@ -258,7 +258,8 @@ def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: 
         f"| Rows only in {a['region']} data (row-keyed files) | {s['rows_only_in_ahead']} |",
         f"| Placeholder rows left out | {s['placeholder_rows_excluded']} |",
         f"| Rows only in {b['region']} data (row-keyed files) | {s['rows_only_in_behind']} |",
-        f"| Same row, different value | {s['cells_different']} |",
+        f"| Same row, different value (both have the column) | {s['cells_different']} |",
+        f"| Same row, column in one region only | {s['cells_one_side_only']} |",
         f"| Other files whose content differs | {s['files_content_differs']} |",
         "",
     ]
@@ -287,7 +288,9 @@ def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: 
              f"{_entity(families, names, f['file'], c['row_index'])} | {c['column']} | "
              f"{_cell(c['ahead_value'])} | {_cell(c['behind_value'])} |"
              for f in report["files_rows_differ"] for c in f["cells"]]
-    out += _capped(diffs, ["## Same row, different value", "",
+    out += _capped(diffs, ["## Same row, different value or column in one region only", "",
+                           "`(none)` means that region's row does not have the column: its "
+                           "file is narrower, which is a format difference, not a value.", "",
                            f"| File | Row | Entity | Column | {a['region']} | {b['region']} |",
                            "|---|---|---|---|---|---|"], cap, json_name)
     only_b = [f"| `{f['file']}` | {f['diff_mode']} | {f['rows']} |"

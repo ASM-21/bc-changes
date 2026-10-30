@@ -113,3 +113,23 @@ def test_detail_files_split_into_parts_under_the_size_limit():
                for rs in parts.values())
     [(path, recs)] = output.detail_files("base", "f.csv", records[:2]).items()
     assert path == "base/f.csv.jsonl" and recs[1:] == records[:2]
+
+
+def test_a_column_one_region_lacks_is_not_counted_as_a_different_value():
+    # Found by the Stage 3 audit: JP 15.0.0's t_unit.csv has one more column than
+    # EN 14.7.0's, so every row showed a "different value" with EN at (none).
+    ahead = snap({KEYED: "0,0\n0,0\n1,2,0\n3,4,0\n5,9\n"}, region="jp", version="1.2.0",
+                 commit="a" * 40, date="2020-03-01T00:00:00Z")
+    behind = snap({KEYED: "0,0\n0,0\n1,2\n3,4\n5,6\n"}, region="en", version="1.0.0",
+                  commit="b" * 40, date="2020-01-01T00:00:00Z")
+    p = parity.compare(ahead, behind, FAMILIES, EMPTY_REGISTRY, SOURCE)
+    assert p["summary"]["cells_different"] == 1  # row 4, column 1: 9 versus 6
+    assert p["summary"]["cells_one_side_only"] == 2  # rows 2 and 3, column 2: JP only
+    md = report.parity_markdown(p, "jp_vs_en.json", FAMILIES, Names("jp"))
+    assert "| Same row, different value (both have the column) | 1 |" in md
+    assert "| Same row, column in one region only | 2 |" in md
+    split, _ = parity.split({**p, "inputs_sha256": "0" * 64}, "parity/jp_vs_en", FAMILIES,
+                            Names("jp"))
+    assert split["files_rows_differ"][0]["counts"] == {
+        "cells_different": 1, "cells_one_side_only": 2, "rows_only_in_ahead": 0}
+    assert not list(validator("parity_report.schema.json").iter_errors(split))

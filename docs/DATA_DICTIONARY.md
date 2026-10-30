@@ -413,8 +413,9 @@ Content in one region's data but not another's (parity/<ahead>_vs_<behind>.json)
 | `files_only_in_ahead` | array | yes | no | none | Files present only in the ahead region's data, sorted by name. | `[{"diff_mode": "keyed", "file": "unit900.csv", "rows": 3}]` |
 | `files_only_in_behind` | array | yes | no | none | Files present only in the behind region's data, sorted by name. Often language-specific files. | `[]` |
 | `files_rows_differ` | array | yes | no | none | Row-keyed files present in both regions whose rows differ. Row-level records are in the detail files. | `[]` |
-| `files_rows_differ[].counts` | object | yes | no | none | Counts of detail records. | `{"cells_different": 3, "rows_only_in_ahead": 1}` |
-| `files_rows_differ[].counts.cells_different` | integer | yes | no | none | Values that differ for the same row. | `3` |
+| `files_rows_differ[].counts` | object | yes | no | none | Counts of detail records. | `{"cells_different": 3, "cells_one_side_only": 0, "rows_on...` |
+| `files_rows_differ[].counts.cells_different` | integer | yes | no | none | Cells where both regions have a value and the values differ. | `3` |
+| `files_rows_differ[].counts.cells_one_side_only` | integer | yes | no | none | Cells where only one region's row has the column. | `0` |
 | `files_rows_differ[].counts.rows_only_in_ahead` | integer | yes | no | none | Rows only in the ahead data, placeholders left out. | `1` |
 | `files_rows_differ[].detail_paths` | array | yes | no | none | Repo-relative paths of the JSONL detail files, in order. | `["parity/jp_vs_en/unitbuy.csv.jsonl"]` |
 | `files_rows_differ[].diff_mode` | string | yes | no | none | Always keyed. | `"keyed"` |
@@ -435,8 +436,9 @@ Content in one region's data but not another's (parity/<ahead>_vs_<behind>.json)
 | `source.repo_url` | string | yes | no | none | Repository the files were read from, or a local folder path for fixtures. | `"https://github.com/fieryhenry/BCData.git"` |
 | `source.scope` | string | yes | no | none | Which part of each version folder is compared. v1 compares DataLocal only. | `"DataLocal"` |
 | `staleness_note` | string | yes | no | none | Fixed text explaining what a gap does and does not mean, with both versions and commit dates filled in. | `"In jp data 15.0.0 (committed 2025-11-06) but not in en d...` |
-| `summary` | object | yes | no | none | Counts. | `{"cells_different": 0, "files_content_differs": 0, "files...` |
-| `summary.cells_different` | integer | yes | no | values | Values that differ for the same row, over all files in files_rows_differ. | `273` |
+| `summary` | object | yes | no | none | Counts. | `{"cells_different": 0, "cells_one_side_only": 0, "files_c...` |
+| `summary.cells_different` | integer | yes | no | values | Cells of the same row where both regions have a value and the values differ, over all files in files_rows_differ. | `273` |
+| `summary.cells_one_side_only` | integer | yes | no | values | Cells of the same row where only one region's row has the column (its file is wider), over all files in files_rows_differ. A format difference, not a regional value. | `752` |
 | `summary.files_content_differs` | integer | yes | no | files | Entries in files_content_differs. | `10` |
 | `summary.files_only_in_ahead` | integer | yes | no | files | Entries in files_only_in_ahead. | `7` |
 | `summary.files_only_in_behind` | integer | yes | no | files | Entries in files_only_in_behind. | `13` |

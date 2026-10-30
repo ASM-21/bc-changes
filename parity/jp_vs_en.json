@@ -1327,7 +1327,8 @@
   "files_rows_differ": [
     {
       "counts": {
-        "cells_different": 752,
+        "cells_different": 0,
+        "cells_one_side_only": 752,
         "rows_only_in_ahead": 10
       },
       "detail_paths": [
@@ -1338,7 +1339,8 @@
     },
     {
       "counts": {
-        "cells_different": 111,
+        "cells_different": 0,
+        "cells_one_side_only": 111,
         "rows_only_in_ahead": 1
       },
       "detail_paths": [
@@ -1349,7 +1351,8 @@
     },
     {
       "counts": {
-        "cells_different": 115,
+        "cells_different": 19,
+        "cells_one_side_only": 96,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1360,7 +1363,8 @@
     },
     {
       "counts": {
-        "cells_different": 132,
+        "cells_different": 36,
+        "cells_one_side_only": 96,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1371,7 +1375,8 @@
     },
     {
       "counts": {
-        "cells_different": 126,
+        "cells_different": 30,
+        "cells_one_side_only": 96,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1382,7 +1387,8 @@
     },
     {
       "counts": {
-        "cells_different": 126,
+        "cells_different": 30,
+        "cells_one_side_only": 96,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1393,7 +1399,8 @@
     },
     {
       "counts": {
-        "cells_different": 45,
+        "cells_different": 42,
+        "cells_one_side_only": 3,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1404,7 +1411,8 @@
     },
     {
       "counts": {
-        "cells_different": 45,
+        "cells_different": 42,
+        "cells_one_side_only": 3,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1415,7 +1423,8 @@
     },
     {
       "counts": {
-        "cells_different": 39,
+        "cells_different": 36,
+        "cells_one_side_only": 3,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1426,7 +1435,8 @@
     },
     {
       "counts": {
-        "cells_different": 39,
+        "cells_different": 36,
+        "cells_one_side_only": 3,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1437,7 +1447,8 @@
     },
     {
       "counts": {
-        "cells_different": 30,
+        "cells_different": 27,
+        "cells_one_side_only": 3,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1448,7 +1459,8 @@
     },
     {
       "counts": {
-        "cells_different": 30,
+        "cells_different": 27,
+        "cells_one_side_only": 3,
         "rows_only_in_ahead": 0
       },
       "detail_paths": [
@@ -1460,6 +1472,7 @@
     {
       "counts": {
         "cells_different": 339,
+        "cells_one_side_only": 0,
         "rows_only_in_ahead": 7
       },
       "detail_paths": [
@@ -1471,6 +1484,7 @@
     {
       "counts": {
         "cells_different": 0,
+        "cells_one_side_only": 0,
         "rows_only_in_ahead": 7
       },
       "detail_paths": [
@@ -1480,7 +1494,7 @@
       "file": "unitlevel.csv"
     }
   ],
-  "inputs_sha256": "6e5ec94d7dfa84c3f3357be39720d049a05e20ee611216721ef5870cb181dcbf",
+  "inputs_sha256": "81b9c7ad2273b1b3daa068475f1c5ef7f3311b161d4de75abb1ab842ba58d75a",
   "names": {
     "game_version": "15.0.0",
     "lang": "ja",
@@ -1499,7 +1513,8 @@
   },
   "staleness_note": "Rows and files listed here are in jp data 15.0.0 (folder 15.0.0jp, upstream commit 17c3935, committed 2025-11-06) but not in en data 14.7.0 (folder 14.7.0en, upstream commit f5303ad, committed 2025-10-21). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. Commit dates are when the data was uploaded, not release dates. Rows that are exact copies of a family's placeholder row are left out; that rule rests on one source.",
   "summary": {
-    "cells_different": 1929,
+    "cells_different": 664,
+    "cells_one_side_only": 1265,
     "files_content_differs": 137,
     "files_only_in_ahead": 115,
     "files_only_in_behind": 13,

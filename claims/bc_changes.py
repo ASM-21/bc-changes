@@ -127,6 +127,10 @@ def parity_cells() -> str:
     return str(_parity()["summary"]["cells_different"])
 
 
+def parity_cells_one_side() -> str:
+    return str(_parity()["summary"]["cells_one_side_only"])
+
+
 def vendored_label_count() -> str:
     return str(len(_json("labels/columns.json")["columns"]))
 
@@ -183,6 +187,7 @@ CLAIMS.update({
     "parity-forms": parity_forms,
     "parity-enemies": parity_enemies,
     "parity-cells": parity_cells,
+    "parity-cells-one-side": parity_cells_one_side,
     "vendored-label-count": vendored_label_count,
     "names-versions": names_versions,
     "upstream-head": upstream_head,
