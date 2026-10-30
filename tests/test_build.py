@@ -191,3 +191,37 @@ def test_snapshot_is_stamped_with_the_commit_that_introduced_its_content(repo):
     assert hist[("en", "1.10.0")].last_date_utc == "2021-01-01T00:00:00Z"
     # For 1.0.0 the CRLF rewrite is the final tree, so it carries the stamp.
     assert git_h.snapshot(hist[("en", "1.0.0")]).commit_date_utc == "2020-01-02T00:00:00Z"
+
+
+@pytest.fixture
+def no_data_repo(tmp_path):
+    """A git repository that is not the data repository: no <version><region> folder."""
+    r = tmp_path / "SYNTHETIC_not_data"
+    r.mkdir()
+    git(r, "init", "-q")
+    commit_tree(r, {"README.md": "SYNTHETIC\n"}, "SYNTHETIC readme", "2020-01-01T00:00:00Z")
+    return r
+
+
+def test_source_without_data_versions_fails_and_writes_nothing(no_data_repo, tmp_path):
+    root = make_root(tmp_path / "SYNTHETIC_root")
+    before = sorted(p.relative_to(root) for p in root.rglob("*"))
+    with pytest.raises(pipeline.SourceError, match="no data version"):
+        pipeline.run(root, fetch.GitHistory(no_data_repo), log=lambda _m: None)
+    assert sorted(p.relative_to(root) for p in root.rglob("*")) == before
+
+
+def test_cli_build_on_a_source_without_data_versions_is_an_error(no_data_repo, tmp_path,
+                                                                  capsys):
+    from bc_changes import cli
+
+    root = make_root(tmp_path / "SYNTHETIC_root")
+    (root / "tools").mkdir()
+    index = root / "changes" / "index.json"
+    index.parent.mkdir()
+    index.write_text('{"pairs": [], "source": {"head_commit": "SYNTHETIC"}}\n')
+    code = cli.main(["build", "--source", str(no_data_repo), "--root", str(root)])
+    err = capsys.readouterr().err
+    assert code == 1
+    assert err.startswith("error: ") and "Nothing was written" in err and "Traceback" not in err
+    assert index.read_text() == '{"pairs": [], "source": {"head_commit": "SYNTHETIC"}}\n'

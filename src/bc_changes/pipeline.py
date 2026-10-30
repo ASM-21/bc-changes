@@ -32,6 +32,12 @@ from bc_changes.fetch import GitHistory, ordered
 from bc_changes.versions import REGIONS, load_aliases, version_key
 
 
+class SourceError(RuntimeError):
+    """The upstream clone holds no data version for the requested regions, so it
+    is not the data repository (or not one this code can read). Nothing is
+    written, so the last good outputs stay (CLAUDE.md A7)."""
+
+
 @dataclass
 class RunResult:
     built: list[Outcome] = field(default_factory=list)
@@ -69,6 +75,10 @@ def run(root: Path, git: GitHistory, *, regions: tuple[str, ...] = REGIONS,
     source = load_source(root)
     head = git.rev_parse(rev)
     histories = git.versions(load_aliases(root / "data" / "folder_aliases.yml"), rev)
+    if not any(region in regions for region, _ in histories):
+        raise SourceError(f"no data version for {', '.join(regions)} in {git.url} at "
+                          f"{head[:7]}: no top-level folder like 14.7.0en with a DataLocal "
+                          "folder inside was found in its history")
     old_index = {_key(e): e for e in load_index(root)["pairs"]}
     entries = dict(old_index)
     result = RunResult()
