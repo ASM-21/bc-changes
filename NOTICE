@@ -44,4 +44,6 @@ status ("unverified" is a valid status).
 | bc-dataset (sibling suite repo), https://github.com/ASM-21/bc-dataset | column registry slice (labels/columns.json) and names (labels/names/), vendored with provenance | 17e53266ed28a26d561f740e82436f2a8b1d763b | Apache-2.0 | same author |
 
 The game data, including unit and enemy names, is the property of PONOS. This
-repository holds derived diffs and names only, no game files, art or text.
+repository holds derived diffs, names, and two short unmodified excerpts of
+BCData tables kept as test fixtures (fixtures/real/, each with a
+PROVENANCE.json). It holds no whole game files, art or text.

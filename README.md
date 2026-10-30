@@ -150,7 +150,7 @@ Use the "Report a wrong value" issue form for anything that does not match the g
 
 ## Credits, license and non-affiliation
 
-- Game data: [BCData](https://github.com/fieryhenry/BCData) by fieryhenry, read at build time. Nothing from it is copied in raw form.
+- Game data: [BCData](https://github.com/fieryhenry/BCData) by fieryhenry, read at build time. The only raw copies are two short excerpts kept as test fixtures in `fixtures/real/`, each with a PROVENANCE.json.
 - IDs, names and the column registry: bc-dataset, a sibling tool in this suite.
 - How rows are keyed was learned by reading [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common), [tbcml](https://github.com/fieryhenry/tbcml) and the nyanko crate in [Battle-Cats-Complete](https://github.com/Battle-Cats-Complete/Battle-Cats-Complete). No code was copied.
 - Explanations of the game: the [Battle Cats Wiki](https://battlecats.miraheze.org/) on Miraheze.
