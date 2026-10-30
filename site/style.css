@@ -40,8 +40,9 @@ h3 { font-size: 1.1rem; }
 .warning { background: var(--warn-bg); color: var(--warn-fg); padding: 0.5rem 0.75rem; }
 .note { color: var(--muted); font-size: 0.95rem; }
 .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
-.controls label { display: flex; flex-direction: column; gap: 0.25rem; }
+.controls label { display: flex; flex-direction: column; gap: 0.25rem; max-width: 100%; min-width: 0; }
 select, input, button {
+  max-width: 100%;
   font: inherit;
   padding: 0.4rem 0.5rem;
   min-height: 2.75rem;
