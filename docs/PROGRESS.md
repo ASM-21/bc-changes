@@ -1,6 +1,16 @@
-Status: STAGE 2 COMPLETE
+Status: STAGE 3 COMPLETE
 
 # PROGRESS
+
+## Stage 3 (audit), complete on 2026-10-31
+
+Independent audit by a fresh session: docs/AUDIT.md. Verdict: ship after the listed fixes, all six of which are committed (`85b07ff`, `0ba81af`, `90a17e2`, `2315d81`, `6e351ee`, `af4be9b`). Findings: 0 blocker, 5 major (4 fixed), 8 minor (2 fixed). 20 of 20 random records re-derived from raw BCData matched (seed 20261030); a full rebuild reproduced every output byte for byte. `make verify` and `make ship-check` pass from a fresh clone after the fixes.
+
+Open, needs Andrew: whether the 8 cross-checked row-key and ID statuses stand, given that nyanko's independence from Battle Cats Ultimate is unchecked (AUDIT MAJ-5); whether new keyed rows may carry all their values (AUDIT minor 3). Minor items 4 to 8 in AUDIT are left open with reasons.
+
+Resume prompt: Stage 3 is complete. Next steps are Andrew's: the decisions above, HUMAN_VERIFICATION.md, then LAUNCH_CHECKLIST.md.
+
+## Stage 2 record
 
 Stage: 2 (build), complete on 2026-10-29. M1 to M4 done. `make verify` and `make ship-check` pass from a fresh clone (commit `9cb2b69`). Next: Stage 3, the independent audit, in a fresh session.
 
