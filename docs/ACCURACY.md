@@ -1,6 +1,6 @@
 # Accuracy
 
-How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for every row is in [RECON.md](RECON.md) and [DECISIONS.md](DECISIONS.md). The independent audit (Stage 3) has not been run yet; the only check run so far is the 5-record self-check at the end of this page, which is not the audit.
+How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for every row is in [RECON.md](RECON.md) and [DECISIONS.md](DECISIONS.md). The independent audit (Stage 3) ran on 2026-10-30 and 2026-10-31; its findings, its 20-record re-derivation and its sensitivity runs are in [AUDIT.md](AUDIT.md). The 5-record self-check at the end of this page is the builder's, not the audit.
 
 ## Status table
 
@@ -20,7 +20,7 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | `form` is the row of `unitNNN.csv` | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
 | `enemy_id` is the `t_unit.csv` row minus 2 | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
 | `unitbuy.csv` and `unitlevel.csv` row is `unit_id` | cross-checked | source | bc-dataset registry; Battle Cats Ultimate; nyanko (D37) | yes |
-| Unit and enemy names | cross-checked | source | bc-dataset names table; registry status single-source, suite label cross-checked (D39) | yes, with status |
+| Unit and enemy names | single-source | source | bc-dataset names table: registry status single-source. Its suite label cross-checked rests on a JP comparison with battlecatsinfo, which reads the same game files and has no EN or KR names, so it is not used here (D39, AUDIT.md) | yes, with status |
 | Column meanings (layer 2 labels) | single-source | source | bc-dataset registry: no entry `confirmed` (D35) | no: `col_<index>` |
 | Buff or nerf direction | single-source | derived | depends on column meanings (D36) | no: `unknown` |
 | Commit dates are upload dates, not release dates | single-source | source | git history (D33) | yes, labeled |
@@ -29,7 +29,7 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | JP to EN lag statistics | unverified | derived | no cited dates, n is <!-- claim:lag-n -->0<!-- /claim --> (D11) | no |
 | EN arrival forecast | unverified | modeled | hidden below n <!-- claim:lag-min-n -->5<!-- /claim --> or on a failed backtest (D22) | no |
 
-Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 9, single-source 10, unverified 3<!-- /claim -->.
+Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 8, single-source 11, unverified 3<!-- /claim -->.
 
 ## What the statuses mean
 

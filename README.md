@@ -100,7 +100,7 @@ Sibling tools in the same suite: bc-dataset (clean tables of units and enemies, 
 
 ## How accurate it is
 
-Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 9, single-source 10, unverified 3<!-- /claim -->.
+Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 8, single-source 11, unverified 3<!-- /claim -->.
 
 | Status | Meaning |
 |---|---|
@@ -109,7 +109,7 @@ Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/
 | single-source | One source only. |
 | unverified | Plausible, no source. Hidden. |
 
-The values in each diff are copied from the source files, not interpreted. What they mean is the open question: <!-- claim:confirmed-label-count -->0<!-- /claim --> column meanings are confirmed. The independent audit of this repo has not been run yet.
+The values in each diff are copied from the source files, not interpreted. What they mean is the open question: <!-- claim:confirmed-label-count -->0<!-- /claim --> column meanings are confirmed. The independent audit is in [docs/AUDIT.md](docs/AUDIT.md).
 
 ## Install and usage
 
