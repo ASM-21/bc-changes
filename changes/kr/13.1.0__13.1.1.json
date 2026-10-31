@@ -31,6 +31,7 @@
       "diff_mode": "positional",
       "family": "map_stage_data",
       "file": "MapStageDataA_041.csv",
+      "key_independence_unproven": false,
       "key_status": "single-source",
       "new_max_columns": 9,
       "new_rows": 12,

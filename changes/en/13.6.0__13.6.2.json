@@ -29,6 +29,7 @@
       "diff_mode": "file_only",
       "family": null,
       "file": "GatyaData_Option_SetR.tsv",
+      "key_independence_unproven": false,
       "key_status": null,
       "new_max_columns": null,
       "new_rows": 915,
