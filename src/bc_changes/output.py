@@ -86,8 +86,9 @@ def detail_files(base: str, file: str, records: list[dict],
 
 
 def file_summary(entry: dict, paths: list[str]) -> dict:
-    keep = ("change", "diff_mode", "family", "file", "key_status", "new_max_columns",
-            "new_rows", "new_sha256", "old_max_columns", "old_rows", "old_sha256",
+    keep = ("change", "diff_mode", "family", "file", "key_independence_unproven", "key_status",
+            "new_max_columns", "new_rows", "new_sha256", "old_max_columns", "old_rows",
+            "old_sha256",
             "placeholder_status", "values_withheld", "appended_columns")
     out = {k: entry[k] for k in keep}
     out["counts"] = {"cells": len(entry["cells"]), "hunks": len(entry["hunks"]),

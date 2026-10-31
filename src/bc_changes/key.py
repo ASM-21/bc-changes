@@ -19,6 +19,7 @@ class Family:
     placeholder_template_row: int | None
     placeholder_status: str | None
     entity_kind: str | None = None  # rule name for bc_changes.entity, or None
+    key_independence_unproven: bool = False  # shown as cross-checked* (D59)
 
 
 class FamilyTable:
@@ -31,7 +32,9 @@ class FamilyTable:
         return cls([Family(f["family"], re.compile(f["file_regex"]), f["diff_mode"],
                            f["key_status"], f["placeholder_template_row"],
                            f["placeholder_status"],
-                           (f.get("entity") or {}).get("kind")) for f in data["families"]])
+                           (f.get("entity") or {}).get("kind"),
+                           bool(f.get("key_independence_unproven")))
+                    for f in data["families"]])
 
     def match(self, name: str) -> Family | None:
         for fam in self.families:

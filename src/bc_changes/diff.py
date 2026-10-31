@@ -75,6 +75,7 @@ def _entry(name: str, change: str, mode: str, fam: Family | None) -> dict:
         "cells": [], "change": change, "diff_mode": mode,
         "family": fam.family if fam else None,
         "file": name, "hunks": [],
+        "key_independence_unproven": fam.key_independence_unproven if fam else False,
         "key_status": fam.key_status if fam else None,
         "new_max_columns": None, "new_rows": None, "new_sha256": None,
         "old_max_columns": None, "old_rows": None, "old_sha256": None,
@@ -169,15 +170,13 @@ def _keyed(name: str, old: bytes | None, new: bytes | None, fam: Family,
     if b is not None:
         e["new_rows"], e["new_max_columns"] = len(b), _width(b)
         e["new_sha256"] = nz.sha256_text(nz.table_text(b))
-    if b is None:
-        e["rows_removed"] = [{"placeholder": i in _placeholders(a, fam), "row_index": i,
-                              "values": [shown(v) for v in r]} for i, r in enumerate(a)]
+    if a is None or b is None:
+        # A whole keyed file added or removed (a new unitNNN.csv): listing its
+        # rows would copy the file, so only counts and hashes are kept, as for
+        # whole list files (DECISIONS D49, D60).
+        e["values_withheld"] = "whole_file_added" if a is None else "whole_file_removed"
         return res
     new_ph = _placeholders(b, fam)
-    if a is None:
-        e["rows_added"] = [{"placeholder": i in new_ph, "row_index": i,
-                            "values": [shown(v) for v in r]} for i, r in enumerate(b)]
-        return res
     old_ph = _placeholders(a, fam)
     widened = shifted = 0
     for i in range(min(len(a), len(b))):

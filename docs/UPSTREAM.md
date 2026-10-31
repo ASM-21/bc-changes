@@ -21,7 +21,7 @@ bc-changes reads game data tables from BCData, a repository of extracted game da
 
 ## Row keys: how a row is matched between versions
 
-Most tables have no ID column. Whether a row index is a stable identity was checked in implementations that read these files (Battle Cats Ultimate, tbcml and nyanko) and against three years of history, where rows were only ever appended. `labels/file_families.json` records the rule for each file family with its sources:
+Most tables have no ID column. Whether a row index is a stable identity was checked in implementations that read these files (Battle Cats Ultimate, tbcml and nyanko) and against three years of history, where rows were only ever appended. Under the suite's rules this is single-source: tbcml credits Battle Cats Ultimate for its CSV meanings, and nyanko does not count as a source (DECISIONS D59). `labels/file_families.json` records the rule for each file family with its sources:
 
 - <!-- claim:keyed-family-count -->4<!-- /claim --> keyed families: the row index is the row's identity, so the diff reports added rows, removed rows and changed values.
 - <!-- claim:positional-family-count -->2<!-- /claim --> positional families (stage and map stage files): rows are a list with no identity, so the diff reports runs of inserted, removed or replaced rows and never claims that one row became another.

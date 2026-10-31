@@ -202,6 +202,7 @@ def cmd_vendor(args: argparse.Namespace) -> int:
     from bc_changes.vendor import (
         VendorError,
         columns_slice,
+        keep_date_if_unchanged,
         load_provenance,
         name_status,
         names_slice,
@@ -218,6 +219,7 @@ def cmd_vendor(args: argparse.Namespace) -> int:
         cols = columns_slice(inputs / "columns.yml", source_commit=commit,
                              expected_sha256=prov["files_sha256"].get("columns.yml"),
                              vendored_on=today, source_tag=prov.get("tag"))
+        cols = keep_date_if_unchanged(root / "labels" / "columns.json", cols)
         write_if_changed(root / "labels" / "columns.json", cols)
         print(f"labels/columns.json: {len(cols['columns'])} registry columns vendored")
         status, verification = name_status(inputs / "columns.yml")
@@ -232,7 +234,9 @@ def cmd_vendor(args: argparse.Namespace) -> int:
                                published=bool(prov.get("published")),
                                audited=bool(prov.get("audited", False)),
                                registry_status=status, verification=verification)
-            write_if_changed(root / "labels" / "names" / f"{region}.json", data)
+            target = root / "labels" / "names" / f"{region}.json"
+            data = keep_date_if_unchanged(target, data)
+            write_if_changed(target, data)
             print(f"labels/names/{region}.json: {len(data['units'])} units, "
                   f"{len(data['enemies'])} enemies ({data['game_version']})")
     except (VendorError, KeyError, FileNotFoundError) as exc:

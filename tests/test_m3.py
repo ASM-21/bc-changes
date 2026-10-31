@@ -171,3 +171,15 @@ def test_cli_diff_rejects_a_version_that_is_not_a_version(tmp_path, capsys):
     assert code == 1 and err.startswith("error: --old-version 'abc'") and "Traceback" not in err
     assert cli.main(["diff", str(old), str(new), "--region", "en", "--old-version", "12.2.0",
                      "--new-version", "12.3.0", "--root", str(ROOT)]) == 0
+
+
+def test_vendor_noop_keeps_date(tmp_path):
+    """D61: re-vendoring unchanged content keeps vendored_on; a real change updates it."""
+    path = tmp_path / "SYNTHETIC_slice.json"
+    old = {"columns": [1], "provenance": {"vendored_on": "2020-01-01", "sha256": "a"}}
+    path.write_text(json.dumps(old))
+    same = {"columns": [1], "provenance": {"vendored_on": "2020-02-02", "sha256": "a"}}
+    assert vendor.keep_date_if_unchanged(path, same)["provenance"]["vendored_on"] == "2020-01-01"
+    new = {"columns": [2], "provenance": {"vendored_on": "2020-02-02", "sha256": "b"}}
+    assert vendor.keep_date_if_unchanged(path, new)["provenance"]["vendored_on"] == "2020-02-02"
+    assert vendor.keep_date_if_unchanged(tmp_path / "SYNTHETIC_missing.json", new) == new

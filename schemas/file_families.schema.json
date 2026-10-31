@@ -127,8 +127,16 @@
             "type": "string",
             "x-unit": null
           },
+          "key_independence_unproven": {
+            "description": "true when key_status is cross-checked but the second source has not been shown to work independently of the first; shown as cross-checked* (Andrew's decision of 2026-10-31, DECISIONS D59). false otherwise.",
+            "examples": [
+              false
+            ],
+            "type": "boolean",
+            "x-unit": null
+          },
           "key_status": {
-            "description": "Verification status of the row-key rule (CLAUDE.md A3).",
+            "description": "Verification status of the row-key rule (CLAUDE.md A3). One of the four suite statuses (CLAUDE.md A3).",
             "enum": [
               "verified-in-game",
               "cross-checked",
@@ -197,6 +205,7 @@
           "entity",
           "family",
           "file_regex",
+          "key_independence_unproven",
           "key_status",
           "note",
           "placeholder_status",

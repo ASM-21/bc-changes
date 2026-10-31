@@ -181,5 +181,20 @@ def name_status(registry_path: Path) -> tuple[str, str]:
     return "unverified", "unverified"
 
 
+def keep_date_if_unchanged(path: Path, data: dict) -> dict:
+    """Keep the existing file's provenance.vendored_on when nothing else would
+    change, so a no-op vendor run changes no bytes and rebuilds nothing
+    (DECISIONS D61)."""
+    if not path.exists():
+        return data
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+        old_date = old["provenance"]["vendored_on"]
+    except (ValueError, KeyError, TypeError):
+        return data
+    candidate = {**data, "provenance": {**data["provenance"], "vendored_on": old_date}}
+    return candidate if candidate == old else data
+
+
 def load_provenance(inputs: Path) -> dict:
     return json.loads((inputs / "PROVENANCE.json").read_text(encoding="utf-8"))

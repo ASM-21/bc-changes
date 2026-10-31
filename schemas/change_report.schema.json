@@ -19,7 +19,8 @@
           "diff_mode": "keyed",
           "family": "unitbuy",
           "file": "unitbuy.csv",
-          "key_status": "cross-checked",
+          "key_independence_unproven": false,
+          "key_status": "single-source",
           "new_max_columns": 110,
           "new_rows": 752,
           "new_sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
@@ -240,6 +241,14 @@
           "type": "string",
           "x-unit": null
         },
+        "key_independence_unproven": {
+          "description": "true when the family's key_status is cross-checked but the second source has not been shown to work independently; shown as cross-checked* (DECISIONS D59).",
+          "examples": [
+            false
+          ],
+          "type": "boolean",
+          "x-unit": null
+        },
         "key_status": {
           "description": "Verification status of the family's row-key rule, or null for file_only.",
           "enum": [
@@ -340,7 +349,7 @@
           "x-unit": null
         },
         "values_withheld": {
-          "description": "Why no row values are given for this file: whole_file_added or whole_file_removed for list files added or removed as a whole (their rows would copy the upstream file; DECISIONS D49), or null.",
+          "description": "Why no row values are given for this file: whole_file_added or whole_file_removed for a file added or removed as a whole, list or keyed (its rows would copy the upstream file; DECISIONS D49, D60), or null.",
           "enum": [
             "whole_file_added",
             "whole_file_removed",
@@ -364,6 +373,7 @@
         "diff_mode",
         "family",
         "file",
+        "key_independence_unproven",
         "key_status",
         "new_max_columns",
         "new_rows",
@@ -1446,7 +1456,7 @@
           "x-unit": "hunks"
         },
         "rows_added": {
-          "description": "Rows added in keyed files, including rows of added keyed files.",
+          "description": "Rows added to keyed files present in both versions. Rows of whole keyed files added are not listed (D60); see files_added.",
           "examples": [
             6
           ],
@@ -1455,7 +1465,7 @@
           "x-unit": "rows"
         },
         "rows_removed": {
-          "description": "Rows removed in keyed files, including rows of removed keyed files.",
+          "description": "Rows removed from keyed files present in both versions. Rows of whole keyed files removed are not listed (D60); see files_removed.",
           "examples": [
             0
           ],

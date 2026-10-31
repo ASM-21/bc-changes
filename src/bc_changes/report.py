@@ -146,8 +146,8 @@ def change_markdown(report: dict, json_name: str, families: FamilyTable, names: 
         f"| New units | {len(report['content']['units_added'])} |",
         f"| New enemy rows (placeholder rows included) | "
         f"{len(report['content']['enemies_added'])} |",
-        f"| Rows added (row-keyed files) | {s['rows_added']} |",
-        f"| Rows removed (row-keyed files) | {s['rows_removed']} |",
+        f"| Rows added (to row-keyed files in both versions) | {s['rows_added']} |",
+        f"| Rows removed (from row-keyed files in both versions) | {s['rows_removed']} |",
         f"| Values changed (row-keyed files) | {s['cells_changed']} |",
         f"| Values in appended columns | {s['appended_values']} |",
         f"| Changed runs of rows (list files) | {s['hunks']} |",

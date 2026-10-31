@@ -169,7 +169,8 @@ def readme_example() -> str:
 def accuracy_counts() -> str:
     text = (ROOT / "docs" / "ACCURACY.md").read_text(encoding="utf-8")
     table = text.split("## Status table", 1)[1].split("\n## ", 1)[0]
-    counts = {"verified-in-game": 0, "cross-checked": 0, "single-source": 0, "unverified": 0}
+    counts = {"verified-in-game": 0, "cross-checked": 0, "cross-checked*": 0, "single-source": 0,
+              "unverified": 0}
     for line in table.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) > 2 and cells[1] in counts:

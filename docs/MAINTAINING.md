@@ -1,6 +1,6 @@
 # Maintaining
 
-How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. The last sections are this repo's own.
+How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Dependencies and the lockfile" come from the template and stay true in every repo. The sections from "This repo's pipelines" on are this repo's own.
 
 ## Make targets
 
@@ -95,17 +95,6 @@ To update one: run `git ls-remote --tags https://github.com/OWNER/ACTION`, take 
 ## Dependencies and the lockfile
 
 The lockfile is uv.lock, made with uv 0.11.32; CI installs the same uv version. The tools' packages are in the `tools` dependency group and pytest and ruff in `dev`; a tool's own runtime dependencies go in `[project] dependencies`. `exclude-newer` in pyproject.toml makes uv ignore releases newer than a fixed date, so a lock never picks up a package released days earlier. To refresh: move that date to about two weeks before today, run `uv lock --upgrade`, run `make verify`, and commit pyproject.toml and uv.lock together.
-
-## Removing the template demo
-
-In M1, once the repo has its first real schema, output, claim and console example, delete all of these, then run `make dictionary` and `make verify`:
-
-- the folder `template_demo/`
-- `schemas/template_demo_output.schema.json` and its line in `schemas/MAP.yml`
-- `claims/template_demo.py`
-- `docs/TEMPLATE_DEMO.md` and the `template-demo-synthetic` line in caveats.txt
-
-`make verify` names anything left behind (a MAP.yml line pointing at a deleted schema, a caveat ID with no marker), and `make ship-check` names any leftover file.
 
 ## This repo's pipelines
 

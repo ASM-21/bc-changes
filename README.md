@@ -45,8 +45,8 @@ From [changes/en/14.6.0__14.7.0.md](changes/en/14.6.0__14.7.0.md):
 | Files changed | 56 |
 | New units | 7 |
 | New enemy rows (placeholder rows included) | 6 |
-| Rows added (row-keyed files) | 40 |
-| Rows removed (row-keyed files) | 0 |
+| Rows added (to row-keyed files in both versions) | 21 |
+| Rows removed (from row-keyed files in both versions) | 0 |
 | Values changed (row-keyed files) | 27 |
 | Values in appended columns | 198 |
 | Changed runs of rows (list files) | 8 |
@@ -100,12 +100,13 @@ Sibling tools in the same suite: bc-dataset (clean tables of units and enemies, 
 
 ## How accurate it is
 
-Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 8, single-source 11, unverified 3<!-- /claim -->.
+Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 4, cross-checked* 0, single-source 15, unverified 3<!-- /claim -->.
 
 | Status | Meaning |
 |---|---|
 | verified-in-game | Matches something a player saw in the game, stored as a test file. |
 | cross-checked | Two independent sources agree. |
+| cross-checked* | Two sources agree, but the second one's independence is not shown. |
 | single-source | One source only. |
 | unverified | Plausible, no source. Hidden. |
 

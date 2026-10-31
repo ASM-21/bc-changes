@@ -143,8 +143,8 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `summary.files_compared` | integer | yes | no | files | Files present in either version. | `8295` |
 | `summary.files_removed` | integer | yes | no | files | Files only in the old version. | `0` |
 | `summary.hunks` | integer | yes | no | hunks | Hunks in positional files. | `3` |
-| `summary.rows_added` | integer | yes | no | rows | Rows added in keyed files, including rows of added keyed files. | `6` |
-| `summary.rows_removed` | integer | yes | no | rows | Rows removed in keyed files, including rows of removed keyed files. | `0` |
+| `summary.rows_added` | integer | yes | no | rows | Rows added to keyed files present in both versions. Rows of whole keyed files added are not listed (D60); see files_added. | `6` |
+| `summary.rows_removed` | integer | yes | no | rows | Rows removed from keyed files present in both versions. Rows of whole keyed files removed are not listed (D60); see files_removed. | `0` |
 | `to` | ref #/$defs/snapshot | yes | no | none | The newer data version. | `{"commit": null, "commit_date_utc": null, "folder": "14.7...` |
 | `$defs.file_entry.appended_columns` | array | yes | no | none | Columns appended to this file (index at or past the old widest row), summarized: rows that gained the column and are not listed as cells hold common_value (DECISIONS D50). | `[]` |
 | `$defs.file_entry.appended_columns[].column` | string | yes | no | none | Column label: col_<index> unless the registry marks the column confirmed. | `"col_105"` |
@@ -163,6 +163,7 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `$defs.file_entry.diff_mode` | string | yes | no | none | keyed, positional, or file_only (the file matches no reviewed family, so only counts and hashes are shown, never values). | `"keyed"` |
 | `$defs.file_entry.family` | string or null | yes | yes | none | File family name from labels/file_families.json, or null for file_only. | `"unitbuy"` |
 | `$defs.file_entry.file` | string | yes | no | none | File name inside DataLocal. | `"unitbuy.csv"` |
+| `$defs.file_entry.key_independence_unproven` | boolean | yes | no | none | true when the family's key_status is cross-checked but the second source has not been shown to work independently; shown as cross-checked* (DECISIONS D59). | `false` |
 | `$defs.file_entry.key_status` | null | yes | yes | none | Verification status of the family's row-key rule, or null for file_only. | `"cross-checked"` |
 | `$defs.file_entry.new_max_columns` | integer or null | yes | yes | columns | Widest row in the new file, after normalization; null when the file is absent or file_only. | `110` |
 | `$defs.file_entry.new_rows` | integer or null | yes | yes | rows | Row count of the new file after normalization; null when absent. | `752` |
@@ -171,7 +172,7 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `$defs.file_entry.old_rows` | integer or null | yes | yes | rows | Row count of the old file after normalization; null when absent. | `746` |
 | `$defs.file_entry.old_sha256` | string or null | yes | yes | none | sha256 of the old file's normalized text; null when absent. | `"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15...` |
 | `$defs.file_entry.placeholder_status` | null | yes | yes | none | Verification status of the placeholder rule used to tag rows in this file, or null when no rule applies. | `"single-source"` |
-| `$defs.file_entry.values_withheld` | string or null | yes | yes | none | Why no row values are given for this file: whole_file_added or whole_file_removed for list files added or removed as a whole (their rows would copy the upstream file; DECISIONS D49), or null. | `null` |
+| `$defs.file_entry.values_withheld` | string or null | yes | yes | none | Why no row values are given for this file: whole_file_added or whole_file_removed for a file added or removed as a whole, list or keyed (its rows would copy the upstream file; DECISIONS D49, D60), or null. | `null` |
 | `$defs.snapshot.commit` | string or null | yes | yes | none | Upstream commit that first held this exact content (full sha), or null for a local folder (DECISIONS D33). | `"f5303ad56baf7c3fa390040045c2d1aa695c1f38"` |
 | `$defs.snapshot.commit_date_utc` | string or null | yes | yes | UTC | Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date. | `"2025-10-21T14:21:45Z"` |
 | `$defs.snapshot.folder` | string | yes | no | none | Upstream folder name, for example 14.7.0en. | `"14.7.0en"` |
@@ -260,7 +261,8 @@ The reviewed table that says how each DataLocal file is diffed (labels/file_fami
 | `families[].entity.status` | string | yes | no | none | Verification status of the rule. | `"cross-checked"` |
 | `families[].family` | string | yes | no | none | Short name of the family. | `"t_unit"` |
 | `families[].file_regex` | string | yes | no | none | Python regular expression matched against the whole file name inside DataLocal. | `"^t_unit\\.csv$"` |
-| `families[].key_status` | string | yes | no | none | Verification status of the row-key rule (CLAUDE.md A3). | `"cross-checked"` |
+| `families[].key_independence_unproven` | boolean | yes | no | none | true when key_status is cross-checked but the second source has not been shown to work independently of the first; shown as cross-checked* (Andrew's decision of 2026-10-31, DECISIONS D59). false otherwise. | `false` |
+| `families[].key_status` | string | yes | no | none | Verification status of the row-key rule (CLAUDE.md A3). One of the four suite statuses (CLAUDE.md A3). | `"cross-checked"` |
 | `families[].note` | string | yes | no | none | Plain note on the evidence and its limits. | `"tbcml credits Battle Cats Ultimate for CSV meanings, so ...` |
 | `families[].placeholder_status` | null | yes | yes | none | Verification status of the placeholder rule, or null when the family has none. | `"single-source"` |
 | `families[].placeholder_template_row` | integer or null | yes | yes | none | Row index (0-based) whose exact copies are tagged as placeholder rows, or null when the family has no placeholder rule. The template row itself is never a placeholder. | `2` |

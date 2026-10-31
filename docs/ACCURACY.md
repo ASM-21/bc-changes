@@ -10,10 +10,10 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | A data version is the upstream folder name, not the commit message | single-source | source | BCData history (RECON 3.4, D2) | yes |
 | Unsuffixed early folders are EN | single-source | source | commit messages only (data/folder_aliases.yml) | yes |
 | Normalization (BOM, line endings, padding, `//` comments, spaces, trailing empties) removes formatting only | single-source | derived | data inspection; Battle Cats Ultimate strips `//` (RECON 3.3, 3.6) | yes |
-| `t_unit.csv` rows are keyed by position after 2 header lines | cross-checked | source | Battle Cats Ultimate, tbcml, nyanko (D38) | yes |
-| `unitbuy.csv` rows are keyed by position | cross-checked | source | Battle Cats Ultimate, tbcml, nyanko (D38) | yes |
-| `unitlevel.csv` rows are keyed by position | cross-checked | source | Battle Cats Ultimate, nyanko (D38) | yes |
-| `unitNNN.csv` has one row per form | cross-checked | source | Battle Cats Ultimate, tbcml, nyanko (D38) | yes |
+| `t_unit.csv` rows are keyed by position after 2 header lines | single-source | source | Battle Cats Ultimate; tbcml credits it for CSV meanings, so not independent; nyanko not counted (D59) | yes |
+| `unitbuy.csv` rows are keyed by position | single-source | source | Battle Cats Ultimate; tbcml not independent of it; nyanko not counted (D59) | yes |
+| `unitlevel.csv` rows are keyed by position | single-source | source | Battle Cats Ultimate; nyanko not counted (D59) | yes |
+| `unitNNN.csv` has one row per form | single-source | source | Battle Cats Ultimate; tbcml not independent of it; nyanko not counted (D59) | yes |
 | Stage and map files are lists with no row identity | single-source | source | data inspection (D5) | yes |
 | A row that copies `t_unit.csv` row 2 is a placeholder | single-source | derived | data inspection (D7, Q4) | yes, tagged |
 | `unit_id` is the number in `unitNNN.csv` minus 1 | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
@@ -29,12 +29,13 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | JP to EN lag statistics | unverified | derived | no cited dates, n is <!-- claim:lag-n -->0<!-- /claim --> (D11) | no |
 | EN arrival forecast | unverified | modeled | hidden below n <!-- claim:lag-min-n -->5<!-- /claim --> or on a failed backtest (D22) | no |
 
-Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 8, single-source 11, unverified 3<!-- /claim -->.
+Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 4, cross-checked* 0, single-source 15, unverified 3<!-- /claim -->.
 
 ## What the statuses mean
 
 - verified-in-game: matches something a player saw in the game, stored as a file in tests/golden/. Nothing has this status yet.
 - cross-checked: two independent sources agree.
+- cross-checked*: two sources agree, but the second has not been shown to work independently of the first. Counted apart from cross-checked until it is shown (Andrew's decision of 2026-10-31, DECISIONS D59). In output files this is status `cross-checked` with `independence_unproven: true`.
 - single-source: one source only. Shown, with its status.
 - unverified: no source. Hidden.
 - source: read directly from upstream. derived: a fixed computation from sources. modeled: a forecast or heuristic.
@@ -55,7 +56,7 @@ All three are hidden:
 
 <!-- caveat:accuracy-apk-only -->Only the data tables shipped in the app (`DataLocal`) are compared. Server-delivered changes, text files and assets are not.
 
-<!-- caveat:accuracy-list-files -->Stage and map files have no row identity. Their changes are listed as runs of inserted, removed or replaced rows. A whole stage file added or removed is listed with its row count only, because its rows would copy the upstream file.
+<!-- caveat:accuracy-list-files -->Stage and map files have no row identity. Their changes are listed as runs of inserted, removed or replaced rows. A whole file added or removed, a stage file or a new unit file alike, is listed with its row count only, because its rows would copy the upstream file (D49, D60). A new unit still appears under new units, by ID and name.
 
 <!-- caveat:accuracy-held-pairs -->Pairs where one row-keyed file changed in more than half its rows are held until a maintainer reviews them by hand. They have no report: <!-- claim:held-pairs -->4<!-- /claim --> pairs are held now.
 
