@@ -256,3 +256,15 @@ for rel, ln, r in random.Random(seed).sample(recs, n):
 ```
 
 The full version, with the three comparisons written out, printed the table in step 3.
+
+## Post-audit changes
+
+Made after the audit by the build session, on 2026-10-31.
+
+| Item | Change | Commit |
+|---|---|---|
+| MAJ-5 (row keys) | Andrew's decision of 2026-10-31 (DECISIONS D59): two sources whose independence is not shown are `cross-checked*`; a source that took its meanings from another is not independent; nyanko does not count. The row-key rules for `t_unit.csv`, `unitbuy.csv`, `unitlevel.csv` and `unitNNN.csv` are now `single-source`. `key_independence_unproven` added to file families and report file entries. | `f161a39`, outputs `fbaaaec` |
+| MAJ-5 (ID rows) | Waiting for bc-dataset's new outputs with `independence_unproven`; then re-vendor and set the four ID rows from its labels. | pending |
+| Minor 3 | Conservative default, reversible (D60): a keyed file added or removed whole keeps counts and hashes only; rows added inside existing files keep their values. | `f161a39`, outputs `fbaaaec` |
+| Minor 4 | A no-op `bc-changes vendor` keeps `vendored_on`, so nothing rebuilds (D61). | `f161a39` |
+| Minor 6 | Stale "Removing the template demo" section removed from MAINTAINING.md. | `f161a39` |

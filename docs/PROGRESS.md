@@ -8,6 +8,8 @@ Independent audit by a fresh session: docs/AUDIT.md. Verdict: ship after the lis
 
 Open, needs Andrew: whether the 8 cross-checked row-key and ID statuses stand, given that nyanko's independence from Battle Cats Ultimate is unchecked (AUDIT MAJ-5); whether new keyed rows may carry all their values (AUDIT minor 3). Minor items 4 to 8 in AUDIT are left open with reasons.
 
+Post-audit changes (2026-10-31, AUDIT.md "Post-audit changes"): MAJ-5 row-key statuses set to single-source under Andrew's independence rule (D59); minor 3 (D60), minor 4 (D61) and minor 6 done. Status counts now: verified-in-game 0, cross-checked 4, cross-checked* 0, single-source 15, unverified 3. Still open: the four ID rows wait for bc-dataset's new outputs with `independence_unproven` (re-vendor, then set them from its labels).
+
 Resume prompt: Stage 3 is complete. Next steps are Andrew's: the decisions above, HUMAN_VERIFICATION.md, then LAUNCH_CHECKLIST.md.
 
 ## Stage 2 record
@@ -33,7 +35,7 @@ Not verified here: the site in a browser, and the first run in GitHub Actions (F
 ## Final report (CLAUDE.md section 10)
 
 1. Built: bc-changes, structured diffs of Battle Cats `DataLocal` tables between consecutive versions (EN, JP, KR, TW), Markdown reports with new units, forms and enemies by ID and name, a JP versus EN parity report, an empty cited release-date ledger with lag, a static site and a weekly update workflow. 108 pairs published, 4 held. One command: `bc-changes build --source <clone>` after `bc-changes fetch --dest <clone>`.
-2. Status table: verified-in-game 0, cross-checked 9, single-source 10, unverified 3 (docs/ACCURACY.md).
+2. Status table at Stage 2 end: verified-in-game 0, cross-checked 9, single-source 10, unverified 3 (superseded; see the post-audit counts above).
 3. Not verified: column meanings (no bc-dataset entry confirmed, so all columns show as `col_<index>` and direction is unknown); release dates (wiki unreachable); the live Forgejo source (layout and licence unread; off); bc-dataset's snapshot was not yet audited.
 4. Top human tasks: fill the wiki cross-check for EN 14.7.0; add five or more cited JP and EN release dates; review the four held 14.4.0 pairs; ask fieryhenry about BCData use and Forgejo; turn on Pages and run the update workflow once (FIRST_RUN_CHECKLIST).
 5. Decisions for Andrew: whether to accept the 14.4.0 mass change after review; when to message fieryhenry; whether parity names in JP (D53) are fine.
