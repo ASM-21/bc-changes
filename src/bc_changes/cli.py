@@ -153,6 +153,16 @@ def cmd_diff(args: argparse.Namespace) -> int:
         if not Path(p).is_dir():
             raise CliError(f"{p} is not a folder. Pass two folders that each hold the "
                            "DataLocal files of one version.")
+    from bc_changes.versions import version_key
+
+    for flag, value in (("--old-version", args.old_version), ("--new-version", args.new_version)):
+        if value is None:
+            continue
+        try:
+            version_key(value)
+        except ValueError as exc:
+            raise CliError(f"{flag} {value!r} is not a version such as 14.7.0. Use the "
+                           "version as the game shows it, or leave the option out.") from exc
     ctx = Context.load(root, repo_url="(local folders)")
     old = dir_snapshot(Path(args.old), args.region, args.old_version or "old")
     new = dir_snapshot(Path(args.new), args.region, args.new_version or "new")

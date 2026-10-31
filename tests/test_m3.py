@@ -156,3 +156,18 @@ def test_cli_issues_dry_run(tmp_path):
                           capture_output=True, text=True, cwd=ROOT, check=False)
     assert proc.returncode == 0, proc.stderr
     assert "1 problem(s), 0 failed" in proc.stdout
+
+
+def test_cli_diff_rejects_a_version_that_is_not_a_version(tmp_path, capsys):
+    # Found by the Stage 3 audit: "--old-version abc" was printed as a version.
+    old, new = tmp_path / "SYNTHETIC_old", tmp_path / "SYNTHETIC_new"
+    old.mkdir()
+    new.mkdir()
+    (old / "unitbuy.csv").write_text("1,2\n")
+    (new / "unitbuy.csv").write_text("1,3\n")
+    code = cli.main(["diff", str(old), str(new), "--region", "en", "--old-version", "abc",
+                     "--root", str(ROOT)])
+    err = capsys.readouterr().err
+    assert code == 1 and err.startswith("error: --old-version 'abc'") and "Traceback" not in err
+    assert cli.main(["diff", str(old), str(new), "--region", "en", "--old-version", "12.2.0",
+                     "--new-version", "12.3.0", "--root", str(ROOT)]) == 0
