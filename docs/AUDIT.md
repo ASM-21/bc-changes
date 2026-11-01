@@ -264,7 +264,7 @@ Made after the audit by the build session, on 2026-10-31.
 | Item | Change | Commit |
 |---|---|---|
 | MAJ-5 (row keys) | Andrew's decision of 2026-10-31 (DECISIONS D59): two sources whose independence is not shown are `cross-checked*`; a source that took its meanings from another is not independent; nyanko does not count. The row-key rules for `t_unit.csv`, `unitbuy.csv`, `unitlevel.csv` and `unitNNN.csv` are now `single-source`. `key_independence_unproven` added to file families and report file entries. | `f161a39`, outputs `fbaaaec` |
-| MAJ-5 (ID rows) | Waiting for bc-dataset's new outputs with `independence_unproven`; then re-vendor and set the four ID rows from its labels. | pending |
+| MAJ-5 (ID rows) | Re-vendored bc-dataset `04eb5bc` (after its audits). The ID rows take bc-dataset's own labels (DECISIONS D62): `unit_id` and `unitbuy.csv` row as `unit_id` are cross-checked*; `form`, `enemy_id` and `unitlevel.csv` row as `unit_id` are single-source (the old combined unitbuy and unitlevel row is split). Counts now: verified-in-game 0, cross-checked 0, cross-checked* 2, single-source 18, unverified 3. | `3078ccb`, outputs `d352b17` |
 | Minor 3 | Conservative default, reversible (D60): a keyed file added or removed whole keeps counts and hashes only; rows added inside existing files keep their values. | `f161a39`, outputs `fbaaaec` |
 | Minor 4 | A no-op `bc-changes vendor` keeps `vendored_on`, so nothing rebuilds (D61). | `f161a39` |
 | Minor 6 | Stale "Removing the template demo" section removed from MAINTAINING.md. | `f161a39` |
