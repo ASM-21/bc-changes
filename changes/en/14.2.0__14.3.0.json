@@ -5593,8 +5593,8 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 17e5326. 79 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 04eb5bc. 79 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
     "vendored_columns": 79
   },
   "names": {
@@ -5602,9 +5602,9 @@
     "lang": "en",
     "region": "en",
     "registry_status": "single-source",
-    "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
-    "verification": "cross-checked"
+    "verification": "single-source"
   },
   "normalization": [
     "strip_bom",
