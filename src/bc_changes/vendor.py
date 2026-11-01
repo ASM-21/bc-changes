@@ -82,6 +82,7 @@ def columns_slice(registry_path: Path, *, source_commit: str, expected_sha256: s
             "status": col["status"],
             "transform": transform,
             "verification": col.get("verification"),
+            "independence_unproven": bool(col.get("independence_unproven")),
         })
     entries.sort(key=lambda e: (e["file_regex"], e["column_index"], e["label"]))
     confirmed = sum(1 for e in entries if e["status"] == "confirmed")
@@ -141,6 +142,8 @@ def names_slice(release: Path, region: str, *, source_commit: str, asset_name: s
             units.setdefault(int(row["unit_id"]), {})[int(row["form"])] = name
         elif row["entity_type"] == "enemy":
             enemies[int(row["enemy_id"])] = name
+        elif row["entity_type"] == "stage":
+            continue  # stage names are not used: stage files are not grouped by stage_id yet
         else:
             raise VendorError(f"unknown entity_type {row['entity_type']!r}")
         if row["entity_type"] == "unit_form" and _opt_int(row.get("enemy_id")) is not None:

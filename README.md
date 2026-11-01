@@ -100,7 +100,7 @@ Sibling tools in the same suite: bc-dataset (clean tables of units and enemies, 
 
 ## How accurate it is
 
-Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 4, cross-checked* 0, single-source 15, unverified 3<!-- /claim -->.
+Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 2, single-source 18, unverified 3<!-- /claim -->.
 
 | Status | Meaning |
 |---|---|

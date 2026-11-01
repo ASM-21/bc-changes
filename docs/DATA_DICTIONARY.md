@@ -191,6 +191,7 @@ Column labels used by layer 2 (labels/columns.json). A vendored slice of bc-data
 | `columns[].column_index` | integer | yes | no | none | Column index, 0-based, after normalization. | `14` |
 | `columns[].file_regex` | string | yes | no | none | Python regular expression matched against the whole DataLocal file name. | `"^unitbuy\\.csv$"` |
 | `columns[].higher_is_better` | string or null | yes | yes | none | Registry value: true when a higher value helps the player, false when lower helps, neutral when neither; null when not given. Drives buff, nerf and neutral; anything else gives unknown (DECISIONS D36). | `"true"` |
+| `columns[].independence_unproven` | boolean | yes | no | none | true when bc-dataset marks the entry cross-checked but the second source's independence is not shown (cross-checked*, DECISIONS D59). | `false` |
 | `columns[].label` | string | yes | no | none | Label used instead of col_<index> when the status is confirmed: the registry name, with _raw appended when bc-dataset transforms the raw value (D36). | `"example_field"` |
 | `columns[].registry_name` | string | yes | no | none | Column name in bc-dataset's registry. | `"hp"` |
 | `columns[].registry_table` | string or null | yes | yes | none | bc-dataset table the column belongs to. | `"unit_form_stats"` |
@@ -255,6 +256,7 @@ The reviewed table that says how each DataLocal file is diffed (labels/file_fami
 | `families` | array | yes | no | none | Reviewed file families, in match order. | `[]` |
 | `families[].diff_mode` | string | yes | no | none | How rows are matched. keyed: the row index is the row's identity, so a row is compared with the row at the same index. positional: rows are a list with no identity, so the diff reports inserted, removed or replaced runs of rows. | `"keyed"` |
 | `families[].entity` | null or object | yes | yes | none | Entity rule for rows of this family, or null (stages have no stage_id). | `null` |
+| `families[].entity.independence_unproven` | boolean | yes | no | none | true when status is cross-checked but the second source's independence is not shown (cross-checked*, DECISIONS D62). | `false` |
 | `families[].entity.kind` | string | yes | no | none | Rule name: unit_form_by_file, unit_by_row or enemy_by_row (src/bc_changes/entity.py). | `"enemy_by_row"` |
 | `families[].entity.rule` | string | yes | no | none | The rule in words. | `"enemy_id = row index - 2"` |
 | `families[].entity.source` | string | yes | no | none | Where the rule comes from. | `"docs/inputs/bc-dataset/ID_SCHEME.md"` |

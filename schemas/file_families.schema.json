@@ -49,6 +49,7 @@
                 "description": "How a row maps to an entity (bc-dataset's ID scheme).",
                 "examples": [
                   {
+                    "independence_unproven": false,
                     "kind": "enemy_by_row",
                     "rule": "enemy_id = row index - 2",
                     "source": "docs/inputs/bc-dataset/ID_SCHEME.md",
@@ -56,6 +57,14 @@
                   }
                 ],
                 "properties": {
+                  "independence_unproven": {
+                    "description": "true when status is cross-checked but the second source's independence is not shown (cross-checked*, DECISIONS D62).",
+                    "examples": [
+                      false
+                    ],
+                    "type": "boolean",
+                    "x-unit": null
+                  },
                   "kind": {
                     "description": "Rule name: unit_form_by_file, unit_by_row or enemy_by_row (src/bc_changes/entity.py).",
                     "enum": [
@@ -87,6 +96,12 @@
                   },
                   "status": {
                     "description": "Verification status of the rule.",
+                    "enum": [
+                      "verified-in-game",
+                      "cross-checked",
+                      "single-source",
+                      "unverified"
+                    ],
                     "examples": [
                       "cross-checked"
                     ],
@@ -95,6 +110,7 @@
                   }
                 },
                 "required": [
+                  "independence_unproven",
                   "kind",
                   "rule",
                   "source",

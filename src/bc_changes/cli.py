@@ -232,7 +232,8 @@ def cmd_vendor(args: argparse.Namespace) -> int:
             data = names_slice(path, region, source_commit=commit, asset_name=path.name,
                                expected_sha256=asset.get("sha256"), vendored_on=today,
                                published=bool(prov.get("published")),
-                               audited=bool(prov.get("audited", False)),
+                               audited=bool(prov.get("audited", "STAGE 3 COMPLETE"
+                                                     in str(prov.get("source_status", "")))),
                                registry_status=status, verification=verification)
             target = root / "labels" / "names" / f"{region}.json"
             data = keep_date_if_unchanged(target, data)

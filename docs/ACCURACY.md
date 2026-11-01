@@ -16,10 +16,11 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | `unitNNN.csv` has one row per form | single-source | source | Battle Cats Ultimate; tbcml not independent of it; nyanko not counted (D59) | yes |
 | Stage and map files are lists with no row identity | single-source | source | data inspection (D5) | yes |
 | A row that copies `t_unit.csv` row 2 is a placeholder | single-source | derived | data inspection (D7, Q4) | yes, tagged |
-| `unit_id` is the number in `unitNNN.csv` minus 1 | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
-| `form` is the row of `unitNNN.csv` | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
-| `enemy_id` is the `t_unit.csv` row minus 2 | cross-checked | source | bc-dataset ID_SCHEME (D37) | yes |
-| `unitbuy.csv` and `unitlevel.csv` row is `unit_id` | cross-checked | source | bc-dataset registry; Battle Cats Ultimate; nyanko (D37) | yes |
+| `unit_id` is the number in `unitNNN.csv` minus 1 | cross-checked* | source | bc-dataset ID_SCHEME at `04eb5bc`: Battle Cats Ultimate and battlecatsinfo agree, independence not shown (D37, D62) | yes |
+| `form` is the row of `unitNNN.csv` | single-source | source | bc-dataset ID_SCHEME at `04eb5bc`: Battle Cats Ultimate only (D37, D62) | yes |
+| `enemy_id` is the `t_unit.csv` row minus 2 | single-source | source | bc-dataset ID_SCHEME at `04eb5bc`: Battle Cats Ultimate only (D37, D62) | yes |
+| `unitbuy.csv` row is `unit_id` | cross-checked* | source | bc-dataset registry at `04eb5bc`: its `unitbuy.csv` columns, read by row, are cross-checked* (D37, D62) | yes |
+| `unitlevel.csv` row is `unit_id` | single-source | source | bc-dataset registry at `04eb5bc`: its `unitlevel.csv` columns are single-source (D37, D62) | yes |
 | Unit and enemy names | single-source | source | bc-dataset names table: registry status single-source. Its suite label cross-checked rests on a JP comparison with battlecatsinfo, which reads the same game files and has no EN or KR names, so it is not used here (D39, AUDIT.md) | yes, with status |
 | Column meanings (layer 2 labels) | single-source | source | bc-dataset registry: no entry `confirmed` (D35) | no: `col_<index>` |
 | Buff or nerf direction | single-source | derived | depends on column meanings (D36) | no: `unknown` |
@@ -29,7 +30,7 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | JP to EN lag statistics | unverified | derived | no cited dates, n is <!-- claim:lag-n -->0<!-- /claim --> (D11) | no |
 | EN arrival forecast | unverified | modeled | hidden below n <!-- claim:lag-min-n -->5<!-- /claim --> or on a failed backtest (D22) | no |
 
-Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 4, cross-checked* 0, single-source 15, unverified 3<!-- /claim -->.
+Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 2, single-source 18, unverified 3<!-- /claim -->.
 
 ## What the statuses mean
 
@@ -52,7 +53,7 @@ All three are hidden:
 
 <!-- caveat:accuracy-column-meanings -->No column meaning is applied. bc-dataset's registry has <!-- claim:vendored-label-count -->79<!-- /claim --> entries for the files compared here, all `single-source` in its own terms, because the wiki sample check that makes an entry `confirmed` has not been recorded. Until then a changed value says which column changed, not what it is.
 
-<!-- caveat:accuracy-names-newest -->Names are the newest version's names (<!-- claim:names-versions -->EN 14.7.0, JP 15.0.0, KR 14.7.0, TW 14.7.0<!-- /claim -->), shown for every older pair because IDs do not change. A unit renamed between versions shows its newer name. bc-dataset's snapshot used here had not finished its own audit (Q16).
+<!-- caveat:accuracy-names-newest -->Names are the newest version's names (<!-- claim:names-versions -->EN 14.7.0, JP 15.0.0, KR 14.7.0, TW 14.7.0<!-- /claim -->), shown for every older pair because IDs do not change. A unit renamed between versions shows its newer name. They come from bc-dataset at `04eb5bc`, after its audits, from a dry-run release that is not published yet.
 
 <!-- caveat:accuracy-apk-only -->Only the data tables shipped in the app (`DataLocal`) are compared. Server-delivered changes, text files and assets are not.
 

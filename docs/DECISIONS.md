@@ -149,6 +149,8 @@ D60. Whole keyed files added or removed (audit minor 3; conservative default, re
 
 D61. A vendor run that changes nothing keeps the old `vendored_on` date (audit minor 4). Before, a no-op `bc-changes vendor` rewrote the date, which is part of the build fingerprint, so the next build rebuilt all pairs. Now the date is replaced only when other content changed. Test: `tests/test_m3.py::test_vendor_noop_keeps_date`.
 
+D62. The ID rows follow bc-dataset's own labels (audit MAJ-5, second half). bc-dataset at `04eb5bc` (after its audits; its D-29 and D-41) applies Andrew's independence rule itself: `unit_id` is cross-checked with `independence_unproven: true` (Battle Cats Ultimate and battlecatsinfo), `form` and `enemy_id` are single-source, its `unitbuy.csv` columns read by row are cross-checked* and its `unitlevel.csv` columns single-source. Rule here: an ID row takes bc-dataset's label as is; cross-checked with `independence_unproven` becomes cross-checked*; single-source stays single-source. The old row "unitbuy.csv and unitlevel.csv row is unit_id" is split in two because the two files now have different labels. The entity rules in `labels/file_families.json` carry the same status and an `independence_unproven` flag; a rule that uses two IDs (`unitNNN.csv`: `unit_id` and `form`) takes the lower one. `labels/columns.json` now carries `independence_unproven` per entry. bc-dataset's new stage names are skipped when vendoring: stage files are still not grouped by `stage_id` here, which is possible now that bc-dataset defines one (later work, not v1 scope). The names slices record `audited: true`, from the input's `source_status`.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

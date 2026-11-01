@@ -63,7 +63,8 @@ def test_names_slice_from_a_zip(tmp_path):
     z = tmp_path / "SYNTHETIC_release.zip"
     rows = ("region,game_version,lang,entity_type,unit_id,form,enemy_id,name\n"
             "en,1.0.0,en,enemy,,,0,SYNTHETIC E\n"
-            "en,1.0.0,en,unit_form,2,1,,SYNTHETIC U\n")
+            "en,1.0.0,en,unit_form,2,1,,SYNTHETIC U\n"
+            "en,1.0.0,en,stage,,,,SYNTHETIC S\n")  # stage names are skipped (D62)
     with zipfile.ZipFile(z, "w") as zf:
         zf.writestr("csv/names.csv", rows)
     data = vendor.names_slice(z, "en", source_commit="0" * 40, asset_name=z.name,

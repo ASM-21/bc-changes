@@ -3,10 +3,11 @@
     {
       "diff_mode": "keyed",
       "entity": {
+        "independence_unproven": false,
         "kind": "enemy_by_row",
         "rule": "enemy_id = row index - 2; rows 0 and 1 are header lines and belong to no enemy",
-        "source": "docs/inputs/bc-dataset/ID_SCHEME.md (bc-dataset 17e5326)",
-        "status": "cross-checked"
+        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset 04eb5bc): bc-dataset labels enemy_id single-source: Battle Cats Ultimate only; nyanko does not count (its D-29)",
+        "status": "single-source"
       },
       "family": "t_unit",
       "file_regex": "^t_unit\\.csv$",
@@ -25,9 +26,10 @@
     {
       "diff_mode": "keyed",
       "entity": {
+        "independence_unproven": true,
         "kind": "unit_by_row",
         "rule": "unit_id = row index",
-        "source": "bc-dataset registry/columns.yml (row = unit_id); Battle Cats Ultimate pack/PackData.java L224-250; nyanko unitbuy.rs L479-513",
+        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset 04eb5bc): bc-dataset labels the unitbuy.csv columns it reads by row (row = unit_id) cross-checked*: Battle Cats Ultimate and battlecatsinfo values agree, independence not shown (its D-41)",
         "status": "cross-checked"
       },
       "family": "unitbuy",
@@ -47,10 +49,11 @@
     {
       "diff_mode": "keyed",
       "entity": {
+        "independence_unproven": false,
         "kind": "unit_by_row",
         "rule": "unit_id = row index",
-        "source": "bc-dataset registry/columns.yml (row = unit_id); Battle Cats Ultimate pack/PackData.java L257-263; nyanko unitlevel.rs L85-110",
-        "status": "cross-checked"
+        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset 04eb5bc): bc-dataset labels the unitlevel.csv columns it reads by row (row = unit_id) single-source: Battle Cats Ultimate only",
+        "status": "single-source"
       },
       "family": "unitlevel",
       "file_regex": "^unitlevel\\.csv$",
@@ -67,10 +70,11 @@
     {
       "diff_mode": "keyed",
       "entity": {
+        "independence_unproven": false,
         "kind": "unit_form_by_file",
         "rule": "unit_id = number in the file name - 1; form = row index",
-        "source": "docs/inputs/bc-dataset/ID_SCHEME.md (bc-dataset 17e5326)",
-        "status": "cross-checked"
+        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset 04eb5bc): bc-dataset labels unit_id cross-checked* but form single-source; the rule uses both, so the lower status applies",
+        "status": "single-source"
       },
       "family": "unit_stats",
       "file_regex": "^unit[0-9]{3,}\\.csv$",

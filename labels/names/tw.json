@@ -543,19 +543,19 @@
   "lang": "tw",
   "provenance": {
     "asset_name": "bc-dataset-tw-14.7.0.zip",
-    "asset_sha256": "eb928d3753419e0e38601d9886125ec84ed189c2ac364041c24dac681545d514",
-    "audited": false,
-    "note": "Names only, from bc-dataset's names table (DECISIONS D39). Read from a dry-run release that is not published. bc-dataset's Stage 3 audit had not finished.",
+    "asset_sha256": "34995880429b37a2280cbdae77d7f8b50f25ba55009310d82072fa35abc5c0ec",
+    "audited": true,
+    "note": "Names only, from bc-dataset's names table (DECISIONS D39). Read from a dry-run release that is not published.",
     "published": false,
-    "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+    "source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
-    "vendored_on": "2026-10-23"
+    "vendored_on": "2026-11-01"
   },
   "region": "tw",
   "schema_version": "1.0.0",
   "status": {
     "registry_status": "single-source",
-    "verification": "cross-checked"
+    "verification": "single-source"
   },
   "units": {
     "0": [
