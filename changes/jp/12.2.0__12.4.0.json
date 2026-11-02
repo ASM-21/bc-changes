@@ -5814,10 +5814,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit706.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit706.csv",
@@ -5830,7 +5832,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -5838,10 +5840,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit707.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit707.csv",
@@ -5854,7 +5858,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -5862,10 +5866,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit708.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit708.csv",
@@ -5878,7 +5884,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -5886,10 +5892,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit709.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit709.csv",
@@ -5902,7 +5910,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -5910,10 +5918,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit710.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit710.csv",
@@ -5926,7 +5936,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -5934,10 +5944,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit711.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit711.csv",
@@ -5950,7 +5962,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -5958,10 +5970,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit712.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit712.csv",
@@ -5974,7 +5988,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -5982,10 +5996,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit713.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit713.csv",
@@ -5998,7 +6014,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -6006,10 +6022,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/jp/12.2.0__12.4.0/unit714.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit714.csv",
@@ -6022,7 +6040,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -6173,7 +6191,7 @@
     "files_compared": 6724,
     "files_removed": 0,
     "hunks": 22,
-    "rows_added": 30,
+    "rows_added": 57,
     "rows_removed": 0
   },
   "to": {

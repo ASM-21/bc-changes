@@ -3623,10 +3623,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/en/12.6.1__12.7.0/unit722.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit722.csv",
@@ -3639,7 +3641,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -3647,10 +3649,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/en/12.6.1__12.7.0/unit723.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit723.csv",
@@ -3663,7 +3667,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -3671,10 +3675,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/en/12.6.1__12.7.0/unit724.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit724.csv",
@@ -3687,7 +3693,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -3695,10 +3701,12 @@
       "counts": {
         "cells": 0,
         "hunks": 0,
-        "rows_added": 0,
+        "rows_added": 3,
         "rows_removed": 0
       },
-      "detail_paths": [],
+      "detail_paths": [
+        "changes/en/12.6.1__12.7.0/unit725.csv.jsonl"
+      ],
       "diff_mode": "keyed",
       "family": "unit_stats",
       "file": "unit725.csv",
@@ -3711,7 +3719,7 @@
       "old_rows": null,
       "old_sha256": null,
       "placeholder_status": null,
-      "values_withheld": "whole_file_added"
+      "values_withheld": null
     },
     {
       "appended_columns": [],
@@ -3862,7 +3870,7 @@
     "files_compared": 6906,
     "files_removed": 0,
     "hunks": 10,
-    "rows_added": 21,
+    "rows_added": 33,
     "rows_removed": 0
   },
   "to": {
