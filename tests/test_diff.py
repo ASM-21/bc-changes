@@ -85,9 +85,9 @@ def test_file_added_and_file_removed():
     d = run({"SYNTHETIC_unit001.csv": "1,2\n"}, {"SYNTHETIC_unit002.csv": "3,4\n5,6\n"})
     by = {f["file"]: f for f in d.files}
     assert by["SYNTHETIC_unit001.csv"]["change"] == "removed"
-    assert by["SYNTHETIC_unit001.csv"]["old_rows"] == 1  # values withheld (D60)
+    assert by["SYNTHETIC_unit001.csv"]["rows_removed"][0]["values"] == ["1", "2"]
     assert by["SYNTHETIC_unit002.csv"]["change"] == "added"
-    assert by["SYNTHETIC_unit002.csv"]["new_rows"] == 2
+    assert len(by["SYNTHETIC_unit002.csv"]["rows_added"]) == 2
     assert d.summary["files_added"] == 1 and d.summary["files_removed"] == 1
 
 
@@ -169,15 +169,14 @@ def test_whole_list_file_added_keeps_counts_not_values():
     assert f["new_rows"] == 2 and f["new_sha256"]
 
 
-def test_whole_keyed_file_added_keeps_counts_not_values():
-    """D60: a whole keyed file added or removed keeps counts and hashes only;
-    rows added inside a file present in both versions keep their values."""
+def test_whole_keyed_file_added_lists_its_values():
+    """D63 (supersedes D60): a whole keyed file added or removed lists every
+    row with its values, like any added row; nothing is withheld."""
     name = "SYNTHETIC_unit900.csv"
     added = one(run({}, {name: "1,2\n3,4\n"}))
-    assert added["values_withheld"] == "whole_file_added" and added["rows_added"] == []
-    assert added["new_rows"] == 2 and added["new_sha256"]
+    assert added["values_withheld"] is None
+    assert [r["values"] for r in added["rows_added"]] == [["1", "2"], ["3", "4"]]
     removed = one(run({name: "1,2\n"}, {}))
-    assert removed["values_withheld"] == "whole_file_removed" and removed["rows_removed"] == []
-    grown = one(run({name: "1,2\n"}, {name: "1,2\n3,4\n"}))
-    assert grown["values_withheld"] is None
-    assert grown["rows_added"] == [{"placeholder": False, "row_index": 1, "values": ["3", "4"]}]
+    assert removed["values_withheld"] is None
+    assert removed["rows_removed"] == [{"placeholder": False, "row_index": 0,
+                                        "values": ["1", "2"]}]

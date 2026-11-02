@@ -45,8 +45,8 @@ From [changes/en/14.6.0__14.7.0.md](changes/en/14.6.0__14.7.0.md):
 | Files changed | 56 |
 | New units | 7 |
 | New enemy rows (placeholder rows included) | 6 |
-| Rows added (to row-keyed files in both versions) | 21 |
-| Rows removed (from row-keyed files in both versions) | 0 |
+| Rows added (row-keyed files, including whole new files) | 40 |
+| Rows removed (row-keyed files, including whole removed files) | 0 |
 | Values changed (row-keyed files) | 27 |
 | Values in appended columns | 198 |
 | Changed runs of rows (list files) | 8 |

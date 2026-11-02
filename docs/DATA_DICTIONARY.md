@@ -143,8 +143,8 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `summary.files_compared` | integer | yes | no | files | Files present in either version. | `8295` |
 | `summary.files_removed` | integer | yes | no | files | Files only in the old version. | `0` |
 | `summary.hunks` | integer | yes | no | hunks | Hunks in positional files. | `3` |
-| `summary.rows_added` | integer | yes | no | rows | Rows added to keyed files present in both versions. Rows of whole keyed files added are not listed (D60); see files_added. | `6` |
-| `summary.rows_removed` | integer | yes | no | rows | Rows removed from keyed files present in both versions. Rows of whole keyed files removed are not listed (D60); see files_removed. | `0` |
+| `summary.rows_added` | integer | yes | no | rows | Rows added in keyed files, including every row of a keyed file added whole (D63). | `6` |
+| `summary.rows_removed` | integer | yes | no | rows | Rows removed in keyed files, including every row of a keyed file removed whole (D63). | `0` |
 | `to` | ref #/$defs/snapshot | yes | no | none | The newer data version. | `{"commit": null, "commit_date_utc": null, "folder": "14.7...` |
 | `$defs.file_entry.appended_columns` | array | yes | no | none | Columns appended to this file (index at or past the old widest row), summarized: rows that gained the column and are not listed as cells hold common_value (DECISIONS D50). | `[]` |
 | `$defs.file_entry.appended_columns[].column` | string | yes | no | none | Column label: col_<index> unless the registry marks the column confirmed. | `"col_105"` |
@@ -172,7 +172,7 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `$defs.file_entry.old_rows` | integer or null | yes | yes | rows | Row count of the old file after normalization; null when absent. | `746` |
 | `$defs.file_entry.old_sha256` | string or null | yes | yes | none | sha256 of the old file's normalized text; null when absent. | `"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15...` |
 | `$defs.file_entry.placeholder_status` | null | yes | yes | none | Verification status of the placeholder rule used to tag rows in this file, or null when no rule applies. | `"single-source"` |
-| `$defs.file_entry.values_withheld` | string or null | yes | yes | none | Why no row values are given for this file: whole_file_added or whole_file_removed for a file added or removed as a whole, list or keyed (its rows would copy the upstream file; DECISIONS D49, D60), or null. | `null` |
+| `$defs.file_entry.values_withheld` | string or null | yes | yes | none | Why no row values are given for this file: whole_file_added or whole_file_removed for a list (positional) file added or removed as a whole (DECISIONS D49), or null. Keyed files added or removed whole list their rows with values (D63). | `null` |
 | `$defs.snapshot.commit` | string or null | yes | yes | none | Upstream commit that first held this exact content (full sha), or null for a local folder (DECISIONS D33). | `"f5303ad56baf7c3fa390040045c2d1aa695c1f38"` |
 | `$defs.snapshot.commit_date_utc` | string or null | yes | yes | UTC | Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date. | `"2025-10-21T14:21:45Z"` |
 | `$defs.snapshot.folder` | string | yes | no | none | Upstream folder name, for example 14.7.0en. | `"14.7.0en"` |

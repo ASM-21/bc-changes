@@ -57,7 +57,7 @@ All three are hidden:
 
 <!-- caveat:accuracy-apk-only -->Only the data tables shipped in the app (`DataLocal`) are compared. Server-delivered changes, text files and assets are not.
 
-<!-- caveat:accuracy-list-files -->Stage and map files have no row identity. Their changes are listed as runs of inserted, removed or replaced rows. A whole file added or removed, a stage file or a new unit file alike, is listed with its row count only, because its rows would copy the upstream file (D49, D60). A new unit still appears under new units, by ID and name.
+<!-- caveat:accuracy-list-files -->Stage and map files have no row identity. Their changes are listed as runs of inserted, removed or replaced rows. A whole stage or map file added or removed is listed with its row count only, because its rows have no identity and would copy the upstream file (D49). A new unit's stats file is different: its rows are listed with their values, as numbers, like any added row (D63).
 
 <!-- caveat:accuracy-held-pairs -->Pairs where one row-keyed file changed in more than half its rows are held until a maintainer reviews them by hand. They have no report: <!-- claim:held-pairs -->4<!-- /claim --> pairs are held now.
 

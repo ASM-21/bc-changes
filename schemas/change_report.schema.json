@@ -349,7 +349,7 @@
           "x-unit": null
         },
         "values_withheld": {
-          "description": "Why no row values are given for this file: whole_file_added or whole_file_removed for a file added or removed as a whole, list or keyed (its rows would copy the upstream file; DECISIONS D49, D60), or null.",
+          "description": "Why no row values are given for this file: whole_file_added or whole_file_removed for a list (positional) file added or removed as a whole (DECISIONS D49), or null. Keyed files added or removed whole list their rows with values (D63).",
           "enum": [
             "whole_file_added",
             "whole_file_removed",
@@ -1456,7 +1456,7 @@
           "x-unit": "hunks"
         },
         "rows_added": {
-          "description": "Rows added to keyed files present in both versions. Rows of whole keyed files added are not listed (D60); see files_added.",
+          "description": "Rows added in keyed files, including every row of a keyed file added whole (D63).",
           "examples": [
             6
           ],
@@ -1465,7 +1465,7 @@
           "x-unit": "rows"
         },
         "rows_removed": {
-          "description": "Rows removed from keyed files present in both versions. Rows of whole keyed files removed are not listed (D60); see files_removed.",
+          "description": "Rows removed in keyed files, including every row of a keyed file removed whole (D63).",
           "examples": [
             0
           ],

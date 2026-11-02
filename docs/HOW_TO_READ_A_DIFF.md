@@ -6,7 +6,7 @@ Each report compares two data versions of one region, for example EN 14.6.0 to 1
 
 The tool reads the game's data tables (the `DataLocal` folder in fieryhenry's BCData) for both versions and lists what differs:
 
-- **Files added or removed.** A whole file is new or gone. Only its row count and a hash are given, not its values, because listing them would copy the file. A new unit's stats file shows up this way, and the unit is listed by ID and name under new units.
+- **Files added or removed.** A whole file is new or gone. A new unit's stats file lists each row (each form) with its values as numbers, like any added row, and the unit is also listed by ID and name under new units. A whole stage or map file added or removed gives only its row count and a hash.
 - **Rows added or removed.** In tables where each row is one thing (one unit, one enemy, one form), a row is matched by its position. Row numbers count from 0, so row 3 is line 4 in a text editor.
 - **Values changed.** The same row has a different number in one column. Columns also count from 0.
 - **Appended columns.** Sometimes an update adds new columns at the end of every row. The report lists each new column once, with its most common value and how many rows have it; only rows with another value are listed one by one.
