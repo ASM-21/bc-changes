@@ -268,3 +268,4 @@ Made after the audit by the build session, on 2026-10-31.
 | Minor 3 | Conservative default, reversible (D60): a keyed file added or removed whole keeps counts and hashes only; rows added inside existing files keep their values. | `f161a39`, outputs `fbaaaec` |
 | Minor 4 | A no-op `bc-changes vendor` keeps `vendored_on`, so nothing rebuilds (D61). | `f161a39` |
 | Minor 6 | Stale "Removing the template demo" section removed from MAINTAINING.md. | `f161a39` |
+| Minor 3, reversed | Andrew's decision of 2026-11-02 (DECISIONS D63, supersedes D60): a keyed file added or removed whole lists its rows with values again, as plain numbers; whole list files still keep counts only (D49). | `3664c94`, outputs `6ac4366` |

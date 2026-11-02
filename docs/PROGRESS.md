@@ -8,7 +8,7 @@ Independent audit by a fresh session: docs/AUDIT.md. Verdict: ship after the lis
 
 Open, needs Andrew: whether the 8 cross-checked row-key and ID statuses stand, given that nyanko's independence from Battle Cats Ultimate is unchecked (AUDIT MAJ-5); whether new keyed rows may carry all their values (AUDIT minor 3). Minor items 4 to 8 in AUDIT are left open with reasons.
 
-Post-audit changes (2026-10-31, AUDIT.md "Post-audit changes"): MAJ-5 row-key statuses set to single-source under Andrew's independence rule (D59); minor 3 (D60), minor 4 (D61) and minor 6 done. On 2026-11-01 bc-dataset `04eb5bc` was re-vendored and the ID rows follow its labels (D62). Status counts now: verified-in-game 0, cross-checked 0, cross-checked* 2, single-source 18, unverified 3.
+Post-audit changes (2026-10-31, AUDIT.md "Post-audit changes"): MAJ-5 row-key statuses set to single-source under Andrew's independence rule (D59); minor 3 (D60, reversed on 2026-11-02 by Andrew's decision D63: whole new keyed files list their values), minor 4 (D61) and minor 6 done. On 2026-11-01 bc-dataset `04eb5bc` was re-vendored and the ID rows follow its labels (D62). Status counts now: verified-in-game 0, cross-checked 0, cross-checked* 2, single-source 18, unverified 3.
 
 Resume prompt: Stage 3 is complete. Next steps are Andrew's: the decisions above, HUMAN_VERIFICATION.md, then LAUNCH_CHECKLIST.md.
 
