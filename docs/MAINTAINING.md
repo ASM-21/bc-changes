@@ -74,7 +74,7 @@ Settings live in tools/ship_check.toml; change them only with a line in docs/DEC
 - Template leftovers: `template_demo/`, any other path with template_demo in its name, TEMPLATE_README.md, project.json still naming the template, and CITATION.cff whose title or repository-code does not match project.json.
 - Em dashes and en dashes in docs: Markdown, text, CFF and HTML files, NOTICE and the issue forms.
 - Image, audio, video and archive files, except `.github/social-preview.png`.
-- Data files over 256 KB outside folders named fixtures, samples or data.
+- Data files over 256 KB outside folders named fixtures, samples, data or inputs (`inputs` added for sibling-repo copies, DECISIONS D65).
 - Loads from other origins in `site/`.
 - Secret patterns (GitHub, AWS, Slack and Google keys, private keys, long quoted values assigned to names like api_key or password).
 - Commit authors other than the noreply address in CLAUDE.md section 1 and the GitHub Actions bot.

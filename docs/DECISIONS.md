@@ -155,6 +155,8 @@ D63. Supersedes D60. Andrew's decision of 2026-11-02: a brand-new keyed file (a 
 
 D64. battlecatsinfo is not a second source. Its main developer said on https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 that most formulas were referenced from Battle Cats Ultimate early on. Under Andrew's rule of 2026-10-31 (D59), agreement between Battle Cats Ultimate and battlecatsinfo is one source. bc-dataset at `b584f08` (its D-53) relabels every column single-source and keeps battlecatsinfo as a consistency check. Following D62, the ID rows take bc-dataset's labels: `unit_id` and "`unitbuy.csv` row is `unit_id`" go from cross-checked* to single-source, and so do the matching entity rules in `labels/file_families.json`. No row of docs/ACCURACY.md is cross-checked or cross-checked* any more. The re-vendored registry slice now holds 97 columns (bc-dataset added registry entries), none confirmed, so no label is applied and no diff value changes.
 
+D65. ship-check's data-file size limit now also exempts folders named `inputs` (tools/ship_check.toml). bc-dataset's registry copy `docs/inputs/bc-dataset/columns.yml` grew to 314 KB at `b584f08`. It is a sibling repo's own derived registry, which CLAUDE.md section 8 requires to be copied into `docs/inputs/<sibling>/` with a PROVENANCE.json, not upstream game data or a raw dump. The limit for this repo's own outputs is unchanged (256 KB; D49).
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.
