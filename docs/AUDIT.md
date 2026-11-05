@@ -269,3 +269,4 @@ Made after the audit by the build session, on 2026-10-31.
 | Minor 4 | A no-op `bc-changes vendor` keeps `vendored_on`, so nothing rebuilds (D61). | `f161a39` |
 | Minor 6 | Stale "Removing the template demo" section removed from MAINTAINING.md. | `f161a39` |
 | Minor 3, reversed | Andrew's decision of 2026-11-02 (DECISIONS D63, supersedes D60): a keyed file added or removed whole lists its rows with values again, as plain numbers; whole list files still keep counts only (D49). | `3664c94`, outputs `6ac4366` |
+| MAJ-5, battlecatsinfo | battlecatsinfo took its formulas from Battle Cats Ultimate (https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50), so the two are one source (DECISIONS D64). Re-vendored bc-dataset `b584f08`: `unit_id` and the unitbuy row become single-source. Counts now: verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 20, unverified 3. | `7edcf04`, outputs `87fc892` |
