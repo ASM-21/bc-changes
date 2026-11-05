@@ -1494,13 +1494,13 @@
       "file": "unitlevel.csv"
     }
   ],
-  "inputs_sha256": "b921b11e05f68ff898c956f6bd511d3406c9e10defb029096a2249d60cf62de8",
+  "inputs_sha256": "bbe671acdd7addc6749bac7a6bf0b43d712a041a85cf6ff203d991a9e394024f",
   "names": {
     "game_version": "15.0.0",
     "lang": "ja",
     "region": "jp",
     "registry_status": "single-source",
-    "source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
+    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

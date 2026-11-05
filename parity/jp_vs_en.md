@@ -9,7 +9,7 @@
 
 Rows and files listed here are in jp data 15.0.0 (folder 15.0.0jp, upstream commit 17c3935, committed 2025-11-06) but not in en data 14.7.0 (folder 14.7.0en, upstream commit f5303ad, committed 2025-10-21). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. Commit dates are when the data was uploaded, not release dates. Rows that are exact copies of a family's placeholder row are left out; that rule rests on one source.
 
-IDs follow bc-dataset's ID scheme. Names are from bc-dataset's names table for jp 15.0.0 (bc-dataset commit `04eb5bc`), shown for every version because IDs do not change; status: registry single-source, suite label single-source.
+IDs follow bc-dataset's ID scheme. Names are from bc-dataset's names table for jp 15.0.0 (bc-dataset commit `b584f08`), shown for every version because IDs do not change; status: registry single-source, suite label single-source.
 
 Full data: `jp_vs_en.json` and its detail files.
 
