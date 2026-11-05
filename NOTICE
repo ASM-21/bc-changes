@@ -41,7 +41,7 @@ status ("unverified" is a valid status).
 | Battle Cats Ultimate, https://github.com/battlecatsultimate/BCU_java_util_common | read to learn row keying; no code copied | 8920447e73bea56289a2da5a2a9294e24ff08c67 | none found | none found |
 | tbcml, https://github.com/fieryhenry/tbcml | read to learn row keying; no code copied | 9bb62d99b2b1e0da113c5592685a47f720bf7a4d | GPL-3.0-or-later | single-source (LICENSE file and pyproject.toml) |
 | nyanko crate in Battle-Cats-Complete, https://github.com/Battle-Cats-Complete/Battle-Cats-Complete | read to learn row keying; no code copied | 9597acbc7e3ef8e277b691dc376a108a886b41c8 | Apache-2.0 (data/LICENSE; the rest of that repo is PolyForm Noncommercial) | single-source (read by bc-dataset, data/LICENSE path confirmed here) |
-| bc-dataset (sibling suite repo), https://github.com/ASM-21/bc-dataset | column registry slice (labels/columns.json) and names (labels/names/), vendored with provenance | 04eb5bc61291dfd484d713c318f0d61fb42ffafa | Apache-2.0 | same author |
+| bc-dataset (sibling suite repo), https://github.com/ASM-21/bc-dataset | column registry slice (labels/columns.json) and names (labels/names/), vendored with provenance | b584f08f476cf88cb5b26d501b28ba4980432a63 | Apache-2.0 | same author |
 
 The game data, including unit and enemy names, is the property of PONOS. This
 repository holds derived diffs, names, and two short unmodified excerpts of

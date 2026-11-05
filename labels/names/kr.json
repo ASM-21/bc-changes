@@ -549,13 +549,13 @@
   "lang": "ko",
   "provenance": {
     "asset_name": "bc-dataset-kr-14.7.0.zip",
-    "asset_sha256": "182b22ee34d75215ea9044827f93419d450bafaf339d58b70b26a68f6bbf7406",
+    "asset_sha256": "dd42dd24e87f0bd43a1f143e603924d8673e087d13015b93a46a96be6d3f4f56",
     "audited": true,
     "note": "Names only, from bc-dataset's names table (DECISIONS D39). Read from a dry-run release that is not published.",
     "published": false,
-    "source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
+    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
-    "vendored_on": "2026-11-01"
+    "vendored_on": "2026-11-05"
   },
   "region": "kr",
   "schema_version": "1.0.0",

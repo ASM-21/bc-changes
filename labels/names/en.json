@@ -550,13 +550,13 @@
   "lang": "en",
   "provenance": {
     "asset_name": "bc-dataset-en-14.7.0.zip",
-    "asset_sha256": "b94acba26486a9bf2dc7b292a4416307f88acc0169a24c4cf83098157068d29a",
+    "asset_sha256": "c732e3d476f3a068e4d3528185a82113b5ee5dadd1bb4a98605cda4f45d644cc",
     "audited": true,
     "note": "Names only, from bc-dataset's names table (DECISIONS D39). Read from a dry-run release that is not published.",
     "published": false,
-    "source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
+    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
-    "vendored_on": "2026-11-01"
+    "vendored_on": "2026-11-05"
   },
   "region": "en",
   "schema_version": "1.0.0",

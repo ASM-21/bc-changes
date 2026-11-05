@@ -153,6 +153,8 @@ D62. The ID rows follow bc-dataset's own labels (audit MAJ-5, second half). bc-d
 
 D63. Supersedes D60. Andrew's decision of 2026-11-02: a brand-new keyed file (a new `unitNNN.csv`) shows its values in the diff as plain numbers, like any added row. Numbers are facts, and the diff is the product; bc-dataset still publishes the labeled tables. So a keyed file added or removed whole lists every row with its values again (`values_withheld` stays null), and summary `rows_added` and `rows_removed` include those rows. Whole list (stage and map) files keep counts and hashes only (D49, unchanged). Applied to removed files too, for symmetry with added ones (the behaviour before D60). Test: `tests/test_diff.py::test_whole_keyed_file_added_lists_its_values`.
 
+D64. battlecatsinfo is not a second source. Its main developer said on https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 that most formulas were referenced from Battle Cats Ultimate early on. Under Andrew's rule of 2026-10-31 (D59), agreement between Battle Cats Ultimate and battlecatsinfo is one source. bc-dataset at `b584f08` (its D-53) relabels every column single-source and keeps battlecatsinfo as a consistency check. Following D62, the ID rows take bc-dataset's labels: `unit_id` and "`unitbuy.csv` row is `unit_id`" go from cross-checked* to single-source, and so do the matching entity rules in `labels/file_families.json`. No row of docs/ACCURACY.md is cross-checked or cross-checked* any more. The re-vendored registry slice now holds 97 columns (bc-dataset added registry entries), none confirmed, so no label is applied and no diff value changes.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

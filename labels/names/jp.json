@@ -587,13 +587,13 @@
   "lang": "ja",
   "provenance": {
     "asset_name": "bc-dataset-jp-15.0.0.zip",
-    "asset_sha256": "c1ee636ed909d7c5beeff17887ff09e7214b502dd4feade734b3d12f7552a5ab",
+    "asset_sha256": "6140ef7e63f9fef877108f68af186ec657c486c6b8b7360494077b195cecab13",
     "audited": true,
     "note": "Names only, from bc-dataset's names table (DECISIONS D39). Read from a dry-run release that is not published.",
     "published": false,
-    "source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
+    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
-    "vendored_on": "2026-11-01"
+    "vendored_on": "2026-11-05"
   },
   "region": "jp",
   "schema_version": "1.0.0",
