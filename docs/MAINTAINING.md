@@ -122,7 +122,7 @@ To run the same locally: `bc-changes fetch --dest /tmp/bcdata`, then `bc-changes
 
 ### Inputs from bc-dataset
 
-`labels/columns.json` (registry slice) and `labels/names/<region>.json` (names) come from bc-dataset (DECISIONS D35, D39). To refresh them after bc-dataset publishes a release or its audit changes something: copy its files into `docs/inputs/bc-dataset/` with a PROVENANCE.json listing their sha256 and the release assets, run `bc-changes vendor --inputs docs/inputs/bc-dataset`, then `bc-changes build --source <clone>`. Changed inputs change the fingerprint, so every affected pair is rebuilt. Labels switch on by themselves for any registry entry marked `confirmed`.
+`labels/columns.json` (registry slice) and `labels/names/<region>.json` (names) come from bc-dataset (DECISIONS D35, D39). To refresh them after bc-dataset publishes a release or its audit changes something: copy its files into `docs/inputs/bc-dataset/` with a PROVENANCE.json listing their sha256 and the release assets, run `bc-changes vendor --inputs docs/inputs/bc-dataset`, then `bc-changes build --source <clone>`. Changed inputs change the fingerprint, so every affected pair is rebuilt. Labels switch on by themselves for any registry entry marked `confirmed`. `vendor` does not copy bc-dataset's labels for the ID rules: if its ID_SCHEME.md or its `unitbuy.csv` and `unitlevel.csv` entries change status, update the `entity` blocks in `labels/file_families.json` and the ID rows of docs/ACCURACY.md by hand, the way D62 and D64 did, and record it in docs/DECISIONS.md.
 
 ### When the output format changes
 

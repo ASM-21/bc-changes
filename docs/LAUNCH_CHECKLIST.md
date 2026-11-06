@@ -19,7 +19,7 @@ Done 2026-10-22 through the GitHub search API (docs/RECON.md section 11): no rep
 ## Before announcing
 
 - fieryhenry (BCData, tbcml): this tool depends on BCData. Ask whether the use is fine, whether a licence applies, and whether a scheduled `git clone` of the Forgejo repository would be welcome. The Forgejo robots.txt read on 2026-10-22 is Forgejo's default: it disallows bots on raw files, archives and release downloads, and does not mention git's clone paths (RECON section 11). Keep the live source off until he answers (data/source.yml).
-- bc-dataset: its audits are done (snapshot `04eb5bc` is vendored). Re-vendor `labels/` from its first published release (docs/MAINTAINING.md) and rebuild.
+- bc-dataset: its audits are done (snapshot `b584f08` is vendored). Re-vendor `labels/` from its first published release (docs/MAINTAINING.md) and rebuild.
 - The Battle Cats Wiki editors (Miraheze community pages): reports may help version pages; ask whether linking from the wiki is welcome.
 
 ## Where to announce

@@ -26,3 +26,21 @@ Breaking changes to outputs or schemas happen only in major versions.
   cross-check harness with empty templates.
 - Built on bc-template: shared tools, CI and keepalive workflows, "Report a
   wrong value" issue form.
+- `key_independence_unproven` in `labels/file_families.json` and in each
+  report's file entries, and `independence_unproven` in `labels/columns.json`
+  and the family ID rules, for the cross-checked* label (DECISIONS D59, D62).
+
+### Changed
+
+- After the audit: row-key and ID rules are single-source, because the sources
+  that agreed were not independent (DECISIONS D59, D62, D64). No diff value
+  changed.
+- A keyed file added or removed whole (a new unit's stats file) lists its rows
+  with values; whole stage and map files keep counts only (DECISIONS D49, D63).
+  Report format 7.
+- Column registry and names re-vendored from bc-dataset `b584f08`; names
+  unchanged (DECISIONS D64).
+- A `bc-changes vendor` run that changes nothing keeps the old date, so nothing
+  is rebuilt (DECISIONS D61).
+- ship-check allows sibling-repo copies in folders named `inputs` above the
+  data-file size limit (DECISIONS D65).
