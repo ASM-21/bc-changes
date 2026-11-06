@@ -2,11 +2,15 @@ Status: STAGE 3 COMPLETE
 
 # PROGRESS
 
+## Delta audit of the post-audit changes, complete on 2026-11-06
+
+Fresh session, scope `faf3e80..41e1353`: docs/AUDIT.md, section "Delta audit: post-audit changes". Verdict: ship. Findings: 0 blocker, 0 major, 7 minor (5 fixed: `34b5bf2`, `477c6b0`, `3b1d06b`, `997588f` and the commit that adds the section; 2 partly open with reasons). No diff record changed since `faf3e80`; a full rebuild at `41e1353` changed 0 files; 14 of 14 sampled records (seed 20261105) matched raw BCData. `make verify` and `make ship-check` pass from a fresh clone after the fixes. Nothing new needs Andrew before shipping.
+
 ## Stage 3 (audit), complete on 2026-10-31
 
 Independent audit by a fresh session: docs/AUDIT.md. Verdict: ship after the listed fixes, all six of which are committed (`85b07ff`, `0ba81af`, `90a17e2`, `2315d81`, `6e351ee`, `af4be9b`). Findings: 0 blocker, 5 major (4 fixed), 8 minor (2 fixed). 20 of 20 random records re-derived from raw BCData matched (seed 20261030); a full rebuild reproduced every output byte for byte. `make verify` and `make ship-check` pass from a fresh clone after the fixes.
 
-Open, needs Andrew: whether the 8 cross-checked row-key and ID statuses stand, given that nyanko's independence from Battle Cats Ultimate is unchecked (AUDIT MAJ-5); whether new keyed rows may carry all their values (AUDIT minor 3). Minor items 4 to 8 in AUDIT are left open with reasons.
+Settled after the audit: the row-key and ID statuses (AUDIT MAJ-5) by D59, D62 and D64, all single-source now; whether whole new keyed files carry their values (AUDIT minor 3) by D63, yes. Minor items 5, 7 and 8 in AUDIT are left open with reasons.
 
 Post-audit changes (2026-10-31, AUDIT.md "Post-audit changes"): MAJ-5 row-key statuses set to single-source under Andrew's independence rule (D59); minor 3 (D60, reversed on 2026-11-02 by Andrew's decision D63: whole new keyed files list their values), minor 4 (D61) and minor 6 done. On 2026-11-01 bc-dataset `04eb5bc` was re-vendored and the ID rows follow its labels (D62). On 2026-11-05 bc-dataset `b584f08` was re-vendored after battlecatsinfo said it took its formulas from Battle Cats Ultimate (D64). Status counts now: verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 20, unverified 3.
 

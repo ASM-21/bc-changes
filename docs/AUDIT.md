@@ -1,3 +1,146 @@
+# Delta audit: post-audit changes
+
+Independent delta audit of the changes made after the Stage 3 audit, by a fresh session that did not build or audit this repo, run 2026-11-05 and 2026-11-06 (UTC) in a cloud sandbox. Scope: `faf3e80..41e1353` (16 commits: D59 to D65, their rebuilt outputs and the input snapshots). Every claim about these changes was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks below. Fixes are listed with their commits; the repo after this audit is at the commit that adds this section.
+
+## Summary
+
+**Verdict: ship.** The changes do what they say, nothing they touched broke, and every finding is minor. Five of the seven findings are fixed; what is left is two small open items, below.
+
+| Severity | Found | Fixed | Open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 0 | 0 | 0 |
+| Minor | 7 | 5 | 2 (partly fixed) |
+
+What the changes did to the outputs: no diff record changed. Over all `changes/` and `parity/` JSONL files, the non-header records at `41e1353` are exactly those at `faf3e80`. In the report JSON, only labels and provenance changed: 1,115 keyed file entries went from `key_status` cross-checked to single-source, every file entry gained `key_independence_unproven: false`, the names and registry commit moved from `17e5326` to `b584f08`, the vendored column count went from 79 to 97, names verification went from cross-checked to single-source, and `inputs_sha256` changed. D60 withheld values and D63 restored them, so the two cancel out.
+
+Top risks:
+
+1. **Every row key and ID rests on Battle Cats Ultimate alone** (now labeled so: 20 single-source, 0 cross-checked). This is honest, not a defect. One golden case per key (HUMAN_VERIFICATION step 7) is the way to raise it.
+2. **ID statuses are copied by hand.** `bc-changes vendor` copies bc-dataset's column registry and names but not its ID labels; D62 and D64 updated `labels/file_families.json` and ACCURACY.md by hand. MAINTAINING.md now says so (minor 6); no test ties the two together.
+3. **The ship-check size exemption is by folder name** (`inputs` anywhere), wider than the one place it is meant for (minor 4, open).
+
+Needs a human: nothing new blocks shipping. The existing human tasks in HUMAN_VERIFICATION.md and LAUNCH_CHECKLIST.md stand. Optional: battlecatsinfo's reply on issue 50 also says they "ensured the reliability of our data through in-game verification" and that "not all of our data are 100% verified". D64 takes the conservative reading (one source). Asking which values they checked in game could later support a status above single-source; it is not needed to ship.
+
+## Fixes made
+
+| Commit | Severity | Fix | Test |
+|---|---|---|---|
+| `34b5bf2` | minor 5 | No test covered `vendor` setting `audited` from the input's `source_status` (D62). Added. | `tests/test_m3.py::test_cli_vendor_reads_audited_from_source_status` (4 cases) |
+| `477c6b0` | minor 4 | No test covered the `inputs` size exemption (D65). Added: a large file under `docs/inputs/<sibling>/` passes, the same file under `changes/` fails. | `tests/tools/test_ship_check.py::test_large_sibling_input_copy_is_allowed` |
+| `3b1d06b` | minor 3 | ACCURACY.md and the `key_independence_unproven` schema description (so DATA_DICTIONARY.md) named who decided; they now point to DECISIONS D59. | covered by `make verify` (dictionary check) |
+| `997588f` | minors 1, 6, 7 | LAUNCH_CHECKLIST.md and OPEN_QUESTIONS Q16 named the old snapshot `04eb5bc`; MAINTAINING.md did not say the ID labels must be updated by hand; CHANGELOG.md listed none of the post-audit changes. | docs only |
+| this commit | minor 2 | PROGRESS.md listed as open, needing Andrew, the two questions D59, D62, D63 and D64 already settled. | docs only |
+
+Each new test was run against the code with the change it covers taken out, and failed (the `audited` inference replaced by `False`; `inputs` removed from tools/ship_check.toml). Both pass with the code as committed.
+
+## Findings: blocker
+
+None.
+
+## Findings: major
+
+None.
+
+## Findings: minor
+
+1. **Docs named the old bc-dataset snapshot (fixed, `997588f`).** docs/LAUNCH_CHECKLIST.md "Before announcing" said snapshot `04eb5bc` is vendored, and docs/OPEN_QUESTIONS.md Q16 said the same, after `b584f08` was vendored. Reproduce: `git grep -n 04eb5bc 41e1353 -- docs/LAUNCH_CHECKLIST.md docs/OPEN_QUESTIONS.md`. Dated records in DECISIONS, RECON, STAGE1_REPORT, PROGRESS and the older AUDIT text keep their commit ids on purpose and were not changed. JSON Schema examples still show `17e5326`; they are examples, not claims.
+2. **PROGRESS.md listed settled questions as open (fixed, this commit).** "Open, needs Andrew" still listed whether the cross-checked statuses stand and whether new keyed rows carry values; D59, D62 and D64 settled the first, D63 the second.
+3. **Player-facing text named who decided (partly fixed, `3b1d06b`).** docs/ACCURACY.md "What the statuses mean" and the `families[].key_independence_unproven` description in docs/DATA_DICTIONARY.md said "Andrew's decision of 2026-10-31". Both now cite DECISIONS D59. Open: the `note` fields of four families in `labels/file_families.json` say the same. That file is reviewed configuration, not shown in reports or on the site, and it is part of the build fingerprint, so editing it would rewrite `inputs_sha256` in all 112 pairs for no change a player sees. Change it with the next real edit of that file.
+4. **The D65 exemption had no test and is wider than needed (test added `477c6b0`; width open).** `allowed_data_dirs` matches any folder named `inputs` at any depth, so a future `site/inputs/` or `changes/<region>/inputs/` would also skip the size check. Today the only tracked file over 256 KB in such a folder is `docs/inputs/bc-dataset/columns.yml` (321,587 bytes). Left open because the template's rule is by folder name for all three existing entries; a path rule would change the template's interface. Suggested: match `docs/inputs/` only, as bc-dataset did by exact path (its D-52).
+5. **`audited` from `source_status` had no test (fixed, `34b5bf2`).** `cmd_vendor` reads `audited` from PROVENANCE.json or, if missing, from "STAGE 3 COMPLETE" in `source_status`. The committed slices say `audited: true`, which is correct for `b584f08` (its PROVENANCE `source_status` is "Status: STAGE 3 COMPLETE").
+6. **MAINTAINING.md did not say ID labels are copied by hand (fixed, `997588f`).** The re-vendor steps implied `vendor` refreshes everything from bc-dataset. It does not refresh the `entity` statuses in `labels/file_families.json` or the ID rows in ACCURACY.md.
+7. **CHANGELOG.md had no post-audit entries (fixed, `997588f`).** New output fields (`key_independence_unproven`, `independence_unproven`), report format 7, the status changes and the re-vendor were missing from "Unreleased".
+
+Carried over from the first audit, still open and still cosmetic: minor 5 (loose numbers in dated records), minor 7 (Node module-type warning) and minor 8 (four unused claim producers warn on every `make verify`).
+
+## Step 1: fresh clone, `make verify`, `make ship-check`
+
+| Commit | Command | Result |
+|---|---|---|
+| `41e1353` | `make verify` | pass: ruff clean, 259 passed and 3 skipped, 5 node tests, 16 schemas over 2,394 data files, dictionary current, 31 claims and 12 caveats, 3 console examples, site offline, social preview |
+| `41e1353` | `make ship-check` | pass |
+| `faabc48` (scope before D64) | both | pass (first run of this audit, stopped by a usage limit and restarted from a fresh clone of `41e1353`) |
+| final | both | pass (see PROGRESS.md) |
+
+Clones were made with `git clone` of the local repo into the audit's scratch folder.
+
+## Step 2: each post-audit change
+
+| Change | Does what it says | Test | Other effects |
+|---|---|---|---|
+| D59 row keys single-source (`f161a39`) | yes: all 4 keyed families `single-source`, flag false; 1,115 report entries relabeled | schema requires the flag; outputs validated | none on values |
+| D60 then D63, whole keyed files (`f161a39`, `3664c94`) | yes: all 503 keyed files added whole list every row (1,377 rows; row indexes 0 to n-1, count = `new_rows` = `rows_added`), `values_withheld` null; all 6,313 whole list files added or removed keep counts only. No keyed file was removed whole in history. | `test_whole_keyed_file_added_lists_its_values` (added and removed), `test_whole_list_file_added_keeps_counts_not_values` | summary rows renamed "including whole new files" in every report |
+| D61 no-op vendor (`f161a39`) | yes: `bc-changes vendor --inputs docs/inputs/bc-dataset` in a fresh clone of `41e1353` changed no file | `test_vendor_noop_keeps_date` | none |
+| D62 ID rows, stage names skipped (`3078ccb`) | yes, then superseded by D64 | `test_names_slice_from_a_zip` (stage row), new `audited` test | names unchanged |
+| D64 battlecatsinfo not a second source (`7edcf04`, outputs `87fc892`) | yes: ID_SCHEME.md at `b584f08` labels `unit_id`, `form`, `enemy_id` single-source; all 3 `unitbuy.csv` and 20 `unitlevel.csv` registry entries have verification single-source and `independence_unproven` false; `labels/file_families.json` and ACCURACY.md match; counts 0, 0, 0, 20, 3 | `claims` check of the counts; `test_committed_slices_match_their_provenance` | `labels/columns.json` 79 to 97 entries (new Stage_option, Map_option and Charagroup entries), 0 confirmed, so no label applied |
+| D65 ship-check `inputs` (`19bbeef`) | yes | new test (minor 4) | wider than needed (minor 4) |
+
+Inputs: all 141 files in docs/inputs/bc-dataset/ match the sha256 in its PROVENANCE.json, and `columns.yml` and `ID_SCHEME.md` match `git show b584f08:...` in the bc-dataset repo, which is still at `b584f08`. The four names slices equal the `names` tables in the dev-only release zips for `b584f08` (zip sha256 as recorded; units and enemies identical in EN, JP, KR, TW).
+
+Full rebuild: `bc-changes build --source <BCData blobless clone at ce139aa> --rebuild` in a fresh clone of `41e1353` took 3 min 26 s, exited 3 (the 4 held 14.4.0 pairs, as documented) and changed 0 files. The same rebuild at `faabc48` also changed 0 files.
+
+D64's basis: the issue page https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 was read on 2026-11-06. The battlecatsinfo account, signed by its developer, wrote on 2026-11-05 that "most of the formulas were indeed referenced from the Battle Cats Ulimate project" (sic). That supports treating the two as one source.
+
+## Step 3: records re-derived from raw BCData
+
+Method: `rederive.py` (below) lists every non-header record of keyed files in `changes/*/*/*.jsonl` and splits them into records of keyed files added or removed whole (1,377) and all other keyed records (7,524), whose `key_status` was relabeled. With `random.Random(20261105)` it draws 8 from the first group, 4 from the second, then 2 parity records that carry a name (from 1,035). It reads both files with `git show <stamped commit>:<folder>/DataLocal/<file>` from a fresh blobless clone of https://github.com/fieryhenry/BCData.git at `ce139aa`, parses them with its own code, and checks the values, the ID rule (unit file number minus 1 and row as form; unitbuy row as unit_id; t_unit row minus 2), the name against the raw `resLocal` name file of the region's newest version, and that the file entry is `single-source` with the flag false and nothing withheld.
+
+| # | Record | Raw upstream | Output | Result |
+|---|---|---|---|---|
+| 1 | EN 13.5.0 to 13.6.0, `unit768.csv` (new file) row 0 | 113 values; name "Squid" | same; unit 767 form 0 | match |
+| 2 | EN 14.1.1 to 14.2.0, `unit785.csv` (new) row 1 | 117 values; name field empty | same; unit 784 form 1, no name | match |
+| 3 | TW 13.5.0 to 13.6.0, `unit767.csv` (new) row 0 | 113 values; 沙丁魚 | same; unit 766 form 0 | match |
+| 4 | EN 13.2.0 to 13.3.0, `unit745.csv` (new) row 1 | 113 values; Mercenary Leader Felix Cat | same; unit 744 form 1 | match |
+| 5 | KR 12.6.1 to 12.7.0, `unit722.csv` (new) row 0 | 109 values; 화원고교 번장 리키 | same; unit 721 form 0 | match |
+| 6 | TW 13.6.0 to 13.7.0, `unit774.csv` (new) row 2 | 113 values; name repeats form 1's | same; unit 773 form 2, no name (repeated-name rule) | match |
+| 7 | TW 14.2.0 to 14.3.0, `unit788.csv` (new) row 1 | 117 values; 寂滅天女黑露娜夏 | same; unit 787 form 1 | match |
+| 8 | EN 14.2.0 to 14.3.0, `unit798.csv` (new) row 0 | 117 values; Kaioh Cat | same; unit 797 form 0 | match |
+| 9 | JP 12.4.0 to 12.5.1, `unitbuy.csv` row 337 col 52 | 0 to 80 | 0 to 80; unit 337 プリンセスケリ姫号 | match |
+| 10 | TW 13.7.0 to 14.0.0, `unitbuy.csv` row 668 col 28 | 0 to 36 | 0 to 36; unit 668 天狗貓 | match |
+| 11 | JP 11.10.0 to 12.0.1, `unitbuy.csv` row 366 col 50 | 50 to 60 | 50 to 60; unit 366 ランサー | match |
+| 12 | EN 13.1.1 to 13.2.0, `unitbuy.csv` row 696 col 19 | 30 to 35 | 30 to 35; unit 696 Class Rep Cat | match |
+| 13 | Parity JP 15.0.0 vs EN 14.7.0, `unitbuy.csv` row 517 | JP name ケン | unit 517 ケン | match |
+| 14 | Parity, `unit138.csv` row 1 | JP name 地蔵要塞カムイ | unit 137 form 1 地蔵要塞カムイ | match |
+
+14 of 14 match. Records 1 to 8 are rows of whole keyed files, which D63 lists again.
+
+Relabeled accuracy rows: the 5 ID rows and 4 row-key rows of ACCURACY.md were compared with ID_SCHEME.md and `columns.yml` at `b584f08` and with `labels/file_families.json` (above). All agree; the README and ACCURACY counts (verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 20, unverified 3) come from the table through `make claims`.
+
+## Step 4: site at phone width
+
+Chromium (Playwright, 360 by 740, light and dark, a fresh clone of `41e1353` served over a local port). `scrollWidth` equals the client width (360) on load, after choosing EN 14.6.0 to 14.7.0, and after opening the values of `unit824.csv` (a whole new keyed file, "3 rows added"). Tab reaches the link, region, pair, Markdown report, file, Show values, search region, query, Search and each report list's `<summary>` in order, each with a 3 px solid outline. No console errors. 15 requests, all to the page's own origin. With JavaScript off the page shows the report lists, the parity summary and the lag section, also without horizontal scroll.
+
+## Step 5: docs
+
+- Stale statements: minors 1, 2, 6 and 7. HOW_TO_READ_A_DIFF.md, ACCURACY.md "Known limits", the schema descriptions and the report summary rows already describe D63 correctly.
+- `tools/claims.py --lint-numbers`: the README hits are the same non-output numbers as in the first audit ("30 seconds", exit codes, "2.0", a version in a link path). Every README output number is in a claim marker.
+- LAUNCH_CHECKLIST.md against the repo today: `.nojekyll`, `.github/social-preview.png`, the three labels used by the issue forms and workflow, the description (153 characters) and the topics are all present as described; the snapshot line was stale (minor 1).
+- Who decided: minor 3.
+
+## Step 6: DECISIONS, PROGRESS and the status table
+
+Read after steps 1 to 5. Every post-audit change has a decision with its basis: D59 (rule for the suite, with tbcml's README credit as evidence), D60 and D63 (D63 supersedes D60, with the reason), D61, D62 (bc-dataset `04eb5bc` labels), D64 (issue 50 and bc-dataset D-53), D65 (file size, CLAUDE.md section 8). The removal of the stale MAINTAINING section (old minor 6) has no D number; it is in the post-audit table and needs none. Every row of ACCURACY.md cites its evidence; `verified-in-game` has 0 rows and `tests/golden/` holds no case file. PROGRESS: minor 2.
+
+## Appendix: delta re-derivation script
+
+Run with `python -I rederive.py <bc-changes checkout> <BCData blobless clone> 20261105 8 4 2`. It reads only and imports nothing from the repo. The parser (`rows`, `mask`) is the one in the first audit's appendix. The rest:
+
+```python
+NAMES = {"en": ("14.7.0en", "en"), "jp": ("15.0.0jp", "ja"), "kr": ("14.7.0kr", "ko"), "tw": ("14.7.0tw", "tw")}
+def raw_name(region, ent):  # first field of row `form` of Unit_Explanation<id+1>_<lang>.csv, or Enemyname.tsv line enemy_id
+    ...
+def expect_entity(file, row):
+    m = re.fullmatch(r"unit(\d{3,})\.csv", file)
+    if m: return {"type": "unit_form", "unit_id": int(m.group(1)) - 1, "form": row}
+    if file in ("unitbuy.csv", "unitlevel.csv"): return {"type": "unit", "unit_id": row}
+    if file == "t_unit.csv": return {"type": "enemy", "enemy_id": row - 2}
+# population: keyed-file records split by whether the file entry's change is added/removed (whole file)
+# rng = random.Random(seed); pick = rng.sample(whole, 8) + rng.sample(other, 4); then rng.sample(parity_with_name, 2)
+# checks: values (row_added: absent before, values equal; cell: old, new, changed), ID rule, name,
+#         key_status == "single-source" and key_independence_unproven is False, values_withheld is None
+```
+
 # Audit (Stage 3)
 
 Independent audit of bc-changes by a fresh session that did not build the repo, run 2026-10-30 and 2026-10-31 (UTC) in a cloud sandbox. Audited commit: `1b187d9` (end of Stage 2). Fixes made during the audit are listed with their commits; the repo after the audit is at the commit that adds this file.
