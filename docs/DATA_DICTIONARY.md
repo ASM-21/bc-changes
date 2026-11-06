@@ -263,7 +263,7 @@ The reviewed table that says how each DataLocal file is diffed (labels/file_fami
 | `families[].entity.status` | string | yes | no | none | Verification status of the rule. | `"cross-checked"` |
 | `families[].family` | string | yes | no | none | Short name of the family. | `"t_unit"` |
 | `families[].file_regex` | string | yes | no | none | Python regular expression matched against the whole file name inside DataLocal. | `"^t_unit\\.csv$"` |
-| `families[].key_independence_unproven` | boolean | yes | no | none | true when key_status is cross-checked but the second source has not been shown to work independently of the first; shown as cross-checked* (Andrew's decision of 2026-10-31, DECISIONS D59). false otherwise. | `false` |
+| `families[].key_independence_unproven` | boolean | yes | no | none | true when key_status is cross-checked but the second source has not been shown to work independently of the first; shown as cross-checked* (DECISIONS D59). false otherwise. | `false` |
 | `families[].key_status` | string | yes | no | none | Verification status of the row-key rule (CLAUDE.md A3). One of the four suite statuses (CLAUDE.md A3). | `"cross-checked"` |
 | `families[].note` | string | yes | no | none | Plain note on the evidence and its limits. | `"tbcml credits Battle Cats Ultimate for CSV meanings, so ...` |
 | `families[].placeholder_status` | null | yes | yes | none | Verification status of the placeholder rule, or null when the family has none. | `"single-source"` |

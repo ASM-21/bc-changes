@@ -36,7 +36,7 @@ Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross
 
 - verified-in-game: matches something a player saw in the game, stored as a file in tests/golden/. Nothing has this status yet.
 - cross-checked: two independent sources agree.
-- cross-checked*: two sources agree, but the second has not been shown to work independently of the first. Counted apart from cross-checked until it is shown (Andrew's decision of 2026-10-31, DECISIONS D59). In output files this is status `cross-checked` with `independence_unproven: true`.
+- cross-checked*: two sources agree, but the second has not been shown to work independently of the first. Counted apart from cross-checked until it is shown (DECISIONS D59). In output files this is status `cross-checked` with `independence_unproven: true`.
 - single-source: one source only. Shown, with its status.
 - unverified: no source. Hidden.
 - source: read directly from upstream. derived: a fixed computation from sources. modeled: a forecast or heuristic.
