@@ -184,3 +184,40 @@ def test_vendor_noop_keeps_date(tmp_path):
     new = {"columns": [2], "provenance": {"vendored_on": "2020-02-02", "sha256": "b"}}
     assert vendor.keep_date_if_unchanged(path, new)["provenance"]["vendored_on"] == "2020-02-02"
     assert vendor.keep_date_if_unchanged(tmp_path / "SYNTHETIC_missing.json", new) == new
+
+
+def _vendor_inputs(tmp_path, prov_extra):
+    """A SYNTHETIC bc-dataset input folder and a minimal checkout for `vendor`."""
+    root = tmp_path / "root"
+    (root / "labels").mkdir(parents=True)
+    (root / "labels" / "file_families.json").write_text("{}", "utf-8")
+    (root / "tools").symlink_to(ROOT / "tools")
+    inputs = tmp_path / "inputs"
+    inputs.mkdir()
+    (inputs / "columns.yml").write_text(
+        "columns:\n- {table: names, name: name, status: single-source,"
+        " verification: single-source}\n", "utf-8")
+    z = tmp_path / "SYNTHETIC_bc-dataset-en-1.0.0.zip"
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("csv/names.csv", "region,game_version,lang,entity_type,unit_id,form,"
+                    "enemy_id,name\nen,1.0.0,en,enemy,,,0,SYNTHETIC E\n")
+    prov = {"source_commit": "0" * 40, "files_sha256": {}, "published": False,
+            "release_assets_dev_only": {"en-1.0.0": {"path": str(z)}}, **prov_extra}
+    (inputs / "PROVENANCE.json").write_text(json.dumps(prov), "utf-8")
+    return root, inputs
+
+
+@pytest.mark.parametrize("extra, audited", [
+    ({"source_status": "Status: STAGE 3 COMPLETE"}, True),
+    ({"source_status": "Status: STAGE 2 COMPLETE"}, False),
+    ({}, False),
+    ({"source_status": "Status: STAGE 3 COMPLETE", "audited": False}, False),
+])
+def test_cli_vendor_reads_audited_from_source_status(tmp_path, extra, audited):
+    """D62: with no explicit `audited` key, the names slice is marked audited only
+    when the input's source_status says Stage 3 is complete."""
+    root, inputs = _vendor_inputs(tmp_path, extra)
+    assert cli.main(["vendor", "--inputs", str(inputs), "--root", str(root),
+                     "--date", "2020-01-01"]) == 0
+    data = json.loads((root / "labels" / "names" / "en.json").read_text(encoding="utf-8"))
+    assert data["provenance"]["audited"] is audited
