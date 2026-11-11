@@ -4,7 +4,404 @@
 # official announcement). Use the "Add a release date" issue form, or edit
 # this file in a pull request. See docs/LAG.md.
 #
-# Empty on purpose: no citable source could be read from the build sandbox
-# (DECISIONS D11).
+# 2026-11-11: filled from the wiki page Game_Updates, revision 516670, read
+# through Andrew's Chrome (read-only) by the orchestrator; source capture
+# captures/2026-11-09-wiki-checks.md, section bc-changes. Its section titles
+# read "Version X.Y Update (Japanese date | International date)". The page
+# gives one date per minor version X.Y and no patch (X.Y.Z) dates, so each
+# X.Y is recorded as X.Y.0 only, and no later patch gets a date (DECISIONS
+# D66). jp is the Japanese date; en is the International date. KR and TW have
+# no dates on that page. 16.0 has a Japanese date only ("not yet" for
+# International).
 schema_version: "1.0.0"
-entries: []
+entries:
+  - region: jp
+    game_version: "12.0.0"
+    release_date: "2022-12-05"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.0 Update, Japanese date as the page states it; no time zone given. Recorded as 12.0.0 (minor version only)."
+  - region: en
+    game_version: "12.0.0"
+    release_date: "2023-01-10"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.0 Update, International date as the page states it; no time zone given. Recorded as 12.0.0 (minor version only)."
+  - region: jp
+    game_version: "12.1.0"
+    release_date: "2023-01-23"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.1 Update, Japanese date as the page states it; no time zone given. Recorded as 12.1.0 (minor version only)."
+  - region: en
+    game_version: "12.1.0"
+    release_date: "2023-02-16"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.1 Update, International date as the page states it; no time zone given. Recorded as 12.1.0 (minor version only)."
+  - region: jp
+    game_version: "12.2.0"
+    release_date: "2023-03-13"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.2 Update, Japanese date as the page states it; no time zone given. Recorded as 12.2.0 (minor version only)."
+  - region: en
+    game_version: "12.2.0"
+    release_date: "2023-04-05"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.2 Update, International date as the page states it; no time zone given. Recorded as 12.2.0 (minor version only)."
+  - region: jp
+    game_version: "12.3.0"
+    release_date: "2023-04-13"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.3 Update, Japanese date as the page states it; no time zone given. Recorded as 12.3.0 (minor version only)."
+  - region: en
+    game_version: "12.3.0"
+    release_date: "2023-05-17"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.3 Update, International date as the page states it; no time zone given. Recorded as 12.3.0 (minor version only)."
+  - region: jp
+    game_version: "12.4.0"
+    release_date: "2023-05-29"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.4 Update, Japanese date as the page states it; no time zone given. Recorded as 12.4.0 (minor version only)."
+  - region: en
+    game_version: "12.4.0"
+    release_date: "2023-06-28"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.4 Update, International date as the page states it; no time zone given. Recorded as 12.4.0 (minor version only)."
+  - region: jp
+    game_version: "12.5.0"
+    release_date: "2023-07-06"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.5 Update, Japanese date as the page states it; no time zone given. Recorded as 12.5.0 (minor version only)."
+  - region: en
+    game_version: "12.5.0"
+    release_date: "2023-08-02"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.5 Update, International date as the page states it; no time zone given. Recorded as 12.5.0 (minor version only)."
+  - region: jp
+    game_version: "12.6.0"
+    release_date: "2023-08-23"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.6 Update, Japanese date as the page states it; no time zone given. Recorded as 12.6.0 (minor version only)."
+  - region: en
+    game_version: "12.6.0"
+    release_date: "2023-09-25"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.6 Update, International date as the page states it; no time zone given. Recorded as 12.6.0 (minor version only)."
+  - region: jp
+    game_version: "12.7.0"
+    release_date: "2023-10-02"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.7 Update, Japanese date as the page states it; no time zone given. Recorded as 12.7.0 (minor version only)."
+  - region: en
+    game_version: "12.7.0"
+    release_date: "2023-10-30"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 12.7 Update, International date as the page states it; no time zone given. Recorded as 12.7.0 (minor version only)."
+  - region: jp
+    game_version: "13.0.0"
+    release_date: "2023-11-13"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.0 Update, Japanese date as the page states it; no time zone given. Recorded as 13.0.0 (minor version only)."
+  - region: en
+    game_version: "13.0.0"
+    release_date: "2023-12-11"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.0 Update, International date as the page states it; no time zone given. Recorded as 13.0.0 (minor version only)."
+  - region: jp
+    game_version: "13.1.0"
+    release_date: "2023-12-21"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.1 Update, Japanese date as the page states it; no time zone given. Recorded as 13.1.0 (minor version only)."
+  - region: en
+    game_version: "13.1.0"
+    release_date: "2024-01-30"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.1 Update, International date as the page states it; no time zone given. Recorded as 13.1.0 (minor version only)."
+  - region: jp
+    game_version: "13.2.0"
+    release_date: "2024-02-07"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.2 Update, Japanese date as the page states it; no time zone given. Recorded as 13.2.0 (minor version only)."
+  - region: en
+    game_version: "13.2.0"
+    release_date: "2024-03-11"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.2 Update, International date as the page states it; no time zone given. Recorded as 13.2.0 (minor version only)."
+  - region: jp
+    game_version: "13.3.0"
+    release_date: "2024-03-28"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.3 Update, Japanese date as the page states it; no time zone given. Recorded as 13.3.0 (minor version only)."
+  - region: en
+    game_version: "13.3.0"
+    release_date: "2024-04-15"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.3 Update, International date as the page states it; no time zone given. Recorded as 13.3.0 (minor version only)."
+  - region: jp
+    game_version: "13.4.0"
+    release_date: "2024-05-15"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.4 Update, Japanese date as the page states it; no time zone given. Recorded as 13.4.0 (minor version only)."
+  - region: en
+    game_version: "13.4.0"
+    release_date: "2024-06-10"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.4 Update, International date as the page states it; no time zone given. Recorded as 13.4.0 (minor version only)."
+  - region: jp
+    game_version: "13.5.0"
+    release_date: "2024-06-24"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.5 Update, Japanese date as the page states it; no time zone given. Recorded as 13.5.0 (minor version only)."
+  - region: en
+    game_version: "13.5.0"
+    release_date: "2024-07-18"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.5 Update, International date as the page states it; no time zone given. Recorded as 13.5.0 (minor version only)."
+  - region: jp
+    game_version: "13.6.0"
+    release_date: "2024-08-05"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.6 Update, Japanese date as the page states it; no time zone given. Recorded as 13.6.0 (minor version only)."
+  - region: en
+    game_version: "13.6.0"
+    release_date: "2024-09-09"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.6 Update, International date as the page states it; no time zone given. Recorded as 13.6.0 (minor version only)."
+  - region: jp
+    game_version: "13.7.0"
+    release_date: "2024-09-26"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.7 Update, Japanese date as the page states it; no time zone given. Recorded as 13.7.0 (minor version only)."
+  - region: en
+    game_version: "13.7.0"
+    release_date: "2024-10-22"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 13.7 Update, International date as the page states it; no time zone given. Recorded as 13.7.0 (minor version only)."
+  - region: jp
+    game_version: "14.0.0"
+    release_date: "2024-11-07"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.0 Update, Japanese date as the page states it; no time zone given. Recorded as 14.0.0 (minor version only)."
+  - region: en
+    game_version: "14.0.0"
+    release_date: "2024-12-04"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.0 Update, International date as the page states it; no time zone given. Recorded as 14.0.0 (minor version only)."
+  - region: jp
+    game_version: "14.1.0"
+    release_date: "2024-12-18"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.1 Update, Japanese date as the page states it; no time zone given. Recorded as 14.1.0 (minor version only)."
+  - region: en
+    game_version: "14.1.0"
+    release_date: "2025-01-23"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.1 Update, International date as the page states it; no time zone given. Recorded as 14.1.0 (minor version only)."
+  - region: jp
+    game_version: "14.2.0"
+    release_date: "2025-02-06"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.2 Update, Japanese date as the page states it; no time zone given. Recorded as 14.2.0 (minor version only)."
+  - region: en
+    game_version: "14.2.0"
+    release_date: "2025-03-07"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.2 Update, International date as the page states it; no time zone given. Recorded as 14.2.0 (minor version only)."
+  - region: jp
+    game_version: "14.3.0"
+    release_date: "2025-03-24"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.3 Update, Japanese date as the page states it; no time zone given. Recorded as 14.3.0 (minor version only)."
+  - region: en
+    game_version: "14.3.0"
+    release_date: "2025-04-17"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.3 Update, International date as the page states it; no time zone given. Recorded as 14.3.0 (minor version only)."
+  - region: jp
+    game_version: "14.4.0"
+    release_date: "2025-05-15"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.4 Update, Japanese date as the page states it; no time zone given. Recorded as 14.4.0 (minor version only)."
+  - region: en
+    game_version: "14.4.0"
+    release_date: "2025-06-09"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.4 Update, International date as the page states it; no time zone given. Recorded as 14.4.0 (minor version only)."
+  - region: jp
+    game_version: "14.5.0"
+    release_date: "2025-07-03"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.5 Update, Japanese date as the page states it; no time zone given. Recorded as 14.5.0 (minor version only)."
+  - region: en
+    game_version: "14.5.0"
+    release_date: "2025-07-28"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.5 Update, International date as the page states it; no time zone given. Recorded as 14.5.0 (minor version only)."
+  - region: jp
+    game_version: "14.6.0"
+    release_date: "2025-08-04"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.6 Update, Japanese date as the page states it; no time zone given. Recorded as 14.6.0 (minor version only)."
+  - region: en
+    game_version: "14.6.0"
+    release_date: "2025-09-09"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.6 Update, International date as the page states it; no time zone given. Recorded as 14.6.0 (minor version only)."
+  - region: jp
+    game_version: "14.7.0"
+    release_date: "2025-09-29"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.7 Update, Japanese date as the page states it; no time zone given. Recorded as 14.7.0 (minor version only)."
+  - region: en
+    game_version: "14.7.0"
+    release_date: "2025-10-21"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 14.7 Update, International date as the page states it; no time zone given. Recorded as 14.7.0 (minor version only)."
+  - region: jp
+    game_version: "15.0.0"
+    release_date: "2025-11-06"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.0 Update, Japanese date as the page states it; no time zone given. Recorded as 15.0.0 (minor version only)."
+  - region: en
+    game_version: "15.0.0"
+    release_date: "2025-12-09"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.0 Update, International date as the page states it; no time zone given. Recorded as 15.0.0 (minor version only)."
+  - region: jp
+    game_version: "15.1.0"
+    release_date: "2025-12-22"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.1 Update, Japanese date as the page states it; no time zone given. Recorded as 15.1.0 (minor version only)."
+  - region: en
+    game_version: "15.1.0"
+    release_date: "2026-01-26"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.1 Update, International date as the page states it; no time zone given. Recorded as 15.1.0 (minor version only)."
+  - region: jp
+    game_version: "15.2.0"
+    release_date: "2026-02-16"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.2 Update, Japanese date as the page states it; no time zone given. Recorded as 15.2.0 (minor version only)."
+  - region: en
+    game_version: "15.2.0"
+    release_date: "2026-03-09"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.2 Update, International date as the page states it; no time zone given. Recorded as 15.2.0 (minor version only)."
+  - region: jp
+    game_version: "15.3.0"
+    release_date: "2026-04-01"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.3 Update, Japanese date as the page states it; no time zone given. Recorded as 15.3.0 (minor version only)."
+  - region: en
+    game_version: "15.3.0"
+    release_date: "2026-04-21"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.3 Update, International date as the page states it; no time zone given. Recorded as 15.3.0 (minor version only)."
+  - region: jp
+    game_version: "15.4.0"
+    release_date: "2026-05-25"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.4 Update, Japanese date as the page states it; no time zone given. Recorded as 15.4.0 (minor version only)."
+  - region: en
+    game_version: "15.4.0"
+    release_date: "2026-06-10"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.4 Update, International date as the page states it; no time zone given. Recorded as 15.4.0 (minor version only)."
+  - region: jp
+    game_version: "15.5.0"
+    release_date: "2026-06-29"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.5 Update, Japanese date as the page states it; no time zone given. Recorded as 15.5.0 (minor version only)."
+  - region: en
+    game_version: "15.5.0"
+    release_date: "2026-07-27"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.5 Update, International date as the page states it; no time zone given. Recorded as 15.5.0 (minor version only)."
+  - region: jp
+    game_version: "15.6.0"
+    release_date: "2026-08-24"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.6 Update, Japanese date as the page states it; no time zone given. Recorded as 15.6.0 (minor version only)."
+  - region: en
+    game_version: "15.6.0"
+    release_date: "2026-09-14"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.6 Update, International date as the page states it; no time zone given. Recorded as 15.6.0 (minor version only)."
+  - region: jp
+    game_version: "15.7.0"
+    release_date: "2026-10-05"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.7 Update, Japanese date as the page states it; no time zone given. Recorded as 15.7.0 (minor version only)."
+  - region: en
+    game_version: "15.7.0"
+    release_date: "2026-10-27"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 15.7 Update, International date as the page states it; no time zone given. Recorded as 15.7.0 (minor version only)."
+  - region: jp
+    game_version: "16.0.0"
+    release_date: "2026-11-09"
+    citation_url: "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670"
+    citation_accessed: "2026-11-11"
+    note: "Version 16.0 Update, Japanese date as the page states it; no time zone given. Recorded as 16.0.0 (minor version only)."

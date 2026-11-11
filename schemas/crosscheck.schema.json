@@ -104,6 +104,62 @@
       "type": "array",
       "x-unit": null
     },
+    "explained": {
+      "description": "Differences a person investigated, with the reason. Listed ones no longer fail the check; one that is not actually a difference fails it.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "description": "One investigated difference.",
+        "examples": [
+          {
+            "item": "unit 517 form 2",
+            "reason": "The form fills an existing row.",
+            "side": "missing"
+          }
+        ],
+        "properties": {
+          "item": {
+            "description": "Item text as bc-changes crosscheck prints it, for example 'unit 517 form 2' or 'enemy 747'.",
+            "examples": [
+              "unit 517 form 2"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "reason": {
+            "description": "What was checked and what it shows.",
+            "examples": [
+              "The true form fills an existing row, so the report lists changed values, not a new form."
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "side": {
+            "description": "missing: on the wiki list, not in the report. extra: in the report, not on the wiki list.",
+            "enum": [
+              "missing",
+              "extra"
+            ],
+            "examples": [
+              "missing"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "side",
+          "item",
+          "reason"
+        ],
+        "type": "object",
+        "x-unit": null
+      },
+      "type": "array",
+      "x-unit": null
+    },
     "filled_by": {
       "description": "GitHub user who filled the list, or null.",
       "examples": [
@@ -133,6 +189,19 @@
       ],
       "pattern": "^[0-9]+(\\.[0-9]+)*$",
       "type": "string",
+      "x-unit": null
+    },
+    "notes": {
+      "description": "Free notes on how the list was filled.",
+      "examples": [
+        [
+          "Enemy IDs matched by name."
+        ]
+      ],
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
       "x-unit": null
     },
     "region": {

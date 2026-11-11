@@ -121,6 +121,25 @@ def test_crosscheck_matches_and_reports_differences(tmp_path):
     assert skipped[0].status == "skipped" and skipped[0].failed == 0
 
 
+def test_crosscheck_explained_differences(tmp_path):
+    def item(t, **kw):
+        return {"type": t, "unit_id": kw.get("u"), "form": kw.get("f"),
+                "enemy_id": kw.get("e"), "name": "SYNTHETIC", "wiki_url": "https://example.org"}
+
+    root = _crosscheck_root(tmp_path / "a", [item("unit", u=9), item("form", u=1, f=3),
+                                             item("enemy", e=5), item("form", u=4, f=2)])
+    spec_path = root / "data/crosscheck/SYNTHETIC_en_1.1.0.yml"
+    spec = json.loads(spec_path.read_text())
+    spec["explained"] = [{"side": "missing", "item": "unit 4 form 2", "reason": "SYNTHETIC"}]
+    spec_path.write_text(json.dumps(spec))
+    [r] = crosscheck.run_all(root)
+    assert r.status == "ok_explained" and r.failed == 0 and r.explained == ["unit 4 form 2"]
+    spec["explained"].append({"side": "extra", "item": "enemy 99", "reason": "SYNTHETIC"})
+    spec_path.write_text(json.dumps(spec))
+    [r] = crosscheck.run_all(root)
+    assert r.status == "mismatch" and r.stale == ["extra enemy 99"]
+
+
 def test_committed_crosscheck_templates_are_valid():
     assert all(r.failed == 0 for r in crosscheck.run_all(ROOT))
 

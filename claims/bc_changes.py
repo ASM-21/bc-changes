@@ -195,3 +195,36 @@ CLAIMS.update({
     "readme-example": readme_example,
     "accuracy-counts": accuracy_counts,
 })
+
+
+# ---- release dates and lag ---------------------------------------------------
+
+def lag_summary() -> str:
+    lag = _json("lag/lag.json")
+    s = lag["stats"]
+    if not s["n"]:
+        return "no lag statistics (n is 0)"
+    return (f"median {s['median_days']} days, shortest {s['min_days']}, longest "
+            f"{s['max_days']}, n = {s['n']}")
+
+
+def lag_forecast() -> str:
+    f = _json("lag/lag.json")["forecast"]
+    if f["shown"]:
+        return f"EN {f['game_version']} around {f['predicted_behind_date']} (modeled)"
+    return f"hidden: {f['reason']}"
+
+
+def release_date_range() -> str:
+    from bc_changes.versions import version_key
+
+    entries = _yaml("data/release_dates.yml").get("entries") or []
+    vs = sorted({e["game_version"] for e in entries}, key=version_key)
+    return f"{vs[0]} to {vs[-1]}" if vs else "none"
+
+
+CLAIMS.update({
+    "lag-summary": lag_summary,
+    "lag-forecast": lag_forecast,
+    "release-date-range": release_date_range,
+})

@@ -14,6 +14,8 @@ Settled after the audit: the row-key and ID statuses (AUDIT MAJ-5) by D59, D62 a
 
 Post-audit changes (2026-10-31, AUDIT.md "Post-audit changes"): MAJ-5 row-key statuses set to single-source under Andrew's independence rule (D59); minor 3 (D60, reversed on 2026-11-02 by Andrew's decision D63: whole new keyed files list their values), minor 4 (D61) and minor 6 done. On 2026-11-01 bc-dataset `04eb5bc` was re-vendored and the ID rows follow its labels (D62). On 2026-11-05 bc-dataset `b584f08` was re-vendored after battlecatsinfo said it took its formulas from Battle Cats Ultimate (D64). Status counts now: verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 20, unverified 3.
 
+On 2026-11-11 the wiki checks for HUMAN_VERIFICATION steps 1, 2, 3, 5, 6 and 7 were recorded (D66): three cross-check lists filled (all pass, with explained differences), JP and EN release dates for 12.0 to 15.7 (lag n = 32, forecast hidden by its backtest), first golden case. Step 4 (the held 14.4.0 pairs) is still open. The live-data switch is a later task.
+
 Resume prompt: Stage 3 is complete. Next steps are Andrew's: the decisions above, HUMAN_VERIFICATION.md, then LAUNCH_CHECKLIST.md.
 
 ## Stage 2 record

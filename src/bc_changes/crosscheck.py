@@ -6,6 +6,11 @@ enemy, each with the wiki URL it came from. The harness compares that list
 with the report's `content` section. Files whose status is `template` are
 not filled yet and are skipped; filling them is a human task
 (docs/HUMAN_VERIFICATION.md).
+
+A difference that a person has investigated can be listed under
+`explained` with its reason. It then no longer fails the check, but it is
+still printed. An explanation for an item that is not actually different
+fails the check, so explanations cannot go stale silently.
 """
 
 from __future__ import annotations
@@ -20,14 +25,17 @@ import yaml
 @dataclass
 class Result:
     path: str
-    status: str  # skipped, ok, mismatch, missing_report
+    status: str  # skipped, ok, ok_explained, mismatch, missing_report
     missing: list[str] = field(default_factory=list)  # on the wiki, not in the report
     extra: list[str] = field(default_factory=list)  # in the report, not on the wiki list
     matched: int = 0
+    explained: list[str] = field(default_factory=list)
+    stale: list[str] = field(default_factory=list)  # explained, but not a difference
 
     @property
     def failed(self) -> int:
         return 1 if self.status in ("mismatch", "missing_report") else 0
+
 
     def line(self) -> str:
         if self.status == "skipped":
@@ -39,6 +47,10 @@ class Result:
             text += f"; on the wiki list but not in the report: {', '.join(self.missing)}"
         if self.extra:
             text += f"; in the report but not on the wiki list: {', '.join(self.extra)}"
+        if self.explained:
+            text += f"; explained differences: {', '.join(self.explained)}"
+        if self.stale:
+            text += f"; explained but not different: {', '.join(self.stale)}"
         return text
 
 
@@ -76,8 +88,16 @@ def check(root: Path, path: Path) -> Result:
     key = lambda s: [int(p) if p.isdigit() else p for p in s.split()]  # noqa: E731
     missing = sorted(want - got, key=key)
     extra = sorted(got - want, key=key)
-    status = "ok" if not missing and not extra else "mismatch"
-    return Result(rel, status, missing, extra, len(want & got))
+    notes = {(e["side"], e["item"]) for e in spec.get("explained") or []}
+    explained = sorted([i for i in missing if ("missing", i) in notes]
+                       + [i for i in extra if ("extra", i) in notes], key=key)
+    stale = sorted((f"{side} {item}" for side, item in notes
+                    if item not in (missing if side == "missing" else extra)))
+    missing = [i for i in missing if ("missing", i) not in notes]
+    extra = [i for i in extra if ("extra", i) not in notes]
+    passed = "ok_explained" if explained else "ok"
+    status = "mismatch" if missing or extra or stale else passed
+    return Result(rel, status, missing, extra, len(want & got), explained, stale)
 
 
 def run_all(root: Path) -> list[Result]:

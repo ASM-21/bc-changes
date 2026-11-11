@@ -26,11 +26,11 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | Buff or nerf direction | single-source | derived | depends on column meanings (D36) | no: `unknown` |
 | Commit dates are upload dates, not release dates | single-source | source | git history (D33) | yes, labeled |
 | Parity: rows and files in JP data but not EN data | single-source | derived | the two newest folders (D12) | yes, with both versions and dates |
-| Release dates | unverified | source | none cited yet (D11) | no |
-| JP to EN lag statistics | unverified | derived | no cited dates, n is <!-- claim:lag-n -->0<!-- /claim --> (D11) | no |
-| EN arrival forecast | unverified | modeled | hidden below n <!-- claim:lag-min-n -->5<!-- /claim --> or on a failed backtest (D22) | no |
+| Release dates (JP and EN, minor versions X.Y as X.Y.0) | single-source | source | one wiki page, Game_Updates revision 516670 (D66) | yes |
+| JP to EN lag statistics | single-source | derived | from the cited dates; n is <!-- claim:lag-n -->32<!-- /claim --> (D66) | yes, with n |
+| EN arrival forecast | unverified | modeled | hidden below n <!-- claim:lag-min-n -->5<!-- /claim --> or on a failed backtest (D22); now <!-- claim:lag-forecast -->hidden: Backtest failed: largest error 13 days is above the allowed 7 days.<!-- /claim --> | no |
 
-Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 20, unverified 3<!-- /claim -->.
+Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 22, unverified 1<!-- /claim -->.
 
 ## What the statuses mean
 
@@ -43,11 +43,11 @@ Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross
 
 ## Unverified items
 
-All three are hidden:
+Hidden:
 
-- Release dates: `data/release_dates.yml` has <!-- claim:release-date-entries -->0<!-- /claim --> entries. No citable source could be read from the build sandbox.
-- Lag statistics: shown only with n and only from cited dates.
-- Forecast: `modeled`, hidden while n is below the minimum or its backtest fails.
+- Forecast: `modeled`, hidden while n is below the minimum or its backtest fails. With the cited dates the backtest fails, so it stays hidden.
+
+Release dates are no longer unverified: `data/release_dates.yml` has <!-- claim:release-date-entries -->65<!-- /claim --> entries from one wiki page (single-source). KR and TW have none.
 
 ## Known limits
 

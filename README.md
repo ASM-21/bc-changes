@@ -16,10 +16,12 @@ Or, from a clone with [uv](https://docs.astral.sh/uv/) installed, run `uv sync` 
 
 ```console example
 $ bc-changes crosscheck
-data/crosscheck/en_13.7.0.yml: template, not filled yet (skipped)
-data/crosscheck/en_14.7.0.yml: template, not filled yet (skipped)
-data/crosscheck/jp_15.0.0.yml: template, not filled yet (skipped)
+data/crosscheck/en_13.7.0.yml: ok_explained, 11 matched; explained differences: unit 111 form 2, unit 303 form 2, unit 568 form 2, unit 649 form 2, unit 683 form 2
+data/crosscheck/en_14.7.0.yml: ok_explained, 13 matched; explained differences: enemy 747, unit 517 form 2
+data/crosscheck/jp_15.0.0.yml: ok, 18 matched
 ```
+
+That compares the reports with lists of new units, forms and enemies taken from three wiki version pages. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded").
 
 To diff two folders of data files yourself:
 
@@ -92,7 +94,7 @@ The parity report compares <!-- claim:parity-versions -->JP 15.0.0 (uploaded 202
 
 - Not a wiki. For what a unit, enemy or stage does, use the [Battle Cats Wiki](https://battlecats.miraheze.org/).
 - Not patch notes from PONOS. It compares data files; it does not know why something changed.
-- Not a source of release dates. Upload dates of the data are not release dates. Release dates come only from cited sources in `data/release_dates.yml`, which is empty so far ([docs/LAG.md](docs/LAG.md)).
+- Not a source of release dates. Upload dates of the data are not release dates. Release dates come only from cited sources in `data/release_dates.yml`: JP and EN dates for versions <!-- claim:release-date-range -->12.0.0 to 16.0.0<!-- /claim --> from one wiki page ([docs/LAG.md](docs/LAG.md)).
 - Not complete: it covers the data tables packed in the app (`DataLocal`). Changes the game downloads from its servers are not seen.
 - Not a save editor or account tool, and it never will be.
 
@@ -100,7 +102,7 @@ Sibling tools in the same suite: bc-dataset (clean tables of units and enemies, 
 
 ## How accurate it is
 
-Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 20, unverified 3<!-- /claim -->.
+Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 22, unverified 1<!-- /claim -->.
 
 | Status | Meaning |
 |---|---|
@@ -143,7 +145,7 @@ Every output file is described field by field in [docs/DATA_DICTIONARY.md](docs/
 
 **Where do the unit and enemy names come from?** From bc-dataset's names table for the newest version of each region (<!-- claim:names-versions -->EN 14.7.0, JP 15.0.0, KR 14.7.0, TW 14.7.0<!-- /claim -->). Some forms have no name there and show "(no name)".
 
-**When does EN get the next JP update?** Unknown. No release date is cited yet, so no lag is shown. You can add one with the "Add a release date" issue form.
+**When does EN get the next JP update?** Not predicted. From cited release dates, EN has followed JP by <!-- claim:lag-summary -->median 27.0 days, shortest 16, longest 40, n = 32<!-- /claim -->. The forecast stays hidden because its own backtest misses by more than a week ([docs/LAG.md](docs/LAG.md)). You can add or correct a date with the "Add a release date" issue form.
 
 ## Report a wrong value or contribute
 

@@ -157,6 +157,11 @@ D64. battlecatsinfo is not a second source. Its main developer said on https://g
 
 D65. ship-check's data-file size limit now also exempts folders named `inputs` (tools/ship_check.toml). bc-dataset's registry copy `docs/inputs/bc-dataset/columns.yml` grew to 314 KB at `b584f08`. It is a sibling repo's own derived registry, which CLAUDE.md section 8 requires to be copied into `docs/inputs/<sibling>/` with a PROVENANCE.json, not upstream game data or a raw dump. The limit for this repo's own outputs is unchanged (256 KB; D49).
 
+D66. Wiki checks of 2026-11-11 (orchestrator, through Andrew's Chrome, read-only; capture `captures/2026-11-09-wiki-checks.md`, section bc-changes; results in docs/HUMAN_VERIFICATION.md).
+- Release dates: Game_Updates (revision 516670) gives one Japanese and one International date per minor version. Each X.Y is recorded as `X.Y.0` for `jp` (Japanese) and `en` (International); no patch version (X.Y.Z) gets a date, because the page gives none, and the ledger never copies an X.Y date to a patch. KR and TW stay without dates. With n = 32 the lag statistics show; the leave-one-out backtest's largest error is 13 days, above the 7 allowed (D22), so the forecast stays hidden. This is the documented behaviour, checked by recomputing the lags by hand.
+- Cross-check files gain two optional fields: `explained` (an investigated difference with its reason: it no longer fails the check but is still printed, and an explanation for something that is not different fails) and `notes`. The difference found: a new True Form that fills an existing third row of a unit file is reported as changed values, not as a new form. The report's "new forms" stays limited to new rows; telling whether changed values mean a new form would need a rule bc-dataset does not label as confirmed (its form-count rule is single-source), so it is not added.
+- Enemy numbering: the version pages' enemy numbers in the capture equal `enemy_id` when matched by name, while enemy stat pages and the Enemy Release Order use `enemy_id + 2`. The cross-check files take enemy IDs from the names (bc-dataset's names table) and say so in `notes`. To recheck on the wiki.
+
 ## Inherited from bc-template
 
 Made while building the template, 2026-10-19 to 2026-10-21.

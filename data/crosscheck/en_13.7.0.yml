@@ -1,13 +1,153 @@
 # Wiki cross-check for en 13.6.3 to 13.7.0 (spec section 9; docs/HUMAN_VERIFICATION.md).
-# A human fills "expected" from the Miraheze wiki's version page for this
-# update, then sets status to filled. Not filled yet: the wiki was not
-# reachable from the build sandbox.
-schema_version: "1.0.0"
+# Filled from the Miraheze wiki's version page, read through Andrew's Chrome
+# (read-only) on 2026-11-11; source capture: captures/2026-11-09-wiki-checks.md,
+# section bc-changes. Talents are not listed: the report does not track them.
+schema_version: 1.0.0
 region: en
-from_version: "13.6.3"
-to_version: "13.7.0"
-status: template
-wiki_page: null
-filled_by: null
-filled_on: null
-expected: []
+from_version: 13.6.3
+to_version: 13.7.0
+status: filled
+wiki_page: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+filled_by: orchestrator (wiki read through Andrew's Chrome)
+filled_on: '2026-11-11'
+expected:
+- type: unit
+  unit_id: 768
+  form: null
+  enemy_id: null
+  name: Taitenki
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: unit
+  unit_id: 769
+  form: null
+  enemy_id: null
+  name: Hanasaka Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: unit
+  unit_id: 770
+  form: null
+  enemy_id: null
+  name: (no name shown on the version page)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: unit
+  unit_id: 771
+  form: null
+  enemy_id: null
+  name: Master of Life Dr. Nova
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: unit
+  unit_id: 772
+  form: null
+  enemy_id: null
+  name: Pumpkin Sodom
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: unit
+  unit_id: 773
+  form: null
+  enemy_id: null
+  name: Mummy Sumo
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: form
+  unit_id: 111
+  form: 2
+  enemy_id: null
+  name: Frolicking Nono CC (True Form)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: form
+  unit_id: 303
+  form: 2
+  enemy_id: null
+  name: Cafeteria Cat (True Form)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: form
+  unit_id: 568
+  form: 2
+  enemy_id: null
+  name: Idi:NX (True Form)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: form
+  unit_id: 649
+  form: 2
+  enemy_id: null
+  name: Immortal Hanzo (True Form)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: form
+  unit_id: 683
+  form: 2
+  enemy_id: null
+  name: Vampiric Yukimura (True Form)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: form
+  unit_id: 158
+  form: 3
+  enemy_id: null
+  name: Hellrider Kenshin (Ultra Form)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 698
+  name: Oldstrich
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 699
+  name: Sage of Life Dr. Nova
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 700
+  name: Idi:Ne
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 701
+  name: Cafeteria Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+explained:
+- side: missing
+  item: unit 111 form 2
+  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
+    row (form 2) in the older version, and the update changed values in that row, so the report lists
+    it under 'Values changed' for unit 111 form 2, not as a new form (checked in the pair's detail file,
+    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
+    results).
+- side: missing
+  item: unit 303 form 2
+  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
+    row (form 2) in the older version, and the update changed values in that row, so the report lists
+    it under 'Values changed' for unit 303 form 2, not as a new form (checked in the pair's detail file,
+    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
+    results).
+- side: missing
+  item: unit 568 form 2
+  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
+    row (form 2) in the older version, and the update changed values in that row, so the report lists
+    it under 'Values changed' for unit 568 form 2, not as a new form (checked in the pair's detail file,
+    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
+    results).
+- side: missing
+  item: unit 649 form 2
+  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
+    row (form 2) in the older version, and the update changed values in that row, so the report lists
+    it under 'Values changed' for unit 649 form 2, not as a new form (checked in the pair's detail file,
+    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
+    results).
+- side: missing
+  item: unit 683 form 2
+  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
+    row (form 2) in the older version, and the update changed values in that row, so the report lists
+    it under 'Values changed' for unit 683 form 2, not as a new form (checked in the pair's detail file,
+    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
+    results).
+notes:
+- 'Enemy IDs: the capture gives the version page''s enemy numbers (698 to 701) and the rule ''wiki enemy
+  number = enemy_id + 2'', which would make these enemy_id 696 to 699. The names do not fit that rule:
+  in bc-dataset''s names table the named ones sit at enemy_id equal to the page number (Oldstrich 698
+  through Cafeteria Cat 701), and the data''s new enemy rows are exactly 698 to 701 (enemy_id). The +2
+  rule does hold on enemy stat pages (for example Crazed Cat, wiki 77, is enemy_id 75 by name and stats).
+  So the IDs here follow the names, and which numbering the version pages use needs a recheck (docs/HUMAN_VERIFICATION.md,
+  results).'

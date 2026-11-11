@@ -1,13 +1,127 @@
 # Wiki cross-check for en 14.6.0 to 14.7.0 (spec section 9; docs/HUMAN_VERIFICATION.md).
-# A human fills "expected" from the Miraheze wiki's version page for this
-# update, then sets status to filled. Not filled yet: the wiki was not
-# reachable from the build sandbox.
-schema_version: "1.0.0"
+# Filled from the Miraheze wiki's version page, read through Andrew's Chrome
+# (read-only) on 2026-11-11; source capture: captures/2026-11-09-wiki-checks.md,
+# section bc-changes. Talents are not listed: the report does not track them.
+schema_version: 1.0.0
 region: en
-from_version: "14.6.0"
-to_version: "14.7.0"
-status: template
-wiki_page: null
-filled_by: null
-filled_on: null
-expected: []
+from_version: 14.6.0
+to_version: 14.7.0
+status: filled
+wiki_page: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+filled_by: orchestrator (wiki read through Andrew's Chrome)
+filled_on: '2026-11-11'
+expected:
+- type: unit
+  unit_id: 823
+  form: null
+  enemy_id: null
+  name: Manager Cat & Clerk Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: unit
+  unit_id: 824
+  form: null
+  enemy_id: null
+  name: Sorceress Sidmi
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: unit
+  unit_id: 825
+  form: null
+  enemy_id: null
+  name: (no name shown on the version page; the Cat Release Order calls it Summon 17, the Spirit of Sorceress
+    Sidmi)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: unit
+  unit_id: 826
+  form: null
+  enemy_id: null
+  name: Cammy
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: unit
+  unit_id: 827
+  form: null
+  enemy_id: null
+  name: Juri
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: unit
+  unit_id: 828
+  form: null
+  enemy_id: null
+  name: Zangief Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: unit
+  unit_id: 829
+  form: null
+  enemy_id: null
+  name: Jamie Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: form
+  unit_id: 517
+  form: 2
+  enemy_id: null
+  name: Crimson King of Battle Ken (True Form; page Ken_(Uber_Rare_Cat))
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: form
+  unit_id: 360
+  form: 3
+  enemy_id: null
+  name: Mizunade (Ultra Form; page Mizli_(Uber_Rare_Cat))
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 744
+  name: Deathshund
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 745
+  name: Darkmadillo
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 746
+  name: Manager Cat & Clerk Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 747
+  name: (no name shown on the version page; traitless)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 748
+  name: Cammy
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 749
+  name: Juri
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_14.7_Update&oldid=508997
+explained:
+- side: missing
+  item: unit 517 form 2
+  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
+    row (form 2) in the older version, and the update changed values in that row, so the report lists
+    it under 'Values changed' for unit 517 form 2, not as a new form (checked in the pair's detail file,
+    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
+    results).
+- side: missing
+  item: enemy 747
+  reason: 'The data has a new row for enemy_id 747 in 14.7.0, but it is an exact copy of the t_unit.csv
+    template row, so the report tags it as a placeholder and does not count it as new content; its EN
+    name is the placeholder name ダミー. The wiki lists a traitless enemy with no name at this place. Two
+    readings: the enemy''s real values arrive later (a placeholder, as the rule says), or a real enemy
+    happens to share the template''s values. Not settled.'
+notes:
+- 'Enemy IDs: the capture gives the version page''s enemy numbers (744 to 749) and the rule ''wiki enemy
+  number = enemy_id + 2'', which would make these enemy_id 742 to 747. The names do not fit that rule:
+  in bc-dataset''s names table the named ones sit at enemy_id equal to the page number (Deathshund 744,
+  Darkmadillo 745), and the data''s new enemy rows are exactly 744 to 749 (enemy_id). The +2 rule does
+  hold on enemy stat pages (for example Crazed Cat, wiki 77, is enemy_id 75 by name and stats). So the
+  IDs here follow the names, and which numbering the version pages use needs a recheck (docs/HUMAN_VERIFICATION.md,
+  results).'

@@ -1,0 +1,25 @@
+# Golden case from the wiki (not an in-game reading). docs/HUMAN_VERIFICATION.md step 7.
+schema_version: "1.0.0"
+id: jp-14-2-0-unit545-form2-col3
+kind: expected_change
+region: jp
+from_version: "14.1.1"
+to_version: "14.2.0"
+file: unit546.csv
+row_index: 2
+column_index: 3
+expected_old: "210"
+expected_new: "580"
+evidence:
+  type: wiki-revision
+  url: "https://battlecats.miraheze.org/w/index.php?title=Phantom_Cat_(Rare_Cat)&oldid=510110"
+  steps: >-
+    Wiki evidence, not an in-game reading. The page Phantom_Cat_(Rare_Cat), revision 510110,
+    read 2026-11-11 through Andrew's Chrome (read-only), shows the third form, Bubble Cat
+    (unit_id 545, form 2), with base HP 460 and base attack 580, and says "True Form added in
+    Version 14.2". The report for jp 14.1.1 to 14.2.0 shows unit546.csv row 2 column 3
+    changing from 210 to 580 (and column 0 from 360 to 460). So 580 is the new True Form's
+    attack at level 1, and 210 was a placeholder value; per the capture it equals Miasma Cat's
+    attack. Source capture: captures/2026-11-09-wiki-checks.md, section bc-changes.
+recorded_by: "orchestrator (wiki read through Andrew's Chrome)"
+recorded_on: "2026-11-11"

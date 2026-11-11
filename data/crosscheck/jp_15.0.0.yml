@@ -1,13 +1,131 @@
 # Wiki cross-check for jp 14.7.2 to 15.0.0 (spec section 9; docs/HUMAN_VERIFICATION.md).
-# A human fills "expected" from the Miraheze wiki's version page for this
-# update, then sets status to filled. Not filled yet: the wiki was not
-# reachable from the build sandbox.
-schema_version: "1.0.0"
+# Filled from the Miraheze wiki's version page, read through Andrew's Chrome
+# (read-only) on 2026-11-11; source capture: captures/2026-11-09-wiki-checks.md,
+# section bc-changes. Talents are not listed: the report does not track them.
+schema_version: 1.0.0
 region: jp
-from_version: "14.7.2"
-to_version: "15.0.0"
-status: template
-wiki_page: null
-filled_by: null
-filled_on: null
-expected: []
+from_version: 14.7.2
+to_version: 15.0.0
+status: filled
+wiki_page: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+filled_by: orchestrator (wiki read through Andrew's Chrome)
+filled_on: '2026-11-11'
+expected:
+- type: unit
+  unit_id: 830
+  form: null
+  enemy_id: null
+  name: Raclesa
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: unit
+  unit_id: 831
+  form: null
+  enemy_id: null
+  name: Scarf Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: unit
+  unit_id: 832
+  form: null
+  enemy_id: null
+  name: Fedora Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: unit
+  unit_id: 833
+  form: null
+  enemy_id: null
+  name: Helmet Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: unit
+  unit_id: 834
+  form: null
+  enemy_id: null
+  name: Goggles Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: unit
+  unit_id: 835
+  form: null
+  enemy_id: null
+  name: Ribbon Cat
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: unit
+  unit_id: 836
+  form: null
+  enemy_id: null
+  name: Giga-Nyan Rex
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: form
+  unit_id: 137
+  form: 3
+  enemy_id: null
+  name: Ultra Kasa Jizo (Ultra Form)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 750
+  name: Kaijin Doge
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 751
+  name: Malizabeth
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 752
+  name: Madam Peng
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 753
+  name: Baron Face
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 754
+  name: Archbaron Face
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 755
+  name: Countess Koryessa
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 756
+  name: High Countess Koryessa
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 757
+  name: Emperor Warumongar
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 758
+  name: Grand Emperor Warumongar
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+- type: enemy
+  unit_id: null
+  form: null
+  enemy_id: 759
+  name: 13th Anniv. Doge Cake
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
+explained: []
+notes:
+- 'Enemy IDs: the capture gives the version page''s enemy numbers (750 to 759) and the rule ''wiki enemy
+  number = enemy_id + 2'', which would make these enemy_id 748 to 757. The names do not fit that rule:
+  in bc-dataset''s names table the named ones sit at enemy_id equal to the page number (JP names: 怪人わんこ
+  (Kaijin Doge) 750, ワルザベス (Malizabeth) 751, through 13周年記念ケーキわんこ (13th Anniv. Doge Cake) 759), and the
+  data''s new enemy rows are exactly 750 to 759 (enemy_id). The +2 rule does hold on enemy stat pages
+  (for example Crazed Cat, wiki 77, is enemy_id 75 by name and stats). So the IDs here follow the names,
+  and which numbering the version pages use needs a recheck (docs/HUMAN_VERIFICATION.md, results).'
+- Names are the wiki's English names; the report shows JP names for this JP pair.

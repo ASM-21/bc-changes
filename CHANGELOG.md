@@ -9,6 +9,14 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- Wiki cross-check lists filled for EN 14.7.0, JP 15.0.0 and EN 13.7.0, with
+  investigated differences recorded under `explained` (new True Forms that fill
+  an existing row; one placeholder enemy).
+- Release dates for JP and EN, versions 12.0 to 15.7 and JP 16.0, from one
+  wiki page; lag statistics now shown with n. The forecast stays hidden (its
+  backtest fails).
+- First golden case (wiki evidence): JP 14.2.0, unit 545 form 2, column 3.
+
 - Diff engine in three layers: keyed and positional diffs of the `DataLocal`
   tables, column labels from bc-dataset's registry (confirmed entries only),
   and fixed-template Markdown reports.

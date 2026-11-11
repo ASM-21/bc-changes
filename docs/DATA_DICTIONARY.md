@@ -223,9 +223,14 @@ A human-filled list of what a wiki version page says was new in one update (data
 | `expected[].type` | string | yes | no | none | unit: a new unit. form: a new form of an existing unit. enemy: a new enemy. | `"unit"` |
 | `expected[].unit_id` | integer or null | yes | yes | none | Unit ID for type unit or form, else null. | `42` |
 | `expected[].wiki_url` | string | yes | no | none | Wiki page revision URL that lists it (oldid link preferred). | `"https://battlecats.miraheze.org/w/index.php?oldid=1"` |
+| `explained` | array | no | no | none | Differences a person investigated, with the reason. Listed ones no longer fail the check; one that is not actually a difference fails it. | `[]` |
+| `explained[].item` | string | yes | no | none | Item text as bc-changes crosscheck prints it, for example 'unit 517 form 2' or 'enemy 747'. | `"unit 517 form 2"` |
+| `explained[].reason` | string | yes | no | none | What was checked and what it shows. | `"The true form fills an existing row, so the report lists...` |
+| `explained[].side` | string | yes | no | none | missing: on the wiki list, not in the report. extra: in the report, not on the wiki list. | `"missing"` |
 | `filled_by` | string or null | yes | yes | none | GitHub user who filled the list, or null. | `null` |
 | `filled_on` | string or null | yes | yes | none | Date the list was filled, YYYY-MM-DD, or null. | `null` |
 | `from_version` | string | yes | no | none | Older data version of the pair. | `"14.6.0"` |
+| `notes` | array | no | no | none | Free notes on how the list was filled. | `["Enemy IDs matched by name."]` |
 | `region` | string | yes | no | none | Region code. | `"en"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
 | `status` | string | yes | no | none | template: not filled yet, skipped by the harness. filled: compared. | `"template"` |

@@ -3,24 +3,281 @@
   "basis": "derived",
   "behind_region": "en",
   "forecast": {
-    "ahead_release_date": null,
-    "backtest_max_abs_error_days": null,
-    "backtest_n": 0,
+    "ahead_release_date": "2026-11-09",
+    "backtest_max_abs_error_days": 13,
+    "backtest_n": 32,
     "basis": "modeled",
-    "game_version": null,
+    "game_version": "16.0.0",
     "max_allowed_error_days": 7,
     "predicted_behind_date": null,
-    "reason": "n is 0, below the minimum of 5.",
+    "reason": "Backtest failed: largest error 13 days is above the allowed 7 days.",
     "shown": false
   },
   "ledger": "data/release_dates.yml",
   "min_n_for_forecast": 5,
-  "pairs": [],
+  "pairs": [
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2022-12-05",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-01-10",
+      "game_version": "12.0.0",
+      "lag_days": 36
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-01-23",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-02-16",
+      "game_version": "12.1.0",
+      "lag_days": 24
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-03-13",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-04-05",
+      "game_version": "12.2.0",
+      "lag_days": 23
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-04-13",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-05-17",
+      "game_version": "12.3.0",
+      "lag_days": 34
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-05-29",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-06-28",
+      "game_version": "12.4.0",
+      "lag_days": 30
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-07-06",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-08-02",
+      "game_version": "12.5.0",
+      "lag_days": 27
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-08-23",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-09-25",
+      "game_version": "12.6.0",
+      "lag_days": 33
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-10-02",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-10-30",
+      "game_version": "12.7.0",
+      "lag_days": 28
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-11-13",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2023-12-11",
+      "game_version": "13.0.0",
+      "lag_days": 28
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2023-12-21",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2024-01-30",
+      "game_version": "13.1.0",
+      "lag_days": 40
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2024-02-07",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2024-03-11",
+      "game_version": "13.2.0",
+      "lag_days": 33
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2024-03-28",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2024-04-15",
+      "game_version": "13.3.0",
+      "lag_days": 18
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2024-05-15",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2024-06-10",
+      "game_version": "13.4.0",
+      "lag_days": 26
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2024-06-24",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2024-07-18",
+      "game_version": "13.5.0",
+      "lag_days": 24
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2024-08-05",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2024-09-09",
+      "game_version": "13.6.0",
+      "lag_days": 35
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2024-09-26",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2024-10-22",
+      "game_version": "13.7.0",
+      "lag_days": 26
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2024-11-07",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2024-12-04",
+      "game_version": "14.0.0",
+      "lag_days": 27
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2024-12-18",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2025-01-23",
+      "game_version": "14.1.0",
+      "lag_days": 36
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2025-02-06",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2025-03-07",
+      "game_version": "14.2.0",
+      "lag_days": 29
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2025-03-24",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2025-04-17",
+      "game_version": "14.3.0",
+      "lag_days": 24
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2025-05-15",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2025-06-09",
+      "game_version": "14.4.0",
+      "lag_days": 25
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2025-07-03",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2025-07-28",
+      "game_version": "14.5.0",
+      "lag_days": 25
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2025-08-04",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2025-09-09",
+      "game_version": "14.6.0",
+      "lag_days": 36
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2025-09-29",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2025-10-21",
+      "game_version": "14.7.0",
+      "lag_days": 22
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2025-11-06",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2025-12-09",
+      "game_version": "15.0.0",
+      "lag_days": 33
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2025-12-22",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2026-01-26",
+      "game_version": "15.1.0",
+      "lag_days": 35
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2026-02-16",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2026-03-09",
+      "game_version": "15.2.0",
+      "lag_days": 21
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2026-04-01",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2026-04-21",
+      "game_version": "15.3.0",
+      "lag_days": 20
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2026-05-25",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2026-06-10",
+      "game_version": "15.4.0",
+      "lag_days": 16
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2026-06-29",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2026-07-27",
+      "game_version": "15.5.0",
+      "lag_days": 28
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2026-08-24",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2026-09-14",
+      "game_version": "15.6.0",
+      "lag_days": 21
+    },
+    {
+      "ahead_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "ahead_release_date": "2026-10-05",
+      "behind_citation_url": "https://battlecats.miraheze.org/w/index.php?title=Game_Updates&oldid=516670",
+      "behind_release_date": "2026-10-27",
+      "game_version": "15.7.0",
+      "lag_days": 22
+    }
+  ],
   "schema_version": "1.0.0",
   "stats": {
-    "max_days": null,
-    "median_days": null,
-    "min_days": null,
-    "n": 0
+    "max_days": 40,
+    "median_days": 27.0,
+    "min_days": 16,
+    "n": 32
   }
 }
