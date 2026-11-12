@@ -46,6 +46,7 @@ List of every version pair: published reports, and pairs held or failed by a san
 | `pairs[].failure_key` | string or null | yes | yes | none | Stable key for the GitHub issue that tracks a held or failed pair (tools/gh_issue.py), or null when published. | `"mass-change/en/14.3.0__14.4.0/unitbuy.csv"` |
 | `pairs[].files_changed` | integer or null | yes | yes | files | Files added, removed or changed, or null when not published. | `40` |
 | `pairs[].from_commit` | string or null | yes | yes | none | Upstream commit of the older side, or null. | `"1aea13d2"` |
+| `pairs[].from_tree` | string or null | yes | yes | none | DataLocal tree id of the older side; with to_tree and inputs_sha256 it decides whether a pair is rebuilt (D67). | `null` |
 | `pairs[].from_version` | string | yes | no | none | Older data version. | `"14.6.0"` |
 | `pairs[].inputs_sha256` | string or null | yes | yes | none | Fingerprint of the inputs that shaped this pair; a change triggers a rebuild. | `"00000000000000000000000000000000000000000000000000000000...` |
 | `pairs[].json_path` | string or null | yes | yes | none | Path of the JSON report relative to the repo root, or null when not published. | `"changes/en/14.6.0__14.7.0.json"` |
@@ -54,11 +55,20 @@ List of every version pair: published reports, and pairs held or failed by a san
 | `pairs[].region` | string | yes | no | none | Region code. | `"en"` |
 | `pairs[].status` | string | yes | no | none | published: report written. held: built but not published until a maintainer accepts it (mass change, rows removed from a keyed file). failed: not built (format change, or one version has commits whose content differs). | `"published"` |
 | `pairs[].to_commit` | string or null | yes | yes | none | Upstream commit of the newer side, or null. | `"f5303ad5"` |
+| `pairs[].to_tree` | string or null | yes | yes | none | DataLocal tree id of the newer side. | `null` |
 | `pairs[].to_version` | string | yes | no | none | Newer data version. | `"14.7.0"` |
 | `pairs[].units_added` | integer or null | yes | yes | none | New units in the pair, or null when not published. | `3` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
-| `source` | object | yes | no | none | Upstream used by the last run. | `{"head_commit": null, "name": "BCData", "repo_url": "http...` |
+| `source` | object | yes | no | none | Upstream used by the last run. | `{"head_commit": null, "live": null, "name": "BCData", "re...` |
 | `source.head_commit` | string or null | yes | yes | none | Upstream commit the last run read (full sha), or null before the first run. | `null` |
+| `source.live` | null or object | yes | yes | none | The live source used by the last run, or null when it ran on the GitHub copy only. | `null` |
+| `source.live.commit` | string | yes | no | none | Live commit the run read (full sha). | `"8644713249966c10a880e056c2f3e58fe21cd4a3"` |
+| `source.live.name` | string | yes | no | none | Source name. | `"BCData (fieryhenry), Forgejo"` |
+| `source.live.overlap` | array | yes | no | none | Versions in both the GitHub copy and the live source, with whether their DataLocal trees are identical. | `[{"game_version": "14.7.0", "region": "en", "same_tree": ...` |
+| `source.live.overlap[].game_version` | string | yes | no | none | Version. | `"14.7.0"` |
+| `source.live.overlap[].region` | string | yes | no | none | Region. | `"en"` |
+| `source.live.overlap[].same_tree` | boolean | yes | no | none | true when the two DataLocal trees have the same git tree id (identical files). | `true` |
+| `source.live.repo_url` | string | yes | no | none | Live repository. | `"https://git.battlecatsmodding.org/fieryhenry/BCData.git"` |
 | `source.name` | string or null | yes | yes | none | Source name. | `"BCData"` |
 | `source.repo_url` | string or null | yes | yes | none | Upstream repository. | `"https://github.com/fieryhenry/BCData.git"` |
 
@@ -113,7 +123,7 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `events[].old_max_columns` | integer | yes | no | columns | Widest row before the change. | `105` |
 | `events[].type` | string | yes | no | none | Event type. columns_appended: the widest row grew, and no row shows old values moved to other indexes (DECISIONS D4). | `"columns_appended"` |
 | `files` | array | yes | no | none | One entry per file that differs after normalization, sorted by file name. | `[]` |
-| `from` | ref #/$defs/snapshot | yes | no | none | The older data version. | `{"commit": null, "commit_date_utc": null, "folder": "14.6...` |
+| `from` | ref #/$defs/snapshot | yes | no | none | The older data version. | `{"commit": null, "commit_date_utc": null, "datalocal_tree...` |
 | `labels` | object | yes | no | none | Which column registry was used for layer 2. | `{"confirmed_columns": 0, "registry_note": "bc-dataset reg...` |
 | `labels.confirmed_columns` | integer | yes | no | columns | Number of confirmed registry entries available when the report was built. | `0` |
 | `labels.registry_note` | string | yes | no | none | The registry's provenance note. | `"bc-dataset registry not available yet."` |
@@ -145,7 +155,7 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `summary.hunks` | integer | yes | no | hunks | Hunks in positional files. | `3` |
 | `summary.rows_added` | integer | yes | no | rows | Rows added in keyed files, including every row of a keyed file added whole (D63). | `6` |
 | `summary.rows_removed` | integer | yes | no | rows | Rows removed in keyed files, including every row of a keyed file removed whole (D63). | `0` |
-| `to` | ref #/$defs/snapshot | yes | no | none | The newer data version. | `{"commit": null, "commit_date_utc": null, "folder": "14.7...` |
+| `to` | ref #/$defs/snapshot | yes | no | none | The newer data version. | `{"commit": null, "commit_date_utc": null, "datalocal_tree...` |
 | `$defs.file_entry.appended_columns` | array | yes | no | none | Columns appended to this file (index at or past the old widest row), summarized: rows that gained the column and are not listed as cells hold common_value (DECISIONS D50). | `[]` |
 | `$defs.file_entry.appended_columns[].column` | string | yes | no | none | Column label: col_<index> unless the registry marks the column confirmed. | `"col_105"` |
 | `$defs.file_entry.appended_columns[].column_index` | integer | yes | no | none | Column index, 0-based. | `105` |
@@ -175,9 +185,12 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `$defs.file_entry.values_withheld` | string or null | yes | yes | none | Why no row values are given for this file: whole_file_added or whole_file_removed for a list (positional) file added or removed as a whole (DECISIONS D49), or null. Keyed files added or removed whole list their rows with values (D63). | `null` |
 | `$defs.snapshot.commit` | string or null | yes | yes | none | Upstream commit that first held this exact content (full sha), or null for a local folder (DECISIONS D33). | `"f5303ad56baf7c3fa390040045c2d1aa695c1f38"` |
 | `$defs.snapshot.commit_date_utc` | string or null | yes | yes | UTC | Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date. | `"2025-10-21T14:21:45Z"` |
-| `$defs.snapshot.folder` | string | yes | no | none | Upstream folder name, for example 14.7.0en. | `"14.7.0en"` |
+| `$defs.snapshot.datalocal_tree` | string or null | yes | yes | none | git tree id of the version's DataLocal folder: the content identity. Equal ids mean identical files in every source (D67). | `"4b825dc642cb6eb9a060e54bf8d69288fbee4904"` |
+| `$defs.snapshot.date_kind` | string | yes | no | none | What commit_date_utc means. first_commit_with_content: the commit that first held this exact content (GitHub copy history, D33). commit_read: the commit a shallow live fetch read; the folder may be older, so the date is not an upload date (D67). | `"first_commit_with_content"` |
+| `$defs.snapshot.folder` | string | yes | no | none | Upstream folder: <version><region> in the GitHub copy (for example 14.7.0en), game_data/<region>/<version> in the live source. | `"14.7.0en"` |
 | `$defs.snapshot.game_version` | string | yes | no | none | Game data version as published in the upstream folder name; compare as integer tuples. | `"14.7.0"` |
 | `$defs.snapshot.region` | string | yes | no | none | Region code. | `"en"` |
+| `$defs.snapshot.repo_url` | string or null | yes | yes | none | Repository this version was read from, or null for a local folder. | `"https://github.com/fieryhenry/BCData.git"` |
 
 ## Column registry slice
 
@@ -401,9 +414,9 @@ Content in one region's data but not another's (parity/<ahead>_vs_<behind>.json)
 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
-| `ahead` | ref #/$defs/snapshot | yes | no | none | Data version of the region expected to be ahead (default jp). | `{"commit": null, "commit_date_utc": null, "folder": "15.0...` |
+| `ahead` | ref #/$defs/snapshot | yes | no | none | Data version of the region expected to be ahead (default jp). | `{"commit": null, "commit_date_utc": null, "datalocal_tree...` |
 | `basis` | string | yes | no | none | Output basis (CLAUDE.md A3). | `"derived"` |
-| `behind` | ref #/$defs/snapshot | yes | no | none | Data version of the region expected to be behind (default en). | `{"commit": null, "commit_date_utc": null, "folder": "14.7...` |
+| `behind` | ref #/$defs/snapshot | yes | no | none | Data version of the region expected to be behind (default en). | `{"commit": null, "commit_date_utc": null, "datalocal_tree...` |
 | `entities_only_in_ahead` | object | yes | no | none | Units, forms and enemies in the ahead region's data but not the behind region's (bc-dataset ID scheme). Stages are not grouped: there is no stage_id. Names are the ahead region's. | `{"enemies": [], "forms": [], "units": []}` |
 | `entities_only_in_ahead.enemies` | array | yes | no | none | Enemy rows only in the ahead data, placeholder rows left out. | `[]` |
 | `entities_only_in_ahead.enemies[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
@@ -459,9 +472,12 @@ Content in one region's data but not another's (parity/<ahead>_vs_<behind>.json)
 | `$defs.file_presence.rows` | integer | yes | no | rows | Row count after normalization. | `3` |
 | `$defs.snapshot.commit` | string or null | yes | yes | none | Upstream commit that first held this exact content (full sha), or null for a local folder (DECISIONS D33). | `"f5303ad56baf7c3fa390040045c2d1aa695c1f38"` |
 | `$defs.snapshot.commit_date_utc` | string or null | yes | yes | UTC | Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date. | `"2025-10-21T14:21:45Z"` |
-| `$defs.snapshot.folder` | string | yes | no | none | Upstream folder name, for example 14.7.0en. | `"14.7.0en"` |
+| `$defs.snapshot.datalocal_tree` | string or null | yes | yes | none | git tree id of the version's DataLocal folder: the content identity. Equal ids mean identical files in every source (D67). | `"4b825dc642cb6eb9a060e54bf8d69288fbee4904"` |
+| `$defs.snapshot.date_kind` | string | yes | no | none | What commit_date_utc means. first_commit_with_content: the commit that first held this exact content (GitHub copy history, D33). commit_read: the commit a shallow live fetch read; the folder may be older, so the date is not an upload date (D67). | `"first_commit_with_content"` |
+| `$defs.snapshot.folder` | string | yes | no | none | Upstream folder: <version><region> in the GitHub copy (for example 14.7.0en), game_data/<region>/<version> in the live source. | `"14.7.0en"` |
 | `$defs.snapshot.game_version` | string | yes | no | none | Game data version as published in the upstream folder name; compare as integer tuples. | `"14.7.0"` |
 | `$defs.snapshot.region` | string | yes | no | none | Region code. | `"en"` |
+| `$defs.snapshot.repo_url` | string or null | yes | yes | none | Repository this version was read from, or null for a local folder. | `"https://github.com/fieryhenry/BCData.git"` |
 
 ## Release date ledger
 
@@ -489,9 +505,10 @@ Where the pipeline reads game data from (data/source.yml; DECISIONS D34, D41).
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
 | `branch` | string | yes | no | none | Branch to read. | `"main"` |
-| `live_upstream` | object | yes | no | none | The live upstream, switched off until checked. | `{"enabled": false, "reason": "Not checked.", "url": "http...` |
-| `live_upstream.enabled` | boolean | yes | no | none | Must stay false until the checks in docs/FIRST_RUN_CHECKLIST.md are done; the build refuses true. | `false` |
-| `live_upstream.reason` | string | yes | no | none | Why it is off. | `"Not checked."` |
+| `live_upstream` | object | yes | no | none | The live source: BCData on fieryhenry's Forgejo, read by git (D67). | `{"enabled": true, "layout": "game_data/<region>/<version>...` |
+| `live_upstream.enabled` | boolean | yes | no | none | true to read versions newer than the history from the live source when a run passes --live. | `true` |
+| `live_upstream.layout` | string | yes | no | none | Where version folders sit in the live repository. | `"game_data/<region>/<version>/DataLocal"` |
+| `live_upstream.reason` | string | yes | no | none | Why it is on or off. | `"Not checked."` |
 | `live_upstream.url` | string | yes | no | none | Its URL. | `"https://git.battlecatsmodding.org/fieryhenry/BCData"` |
 | `name` | string | yes | no | none | Source name. | `"BCData"` |
 | `parity` | object | yes | no | none | Regions the parity report compares. | `{"ahead": "en", "behind": "en"}` |

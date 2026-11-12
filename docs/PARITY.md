@@ -15,6 +15,6 @@ Placeholder rows (exact copies of the template row) are left out.
 
 ## What it does not mean
 
-<!-- caveat:parity-two-meanings -->"In JP data, not in EN data" means one of two things, and the report cannot tell which: EN has not received it yet, or the EN data in the source repository is older than the EN game. The source stopped receiving data in November 2025, so both sides are older than the game. Some JP content never comes to EN at all. Every parity report prints both data versions, both commits and both upload dates for this reason.
+<!-- caveat:parity-two-meanings -->"In JP data, not in EN data" means one of two things, and the report cannot tell which: EN has not received it yet, or the EN data in the source repository is older than the EN game. BCData records the data packed in the app, so either side can trail the game, and the two regions can be read at different points. Some JP content never comes to EN at all. Every parity report prints both data versions, both commits and both dates for this reason.
 
 It is not a list of what EN gets next, and it is not a schedule.

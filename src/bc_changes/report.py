@@ -36,6 +36,19 @@ def _short(sha: str | None) -> str:
     return f"`{sha[:7]}`" if sha else "(local folder)"
 
 
+CREDIT = ("Game data sourced from [BCData](https://git.battlecatsmodding.org/fieryhenry/BCData) "
+          "which is hosted by [fieryhenry](https://codeberg.org/fieryhenry).")
+
+
+def _dated(side: dict) -> str:
+    """Date cell: the upload date for history snapshots; for a live snapshot the
+    date of the commit that was read, which can be later than the upload (D67)."""
+    text = _date(side["commit_date_utc"])
+    if side.get("date_kind") == "commit_read":
+        text += " (date of the commit read; the folder may be older)"
+    return text
+
+
 def _date(stamp: str | None) -> str:
     return stamp[:10] if stamp else "(unknown)"
 
@@ -122,8 +135,7 @@ def change_markdown(report: dict, json_name: str, families: FamilyTable, names: 
         f"| Data version | {old['game_version']} (folder `{old['folder']}`) | "
         f"{new['game_version']} (folder `{new['folder']}`) |",
         f"| Upstream commit | {_short(old['commit'])} | {_short(new['commit'])} |",
-        f"| Commit date (UTC) | {_date(old['commit_date_utc'])} | "
-        f"{_date(new['commit_date_utc'])} |",
+        f"| Commit date (UTC) | {_dated(old)} | {_dated(new)} |",
         "",
         f"Source: {report['source']['name']} ({report['source']['repo_url']}), "
         f"{report['source']['scope']} files only. Commit dates are when the data was uploaded, "
@@ -219,7 +231,7 @@ def change_markdown(report: dict, json_name: str, families: FamilyTable, names: 
                            "These files are not in the reviewed table of row keys, so no "
                            "values are shown.", "", "| File | Old rows | New rows |",
                            "|---|---|---|"], cap, json_name)
-    out += ["---", "", NON_AFFILIATION, ""]
+    out += ["---", "", CREDIT, "", NON_AFFILIATION, ""]
     return "\n".join(out)
 
 
@@ -239,7 +251,7 @@ def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: 
         f"| Data version | {a['game_version']} (folder `{a['folder']}`) | "
         f"{b['game_version']} (folder `{b['folder']}`) |",
         f"| Upstream commit | {_short(a['commit'])} | {_short(b['commit'])} |",
-        f"| Commit date (UTC) | {_date(a['commit_date_utc'])} | {_date(b['commit_date_utc'])} |",
+        f"| Commit date (UTC) | {_dated(a)} | {_dated(b)} |",
         "",
         report["staleness_note"],
         "",
@@ -298,5 +310,5 @@ def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: 
               for f in report["files_only_in_behind"]]
     out += _capped(only_b, [f"## Files only in {b['region']} data", "",
                             "| File | How compared | Rows |", "|---|---|---|"], cap, json_name)
-    out += ["---", "", NON_AFFILIATION, ""]
+    out += ["---", "", CREDIT, "", NON_AFFILIATION, ""]
     return "\n".join(out)

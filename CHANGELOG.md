@@ -9,6 +9,14 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- Live source: versions newer than BCData's GitHub copy are read from BCData
+  on fieryhenry's Forgejo by git (one shallow fetch of trees, then one batched
+  fetch of the file contents a run needs), with his agreement and credit.
+  `bc-changes fetch --live`, `bc-changes build --live`, exit code 4 when the
+  host refuses. docs/LIVE_DATA.md has the Actions commands.
+- Reports record each side's DataLocal tree id, repository and what its date
+  means; pairs are rebuilt only when their content changes.
+
 - Wiki cross-check lists filled for EN 14.7.0, JP 15.0.0 and EN 13.7.0, with
   investigated differences recorded under `explained` (new True Forms that fill
   an existing row; one placeholder enemy).

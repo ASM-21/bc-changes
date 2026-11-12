@@ -4,10 +4,13 @@ bc-changes reads game data tables from BCData, a repository of extracted game da
 
 ## Which copy is used
 
-- What the build uses: the GitHub copy, https://github.com/fieryhenry/BCData, last read at commit `<!-- claim:upstream-head -->ce139aa<!-- /claim -->`. It is set in `data/source.yml`.
-- The live upstream is the Forgejo instance at git.battlecatsmodding.org (fieryhenry/BCData); the BCData README on GitHub says new data goes there. It is switched off (DECISIONS D34, D41, D58): it could not be reached from the build sandbox, its repository layout is reported to differ (`game_data/<lang>/<version>/`, a lead only), its licence is unread, and the maintainer has not been asked yet. Its robots.txt, read on 2026-10-22, is Forgejo's default and asks bots not to fetch raw files, archives or release downloads.
+Game data sourced from [BCData](https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by [fieryhenry](https://codeberg.org/fieryhenry).
 
-<!-- caveat:github-copy-stale -->The GitHub copy stopped receiving data in November 2025. Its newest folders are EN 14.7.0, JP 15.0.0, KR 14.7.0 and TW 14.7.0, so every report built from it is older than the game. Each report prints the upstream commit and its date. A commit date is when the data was uploaded, not when the game update was released.
+- History: the GitHub copy, https://github.com/fieryhenry/BCData, last read at commit `<!-- claim:upstream-head -->ce139aa<!-- /claim -->`, for every version up to EN, KR and TW 14.7.0 and JP 15.0.0.
+- Live: BCData on fieryhenry's Forgejo, https://git.battlecatsmodding.org/fieryhenry/BCData, for every newer version. Its folders are `game_data/<region>/<version>/DataLocal`. It is read by git fetch only, never by web paths, which its robots.txt disallows; its maintainer agreed to automated fetches on 2026-11-09 (DECISIONS D67). How the two meet, and the exact commands: [LIVE_DATA.md](LIVE_DATA.md).
+- Both are set in `data/source.yml`.
+
+<!-- caveat:github-copy-stale -->The GitHub copy stopped receiving data in November 2025; versions after EN, KR and TW 14.7.0 and JP 15.0.0 come only from the live repository. Each report prints the upstream commit and its date. For the GitHub copy that is the commit that first held the data, so the date is an upload date. For the live repository it is the commit a run read, so the folder may be older than that date. Neither is when the game update was released.
 
 ## How a version maps to a folder and a commit
 
@@ -37,8 +40,8 @@ IDs follow bc-dataset's ID scheme (DECISIONS D37): `unit_id` is the number in `u
 
 | Source | Licence evidence | How it is used |
 |---|---|---|
-| BCData (GitHub copy) | none found anywhere in its history | read at build time; nothing copied into this repo |
-| BCData (Forgejo) | not read; robots.txt is Forgejo's default | switched off |
+| BCData (GitHub copy) | no licence file; maintainer: credit only, no licence or terms from him (2026-11-09) | read at build time; nothing copied into this repo |
+| BCData (Forgejo) | same statement | read by git fetch at build time; nothing copied into this repo |
 | Battle Cats Ultimate common library | none found | read to learn how rows are keyed; no code copied |
 | tbcml | GPL-3.0-or-later | read to learn how rows are keyed; no code copied |
 | nyanko crate in Battle-Cats-Complete | Apache-2.0 (`data/LICENSE`) | read to learn how rows are keyed; no code copied |

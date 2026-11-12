@@ -1,5 +1,7 @@
-# Builds new version-pair reports from the upstream data repository.
-# Weekly and by hand. Fails closed: if the build or `make verify` fails,
+# Builds new version-pair reports from the upstream data repositories: the
+# GitHub copy of BCData (history) and BCData on fieryhenry's Forgejo (newer
+# versions, with his agreement; docs/LIVE_DATA.md, DECISIONS D67).
+# Twice a day at most, and by hand. Fails closed: if the build or `make verify` fails,
 # nothing is committed, the last good outputs stay, and one issue is opened
 # or updated per failure key. Commits only when an output file changed.
 # Only derived outputs are committed; upstream files are read from a
@@ -9,8 +11,9 @@ name: update
 
 on:
   schedule:
-    # Weekly, Monday 07:41 UTC (off the hour on purpose).
-    - cron: "41 7 * * 1"
+    # Twice a day, 07:41 and 19:41 UTC (off the hour on purpose). The live
+    # host is fetched at most this often (D67).
+    - cron: "41 7,19 * * *"
   workflow_dispatch:
     inputs:
       rebuild:
@@ -43,8 +46,10 @@ jobs:
         with:
           version: "0.11.32"
           python-version: "3.12"
-      - name: Fetch upstream (blobless clone, outside the repo)
+      - name: Fetch the history source (blobless clone, outside the repo)
         run: uv run --frozen bc-changes fetch --dest "$RUNNER_TEMP/bcdata"
+      - name: Fetch the live source (one shallow fetch of trees, outside the repo)
+        run: uv run --frozen bc-changes fetch --live --dest "$RUNNER_TEMP/bcdata-live"
       - name: Build new and changed pairs
         id: build
         env:
@@ -52,6 +57,7 @@ jobs:
         run: |
           set +e
           uv run --frozen bc-changes build --source "$RUNNER_TEMP/bcdata" \
+            --live "$RUNNER_TEMP/bcdata-live" \
             --problems-out "$RUNNER_TEMP/problems.json" $REBUILD
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"

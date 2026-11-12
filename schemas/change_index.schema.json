@@ -94,6 +94,17 @@
             ],
             "x-unit": null
           },
+          "from_tree": {
+            "description": "DataLocal tree id of the older side; with to_tree and inputs_sha256 it decides whether a pair is rebuilt (D67).",
+            "examples": [
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
           "from_version": {
             "description": "Older data version.",
             "examples": [
@@ -188,6 +199,17 @@
             ],
             "x-unit": null
           },
+          "to_tree": {
+            "description": "DataLocal tree id of the newer side.",
+            "examples": [
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
           "to_version": {
             "description": "Newer data version.",
             "examples": [
@@ -215,6 +237,7 @@
           "failure_key",
           "files_changed",
           "from_commit",
+          "from_tree",
           "from_version",
           "inputs_sha256",
           "json_path",
@@ -223,6 +246,7 @@
           "region",
           "status",
           "to_commit",
+          "to_tree",
           "to_version",
           "units_added"
         ],
@@ -246,6 +270,7 @@
       "examples": [
         {
           "head_commit": null,
+          "live": null,
           "name": "BCData",
           "repo_url": "https://github.com/fieryhenry/BCData.git"
         }
@@ -259,6 +284,128 @@
           "type": [
             "string",
             "null"
+          ],
+          "x-unit": null
+        },
+        "live": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "description": "The live source used by the last run.",
+              "examples": [
+                {
+                  "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+                  "name": "BCData (fieryhenry), Forgejo",
+                  "overlap": [],
+                  "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git"
+                }
+              ],
+              "properties": {
+                "commit": {
+                  "description": "Live commit the run read (full sha).",
+                  "examples": [
+                    "8644713249966c10a880e056c2f3e58fe21cd4a3"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "name": {
+                  "description": "Source name.",
+                  "examples": [
+                    "BCData (fieryhenry), Forgejo"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "overlap": {
+                  "description": "Versions in both the GitHub copy and the live source, with whether their DataLocal trees are identical.",
+                  "examples": [
+                    [
+                      {
+                        "game_version": "14.7.0",
+                        "region": "en",
+                        "same_tree": true
+                      }
+                    ]
+                  ],
+                  "items": {
+                    "additionalProperties": false,
+                    "description": "One version in both sources.",
+                    "examples": [
+                      {
+                        "game_version": "14.7.0",
+                        "region": "en",
+                        "same_tree": true
+                      }
+                    ],
+                    "properties": {
+                      "game_version": {
+                        "description": "Version.",
+                        "examples": [
+                          "14.7.0"
+                        ],
+                        "type": "string",
+                        "x-unit": null
+                      },
+                      "region": {
+                        "description": "Region.",
+                        "enum": [
+                          "en",
+                          "jp",
+                          "kr",
+                          "tw"
+                        ],
+                        "examples": [
+                          "en"
+                        ],
+                        "type": "string",
+                        "x-unit": null
+                      },
+                      "same_tree": {
+                        "description": "true when the two DataLocal trees have the same git tree id (identical files).",
+                        "examples": [
+                          true
+                        ],
+                        "type": "boolean",
+                        "x-unit": null
+                      }
+                    },
+                    "required": [
+                      "game_version",
+                      "region",
+                      "same_tree"
+                    ],
+                    "type": "object",
+                    "x-unit": null
+                  },
+                  "type": "array",
+                  "x-unit": null
+                },
+                "repo_url": {
+                  "description": "Live repository.",
+                  "examples": [
+                    "https://git.battlecatsmodding.org/fieryhenry/BCData.git"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "commit",
+                "name",
+                "overlap",
+                "repo_url"
+              ],
+              "type": "object",
+              "x-unit": null
+            }
+          ],
+          "description": "The live source used by the last run, or null when it ran on the GitHub copy only.",
+          "examples": [
+            null
           ],
           "x-unit": null
         },
@@ -287,6 +434,7 @@
       },
       "required": [
         "head_commit",
+        "live",
         "name",
         "repo_url"
       ],

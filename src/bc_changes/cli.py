@@ -17,11 +17,12 @@ from pathlib import Path
 
 from bc_changes import __version__
 
-EXIT_OK, EXIT_ERROR, EXIT_USAGE, EXIT_PROBLEMS = 0, 1, 2, 3
+EXIT_OK, EXIT_ERROR, EXIT_USAGE, EXIT_PROBLEMS, EXIT_REFUSED = 0, 1, 2, 3, 4
 
 EPILOG = """examples:
   bc-changes fetch --dest /tmp/bcdata
   bc-changes build --source /tmp/bcdata
+  bc-changes build --source /tmp/bcdata --live .cache/forgejo
   bc-changes diff old/DataLocal new/DataLocal --region en
   bc-changes lag
   bc-changes crosscheck
@@ -32,6 +33,7 @@ exit codes:
   1  expected error (message says what happened and what to do)
   2  usage error
   3  build finished, but some version pairs were held or failed (see --problems-out)
+  4  the live host answered HTTP 403 or 429; stopped without retrying
 """
 
 
@@ -53,18 +55,39 @@ def _root(path: str | None) -> Path:
 def _source(root: Path) -> dict:
     from bc_changes.pipeline import load_source
 
-    src = load_source(root)
-    if src.get("live_upstream", {}).get("enabled"):
-        raise CliError("data/source.yml switches the live upstream on, but this version "
-                       "cannot read it: its layout, licence and robots.txt are not checked "
-                       "(DECISIONS D34, D41). Set live_upstream.enabled to false.")
-    return src
+    return load_source(root)
+
+
+class Refused(Exception):
+    """The live host answered 403 or 429."""
 
 
 def cmd_fetch(args: argparse.Namespace) -> int:
     root = _root(args.root)
     src = _source(root)
     dest = Path(args.dest)
+    if args.live:
+        from bc_changes.fetch import GitError
+        from bc_changes.live import HostRefused, fetch_live
+
+        lu = src.get("live_upstream") or {}
+        if not lu.get("enabled"):
+            raise CliError("data/source.yml has live_upstream.enabled false, so the live "
+                           "source is not read. Set it to true only with the maintainer's "
+                           "agreement (DECISIONS D67).")
+        try:
+            m = fetch_live(dest, lu["url"], args.commit)
+        except HostRefused as exc:
+            raise Refused(f"{exc}. Stopped without retrying. Wait at least a day before "
+                          "the next run (docs/LIVE_DATA.md).") from exc
+        except GitError as exc:
+            raise CliError(f"git could not fetch {lu['url']}: {exc}. Check the network, "
+                           "then retry later; nothing was written.") from exc
+        regions = sorted({f["region"] for f in m["folders"]})
+        print(f"fetched {lu['url']} at {m['commit'][:7]} into {dest}: "
+              f"{len(m['folders'])} version folder(s) ({', '.join(regions)}); trees only, "
+              "file contents are fetched in one batch by build")
+        return EXIT_OK
     if (dest / ".git").exists() or (dest / "HEAD").exists():
         cmd = ["git", "-C", str(dest), "fetch", "--quiet", "--filter=blob:none", "origin",
                src["branch"]]
@@ -102,6 +125,7 @@ def _problem_issues(result) -> list[dict]:
 
 def cmd_build(args: argparse.Namespace) -> int:
     from bc_changes.fetch import GitError, GitHistory
+    from bc_changes.live import HostRefused
     from bc_changes.pipeline import SourceError, run
     from bc_changes.site import write_site
     from bc_changes.versions import REGIONS
@@ -113,10 +137,25 @@ def cmd_build(args: argparse.Namespace) -> int:
         raise CliError(f"{source} does not exist. Run `bc-changes fetch --dest {source}` "
                        "first.")
     regions = tuple(args.region) if args.region else REGIONS
+    live = None
+    if args.live:
+        from bc_changes.live import LiveRepo
+
+        if not (_source(root).get("live_upstream") or {}).get("enabled"):
+            raise CliError("data/source.yml has live_upstream.enabled false; build without "
+                           "--live, or switch it on (DECISIONS D67).")
+        try:
+            live = LiveRepo(Path(args.live))
+        except GitError as exc:
+            raise CliError(f"{exc}. Run `bc-changes fetch --live --dest {args.live}` "
+                           "first.") from exc
     try:
-        result = run(root, GitHistory(source), regions=regions, rebuild=args.rebuild,
-                     with_parity=not args.no_parity,
+        result = run(root, GitHistory(source), live=live, regions=regions,
+                     rebuild=args.rebuild, with_parity=not args.no_parity,
                      log=(lambda _m: None) if args.quiet else print)
+    except HostRefused as exc:
+        raise Refused(f"{exc}. Stopped without retrying; nothing was written. Wait at "
+                      "least a day before the next run (docs/LIVE_DATA.md).") from exc
     except GitError as exc:
         raise CliError(f"reading the upstream clone failed: {exc}. Check that {source} is a "
                        "git clone made by `bc-changes fetch`.") from exc
@@ -303,16 +342,23 @@ def parser() -> argparse.ArgumentParser:
         sp.add_argument("--root", help="repository checkout (default: current folder)")
         return sp
 
-    sp = add("fetch", "Clone or update the upstream data repository (blobless git clone).",
-             "  bc-changes fetch --dest /tmp/bcdata\n  bc-changes fetch --dest .cache/bcdata\n")
+    sp = add("fetch", "Clone or update the history source (blobless git clone), or with "
+             "--live fetch the live source's newest commit (trees only).",
+             "  bc-changes fetch --dest /tmp/bcdata\n"
+             "  bc-changes fetch --live --dest .cache/forgejo\n")
     sp.add_argument("--dest", required=True, help="folder for the clone (outside the repo)")
+    sp.add_argument("--live", action="store_true",
+                    help="fetch the live source in data/source.yml (one shallow git fetch)")
+    sp.add_argument("--commit", help="with --live: a full commit id instead of HEAD")
     sp.set_defaults(func=cmd_fetch)
 
     sp = add("build", "Build every version pair that is new or whose inputs changed, then "
              "parity, lag, entity index and site files.",
              "  bc-changes build --source /tmp/bcdata\n"
-             "  bc-changes build --source /tmp/bcdata --region en --no-parity\n")
-    sp.add_argument("--source", required=True, help="upstream clone made by `fetch`")
+             "  bc-changes build --source /tmp/bcdata --region en --no-parity\n"
+             "  bc-changes build --source /tmp/bcdata --live .cache/forgejo\n")
+    sp.add_argument("--source", required=True, help="history clone made by `fetch`")
+    sp.add_argument("--live", help="live repository made by `fetch --live` (newer versions)")
     sp.add_argument("--region", action="append", choices=["en", "jp", "kr", "tw"],
                     help="only these regions (repeatable; default all)")
     sp.add_argument("--rebuild", action="store_true", help="rebuild every pair")
@@ -368,6 +414,9 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
     try:
         return args.func(args)
+    except Refused as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_REFUSED
     except CliError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_ERROR

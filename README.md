@@ -6,7 +6,7 @@ bc-changes shows what changed in The Battle Cats game data between versions, for
 
 <!-- caveat:readme-raw-diff -->These are raw data diffs. No column meaning is confirmed yet, so every changed value is shown as a column number (`col_14`), not as "attack" or "health", and buff or nerf is always "unknown". Read a report together with the [Battle Cats Wiki](https://battlecats.miraheze.org/) for what a change means.
 
-<!-- caveat:readme-stale-source -->The data comes from the GitHub copy of fieryhenry's BCData, which stopped receiving data in November 2025. The newest versions here are older than the game: <!-- claim:coverage -->EN 11.7.1 to 14.7.0, JP 11.7.2 to 15.0.0, KR 12.4.1 to 14.7.0, TW 12.4.1 to 14.7.0<!-- /claim -->. The live upstream is switched off until its maintainer has been asked ([docs/UPSTREAM.md](docs/UPSTREAM.md)).
+<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 14.7.0, JP 11.7.2 to 15.0.0, KR 12.4.1 to 14.7.0, TW 12.4.1 to 14.7.0<!-- /claim -->.
 
 ## Use it in 30 seconds
 
@@ -102,7 +102,7 @@ Sibling tools in the same suite: bc-dataset (clean tables of units and enemies, 
 
 ## How accurate it is
 
-Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 22, unverified 1<!-- /claim -->.
+Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 23, unverified 1<!-- /claim -->.
 
 | Status | Meaning |
 |---|---|
@@ -127,7 +127,7 @@ Install from a git tag (no PyPI): `pip install git+https://github.com/ASM-21/bc-
 | `bc-changes crosscheck` | Compare reports with the wiki lists in `data/crosscheck/`. |
 | `bc-changes issues`, `vendor`, `site` | Maintainer commands; see `--help`. |
 
-Every command has `--help` with examples. Exit codes: 0 done, 1 expected error (the message says what to do), 2 usage error, 3 some pairs held or failed.
+Every command has `--help` with examples. Exit codes: 0 done, 1 expected error (the message says what to do), 2 usage error, 3 some pairs held or failed, 4 the live host answered 403 or 429 (stopped without retrying).
 
 How to read a report: [docs/HOW_TO_READ_A_DIFF.md](docs/HOW_TO_READ_A_DIFF.md).
 
@@ -153,7 +153,7 @@ Use the "Report a wrong value" issue form for anything that does not match the g
 
 ## Credits, license and non-affiliation
 
-- Game data: [BCData](https://github.com/fieryhenry/BCData) by fieryhenry, read at build time. The only raw copies are two short excerpts kept as test fixtures in `fixtures/real/`, each with a PROVENANCE.json.
+- Game data sourced from [BCData](https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by [fieryhenry](https://codeberg.org/fieryhenry). Older versions are read from its [GitHub copy](https://github.com/fieryhenry/BCData), newer ones from the Forgejo repository, at build time; fieryhenry agreed to automated fetches and to publishing derived outputs, asking only for credit and saying that for his part there is no licence or terms. The game data itself is PONOS's (below). The only raw copies are two short excerpts kept as test fixtures in `fixtures/real/`, each with a PROVENANCE.json.
 - IDs, names and the column registry: bc-dataset, a sibling tool in this suite.
 - How rows are keyed was learned by reading [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common), [tbcml](https://github.com/fieryhenry/tbcml) and the nyanko crate in [Battle-Cats-Complete](https://github.com/Battle-Cats-Complete/Battle-Cats-Complete). No code was copied.
 - Explanations of the game: the [Battle Cats Wiki](https://battlecats.miraheze.org/) on Miraheze.

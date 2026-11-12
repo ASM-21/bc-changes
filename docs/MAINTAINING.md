@@ -134,4 +134,4 @@ Raise `REPORT_FORMAT` in `src/bc_changes/build.py` in the same commit as any cha
 
 ### The live upstream
 
-`data/source.yml` points at the GitHub copy of BCData. The live Forgejo instance is listed but switched off, and the build refuses to run with it on (DECISIONS D34, D41, D58). Switching it on needs fieryhenry's answer, a reading of the Forgejo repository's layout and licence, and a fetch adapter for that layout.
+`data/source.yml` names the GitHub copy of BCData (history) and BCData on fieryhenry's Forgejo (live, switched on with his agreement; DECISIONS D67). docs/LIVE_DATA.md says what a live run fetches and how the two sources meet. If the live host answers 403 or 429 the run stops with exit code 4 and the workflow opens one `pipeline:update` issue: do not rerun the same day, and check the maintainer's notes if it repeats. To switch the live source off, set `live_upstream.enabled: false`; builds then use the history only and keep the published live reports. A `source-mismatch/...` failure means the live copy of the history's newest version differs in content from the GitHub copy: compare the two folders by hand before changing anything.

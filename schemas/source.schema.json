@@ -14,28 +14,37 @@
     },
     "live_upstream": {
       "additionalProperties": false,
-      "description": "The live upstream, switched off until checked.",
+      "description": "The live source: BCData on fieryhenry's Forgejo, read by git (D67).",
       "examples": [
         {
-          "enabled": false,
-          "reason": "Not checked.",
-          "url": "https://git.battlecatsmodding.org/fieryhenry/BCData"
+          "enabled": true,
+          "layout": "game_data/<region>/<version>/DataLocal",
+          "reason": "Maintainer's agreement.",
+          "url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git"
         }
       ],
       "properties": {
         "enabled": {
-          "description": "Must stay false until the checks in docs/FIRST_RUN_CHECKLIST.md are done; the build refuses true.",
-          "enum": [
-            false
-          ],
+          "description": "true to read versions newer than the history from the live source when a run passes --live.",
           "examples": [
-            false
+            true
           ],
           "type": "boolean",
           "x-unit": null
         },
+        "layout": {
+          "description": "Where version folders sit in the live repository.",
+          "enum": [
+            "game_data/<region>/<version>/DataLocal"
+          ],
+          "examples": [
+            "game_data/<region>/<version>/DataLocal"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
         "reason": {
-          "description": "Why it is off.",
+          "description": "Why it is on or off.",
           "examples": [
             "Not checked."
           ],
@@ -53,6 +62,7 @@
       },
       "required": [
         "enabled",
+        "layout",
         "reason",
         "url"
       ],

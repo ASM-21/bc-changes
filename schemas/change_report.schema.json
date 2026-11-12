@@ -394,9 +394,12 @@
         {
           "commit": "f5303ad56baf7c3fa390040045c2d1aa695c1f38",
           "commit_date_utc": "2025-10-21T14:21:45Z",
+          "datalocal_tree": null,
+          "date_kind": "first_commit_with_content",
           "folder": "14.7.0en",
           "game_version": "14.7.0",
-          "region": "en"
+          "region": "en",
+          "repo_url": null
         }
       ],
       "properties": {
@@ -422,8 +425,31 @@
           ],
           "x-unit": "UTC"
         },
+        "datalocal_tree": {
+          "description": "git tree id of the version's DataLocal folder: the content identity. Equal ids mean identical files in every source (D67).",
+          "examples": [
+            "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "date_kind": {
+          "description": "What commit_date_utc means. first_commit_with_content: the commit that first held this exact content (GitHub copy history, D33). commit_read: the commit a shallow live fetch read; the folder may be older, so the date is not an upload date (D67).",
+          "enum": [
+            "first_commit_with_content",
+            "commit_read"
+          ],
+          "examples": [
+            "first_commit_with_content"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
         "folder": {
-          "description": "Upstream folder name, for example 14.7.0en.",
+          "description": "Upstream folder: <version><region> in the GitHub copy (for example 14.7.0en), game_data/<region>/<version> in the live source.",
           "examples": [
             "14.7.0en"
           ],
@@ -452,14 +478,28 @@
           ],
           "type": "string",
           "x-unit": null
+        },
+        "repo_url": {
+          "description": "Repository this version was read from, or null for a local folder.",
+          "examples": [
+            "https://github.com/fieryhenry/BCData.git"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
         }
       },
       "required": [
         "commit",
         "commit_date_utc",
+        "datalocal_tree",
+        "date_kind",
         "folder",
         "game_version",
-        "region"
+        "region",
+        "repo_url"
       ],
       "type": "object",
       "x-unit": null
@@ -1102,9 +1142,12 @@
         {
           "commit": null,
           "commit_date_utc": null,
+          "datalocal_tree": null,
+          "date_kind": "first_commit_with_content",
           "folder": "14.6.0en",
           "game_version": "14.6.0",
-          "region": "en"
+          "region": "en",
+          "repo_url": null
         }
       ],
       "x-unit": null
@@ -1495,9 +1538,12 @@
         {
           "commit": null,
           "commit_date_utc": null,
+          "datalocal_tree": null,
+          "date_kind": "first_commit_with_content",
           "folder": "14.7.0en",
           "game_version": "14.7.0",
-          "region": "en"
+          "region": "en",
+          "repo_url": null
         }
       ],
       "x-unit": null

@@ -26,6 +26,7 @@ from pathlib import Path
 from bc_changes.versions import FolderName, parse_folder, version_key
 
 DATA_DIR = "DataLocal"
+HISTORY_SOURCE_NAME = "BCData (fieryhenry), GitHub copy"
 
 
 def git_blob_id(data: bytes) -> str:
@@ -43,6 +44,13 @@ class Snapshot:
     files: dict[str, str]  # file name inside DataLocal -> content id (git blob id)
     reader: Callable[[str], bytes] = field(repr=False)
     prefetch: Callable[[set[str]], None] | None = field(default=None, repr=False)
+    tree: str | None = None  # DataLocal tree id, the content identity (D67)
+    repo_url: str | None = None
+    source_name: str | None = None
+    # first_commit_with_content: the commit that first held this exact
+    # DataLocal tree (history, D33). commit_read: the commit a shallow live
+    # fetch read; the folder may be older (D67).
+    date_kind: str = "first_commit_with_content"
     _cache: dict[str, bytes] = field(default_factory=dict, repr=False)
 
     def read(self, name: str) -> bytes:
@@ -52,7 +60,10 @@ class Snapshot:
 
     def ref(self) -> dict:
         return {"commit": self.commit, "commit_date_utc": self.commit_date_utc,
-                "folder": self.folder, "game_version": self.version, "region": self.region}
+                "datalocal_tree": self.tree, "date_kind": self.date_kind,
+                "folder": self.folder,
+                "game_version": self.version, "region": self.region,
+                "repo_url": self.repo_url}
 
 
 def dir_snapshot(path: Path, region: str, version: str, folder: str | None = None) -> Snapshot:
@@ -195,7 +206,8 @@ class GitHistory:
         commit, date = seen.first_commit, seen.first_date_utc
         return Snapshot(hist.name.region, hist.name.version, hist.name.folder, commit, date,
                         files, lambda name: self.read_blob(files[name]),
-                        lambda oids: self.prefetch(tree, oids))
+                        lambda oids: self.prefetch(tree, oids), tree=tree,
+                        repo_url=self.url, source_name=HISTORY_SOURCE_NAME)
 
 
 def ordered(histories: dict[tuple[str, str], VersionHistory], region: str

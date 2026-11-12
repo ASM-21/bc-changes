@@ -36,12 +36,19 @@ status ("unverified" is a valid status).
 
 | Source | What this repo uses | Pinned commit or version | Licence | Licence status |
 |---|---|---|---|---|
-| BCData (fieryhenry), GitHub copy, https://github.com/fieryhenry/BCData | game data tables read at build time; only derived diffs are committed | ce139aac2d644ecca895e90fc1151f8f1729ae74 | none found in its history | none found |
-| BCData (fieryhenry), Forgejo, https://git.battlecatsmodding.org/fieryhenry/BCData | not used (switched off) | n/a | not read | unverified |
+| BCData (fieryhenry), GitHub copy, https://github.com/fieryhenry/BCData | game data tables of older versions read at build time; only derived diffs are committed | ce139aac2d644ecca895e90fc1151f8f1729ae74 | no licence file; the maintainer's statement below | maintainer's statement (2026-11-09) |
+| BCData (fieryhenry), Forgejo, https://git.battlecatsmodding.org/fieryhenry/BCData | game data tables of newer versions, read by git fetch at build time; only derived diffs are committed | the commit in changes/index.json (source.live) | no licence file; the maintainer's statement below | maintainer's statement (2026-11-09) |
 | Battle Cats Ultimate, https://github.com/battlecatsultimate/BCU_java_util_common | read to learn row keying; no code copied | 8920447e73bea56289a2da5a2a9294e24ff08c67 | none found | none found |
 | tbcml, https://github.com/fieryhenry/tbcml | read to learn row keying; no code copied | 9bb62d99b2b1e0da113c5592685a47f720bf7a4d | GPL-3.0-or-later | single-source (LICENSE file and pyproject.toml) |
 | nyanko crate in Battle-Cats-Complete, https://github.com/Battle-Cats-Complete/Battle-Cats-Complete | read to learn row keying; no code copied | 9597acbc7e3ef8e277b691dc376a108a886b41c8 | Apache-2.0 (data/LICENSE; the rest of that repo is PolyForm Noncommercial) | single-source (read by bc-dataset, data/LICENSE path confirmed here) |
 | bc-dataset (sibling suite repo), https://github.com/ASM-21/bc-dataset | column registry slice (labels/columns.json) and names (labels/names/), vendored with provenance | b584f08f476cf88cb5b26d501b28ba4980432a63 | Apache-2.0 | same author |
+
+Game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData)
+which is hosted by fieryhenry (https://codeberg.org/fieryhenry). On 2026-11-09
+fieryhenry agreed to automated fetches from his Forgejo and to publishing
+derived outputs, asking only for credit, and said that for his part there is
+no licence or terms ("the data is from the game so don't worry about a
+license or terms (from me anyway)").
 
 The game data, including unit and enemy names, is the property of PONOS. This
 repository holds derived diffs, names, and two short unmodified excerpts of

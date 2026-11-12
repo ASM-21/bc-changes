@@ -1,21 +1,24 @@
-# Where bc-changes reads game data from (DECISIONS D1, D34, D41).
+# Where bc-changes reads game data from (DECISIONS D1, D34, D67).
 # Read at run time by `bc-changes fetch` and `bc-changes build`. Only the
 # DataLocal tables are compared; nothing raw is ever committed here.
+#
+# Game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData)
+# which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
 schema_version: "1.0.0"
 name: BCData
-# The GitHub copy of fieryhenry's BCData. It stopped receiving data in
-# November 2025 (docs/UPSTREAM.md), but it is reachable with plain git.
+# History source: the GitHub copy of BCData, read with plain git. It holds
+# every version up to EN, KR and TW 14.7.0 and JP 15.0.0, in history only.
 repo_url: https://github.com/fieryhenry/BCData.git
 branch: main
-# The live upstream moved to a Forgejo instance. It is switched off: its
-# layout differs (game_data/<lang>/<version>/, lead only), its robots.txt
-# reportedly disallows raw and release downloads, and the maintainer has not
-# been asked yet. Do not switch it on before the checks in
-# docs/FIRST_RUN_CHECKLIST.md are done.
+# Live source: BCData on fieryhenry's Forgejo, for every version newer than
+# the history's newest. Its maintainer agreed on 2026-11-09 to automated
+# fetches and to derived outputs, with credit (DECISIONS D67). Read by git
+# only, never by web paths (bc_changes/live.py, docs/LIVE_DATA.md).
 live_upstream:
-  enabled: false
-  url: https://git.battlecatsmodding.org/fieryhenry/BCData
-  reason: "Layout, licence and robots.txt not checked (OPEN_QUESTIONS Q1 to Q3, Q17); waiting for fieryhenry's answer (DECISIONS D34, D41)."
+  enabled: true
+  url: https://git.battlecatsmodding.org/fieryhenry/BCData.git
+  layout: game_data/<region>/<version>/DataLocal
+  reason: "Maintainer's agreement of 2026-11-09 (DECISIONS D67); git fetch only, inside the host's robots.txt."
 # The parity report compares the newest data version of these two regions.
 parity:
   ahead: jp

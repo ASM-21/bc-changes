@@ -6,7 +6,7 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 
 | Rule or output | Status | Basis | Source | Shown |
 |---|---|---|---|---|
-| Values in a diff are the values in the upstream files after normalization | single-source | derived | BCData GitHub copy at the stamped commits (RECON 3) | yes |
+| Values in a diff are the values in the upstream files after normalization | single-source | derived | BCData at the stamped commits: the GitHub copy for older versions, the Forgejo repository for newer ones (RECON 3, D67) | yes |
 | A data version is the upstream folder name, not the commit message | single-source | source | BCData history (RECON 3.4, D2) | yes |
 | Unsuffixed early folders are EN | single-source | source | commit messages only (data/folder_aliases.yml) | yes |
 | Normalization (BOM, line endings, padding, `//` comments, spaces, trailing empties) removes formatting only | single-source | derived | data inspection; Battle Cats Ultimate strips `//` (RECON 3.3, 3.6) | yes |
@@ -24,13 +24,14 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | Unit and enemy names | single-source | source | bc-dataset names table: registry status single-source. Its suite label cross-checked rests on a JP comparison with battlecatsinfo, which reads the same game files and has no EN or KR names, so it is not used here (D39, AUDIT.md) | yes, with status |
 | Column meanings (layer 2 labels) | single-source | source | bc-dataset registry: no entry `confirmed` (D35) | no: `col_<index>` |
 | Buff or nerf direction | single-source | derived | depends on column meanings (D36) | no: `unknown` |
-| Commit dates are upload dates, not release dates | single-source | source | git history (D33) | yes, labeled |
+| Commit dates are upload dates, not release dates | single-source | source | git history (D33); for live versions the date is that of the commit read, labeled as such (D67) | yes, labeled |
+| Live versions continue the history: the live copy of the history's newest version has the same content | single-source | derived | git tree ids, or files compared after normalization; a difference fails the pair (D67) | yes, in changes/index.json |
 | Parity: rows and files in JP data but not EN data | single-source | derived | the two newest folders (D12) | yes, with both versions and dates |
 | Release dates (JP and EN, minor versions X.Y as X.Y.0) | single-source | source | one wiki page, Game_Updates revision 516670 (D66) | yes |
 | JP to EN lag statistics | single-source | derived | from the cited dates; n is <!-- claim:lag-n -->32<!-- /claim --> (D66) | yes, with n |
 | EN arrival forecast | unverified | modeled | hidden below n <!-- claim:lag-min-n -->5<!-- /claim --> or on a failed backtest (D22); now <!-- claim:lag-forecast -->hidden: Backtest failed: largest error 13 days is above the allowed 7 days.<!-- /claim --> | no |
 
-Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 22, unverified 1<!-- /claim -->.
+Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 23, unverified 1<!-- /claim -->.
 
 ## What the statuses mean
 

@@ -57,7 +57,11 @@ def staleness_note(ahead: Snapshot, behind: Snapshot) -> str:
         return s.commit[:7] if s.commit else "none (local folder)"
 
     def d(s: Snapshot) -> str:
-        return s.commit_date_utc[:10] if s.commit_date_utc else "unknown"
+        if not s.commit_date_utc:
+            return "unknown"
+        if s.date_kind == "commit_read":  # live source: the date of the commit read (D67)
+            return f"{s.commit_date_utc[:10]} or earlier"
+        return s.commit_date_utc[:10]
 
     return STALENESS_NOTE.format(
         a_region=ahead.region, a_version=ahead.version, a_folder=ahead.folder, a_commit=c(ahead),

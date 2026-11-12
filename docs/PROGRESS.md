@@ -16,6 +16,8 @@ Post-audit changes (2026-10-31, AUDIT.md "Post-audit changes"): MAJ-5 row-key st
 
 On 2026-11-11 the wiki checks for HUMAN_VERIFICATION steps 1, 2, 3, 5, 6 and 7 were recorded (D66): three cross-check lists filled (all pass, with explained differences), JP and EN release dates for 12.0 to 15.7 (lag n = 32, forecast hidden by its backtest), first golden case. Step 4 (the held 14.4.0 pairs) is still open. The live-data switch is a later task.
 
+On 2026-11-12 the live source was switched on in code (D67): BCData on fieryhenry's Forgejo, read by git, for versions newer than the GitHub copy. The commands for the first live run are in docs/LIVE_DATA.md; its outputs (live pairs EN, KR, TW 14.7.0 to 15.6.1 and JP 15.0.0 to 15.7.2, parity JP 15.7.2 versus EN 15.6.1) are not committed yet: this sandbox cannot reach the Forgejo, so the run happens in GitHub Actions.
+
 Resume prompt: Stage 3 is complete. Next steps are Andrew's: the decisions above, HUMAN_VERIFICATION.md, then LAUNCH_CHECKLIST.md.
 
 ## Stage 2 record

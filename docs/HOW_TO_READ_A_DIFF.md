@@ -33,4 +33,4 @@ Long sections stop after 200 lines and point to the full data: the report's JSON
 
 ## Dates
 
-<!-- caveat:how-dates -->Each report shows the upstream commit and the date it was committed. That is when the data was uploaded to BCData, not when the update was released in the game.
+<!-- caveat:how-dates -->Each report shows the upstream commit and the date it was committed. For versions from BCData's GitHub copy, that is when the data was uploaded. For newer versions, read from its live repository, it is the date of the commit a run read, so the data may be older; the report says so next to the date. Neither is when the update was released in the game.

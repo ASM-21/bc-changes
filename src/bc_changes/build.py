@@ -36,7 +36,7 @@ from bc_changes.report import change_markdown
 SCHEMA_VERSION = "1.0.0"
 # Bump when the meaning or shape of written outputs changes, so every pair
 # is rebuilt on the next run.
-REPORT_FORMAT = "7"
+REPORT_FORMAT = "8"
 DEFAULT_MASS_SHARE_PCT = 50.0
 DEFAULT_MASS_MIN_ROWS = 20
 # A report file above this size fails its pair instead of being written: the
@@ -87,8 +87,11 @@ class Context:
             h.update(path.read_bytes() if path.exists() else b"(missing)")
         return h.hexdigest()
 
-    def source(self) -> dict:
-        return {"name": self.source_name, "repo_url": self.repo_url, "scope": "DataLocal"}
+    def source(self, snap: Snapshot | None = None) -> dict:
+        """Source block for a report; the snapshot's own source when it has one."""
+        name = (snap.source_name if snap else None) or self.source_name
+        url = (snap.repo_url if snap else None) or self.repo_url
+        return {"name": name, "repo_url": url, "scope": "DataLocal"}
 
     def labels_block(self) -> dict:
         prov = self.registry.provenance
@@ -117,6 +120,8 @@ class Outcome:
     from_commit: str | None = None
     to_commit: str | None = None
     inputs_sha256: str | None = None
+    from_tree: str | None = None
+    to_tree: str | None = None
 
     @property
     def stem(self) -> str:
@@ -155,7 +160,8 @@ def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
                version_problems: dict[tuple[str, str], str] | None = None) -> Outcome:
     region = new.region
     out = Outcome(region, old.version, new.version, "published", from_commit=old.commit,
-                  to_commit=new.commit, inputs_sha256=ctx.fingerprint(region))
+                  to_commit=new.commit, inputs_sha256=ctx.fingerprint(region),
+                  from_tree=old.tree, to_tree=new.tree)
     pair = f"{region}/{out.stem}"
     problems = version_problems or {}
     bad = [problems[k] for k in ((region, old.version), (region, new.version)) if k in problems]
@@ -200,7 +206,7 @@ def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
         "region": region,
         "report_type": "version_change",
         "schema_version": SCHEMA_VERSION,
-        "source": ctx.source(),
+        "source": ctx.source(new),
         "summary": d.summary,
         "to": new.ref(),
     }
@@ -255,6 +261,7 @@ def index_entry(o: Outcome) -> dict:
         "files_changed": (summary["files_added"] + summary["files_removed"]
                           + summary["files_changed"]) if summary else None,
         "from_commit": o.from_commit,
+        "from_tree": o.from_tree,
         "from_version": o.from_version,
         "inputs_sha256": o.inputs_sha256,
         "json_path": f"changes/{o.region}/{o.stem}.json" if published else None,
@@ -263,6 +270,7 @@ def index_entry(o: Outcome) -> dict:
         "region": o.region,
         "status": o.status,
         "to_commit": o.to_commit,
+        "to_tree": o.to_tree,
         "to_version": o.to_version,
         "units_added": len(content["units_added"]) if content else None,
     }
