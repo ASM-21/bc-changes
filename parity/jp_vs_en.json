@@ -2,17 +2,23 @@
   "ahead": {
     "commit": "17c393589350249d5e68e31e448947034753c262",
     "commit_date_utc": "2025-11-06T14:08:17Z",
+    "datalocal_tree": "dd67e22853dc969558eff521467328224fbcdb25",
+    "date_kind": "first_commit_with_content",
     "folder": "15.0.0jp",
     "game_version": "15.0.0",
-    "region": "jp"
+    "region": "jp",
+    "repo_url": "https://github.com/fieryhenry/BCData.git"
   },
   "basis": "derived",
   "behind": {
     "commit": "f5303ad56baf7c3fa390040045c2d1aa695c1f38",
     "commit_date_utc": "2025-10-21T14:21:45Z",
+    "datalocal_tree": "4c6e31fa43b5b597e3bd16d9dc62343f37c0a0fa",
+    "date_kind": "first_commit_with_content",
     "folder": "14.7.0en",
     "game_version": "14.7.0",
-    "region": "en"
+    "region": "en",
+    "repo_url": "https://github.com/fieryhenry/BCData.git"
   },
   "entities_only_in_ahead": {
     "enemies": [
@@ -1494,7 +1500,7 @@
       "file": "unitlevel.csv"
     }
   ],
-  "inputs_sha256": "bbe671acdd7addc6749bac7a6bf0b43d712a041a85cf6ff203d991a9e394024f",
+  "inputs_sha256": "023537f0779d21a9d6ba735954d6b283c429fa2cd61457ad0551a69311351297",
   "names": {
     "game_version": "15.0.0",
     "lang": "ja",
@@ -1507,7 +1513,7 @@
   "report_type": "parity",
   "schema_version": "1.0.0",
   "source": {
-    "name": "BCData",
+    "name": "BCData (fieryhenry), GitHub copy",
     "repo_url": "https://github.com/fieryhenry/BCData.git",
     "scope": "DataLocal"
   },

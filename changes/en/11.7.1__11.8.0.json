@@ -4832,9 +4832,12 @@
   "from": {
     "commit": "a786fbc35fb2643f2413f785772c8fffba435f67",
     "commit_date_utc": "2022-07-27T09:20:08Z",
+    "datalocal_tree": "2b8d4975472f821dd81de0fcd13cba286b94bb11",
+    "date_kind": "first_commit_with_content",
     "folder": "11.7.1",
     "game_version": "11.7.1",
-    "region": "en"
+    "region": "en",
+    "repo_url": "https://github.com/fieryhenry/BCData.git"
   },
   "labels": {
     "confirmed_columns": 0,
@@ -4865,7 +4868,7 @@
   "report_type": "version_change",
   "schema_version": "1.0.0",
   "source": {
-    "name": "BCData",
+    "name": "BCData (fieryhenry), GitHub copy",
     "repo_url": "https://github.com/fieryhenry/BCData.git",
     "scope": "DataLocal"
   },
@@ -4883,8 +4886,11 @@
   "to": {
     "commit": "6f58efb0ae2ead420ab7ccb11b224905f28cabb9",
     "commit_date_utc": "2022-09-03T19:06:55Z",
+    "datalocal_tree": "36043f458b1248c2fd78a94c08f89c2e48a5de3f",
+    "date_kind": "first_commit_with_content",
     "folder": "11.8.0",
     "game_version": "11.8.0",
-    "region": "en"
+    "region": "en",
+    "repo_url": "https://github.com/fieryhenry/BCData.git"
   }
 }

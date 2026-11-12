@@ -3715,9 +3715,12 @@
   "from": {
     "commit": "f88b539f626fdea6b47caadbba163a26a8c85dd8",
     "commit_date_utc": "2024-07-14T15:41:24Z",
+    "datalocal_tree": "10949c285a6e29c92a7b99d4622f0b35102e8a60",
+    "date_kind": "first_commit_with_content",
     "folder": "13.5.1jp",
     "game_version": "13.5.1",
-    "region": "jp"
+    "region": "jp",
+    "repo_url": "https://github.com/fieryhenry/BCData.git"
   },
   "labels": {
     "confirmed_columns": 0,
@@ -3748,7 +3751,7 @@
   "report_type": "version_change",
   "schema_version": "1.0.0",
   "source": {
-    "name": "BCData",
+    "name": "BCData (fieryhenry), GitHub copy",
     "repo_url": "https://github.com/fieryhenry/BCData.git",
     "scope": "DataLocal"
   },
@@ -3766,8 +3769,11 @@
   "to": {
     "commit": "94f229dc62fd780c54dade07eb762bffdf489637",
     "commit_date_utc": "2024-08-19T11:14:57Z",
+    "datalocal_tree": "e6247a90439f8f5f96c3f6a859190f65ff7bdc51",
+    "date_kind": "first_commit_with_content",
     "folder": "13.6.0jp",
     "game_version": "13.6.0",
-    "region": "jp"
+    "region": "jp",
+    "repo_url": "https://github.com/fieryhenry/BCData.git"
   }
 }
