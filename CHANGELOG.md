@@ -16,6 +16,11 @@ Breaking changes to outputs or schemas happen only in major versions.
   host refuses. docs/LIVE_DATA.md has the Actions commands.
 - Reports record each side's DataLocal tree id, repository and what its date
   means; pairs are rebuilt only when their content changes.
+- First live data (GitHub Actions run 43681134056, BCData on Forgejo at
+  `8644713`): 49 new version pairs, EN, KR and TW up to 15.6.1 and JP up to
+  15.7.2, and the parity report for JP 15.7.2 versus EN 15.6.1. The run's logs
+  are in `out/live-changes/`; docs/LIVE_DATA.md "Runs" has the record and the
+  checks. The four held 14.3 to 14.4 pairs stay held for review.
 
 - Wiki cross-check lists filled for EN 14.7.0, JP 15.0.0 and EN 13.7.0, with
   investigated differences recorded under `explained` (new True Forms that fill
@@ -60,3 +65,5 @@ Breaking changes to outputs or schemas happen only in major versions.
   is rebuilt (DECISIONS D61).
 - ship-check allows sibling-repo copies in folders named `inputs` above the
   data-file size limit (DECISIONS D65).
+- docs/HUMAN_VERIFICATION.md step 4 gives the exact files of the four held
+  pairs and what to decide (DECISIONS D68).
