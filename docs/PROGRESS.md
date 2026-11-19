@@ -16,9 +16,25 @@ Post-audit changes (2026-10-31, AUDIT.md "Post-audit changes"): MAJ-5 row-key st
 
 On 2026-11-11 the wiki checks for HUMAN_VERIFICATION steps 1, 2, 3, 5, 6 and 7 were recorded (D66): three cross-check lists filled (all pass, with explained differences), JP and EN release dates for 12.0 to 15.7 (lag n = 32, forecast hidden by its backtest), first golden case. Step 4 (the held 14.4.0 pairs) is still open. The live-data switch is a later task.
 
-On 2026-11-12 the live source was switched on in code (D67): BCData on fieryhenry's Forgejo, read by git, for versions newer than the GitHub copy. The commands for the first live run are in docs/LIVE_DATA.md; its outputs (live pairs EN, KR, TW 14.7.0 to 15.6.1 and JP 15.0.0 to 15.7.2, parity JP 15.7.2 versus EN 15.6.1) are not committed yet: this sandbox cannot reach the Forgejo, so the run happens in GitHub Actions.
+On 2026-11-12 the live source was switched on in code (D67): BCData on fieryhenry's Forgejo, read by git, for versions newer than the GitHub copy. The commands for a live run are in docs/LIVE_DATA.md; this sandbox cannot reach the Forgejo, so runs happen in GitHub Actions.
 
-Resume prompt: Stage 3 is complete. Next steps are Andrew's: the decisions above, HUMAN_VERIFICATION.md, then LAUNCH_CHECKLIST.md.
+On 2026-11-19 the first live run (GitHub Actions run 43681134056 of 2026-11-15, BCData Forgejo commit `8644713`) was applied (D68; docs/LIVE_DATA.md "Runs"). It added 49 version pairs, all published (EN, KR and TW 14.7.0 to 15.6.1, JP 15.0.0 to 15.7.2), and moved the parity report to JP 15.7.2 versus EN 15.6.1: 157 pairs published, 4 held. The new change lines match bc-dataset's live tables: 18,588 values compared, 0 different. The four held pairs (EN, KR, TW 14.3.0 and JP 14.3.3 to 14.4.0) are unchanged and wait for Andrew (HUMAN_VERIFICATION step 4, now with the exact files). The first application of this run was lost in a workspace reset; this is a redo from the same run files. `make verify` and `make ship-check` pass from a fresh clone at the PROGRESS commit.
+
+Found during the redo and not changed (D68), for Andrew or the delta audit: the README's example block is empty and the parity date claims say "uploaded" for a live commit date. Both come from claim producers in `claims/bc_changes.py`; no diff value is affected.
+
+## Commits since the delta audit (last audited head `bd1c9ea`)
+
+| Commit | What |
+|---|---|
+| `58dd81e` | Wiki checks of 2026-11-11 recorded (D66). |
+| `7be552c` | AUDIT: post-audit row for `58dd81e`. |
+| `dddc92d` | Live source: BCData on Forgejo by git (D67); credit; Actions commands in docs/LIVE_DATA.md. |
+| `75b7c04` | History outputs rebuilt in report format 8. |
+| `4058c7c` | First live run 43681134056: outputs (49 new pairs, parity) and `out/live-changes/` (D68). |
+| `ec52b94` | First live run: record and checks in docs/LIVE_DATA.md, D68, HUMAN_VERIFICATION step 4, CHANGELOG. |
+| this commit | AUDIT post-audit rows for D67 and D68; PROGRESS. |
+
+Resume prompt: Run a delta audit of `bd1c9ea..HEAD` in a fresh session that did not build this repo, the way the 2026-11-06 delta audit did (docs/AUDIT.md, first section): fresh clone, `make verify` and `make ship-check`; check each commit in the table above against its decision (D66, D67, D68); re-derive a random sample of records from the new live pairs from raw BCData on Forgejo commit `8644713` (in GitHub Actions; this sandbox cannot reach it); check that the `unit138.csv.jsonl` removal matches the run's `changed_files.txt`; repeat the bc-dataset cross-check of docs/LIVE_DATA.md "Runs"; and rule on the two claim-producer findings in D68. After that, Andrew's steps: HUMAN_VERIFICATION step 4 (the held pairs), then LAUNCH_CHECKLIST.md.
 
 ## Stage 2 record
 
@@ -51,7 +67,9 @@ Not verified here: the site in a browser, and the first run in GitHub Actions (F
 7. The independent audit (Stage 3) has not been run. Only the 5-record self-check was run, and it is not the audit.
 
 ## Open items
-- Live Forgejo source stays off until fieryhenry answers and its layout and licence are read (D34, D41, D58).
+- The live Forgejo source is on since D67 (fieryhenry agreed on 2026-11-09); the first live run is applied (D68). The scheduled update workflow in the public repo has not run yet (FIRST_RUN_CHECKLIST).
+- Four held pairs, 14.3 to 14.4, wait for Andrew's review (HUMAN_VERIFICATION step 4).
+- Two claim producers give wrong text with live outputs: empty README example, "uploaded" before a live commit date (D68). Not fixed.
 - If bc-dataset's audit changes its registry, IDs or names, re-vendor and rebuild (Q16, MAINTAINING).
 
 ## Resume prompt
