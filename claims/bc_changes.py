@@ -104,11 +104,26 @@ def _parity() -> dict:
     return _json("parity/jp_vs_en.json")
 
 
+def upload_wording(side: dict) -> str:
+    """Upload wording that matches a snapshot's `date_kind` (report format 8).
+    first_commit_with_content (GitHub copy, D33): the commit that first held the
+    files, so its date is the upload date. commit_read (Forgejo, D67): the commit
+    a shallow live fetch read, which held the folder, so the upload was on that
+    date or earlier. Any other kind is an error, never a guess."""
+    date = (side.get("commit_date_utc") or "")[:10]
+    kind = side.get("date_kind")
+    if kind == "first_commit_with_content":
+        return f"uploaded {date}" if date else "upload date unknown"
+    if kind == "commit_read":
+        return f"uploaded {date} or earlier" if date else "upload date unknown"
+    raise ValueError(f"unknown date_kind {kind!r}")
+
+
 def parity_versions() -> str:
     p = _parity()
-    return (f"JP {p['ahead']['game_version']} (uploaded {p['ahead']['commit_date_utc'][:10]}) "
-            f"versus EN {p['behind']['game_version']} (uploaded "
-            f"{p['behind']['commit_date_utc'][:10]})")
+    a, b = p["ahead"], p["behind"]
+    return (f"{a['region'].upper()} {a['game_version']} ({upload_wording(a)}) "
+            f"versus {b['region'].upper()} {b['game_version']} ({upload_wording(b)})")
 
 
 def parity_units() -> str:
@@ -150,19 +165,48 @@ def upstream_head() -> str:
 
 
 def _newest_en() -> dict:
+    """The newest published EN pair that changed at least one file. A pair of two
+    folders with the same files has an all-zero summary and shows nothing of what
+    a report holds (DECISIONS D69)."""
     from bc_changes.versions import version_key
 
-    pub = [p for p in _pairs() if p["region"] == "en" and p["status"] == "published"]
+    pub = [p for p in _pairs() if p["region"] == "en" and p["status"] == "published"
+           and p["files_changed"]]
     return max(pub, key=lambda p: version_key(p["to_version"]))
 
 
+# Sections of a change report that the README example shows: the summary and the
+# new and removed content (src/bc_changes/report.py writes them in this block).
+EXAMPLE_SECTIONS = ("Summary", "New units", "New forms of existing units", "New enemies",
+                    "Placeholder enemy rows filled", "Removed units", "Removed forms",
+                    "Removed enemies")
+
+
+def summary_and_content(md: str) -> str:
+    """From `## Summary` to the first other section or the footer rule (a line
+    that is only `---`), with headings demoted to `####`. Read line by line, so a
+    table's `|---|` row is never taken for the footer rule (DECISIONS D69)."""
+    lines = md.splitlines()
+    out = []
+    for line in lines[lines.index("## Summary"):]:
+        if line.strip() == "---":
+            break
+        if line.startswith("## "):
+            if line[3:] not in EXAMPLE_SECTIONS:
+                break
+            line = "##" + line
+        out.append(line)
+    body = "\n".join(out).strip()
+    if "| Files compared |" not in body:
+        raise ValueError("the report's summary table was not found")
+    return body
+
+
 def readme_example() -> str:
-    """The summary and new-content tables of the newest EN report, as written."""
+    """The summary and content tables of the newest EN report with a change."""
     p = _newest_en()
     md = (ROOT / p["md_path"]).read_text(encoding="utf-8")
-    start = md.index("## Summary")
-    end = md.index("## Format events") if "## Format events" in md else md.index("---")
-    body = md[start:end].strip().replace("## ", "#### ")
+    body = summary_and_content(md)
     return f"\n\nFrom [{p['md_path']}]({p['md_path']}):\n\n{body}\n\n"
 
 

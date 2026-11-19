@@ -1,6 +1,6 @@
 # Parity: in JP data, not in EN data
 
-`parity/jp_vs_en.md` compares the newest JP data version with the newest EN data version in the source. Right now that is <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24) versus EN 15.6.1 (uploaded 2026-10-24)<!-- /claim -->.
+`parity/jp_vs_en.md` compares the newest JP data version with the newest EN data version in the source. Right now that is <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24 or earlier) versus EN 15.6.1 (uploaded 2026-10-24 or earlier)<!-- /claim -->.
 
 ## What it lists
 

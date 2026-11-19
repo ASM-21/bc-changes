@@ -33,17 +33,54 @@ $ bc-changes diff fixtures/real/t_unit_appended_column/12.2.0en fixtures/real/t_
 
 ## Example output
 
-Real output from the newest EN report, copied here by `make claims`:<!-- claim:readme-example -->
+Real output from the newest EN report that changed at least one file, copied here by `make claims`:<!-- claim:readme-example -->
 
-From [changes/en/15.6.0__15.6.1.md](changes/en/15.6.0__15.6.1.md):
+From [changes/en/15.5.0__15.6.0.md](changes/en/15.5.0__15.6.0.md):
 
+#### Summary
 
+| Count | Value |
+|---|---|
+| Files compared | 8908 |
+| Files added | 37 |
+| Files removed | 0 |
+| Files changed | 64 |
+| New units | 3 |
+| New enemy rows (placeholder rows included) | 2 |
+| Rows added (row-keyed files, including whole new files) | 16 |
+| Rows removed (row-keyed files, including whole removed files) | 0 |
+| Values changed (row-keyed files) | 33 |
+| Values in appended columns | 243 |
+| Changed runs of rows (list files) | 21 |
+
+#### New units
+
+| unit_id | Name (form 0) | Evidence |
+|---|---|---|
+| 873 | (no name) | unit874.csv added; unitbuy.csv row 873 added; unitlevel.csv row 873 added |
+| 874 | (no name) | unit875.csv added; unitbuy.csv row 874 added; unitlevel.csv row 874 added |
+| 875 | (no name) | unit876.csv added; unitbuy.csv row 875 added; unitlevel.csv row 875 added |
+
+#### New forms of existing units
+
+| unit_id | form | Name |
+|---|---|---|
+| 196 | 3 | (no name) |
+
+#### New enemies
+
+A placeholder row is an exact copy of the enemy table's template row (a single-source rule); it is listed but is not counted as new content by the cross-check.
+
+| enemy_id | Name | Placeholder row |
+|---|---|---|
+| 786 | (no name) | no |
+| 787 | (no name) | no |
 
 <!-- /claim -->
 
 Reports have <!-- claim:published-pairs -->157<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->4<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 
-The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24) versus EN 15.6.1 (uploaded 2026-10-24)<!-- /claim -->: <!-- claim:parity-units -->6<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> form and <!-- claim:parity-enemies -->4<!-- /claim --> enemies are in JP data only. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
+The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24 or earlier) versus EN 15.6.1 (uploaded 2026-10-24 or earlier)<!-- /claim -->: <!-- claim:parity-units -->6<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> form and <!-- claim:parity-enemies -->4<!-- /claim --> enemies are in JP data only. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
 
 ## What it is not
 
