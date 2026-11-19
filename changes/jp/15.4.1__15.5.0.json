@@ -5,27 +5,27 @@
     "enemies_added": [
       {
         "enemy_id": 779,
-        "name": null,
+        "name": "インキーわんこ",
         "placeholder": false
       },
       {
         "enemy_id": 780,
-        "name": null,
+        "name": "クライドゴリさん",
         "placeholder": false
       },
       {
         "enemy_id": 781,
-        "name": null,
+        "name": "ピンキークマ先生",
         "placeholder": false
       },
       {
         "enemy_id": 782,
-        "name": null,
+        "name": "ブリンキーコアラッキョ",
         "placeholder": false
       },
       {
         "enemy_id": 783,
-        "name": null,
+        "name": "巨大パックマン",
         "placeholder": false
       },
       {
@@ -43,7 +43,7 @@
     "forms_added": [
       {
         "form": 3,
-        "name": null,
+        "name": "極地底戦隊グランドン",
         "unit_id": 417
       }
     ],
@@ -56,7 +56,7 @@
           "unitbuy.csv row 866 added",
           "unitlevel.csv row 866 added"
         ],
-        "name": null,
+        "name": "パックマン",
         "unit_id": 866
       },
       {
@@ -65,7 +65,7 @@
           "unitbuy.csv row 867 added",
           "unitlevel.csv row 867 added"
         ],
-        "name": null,
+        "name": "ネコブリンキー",
         "unit_id": 867
       },
       {
@@ -74,7 +74,7 @@
           "unitbuy.csv row 868 added",
           "unitlevel.csv row 868 added"
         ],
-        "name": null,
+        "name": "ネコインキー",
         "unit_id": 868
       },
       {
@@ -83,7 +83,7 @@
           "unitbuy.csv row 869 added",
           "unitlevel.csv row 869 added"
         ],
-        "name": null,
+        "name": "鉄腕！東雲寺あかね",
         "unit_id": 869
       },
       {
@@ -92,7 +92,7 @@
           "unitbuy.csv row 870 added",
           "unitlevel.csv row 870 added"
         ],
-        "name": null,
+        "name": "古びたタマゴ:N207",
         "unit_id": 870
       }
     ],
@@ -4450,16 +4450,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit b584f08. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "15.0.0",
+    "game_version": "15.7.2",
     "lang": "ja",
     "region": "jp",
     "registry_status": "single-source",
-    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

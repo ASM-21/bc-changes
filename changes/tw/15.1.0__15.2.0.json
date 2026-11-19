@@ -5,32 +5,32 @@
     "enemies_added": [
       {
         "enemy_id": 761,
-        "name": null,
+        "name": "累",
         "placeholder": false
       },
       {
         "enemy_id": 762,
-        "name": null,
+        "name": "魘夢",
         "placeholder": false
       },
       {
         "enemy_id": 763,
-        "name": null,
+        "name": "猗窩座",
         "placeholder": false
       },
       {
         "enemy_id": 764,
-        "name": null,
+        "name": "鬼化狗仔",
         "placeholder": false
       },
       {
         "enemy_id": 765,
-        "name": null,
+        "name": "鬼化大猩猩",
         "placeholder": false
       },
       {
         "enemy_id": 766,
-        "name": null,
+        "name": "鬼化熊熊老師",
         "placeholder": false
       },
       {
@@ -40,22 +40,22 @@
       },
       {
         "enemy_id": 768,
-        "name": null,
+        "name": "臉紅澎湃",
         "placeholder": false
       },
       {
         "enemy_id": 769,
-        "name": null,
+        "name": "三頭鴕鳥",
         "placeholder": false
       },
       {
         "enemy_id": 770,
-        "name": null,
+        "name": "殺意牛鳥貓",
         "placeholder": false
       },
       {
         "enemy_id": 771,
-        "name": null,
+        "name": "黃金臉君",
         "placeholder": false
       }
     ],
@@ -70,7 +70,7 @@
           "unitbuy.csv row 840 added",
           "unitlevel.csv row 840 added"
         ],
-        "name": null,
+        "name": "竈門炭治郎",
         "unit_id": 840
       },
       {
@@ -79,7 +79,7 @@
           "unitbuy.csv row 841 added",
           "unitlevel.csv row 841 added"
         ],
-        "name": null,
+        "name": "竈門禰豆子",
         "unit_id": 841
       },
       {
@@ -88,7 +88,7 @@
           "unitbuy.csv row 842 added",
           "unitlevel.csv row 842 added"
         ],
-        "name": null,
+        "name": "我妻善逸",
         "unit_id": 842
       },
       {
@@ -97,7 +97,7 @@
           "unitbuy.csv row 843 added",
           "unitlevel.csv row 843 added"
         ],
-        "name": null,
+        "name": "嘴平伊之助",
         "unit_id": 843
       },
       {
@@ -106,7 +106,7 @@
           "unitbuy.csv row 844 added",
           "unitlevel.csv row 844 added"
         ],
-        "name": null,
+        "name": "冨岡義勇",
         "unit_id": 844
       },
       {
@@ -115,7 +115,7 @@
           "unitbuy.csv row 845 added",
           "unitlevel.csv row 845 added"
         ],
-        "name": null,
+        "name": "胡蝶忍",
         "unit_id": 845
       },
       {
@@ -124,7 +124,7 @@
           "unitbuy.csv row 846 added",
           "unitlevel.csv row 846 added"
         ],
-        "name": null,
+        "name": "煉獄杏壽郎",
         "unit_id": 846
       },
       {
@@ -133,7 +133,7 @@
           "unitbuy.csv row 847 added",
           "unitlevel.csv row 847 added"
         ],
-        "name": null,
+        "name": "小小鱗瀧左近次",
         "unit_id": 847
       },
       {
@@ -142,7 +142,7 @@
           "unitbuy.csv row 848 added",
           "unitlevel.csv row 848 added"
         ],
-        "name": null,
+        "name": "炭治郎貓",
         "unit_id": 848
       },
       {
@@ -151,7 +151,7 @@
           "unitbuy.csv row 849 added",
           "unitlevel.csv row 849 added"
         ],
-        "name": null,
+        "name": "禰豆子貓",
         "unit_id": 849
       },
       {
@@ -160,7 +160,7 @@
           "unitbuy.csv row 850 added",
           "unitlevel.csv row 850 added"
         ],
-        "name": null,
+        "name": "風魔小太郎",
         "unit_id": 850
       },
       {
@@ -169,7 +169,7 @@
           "unitbuy.csv row 851 added",
           "unitlevel.csv row 851 added"
         ],
-        "name": null,
+        "name": "送報貓",
         "unit_id": 851
       },
       {
@@ -178,7 +178,7 @@
           "unitbuy.csv row 852 added",
           "unitlevel.csv row 852 added"
         ],
-        "name": null,
+        "name": "殺意牛鳥貓",
         "unit_id": 852
       },
       {
@@ -187,7 +187,7 @@
           "unitbuy.csv row 853 added",
           "unitlevel.csv row 853 added"
         ],
-        "name": null,
+        "name": "熱衷靈異貓",
         "unit_id": 853
       }
     ],
@@ -5340,16 +5340,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit b584f08. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "14.7.0",
+    "game_version": "15.6.1",
     "lang": "tw",
     "region": "tw",
     "registry_status": "single-source",
-    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

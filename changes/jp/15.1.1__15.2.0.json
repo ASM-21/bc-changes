@@ -5,22 +5,22 @@
     "enemies_added": [
       {
         "enemy_id": 768,
-        "name": null,
+        "name": "アカンゾウ",
         "placeholder": false
       },
       {
         "enemy_id": 769,
-        "name": null,
+        "name": "トリニティ",
         "placeholder": false
       },
       {
         "enemy_id": 770,
-        "name": null,
+        "name": "殺意のウシネコノトリ",
         "placeholder": false
       },
       {
         "enemy_id": 771,
-        "name": null,
+        "name": "金のカオル君",
         "placeholder": false
       }
     ],
@@ -35,7 +35,7 @@
           "unitbuy.csv row 850 added",
           "unitlevel.csv row 850 added"
         ],
-        "name": null,
+        "name": "風魔小太郎",
         "unit_id": 850
       },
       {
@@ -44,7 +44,7 @@
           "unitbuy.csv row 851 added",
           "unitlevel.csv row 851 added"
         ],
-        "name": null,
+        "name": "ネコ新聞",
         "unit_id": 851
       },
       {
@@ -53,7 +53,7 @@
           "unitbuy.csv row 852 added",
           "unitlevel.csv row 852 added"
         ],
-        "name": null,
+        "name": "殺意のウシネコノトリ",
         "unit_id": 852
       },
       {
@@ -62,7 +62,7 @@
           "unitbuy.csv row 853 added",
           "unitlevel.csv row 853 added"
         ],
-        "name": null,
+        "name": "オカルトネコ",
         "unit_id": 853
       }
     ],
@@ -3621,16 +3621,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit b584f08. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "15.0.0",
+    "game_version": "15.7.2",
     "lang": "ja",
     "region": "jp",
     "registry_status": "single-source",
-    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

@@ -5,52 +5,52 @@
     "enemies_added": [
       {
         "enemy_id": 750,
-        "name": null,
+        "name": "怪人狗仔",
         "placeholder": false
       },
       {
         "enemy_id": 751,
-        "name": null,
+        "name": "惡麗莎白",
         "placeholder": false
       },
       {
         "enemy_id": 752,
-        "name": null,
+        "name": "企鵝夫人",
         "placeholder": false
       },
       {
         "enemy_id": 753,
-        "name": null,
+        "name": "顏面男爵",
         "placeholder": false
       },
       {
         "enemy_id": 754,
-        "name": null,
+        "name": "巨顏男爵",
         "placeholder": false
       },
       {
         "enemy_id": 755,
-        "name": null,
+        "name": "恐怖無尾熊球夫人",
         "placeholder": false
       },
       {
         "enemy_id": 756,
-        "name": null,
+        "name": "大恐怖無尾熊球夫人",
         "placeholder": false
       },
       {
         "enemy_id": 757,
-        "name": null,
+        "name": "極惡大帝瓦爾魔恩",
         "placeholder": false
       },
       {
         "enemy_id": 758,
-        "name": null,
+        "name": "超極惡大帝瓦爾魔恩",
         "placeholder": false
       },
       {
         "enemy_id": 759,
-        "name": null,
+        "name": "13週年紀念蛋糕狗仔",
         "placeholder": false
       }
     ],
@@ -58,7 +58,7 @@
     "forms_added": [
       {
         "form": 3,
-        "name": null,
+        "name": "超級斗笠地藏",
         "unit_id": 137
       }
     ],
@@ -71,7 +71,7 @@
           "unitbuy.csv row 830 added",
           "unitlevel.csv row 830 added"
         ],
-        "name": null,
+        "name": "獅子番長拉克雷斯",
         "unit_id": 830
       },
       {
@@ -80,7 +80,7 @@
           "unitbuy.csv row 831 added",
           "unitlevel.csv row 831 added"
         ],
-        "name": null,
+        "name": "領巾貓",
         "unit_id": 831
       },
       {
@@ -89,7 +89,7 @@
           "unitbuy.csv row 832 added",
           "unitlevel.csv row 832 added"
         ],
-        "name": null,
+        "name": "禮帽貓",
         "unit_id": 832
       },
       {
@@ -98,7 +98,7 @@
           "unitbuy.csv row 833 added",
           "unitlevel.csv row 833 added"
         ],
-        "name": null,
+        "name": "安全帽貓",
         "unit_id": 833
       },
       {
@@ -107,7 +107,7 @@
           "unitbuy.csv row 834 added",
           "unitlevel.csv row 834 added"
         ],
-        "name": null,
+        "name": "護目鏡貓",
         "unit_id": 834
       },
       {
@@ -116,7 +116,7 @@
           "unitbuy.csv row 835 added",
           "unitlevel.csv row 835 added"
         ],
-        "name": null,
+        "name": "彩帶貓",
         "unit_id": 835
       },
       {
@@ -125,7 +125,7 @@
           "unitbuy.csv row 836 added",
           "unitlevel.csv row 836 added"
         ],
-        "name": null,
+        "name": "貓咪王",
         "unit_id": 836
       }
     ],
@@ -4385,16 +4385,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit b584f08. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "14.7.0",
+    "game_version": "15.6.1",
     "lang": "tw",
     "region": "tw",
     "registry_status": "single-source",
-    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

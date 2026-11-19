@@ -57,7 +57,7 @@ From [changes/en/15.5.0__15.6.0.md](changes/en/15.5.0__15.6.0.md):
 
 | unit_id | Name (form 0) | Evidence |
 |---|---|---|
-| 873 | (no name) | unit874.csv added; unitbuy.csv row 873 added; unitlevel.csv row 873 added |
+| 873 | Metal Maiden Koneko | unit874.csv added; unitbuy.csv row 873 added; unitlevel.csv row 873 added |
 | 874 | (no name) | unit875.csv added; unitbuy.csv row 874 added; unitlevel.csv row 874 added |
 | 875 | (no name) | unit876.csv added; unitbuy.csv row 875 added; unitlevel.csv row 875 added |
 
@@ -65,7 +65,7 @@ From [changes/en/15.5.0__15.6.0.md](changes/en/15.5.0__15.6.0.md):
 
 | unit_id | form | Name |
 |---|---|---|
-| 196 | 3 | (no name) |
+| 196 | 3 | Catman Forever |
 
 #### New enemies
 
@@ -73,7 +73,7 @@ A placeholder row is an exact copy of the enemy table's template row (a single-s
 
 | enemy_id | Name | Placeholder row |
 |---|---|---|
-| 786 | (no name) | no |
+| 786 | Marquis Clionius | no |
 | 787 | (no name) | no |
 
 <!-- /claim -->

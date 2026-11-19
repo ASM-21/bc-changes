@@ -24,25 +24,25 @@
     "enemies": [
       {
         "enemy_id": 788,
-        "name": null
+        "name": "悠久山安慈"
       },
       {
         "enemy_id": 789,
-        "name": null
+        "name": "瀬田宗次郎"
       },
       {
         "enemy_id": 790,
-        "name": null
+        "name": "志々雄真実"
       },
       {
         "enemy_id": 791,
-        "name": null
+        "name": "比古清十郎"
       }
     ],
     "forms": [
       {
         "form": 3,
-        "name": null,
+        "name": "天雷の大精霊テラボルタ",
         "unit_id": 401
       }
     ],
@@ -62,7 +62,7 @@
           "unitbuy.csv row 877 only in jp",
           "unitlevel.csv row 877 only in jp"
         ],
-        "name": null,
+        "name": "いなばの白うさぎ",
         "unit_id": 877
       },
       {
@@ -71,7 +71,7 @@
           "unitbuy.csv row 878 only in jp",
           "unitlevel.csv row 878 only in jp"
         ],
-        "name": null,
+        "name": "悠久山安慈",
         "unit_id": 878
       },
       {
@@ -80,7 +80,7 @@
           "unitbuy.csv row 879 only in jp",
           "unitlevel.csv row 879 only in jp"
         ],
-        "name": null,
+        "name": "瀬田宗次郎",
         "unit_id": 879
       },
       {
@@ -89,7 +89,7 @@
           "unitbuy.csv row 880 only in jp",
           "unitlevel.csv row 880 only in jp"
         ],
-        "name": null,
+        "name": "志々雄真実",
         "unit_id": 880
       },
       {
@@ -98,7 +98,7 @@
           "unitbuy.csv row 881 only in jp",
           "unitlevel.csv row 881 only in jp"
         ],
-        "name": null,
+        "name": "比古清十郎",
         "unit_id": 881
       }
     ]
@@ -1226,13 +1226,13 @@
       "file": "unitlevel.csv"
     }
   ],
-  "inputs_sha256": "023537f0779d21a9d6ba735954d6b283c429fa2cd61457ad0551a69311351297",
+  "inputs_sha256": "ffec740c9a78bdd25c5c2e6fa6de56027dbb008ecb2f1e8b6c7bd8da0dbad732",
   "names": {
-    "game_version": "15.0.0",
+    "game_version": "15.7.2",
     "lang": "ja",
     "region": "jp",
     "registry_status": "single-source",
-    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

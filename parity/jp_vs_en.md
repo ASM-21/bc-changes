@@ -9,7 +9,7 @@
 
 Rows and files listed here are in jp data 15.7.2 (folder game_data/jp/15.7.2, upstream commit 8644713, committed 2026-10-24 or earlier) but not in en data 15.6.1 (folder game_data/en/15.6.1, upstream commit 8644713, committed 2026-10-24 or earlier). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. Commit dates are when the data was uploaded, not release dates. Rows that are exact copies of a family's placeholder row are left out; that rule rests on one source.
 
-IDs follow bc-dataset's ID scheme. Names are from bc-dataset's names table for jp 15.0.0 (bc-dataset commit `b584f08`), shown for every version because IDs do not change; status: registry single-source, suite label single-source.
+IDs follow bc-dataset's ID scheme. Names are from bc-dataset's names table for jp 15.7.2 (bc-dataset commit `f48d1eb`), shown for every version because IDs do not change; status: registry single-source, suite label single-source.
 
 Full data: `jp_vs_en.json` and its detail files.
 
@@ -34,26 +34,26 @@ Full data: `jp_vs_en.json` and its detail files.
 | unit_id | Name (form 0) | Evidence |
 |---|---|---|
 | 876 | (no name) | unit877.csv only in jp; unitbuy.csv row 876 only in jp; unitlevel.csv row 876 only in jp |
-| 877 | (no name) | unit878.csv only in jp; unitbuy.csv row 877 only in jp; unitlevel.csv row 877 only in jp |
-| 878 | (no name) | unit879.csv only in jp; unitbuy.csv row 878 only in jp; unitlevel.csv row 878 only in jp |
-| 879 | (no name) | unit880.csv only in jp; unitbuy.csv row 879 only in jp; unitlevel.csv row 879 only in jp |
-| 880 | (no name) | unit881.csv only in jp; unitbuy.csv row 880 only in jp; unitlevel.csv row 880 only in jp |
-| 881 | (no name) | unit882.csv only in jp; unitbuy.csv row 881 only in jp; unitlevel.csv row 881 only in jp |
+| 877 | いなばの白うさぎ | unit878.csv only in jp; unitbuy.csv row 877 only in jp; unitlevel.csv row 877 only in jp |
+| 878 | 悠久山安慈 | unit879.csv only in jp; unitbuy.csv row 878 only in jp; unitlevel.csv row 878 only in jp |
+| 879 | 瀬田宗次郎 | unit880.csv only in jp; unitbuy.csv row 879 only in jp; unitlevel.csv row 879 only in jp |
+| 880 | 志々雄真実 | unit881.csv only in jp; unitbuy.csv row 880 only in jp; unitlevel.csv row 880 only in jp |
+| 881 | 比古清十郎 | unit882.csv only in jp; unitbuy.csv row 881 only in jp; unitlevel.csv row 881 only in jp |
 
 ## Forms only in jp data
 
 | unit_id | form | Name |
 |---|---|---|
-| 401 | 3 | (no name) |
+| 401 | 3 | 天雷の大精霊テラボルタ |
 
 ## Enemies only in jp data
 
 | enemy_id | Name |
 |---|---|
-| 788 | (no name) |
-| 789 | (no name) |
-| 790 | (no name) |
-| 791 | (no name) |
+| 788 | 悠久山安慈 |
+| 789 | 瀬田宗次郎 |
+| 790 | 志々雄真実 |
+| 791 | 比古清十郎 |
 
 ## Files only in jp data
 
@@ -125,23 +125,23 @@ Full data: `jp_vs_en.json` and its detail files.
 
 | File | Row | Entity | Values |
 |---|---|---|---|
-| `t_unit.csv` | 790 | enemy 788 | `35000,2,8,1600,150,360,3000,0,320,0,0,1` and 101 more |
-| `t_unit.csv` | 791 | enemy 789 | `10000,5,10,500,60,400,2000,0,320,0,0,1` and 101 more |
-| `t_unit.csv` | 792 | enemy 790 | `528000,1,10,4730,40,350,3000,0,320,0,0,1` and 101 more |
-| `t_unit.csv` | 793 | enemy 791 | `1600000,2,12,100000,85,410,3000,0,320,0,0,1` and 101 more |
-| `unit402.csv` | 3 | unit 401 form 3 | `3800,3,20,2000,50,370,2550,1375,0,320,0,0` and 106 more |
+| `t_unit.csv` | 790 | enemy 788 (悠久山安慈) | `35000,2,8,1600,150,360,3000,0,320,0,0,1` and 101 more |
+| `t_unit.csv` | 791 | enemy 789 (瀬田宗次郎) | `10000,5,10,500,60,400,2000,0,320,0,0,1` and 101 more |
+| `t_unit.csv` | 792 | enemy 790 (志々雄真実) | `528000,1,10,4730,40,350,3000,0,320,0,0,1` and 101 more |
+| `t_unit.csv` | 793 | enemy 791 (比古清十郎) | `1600000,2,12,100000,85,410,3000,0,320,0,0,1` and 101 more |
+| `unit402.csv` | 3 | unit 401 form 3 (天雷の大精霊テラボルタ) | `3800,3,20,2000,50,370,2550,1375,0,320,0,0` and 106 more |
 | `unitbuy.csv` | 876 | unit 876 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitbuy.csv` | 877 | unit 877 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitbuy.csv` | 878 | unit 878 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitbuy.csv` | 879 | unit 879 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitbuy.csv` | 880 | unit 880 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitbuy.csv` | 881 | unit 881 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 877 | unit 877 (いなばの白うさぎ) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 878 | unit 878 (悠久山安慈) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 879 | unit 879 (瀬田宗次郎) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 880 | unit 880 (志々雄真実) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 881 | unit 881 (比古清十郎) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
 | `unitlevel.csv` | 876 | unit 876 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
-| `unitlevel.csv` | 877 | unit 877 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
-| `unitlevel.csv` | 878 | unit 878 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
-| `unitlevel.csv` | 879 | unit 879 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
-| `unitlevel.csv` | 880 | unit 880 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
-| `unitlevel.csv` | 881 | unit 881 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 877 | unit 877 (いなばの白うさぎ) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 878 | unit 878 (悠久山安慈) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 879 | unit 879 (瀬田宗次郎) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 880 | unit 880 (志々雄真実) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 881 | unit 881 (比古清十郎) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
 
 ## Same row, different value or column in one region only
 

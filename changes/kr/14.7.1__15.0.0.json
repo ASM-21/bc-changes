@@ -5,52 +5,52 @@
     "enemies_added": [
       {
         "enemy_id": 750,
-        "name": null,
+        "name": "괴인 멍뭉이",
         "placeholder": false
       },
       {
         "enemy_id": 751,
-        "name": null,
+        "name": "마인자베스",
         "placeholder": false
       },
       {
         "enemy_id": 752,
-        "name": null,
+        "name": "미세스 펭",
         "placeholder": false
       },
       {
         "enemy_id": 753,
-        "name": null,
+        "name": "남작이군",
         "placeholder": false
       },
       {
         "enemy_id": 754,
-        "name": null,
+        "name": "빅남작이군",
         "placeholder": false
       },
       {
         "enemy_id": 755,
-        "name": null,
+        "name": "코알락교 부인",
         "placeholder": false
       },
       {
         "enemy_id": 756,
-        "name": null,
+        "name": "코알락교 대부인",
         "placeholder": false
       },
       {
         "enemy_id": 757,
-        "name": null,
+        "name": "극악대제 마인몬",
         "placeholder": false
       },
       {
         "enemy_id": 758,
-        "name": null,
+        "name": "초극악대제 마인몬",
         "placeholder": false
       },
       {
         "enemy_id": 759,
-        "name": null,
+        "name": "13주년 기념 케이크 멍뭉이",
         "placeholder": false
       }
     ],
@@ -58,7 +58,7 @@
     "forms_added": [
       {
         "form": 3,
-        "name": null,
+        "name": "울트라 석공 냥돌이",
         "unit_id": 137
       }
     ],
@@ -71,7 +71,7 @@
           "unitbuy.csv row 830 added",
           "unitlevel.csv row 830 added"
         ],
-        "name": null,
+        "name": "라클레스",
         "unit_id": 830
       },
       {
@@ -80,7 +80,7 @@
           "unitbuy.csv row 831 added",
           "unitlevel.csv row 831 added"
         ],
-        "name": null,
+        "name": "스카프 냥코",
         "unit_id": 831
       },
       {
@@ -89,7 +89,7 @@
           "unitbuy.csv row 832 added",
           "unitlevel.csv row 832 added"
         ],
-        "name": null,
+        "name": "페도라 냥코",
         "unit_id": 832
       },
       {
@@ -98,7 +98,7 @@
           "unitbuy.csv row 833 added",
           "unitlevel.csv row 833 added"
         ],
-        "name": null,
+        "name": "헬멧 냥코",
         "unit_id": 833
       },
       {
@@ -107,7 +107,7 @@
           "unitbuy.csv row 834 added",
           "unitlevel.csv row 834 added"
         ],
-        "name": null,
+        "name": "고글 냥코",
         "unit_id": 834
       },
       {
@@ -116,7 +116,7 @@
           "unitbuy.csv row 835 added",
           "unitlevel.csv row 835 added"
         ],
-        "name": null,
+        "name": "리본 냥코",
         "unit_id": 835
       },
       {
@@ -125,7 +125,7 @@
           "unitbuy.csv row 836 added",
           "unitlevel.csv row 836 added"
         ],
-        "name": null,
+        "name": "냥코 킹",
         "unit_id": 836
       }
     ],
@@ -4385,16 +4385,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit b584f08. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "14.7.0",
+    "game_version": "15.6.1",
     "lang": "ko",
     "region": "kr",
     "registry_status": "single-source",
-    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

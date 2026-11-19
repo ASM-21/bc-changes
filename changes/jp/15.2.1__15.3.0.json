@@ -5,12 +5,12 @@
     "enemies_added": [
       {
         "enemy_id": 772,
-        "name": null,
+        "name": "淘の賢者ダーヴィン",
         "placeholder": false
       },
       {
         "enemy_id": 773,
-        "name": null,
+        "name": "にゃんこ村のネコ",
         "placeholder": false
       },
       {
@@ -20,17 +20,17 @@
       },
       {
         "enemy_id": 775,
-        "name": null,
+        "name": "操られしシルバーにゃんこ",
         "placeholder": false
       },
       {
         "enemy_id": 776,
-        "name": null,
+        "name": "操られしゴールドにゃんこ",
         "placeholder": false
       },
       {
         "enemy_id": 777,
-        "name": null,
+        "name": "魅惑の魔導士ヴィボーン",
         "placeholder": false
       }
     ],
@@ -38,7 +38,7 @@
     "forms_added": [
       {
         "form": 3,
-        "name": null,
+        "name": "ネコクエストヘブン",
         "unit_id": 427
       }
     ],
@@ -51,7 +51,7 @@
           "unitbuy.csv row 854 added",
           "unitlevel.csv row 854 added"
         ],
-        "name": null,
+        "name": "淘の賢者ダーヴィン",
         "unit_id": 854
       },
       {
@@ -69,7 +69,7 @@
           "unitbuy.csv row 856 added",
           "unitlevel.csv row 856 added"
         ],
-        "name": null,
+        "name": "にゃんこ村のネコ",
         "unit_id": 856
       },
       {
@@ -78,7 +78,7 @@
           "unitbuy.csv row 857 added",
           "unitlevel.csv row 857 added"
         ],
-        "name": null,
+        "name": "バリスタにゃんこ",
         "unit_id": 857
       },
       {
@@ -87,7 +87,7 @@
           "unitbuy.csv row 858 added",
           "unitlevel.csv row 858 added"
         ],
-        "name": null,
+        "name": "司令官にゃんこ",
         "unit_id": 858
       },
       {
@@ -96,7 +96,7 @@
           "unitbuy.csv row 859 added",
           "unitlevel.csv row 859 added"
         ],
-        "name": null,
+        "name": "孤月の騎士ルーノス",
         "unit_id": 859
       },
       {
@@ -5858,16 +5858,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit b584f08. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "15.0.0",
+    "game_version": "15.7.2",
     "lang": "ja",
     "region": "jp",
     "registry_status": "single-source",
-    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

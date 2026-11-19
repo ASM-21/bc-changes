@@ -335,7 +335,7 @@
   ],
   "layout": "game_data/<region>/<version>/DataLocal",
   "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git",
-  "retrieved_utc": "2026-11-15T05:27:19Z",
+  "retrieved_utc": "2026-11-19T22:58:08Z",
   "schema_version": "1.0.0",
   "user_agent": "bc-changes (+https://github.com/ASM-21/bc-changes)"
 }
