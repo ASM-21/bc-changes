@@ -22,6 +22,8 @@ On 2026-11-19 the first live run (GitHub Actions run 43681134056 of 2026-11-15, 
 
 Two claim-producer defects found during the redo (D68) were fixed the same day (D69): the README's example block came out empty, and the parity date claims said "uploaded" for a live commit date. The example now shows EN 15.5.0 to 15.6.0, the newest EN report that changed at least one file; the parity dates read "uploaded 2026-10-24 or earlier" for the Forgejo data. No diff value changed. The runner's patch step, which dropped the unit138 deletion, now stages with `git add -A` and diffs the index (runner commit `dc1e137`).
 
+On 2026-11-19 the bc-dataset inputs moved to `f48d1eb`, whose tables are the live data (D70). The vendored slices were regenerated: names for EN, KR and TW 15.6.1 and JP 15.7.2, and 16 stat columns labeled cross-checked* (none confirmed, so no column name is applied). The reports are not rebuilt yet: the names are part of every pair's fingerprint, and the rebuild needs the Forgejo, so it is the next live run in GitHub Actions. bd1c9ea is checked as the last audited head: it is the commit that added the delta-audit section to docs/AUDIT.md.
+
 ## Commits since the delta audit (last audited head `bd1c9ea`)
 
 | Commit | What |
@@ -34,9 +36,12 @@ Two claim-producer defects found during the redo (D68) were fixed the same day (
 | `ec52b94` | First live run: record and checks in docs/LIVE_DATA.md, D68, HUMAN_VERIFICATION step 4, CHANGELOG. |
 | `be18f19` | AUDIT post-audit rows for D67 and D68; PROGRESS. |
 | `969b317` | Claims: README example no longer empty; parity date wording follows `date_kind`; `tests/test_claim_producers.py` (D69). |
-| this commit | D69 and the D68 note on the runner fix; CHANGELOG; AUDIT row for D69; PROGRESS. |
+| `b43190e` | D69 and the D68 note on the runner fix; CHANGELOG; AUDIT row for D69; PROGRESS. |
+| `b14029e` | bc-dataset inputs: snapshot of `f48d1eb` (live data), by the orchestrator. |
+| `b3f23ac` | Re-vendor from `f48d1eb`: names and registry slices, cross-checked* labels, parser parity notes, Q18 and Q19, tests (D70). |
+| this commit | AUDIT row for D70; PROGRESS. |
 
-Resume prompt: Run a delta audit of `bd1c9ea..HEAD` in a fresh session that did not build this repo, the way the 2026-11-06 delta audit did (docs/AUDIT.md, first section): fresh clone, `make verify` and `make ship-check`; check each commit in the table above against its decision (D66 to D69); re-derive a random sample of records from the new live pairs from raw BCData on Forgejo commit `8644713` (in GitHub Actions; this sandbox cannot reach it); check that the `unit138.csv.jsonl` removal matches the run's `changed_files.txt`; repeat the bc-dataset cross-check of docs/LIVE_DATA.md "Runs"; and check the D69 producer fixes and their tests, including the choice of the newest EN pair that changed a file for the README example. After that, Andrew's steps: HUMAN_VERIFICATION step 4 (the held pairs), then LAUNCH_CHECKLIST.md.
+Resume prompt: Run a delta audit of `bd1c9ea..HEAD` in a fresh session that did not build this repo, the way the 2026-11-06 delta audit did (docs/AUDIT.md, first section): fresh clone, `make verify` and `make ship-check`; check each commit in the table above against its decision (D66 to D70); re-derive a random sample of records from the new live pairs from raw BCData on Forgejo commit `8644713` (in GitHub Actions; this sandbox cannot reach it); check that the `unit138.csv.jsonl` removal matches the run's `changed_files.txt`; repeat the bc-dataset cross-check of docs/LIVE_DATA.md "Runs"; and check the D69 producer fixes and their tests, including the choice of the newest EN pair that changed a file for the README example; check the D70 re-vendor (rerun `bc-changes vendor` and expect no change; the 16 cross-checked* columns against bc-dataset's registry) and its placeholder and form-count findings (Q18, Q19); and, once the next live run has rebuilt every pair with the new names, check that rebuild too. After that, Andrew's steps: HUMAN_VERIFICATION step 4 (the held pairs), then LAUNCH_CHECKLIST.md.
 
 ## Stage 2 record
 
@@ -72,7 +77,9 @@ Not verified here: the site in a browser, and the first run in GitHub Actions (F
 - The live Forgejo source is on since D67 (fieryhenry agreed on 2026-11-09); the first live run is applied (D68). The scheduled update workflow in the public repo has not run yet (FIRST_RUN_CHECKLIST).
 - Four held pairs, 14.3 to 14.4, wait for Andrew's review (HUMAN_VERIFICATION step 4).
 - Reports and the parity note keep the fixed sentence "Commit dates are when the data was uploaded" next to live dates that say "date of the commit read"; tightening it needs a new report format and a rebuild (D69).
-- If bc-dataset's audit changes its registry, IDs or names, re-vendor and rebuild (Q16, MAINTAINING).
+- The committed reports still use the `b584f08` names: every pair and the parity report rebuild with the `f48d1eb` names at the next live run in GitHub Actions (D70). Run it before the delta audit.
+- Stand-in unit files and rows above the form count: proposals Q18 and Q19, for Andrew (Q18 follows bc-dataset D-61, which also waits for him).
+- bc-dataset's delta audit of its changes since `b584f08` has not run; if it changes its registry, IDs or names, re-vendor and rebuild (Q16, MAINTAINING).
 
 ## Resume prompt
 Stage 2 is complete. Start Stage 3 with its own audit prompt in a fresh session.
