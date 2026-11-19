@@ -86,6 +86,7 @@
     "183": "Cyberhorn",
     "184": "Mistress Celeboodle",
     "185": "Professor A.",
+    "186": "111M DL Anniv. Doge Cake",
     "189": "MARS PEOPLE",
     "190": "DONALD MORDEN",
     "191": "ALLEN O'NEIL",
@@ -243,7 +244,14 @@
     "365": "Corporal Weyland",
     "366": "Spacefish Jones",
     "367": "The Cat God",
+    "368": "Saber",
+    "369": "Lancer",
     "37": "Owlbrow",
+    "370": "Archer",
+    "371": "Rider",
+    "372": "Gilgamesh",
+    "373": "Rin Tohsaka",
+    "374": "Illyasviel",
     "375": "Youcan",
     "377": "Super Cosmic Cyclone",
     "379": "Winged Pigge",
@@ -296,6 +304,7 @@
     "439": "Li'l Bore",
     "44": "Dober P.D",
     "440": "Bears Be Back",
+    "441": "Saber Alter",
     "442": "Ms. Madonna",
     "443": "Mesocosmocyclone",
     "444": "Gardeneel Bros.",
@@ -316,8 +325,16 @@
     "478": "Li'l Cake Doge",
     "479": "Puffsley's Comet",
     "48": "St. Pigge the 2nd",
-    "49": "J.K Bun Bun",
-    "491": "Black Okame",
+    "480": "Ryu",
+    "481": "Chun-Li",
+    "482": "Guile",
+    "483": "Zangief",
+    "484": "Blanka",
+    "485": "Dhalsim",
+    "486": "Ken",
+    "488": "Akuma",
+    "49": "J.K. Bun Bun",
+    "491": "Masked Okame",
     "492": "Heavenly Herald Papuu",
     "493": "Queen Mother V",
     "495": "Kappy Jr.",
@@ -329,7 +346,7 @@
     "50": "Bun Bun Black",
     "506": "Everlord Wanwan",
     "507": "Messier",
-    "51": "Gory Black",
+    "51": "Gory Dark",
     "510": "Le'Grim",
     "511": "Death Angel Z-Onel",
     "512": "Li'l Zyclone",
@@ -343,7 +360,12 @@
     "525": "Super Hyppoh",
     "526": "Idi:Re",
     "527": "Zollow",
+    "528": "E. Honda",
+    "529": "Balrog",
     "53": "Director Kurosawah",
+    "530": "Vega",
+    "531": "Sagat",
+    "532": "M. Bison",
     "535": "Evil Emperor Cat",
     "538": "Bore Jr.",
     "539": "Chocolate Doge",
@@ -378,7 +400,7 @@
     "58": "CyberFace",
     "580": "White Wind",
     "581": "Red Wind",
-    "582": "Black Wind",
+    "582": "Dark Wind",
     "583": "Medu-san",
     "584": "Miz Devil",
     "585": "Sathankhamun VIII",
@@ -409,6 +431,8 @@
     "615": "Great Angel Chibinel",
     "616": "Spiritual Yulala",
     "62": "Chief Peng",
+    "622": "Sakura",
+    "623": "Luke",
     "624": "Cumulus Gallus",
     "627": "Ancient Magamojoe",
     "628": "Great Ape Luza",
@@ -455,6 +479,7 @@
     "672": "11th Anniv. Doge Cake",
     "674": "Esoteric Uril",
     "675": "SOL DAE ROKKER",
+    "676": "Dragon Doge",
     "677": "Sage of Mind Soractes",
     "679": "Dogenstein",
     "680": "Tarsiriel",
@@ -477,7 +502,7 @@
     "698": "Oldstrich",
     "699": "Sage of Life Dr. Nova",
     "7": "Baa Baa",
-    "70": "Black Cyclone",
+    "70": "Dark Cyclone",
     "700": "Idi:Ne",
     "701": "Cafeteria Cat",
     "702": "Bannerman Doge",
@@ -504,7 +529,7 @@
     "726": "Kaoru Hanayama",
     "727": "Katsumi Orochi",
     "728": "Jack Hammer",
-    "729": "Sage of Logic Newton",
+    "729": "Sage of Logic Newtone",
     "730": "Sonic",
     "731": "Tails",
     "732": "Knuckles",
@@ -518,10 +543,36 @@
     "743": "Jumbo Jones",
     "744": "Deathshund",
     "745": "Darkmadillo",
+    "748": "Cammy",
+    "749": "Juri",
     "75": "Crazed Cat",
+    "750": "Kaijin Doge",
+    "751": "Malizabeth",
+    "752": "Madam Peng",
+    "753": "Baron Face",
+    "754": "Archbaron Face",
+    "755": "Countess Koryessa",
+    "756": "High Countess Koryessa",
+    "757": "Emperor Warumongar",
+    "758": "Grand Emperor Warumongar",
+    "759": "13th Anniv. Doge Cake",
     "76": "Crazed Tank Cat",
+    "760": "Horse Doge",
+    "761": "Rui",
+    "762": "Enmu",
+    "763": "Akaza",
+    "764": "Demon Doge",
+    "765": "Demon Gory",
+    "766": "Demon Teacher Bear",
+    "768": "Le'Prude",
+    "769": "Poultrio",
     "77": "Crazed Axe Cat",
+    "770": "Killer Cowbird Cat",
+    "771": "The Golden Face",
+    "772": "Sage of Selection Darvin",
+    "778": "True Assassin",
     "78": "Crazed Gross Cat",
+    "786": "Marquis Clionius",
     "79": "Crazed Cow Cat",
     "8": "Sir Seal",
     "80": "Crazed Bird Cat",
@@ -546,17 +597,17 @@
     "98": "Healer",
     "99": "Sunny Celeboodle"
   },
-  "game_version": "14.7.0",
+  "game_version": "15.6.1",
   "lang": "en",
   "provenance": {
-    "asset_name": "bc-dataset-en-14.7.0.zip",
-    "asset_sha256": "c732e3d476f3a068e4d3528185a82113b5ee5dadd1bb4a98605cda4f45d644cc",
+    "asset_name": "bc-dataset-en-15.6.1.zip",
+    "asset_sha256": "a6381d9708fe148616b3896231fb56d1cb60f94b3558a102f5153f6bb33e4c82",
     "audited": true,
     "note": "Names only, from bc-dataset's names table (DECISIONS D39). Read from a dry-run release that is not published.",
     "published": false,
-    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
-    "vendored_on": "2026-11-05"
+    "vendored_on": "2026-11-19"
   },
   "region": "en",
   "schema_version": "1.0.0",
@@ -598,17 +649,17 @@
     "105": [
       "Kuu",
       "Kuu, type γ",
-      "Divine Kuu"
+      "Divine Kuu γ"
     ],
     "106": [
       "Kai",
       "Kai, type μ",
-      "Divine Kai"
+      "Divine Kai μ"
     ],
     "107": [
       "Coppermine",
       "Coppermine, type κ",
-      "Divine Coppermine"
+      "Divine Coppermine κ"
     ],
     "108": [
       "Cat Bros",
@@ -759,7 +810,8 @@
     "137": [
       "Kasa Jizo",
       "Jizo's Moving Castle",
-      "Jizo's Mega-Castle"
+      "Jizo's Mega-Castle",
+      "Ultra Kasa Jizo"
     ],
     "138": [
       "Princess Kaguya",
@@ -854,12 +906,12 @@
     "159": [
       "Kalisa",
       "Kalisa, type χ",
-      "Divine Kalisa"
+      "Divine Kalisa χ"
     ],
     "16": [
       "Moneko",
-      "Miss MONEKO",
-      "Superstar MONEKO"
+      "Miss Moneko",
+      "Superstar Moneko"
     ],
     "160": [
       "Yurinchi",
@@ -932,7 +984,7 @@
     ],
     "18": [
       "Ninja Cat",
-      "Ninja Frog Cat",
+      "Frog Ninja Cat",
       "Flying Ninja Cat"
     ],
     "180": [
@@ -1003,7 +1055,8 @@
     "196": [
       "Catman",
       "Dark Catman",
-      "Ultimate Catman"
+      "Ultimate Catman",
+      "Catman Forever"
     ],
     "197": [
       "Psychocat",
@@ -1301,7 +1354,7 @@
     ],
     "274": [
       "Tropical Kalisa",
-      "Tropical Kalisa, type X"
+      "Tropical Kalisa, type χ"
     ],
     "275": [
       "Midsummer Rabbit",
@@ -1539,7 +1592,7 @@
     ],
     "324": [
       "Curling Cat",
-      "Zamboney Cat",
+      "Cleanerbot Cat",
       "Green Shell Cat"
     ],
     "325": [
@@ -1658,7 +1711,7 @@
     "351": [
       "Twinstars",
       "Twinstars, type Φ",
-      "Divine Twinstars"
+      "Divine Twinstars Φ"
     ],
     "352": [
       "Hermit Cat",
@@ -1981,7 +2034,8 @@
     "417": [
       "Mighty Thermae D-Lux",
       "Subterra Guardians",
-      "Subterra Sentinels"
+      "Subterra Sentinels",
+      "Subterra Saviors"
     ],
     "418": [
       "Crazed Moneko",
@@ -2012,7 +2066,8 @@
     "427": [
       "Cat Clan Heroes",
       "Cat Guild Heroes",
-      "Cat Quest Heroes"
+      "Cat Quest Heroes",
+      "Heavenly Cat Heroes"
     ],
     "428": [
       "Souma Cat",
@@ -2114,8 +2169,9 @@
       "Immortal Miyamoto"
     ],
     "449": [
-      "Headmistress Jeanne",
-      "Headmistress Jeanne ψ"
+      "Jeanne",
+      "Jeanne, type ψ",
+      "Divine Jeanne ψ"
     ],
     "45": [
       "Maiko Cat",
@@ -2137,7 +2193,8 @@
     ],
     "455": [
       "Wonder MOMOCO",
-      "Cutie MOMOCO"
+      "Cutie MOMOCO",
+      "Starlight MOMOCO"
     ],
     "456": [
       "Sakura Matou",
@@ -2317,7 +2374,8 @@
     "496": [
       "Narita Kaihime",
       "Wargod Kaihime",
-      "Immortal Kaihime"
+      "Immortal Kaihime",
+      "Cleansing Flame Kaihime"
     ],
     "497": [
       "Shakurel Cat",
@@ -2352,7 +2410,11 @@
     "502": [
       "Myrcia",
       "Myrcia, type ξ",
-      "Divine Myrcia"
+      "Divine Myrcia ξ"
+    ],
+    "504": [
+      "Burgle Boss Cat (Retired)",
+      "Burgle Boss Cat (Prime)"
     ],
     "505": [
       "Relentless Gladios",
@@ -2366,7 +2428,8 @@
     ],
     "507": [
       "Mightycat",
-      "Supercat"
+      "Supercat",
+      "Ironcat"
     ],
     "508": [
       "Ryu Cat",
@@ -2412,7 +2475,8 @@
     ],
     "517": [
       "Ken",
-      "Ken CC"
+      "Ken CC",
+      "Crimson King of Battle Ken"
     ],
     "518": [
       "Akuma Giraffe",
@@ -2731,7 +2795,7 @@
     ],
     "588": [
       "First-Love Myrcia",
-      "First-Love Myrcia ξ"
+      "First-Love Myrcia, type ξ"
     ],
     "589": [
       "Valentine's Neneko",
@@ -2875,13 +2939,13 @@
       "Devil Hunter Satoru"
     ],
     "618": [
-      "Shiro Amakusa",
+      "Amakusa Shiro",
       "Wargod Amakusa",
       "Immortal Amakusa"
     ],
     "619": [
       "Lilin",
-      "Lilin π",
+      "Lilin, type π",
       "Divine Lilin π"
     ],
     "62": [
@@ -2992,9 +3056,9 @@
       "Macho Firecracker Cat"
     ],
     "647": [
-      "Huntress Terun",
-      "Huntress Terun ζ",
-      "Divine Huntress Terun ζ"
+      "Terun",
+      "Terun, type ζ",
+      "Divine Terun ζ"
     ],
     "648": [
       "Lovestruck Lesser Demon",
@@ -3076,7 +3140,7 @@
     ],
     "663": [
       "Ancient Egg: N103",
-      "Black Egg: N103",
+      "Dark Egg: N103",
       "Gas Mask Cat"
     ],
     "664": [
@@ -3091,7 +3155,7 @@
     ],
     "666": [
       "Night Beach Lilin",
-      "Night Beach Lilinπ"
+      "Night Beach Lilin, type π"
     ],
     "667": [
       "Brainwashed Bird Cat",
@@ -3127,8 +3191,6 @@
       "Genma Saotome"
     ],
     "673": [
-      "ネコチーター",
-      null,
       "ネコチーター"
     ],
     "674": [
@@ -3197,7 +3259,7 @@
     ],
     "687": [
       "Reindeer Terun",
-      "Reindeer Terunζ"
+      "Reindeer Terun, type ζ"
     ],
     "688": [
       "Brainwashed Lizard Cat",
@@ -3310,7 +3372,8 @@
     ],
     "712": [
       "Kaoluga",
-      "Kaoluga Pasalan"
+      "Kaolan Pasalan",
+      "Kaolan Tatalan"
     ],
     "713": [
       "Ancient Egg: N203",
@@ -3319,8 +3382,7 @@
     ],
     "714": [
       "Coastal Explorer Kanna",
-      "Deep-Diver Kanna",
-      "Great Deep-Diver Kanna"
+      "Deep-Diver Kanna"
     ],
     "715": [
       "Mighty Sphinx Korps",
@@ -3343,7 +3405,8 @@
     ],
     "719": [
       "Tekachi",
-      "Tetsukachi"
+      "Tetsukachi",
+      "Adamankachi"
     ],
     "72": [
       "Maeda Keiji",
@@ -3375,7 +3438,8 @@
     ],
     "725": [
       "Ninja Girl Tomoe",
-      "Gourmand Ninja Girl Tomoe"
+      "Gourmand Ninja Girl Tomoe",
+      "Sugar Rush Shinobi Tomoe"
     ],
     "726": [
       "Medal King",
@@ -3406,7 +3470,8 @@
     ],
     "733": [
       "Pegasa",
-      "Pegasa ν"
+      "Pegasa, type ν",
+      "Divine Pegasa ν"
     ],
     "735": [
       "Principal Cat",
@@ -3418,7 +3483,7 @@
     ],
     "737": [
       "Floral Kalisa",
-      "Floral Kalisa, type X"
+      "Floral Kalisa, type χ"
     ],
     "738": [
       "Izanami of Dusk",
@@ -3472,8 +3537,8 @@
     "75": [
       "Windy",
       "Windy, type α",
-      "Divine Windy",
-      "Ultimate Windy"
+      "Divine Windy α",
+      "Ultimate Windy α"
     ],
     "750": [
       "Li'l Kaoru",
@@ -3510,13 +3575,13 @@
     ],
     "759": [
       "Music Fest Thundia",
-      "Music Fest Thundia β"
+      "Music Fest Thundia, type β"
     ],
     "76": [
       "Thundia",
       "Thundia, type β",
-      "Divine Thundia",
-      "Ultimate Thundia"
+      "Divine Thundia β",
+      "Ultimate Thundia β"
     ],
     "760": [
       "Gunduros",
@@ -3673,8 +3738,8 @@
       "Gentleman Bros."
     ],
     "801": [
-      "Master of Logic Newton",
-      "Master of Logic Mewton"
+      "Master of Logic Newtone",
+      "Master of Logic Mewtone"
     ],
     "803": [
       "Sonic",
@@ -3743,7 +3808,7 @@
     ],
     "820": [
       "Seaside Pegasa",
-      "Seaside Pegasa v"
+      "Seaside Pegasa, type v"
     ],
     "822": [
       "Consultant Cat",
@@ -3753,30 +3818,184 @@
       "Sorceress Sidmi",
       "Flame Mage Sidmi"
     ],
+    "826": [
+      "Cammy",
+      "Cammy CC"
+    ],
+    "827": [
+      "Juri",
+      "Juri CC"
+    ],
+    "828": [
+      "Zangief Cat",
+      "Zangief Cat CC"
+    ],
+    "829": [
+      "Jamie Cat",
+      "Jamie Cat CC"
+    ],
     "83": [
       "Sodom",
       "Earth King Sodom",
       "God-Emperor Sodom"
+    ],
+    "830": [
+      "Raclesa",
+      "Raclesa, type Σ"
+    ],
+    "831": [
+      "Scarf Cat",
+      "Red Nyanko Ranger"
+    ],
+    "832": [
+      "Fedora Cat",
+      "Blue Nyanko Ranger"
+    ],
+    "833": [
+      "Helmet Cat",
+      "Yellow Nyanko Ranger"
+    ],
+    "834": [
+      "Goggles Cat",
+      "Green Nyanko Ranger"
+    ],
+    "835": [
+      "Ribbon Cat",
+      "Pink Nyanko Ranger"
+    ],
+    "836": [
+      "Giga-Nyan Rex",
+      "Giga-Nyan Prime DX"
+    ],
+    "837": [
+      "Squire Luno",
+      "Lunos the Luminous"
     ],
     "84": [
       "Megidora",
       "Holy Dragon Megidora",
       "God-Emperor Megidora"
     ],
+    "840": [
+      "Tanjiro Kamado",
+      "Tanjiro Kamado CC"
+    ],
+    "841": [
+      "Nezuko Kamado",
+      "Nezuko Kamado CC"
+    ],
+    "842": [
+      "Zenitsu Agatsuma",
+      "Zenitsu Agatsuma CC"
+    ],
+    "843": [
+      "Inosuke Hashibira",
+      "Inosuke Hashibira CC"
+    ],
+    "844": [
+      "Giyu Tomioka",
+      "Giyu Tomioka CC"
+    ],
+    "845": [
+      "Shinobu Kocho",
+      "Shinobu Kocho CC"
+    ],
+    "846": [
+      "Kyojuro Rengoku",
+      "Kyojuro Rengoku CC"
+    ],
+    "847": [
+      "Li'l Sakonji Urokodaki",
+      "Li'l Sakonji Urokodaki CC"
+    ],
+    "848": [
+      "Tanjiro Cat",
+      "Tanjiro Cat CC"
+    ],
+    "849": [
+      "Nezuko Cat",
+      "Nezuko Cat CC"
+    ],
     "85": [
       "Vars",
       "Dragon King Vars",
       "God-Emperor Vars"
+    ],
+    "850": [
+      "Fuma Kotaro",
+      "Wargod Kotaro"
+    ],
+    "851": [
+      "Paperboy Cat",
+      "Bargain Cat"
+    ],
+    "852": [
+      "Killer Cowbird Cat",
+      "True Killer Cowbird Cat"
+    ],
+    "853": [
+      "Occultist Cat",
+      "Gyaru Cat"
+    ],
+    "854": [
+      "Master of Selection Darvin",
+      "Master of Selection Clawvin"
+    ],
+    "859": [
+      "Lone Moon Lunos",
+      "Lunos the Eclipsed"
     ],
     "86": [
       "Kamukura",
       "God Dragon Kamukura",
       "God-Emperor Kamukura"
     ],
+    "861": [
+      "Vornado",
+      "Tempest King Vornado"
+    ],
+    "862": [
+      "Hanzo the Betrothed",
+      "Hanzo the Groom"
+    ],
+    "863": [
+      "The Invisible Cat",
+      "Groom Cat"
+    ],
+    "864": [
+      "Shirou Emiya",
+      "Shirou Emiya CC"
+    ],
+    "865": [
+      "True Assassin",
+      "True Assassin CC"
+    ],
+    "869": [
+      "Akane Tounji",
+      "Let's Go! Akane"
+    ],
     "87": [
       "Raiden",
       "Dragonslayer Raiden",
       "God-Emperor Raiden"
+    ],
+    "870": [
+      "Ancient Egg: N207",
+      "Onyx Egg: N207",
+      "Tycoon Cat"
+    ],
+    "871": [
+      "Ancient Egg: N208",
+      "Green Egg: N208",
+      "Combat Crawfish Cat"
+    ],
+    "872": [
+      "Jungle Gourmet Tomoe",
+      "Canopy Queen Tomoe"
+    ],
+    "873": [
+      "Metal Maiden Koneko",
+      "Sonic Siren Koneko"
     ],
     "88": [
       "Rope Jump Cat",

@@ -138,3 +138,21 @@ def test_parity_versions_unknown_date_kind_fails(tmp_path):
                                          "2026-10-24T09:49:37Z"))
     with pytest.raises(ValueError, match="unknown date_kind"):
         load_producers(repo).parity_versions()
+
+
+def test_starred_label_producers(tmp_path):
+    (tmp_path / "labels").mkdir()
+    cols = [
+        {"file_regex": "^unit[0-9]{3,}\\.csv$", "column_index": 4,
+         "verification": "cross-checked", "independence_unproven": True},
+        {"file_regex": "^unit[0-9]{3,}\\.csv$", "column_index": 0,
+         "verification": "cross-checked", "independence_unproven": True},
+        {"file_regex": "^t_unit\\.csv$", "column_index": 3,
+         "verification": "cross-checked", "independence_unproven": True},
+        {"file_regex": "^t_unit\\.csv$", "column_index": 9,
+         "verification": "single-source", "independence_unproven": False},
+    ]
+    (tmp_path / "labels" / "columns.json").write_text(json.dumps({"columns": cols}))
+    p = load_producers(tmp_path)
+    assert p.starred_label_count() == "3"
+    assert p.starred_label_columns() == "`unitNNN.csv` columns 0 and 4; `t_unit.csv` column 3"

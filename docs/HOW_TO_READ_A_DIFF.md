@@ -17,7 +17,7 @@ Formatting differences are not changes: line endings, a byte order mark, padding
 
 ## Layer 2: column names
 
-<!-- caveat:how-col-index -->A column gets a name (for example `hp`) only when bc-dataset's registry marks it `confirmed`: two sources agree and a player checked a sample on the wiki. No column has passed that yet (<!-- claim:confirmed-label-count -->0<!-- /claim --> confirmed), so every column shows as `col_<index>`, which means "meaning not confirmed". It is still the right column and the right value; only its name is unknown.
+<!-- caveat:how-col-index -->A column gets a name (for example `hp`) only when bc-dataset's registry marks it `confirmed`: two independent sources agree and a sample was checked on the wiki. No column has passed that yet (<!-- claim:confirmed-label-count -->0<!-- /claim --> confirmed), so every column shows as `col_<index>`, which means "meaning not confirmed". For <!-- claim:starred-label-count -->16<!-- /claim --> stat columns the wiki sample agrees with the code source, but the wiki has not been shown to be independent of it, so bc-dataset labels them cross-checked*, not confirmed (docs/ACCURACY.md). It is still the right column and the right value; only its name is unknown.
 
 To find out what a column might be, look at the unit or enemy on the [Battle Cats Wiki](https://battlecats.miraheze.org/) and compare its numbers. Do not treat a guess as fact.
 
@@ -27,6 +27,8 @@ The Markdown report is fixed text with the numbers filled in. Nothing in it is w
 
 - **New units, forms and enemies**, by ID and name. IDs follow bc-dataset's ID scheme: `unit_id` is the number in `unitNNN.csv` minus 1, `form` is the row of that file (0 normal, 1 evolved, 2 true, 3 ultra), and `enemy_id` is the row of `t_unit.csv` minus 2.
 - **Placeholder rows.** In JP data, some enemy rows are exact copies of a template row and get real values in a later version. They are tagged as placeholders and are not counted as new content.
+- <!-- caveat:how-stand-in-units -->**Stand-in unit files are not told apart.** Some unit files only repeat the Cat's values (unit 0) and hold no real unit in that region yet; bc-dataset calls them placeholder units and leaves them out of its tables. This tool has no rule for them. Such a file is listed under "New units" when it first appears (for example JP 13.2.0 to 13.3.0, `unit_id` 740 to 745), and when it later gets real values those show under "Values changed" as changes from the Cat's values, not as a new unit (for example JP 11.9.0 to 11.10.0, `unit_id` 677 to 679). See DECISIONS D70 and OPEN_QUESTIONS Q18.
+- <!-- caveat:how-rows-above-form-count -->**A unit file can have more rows than the unit has forms.** Most unit files hold a third row before a true form exists. Every row is reported as a form by its position, so a new unit's third row shows as form 2 even when the game lists fewer forms, and a true form that later fills that row shows as changed values, not as a new form. bc-dataset counts forms from the picture book file instead; this tool does not read that count yet (DECISIONS D66, D70; OPEN_QUESTIONS Q19).
 - **Direction.** `buff` or `nerf` only for a confirmed column whose registry entry says whether higher is better; `neutral` for a confirmed column that is neither; otherwise `unknown`. Today every direction is `unknown`.
 
 Long sections stop after 200 lines and point to the full data: the report's JSON file and its detail files under `changes/<region>/<from>__<to>/`, one JSONL file per data file.

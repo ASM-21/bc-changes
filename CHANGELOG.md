@@ -69,6 +69,12 @@ Breaking changes to outputs or schemas happen only in major versions.
   pairs and what to decide (DECISIONS D68).
 - The README example now shows the newest EN report that changed at least one
   file (DECISIONS D69).
+- Column registry and names re-vendored from bc-dataset `f48d1eb` (live data:
+  EN, KR and TW 15.6.1, JP 15.7.2). Sixteen stat columns are now labeled
+  cross-checked* there; none is confirmed, so no column name is applied. The
+  reports pick up the new names at the next live run (DECISIONS D70).
+- Docs say how stand-in unit files and unit rows above the form count show in
+  reports and parity (OPEN_QUESTIONS Q18, Q19).
 
 ### Fixed
 

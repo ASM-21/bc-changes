@@ -94,7 +94,7 @@ Sibling tools in the same suite: bc-dataset (clean tables of units and enemies, 
 
 ## How accurate it is
 
-Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 0, single-source 23, unverified 1<!-- /claim -->.
+Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 1, single-source 23, unverified 1<!-- /claim -->.
 
 | Status | Meaning |
 |---|---|
@@ -131,11 +131,11 @@ Every output file is described field by field in [docs/DATA_DICTIONARY.md](docs/
 
 **Is this what is coming to EN next?** Partly. The parity report lists what JP data has and EN data lacks. Some of it may never come to EN, and the data here is older than the game. See [docs/PARITY.md](docs/PARITY.md).
 
-**Why does it say `col_14` instead of the stat name?** Column names are shown only when two sources and a wiki check agree on them. None has passed that check yet. [docs/HOW_TO_READ_A_DIFF.md](docs/HOW_TO_READ_A_DIFF.md) explains how to read numbers without names.
+**Why does it say `col_14` instead of the stat name?** Column names are shown only when two independent sources and a wiki check agree on them. Some stat columns now have a code source and a passing wiki check, but the wiki has not been shown to be independent of that code source, so they are cross-checked*, not confirmed ([docs/ACCURACY.md](docs/ACCURACY.md)). None is confirmed yet. [docs/HOW_TO_READ_A_DIFF.md](docs/HOW_TO_READ_A_DIFF.md) explains how to read numbers without names.
 
 **Why is buff or nerf always "unknown"?** Whether a higher number helps depends on what the column means, which is not confirmed yet.
 
-**Where do the unit and enemy names come from?** From bc-dataset's names table for the newest version of each region (<!-- claim:names-versions -->EN 14.7.0, JP 15.0.0, KR 14.7.0, TW 14.7.0<!-- /claim -->). Some forms have no name there and show "(no name)".
+**Where do the unit and enemy names come from?** From bc-dataset's names table for the newest version of each region (<!-- claim:names-versions -->EN 15.6.1, JP 15.7.2, KR 15.6.1, TW 15.6.1<!-- /claim -->). Some forms have no name there and show "(no name)".
 
 **When does EN get the next JP update?** Not predicted. From cited release dates, EN has followed JP by <!-- claim:lag-summary -->median 27.0 days, shortest 16, longest 40, n = 32<!-- /claim -->. The forecast stays hidden because its own backtest misses by more than a week ([docs/LAG.md](docs/LAG.md)). You can add or correct a date with the "Add a release date" issue form.
 

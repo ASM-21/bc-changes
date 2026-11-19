@@ -150,6 +150,34 @@ def vendored_label_count() -> str:
     return str(len(_json("labels/columns.json")["columns"]))
 
 
+def _starred() -> list[dict]:
+    """Vendored columns bc-dataset labels cross-checked with independence not
+    shown, read as cross-checked* (DECISIONS D59, D70)."""
+    return [c for c in _json("labels/columns.json")["columns"]
+            if c["verification"] == "cross-checked" and c.get("independence_unproven")]
+
+
+def starred_label_count() -> str:
+    return str(len(_starred()))
+
+
+def _file_name(regex: str) -> str:
+    """`^unit[0-9]{3,}\\.csv$` -> `unitNNN.csv`."""
+    return regex.strip("^$").replace("[0-9]{3,}", "NNN").replace("\\.", ".")
+
+
+def starred_label_columns() -> str:
+    by_file: dict[str, list[int]] = {}
+    for c in _starred():
+        by_file.setdefault(_file_name(c["file_regex"]), []).append(c["column_index"])
+    parts = []
+    for name, idx in sorted(by_file.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        nums = [str(i) for i in sorted(idx)]
+        listed = nums[0] if len(nums) == 1 else ", ".join(nums[:-1]) + " and " + nums[-1]
+        parts.append(f"`{name}` column{'s' if len(nums) > 1 else ''} {listed}")
+    return "; ".join(parts) if parts else "none"
+
+
 def names_versions() -> str:
     parts = []
     for region in ("en", "jp", "kr", "tw"):
@@ -234,6 +262,8 @@ CLAIMS.update({
     "parity-cells": parity_cells,
     "parity-cells-one-side": parity_cells_one_side,
     "vendored-label-count": vendored_label_count,
+    "starred-label-count": starred_label_count,
+    "starred-label-columns": starred_label_columns,
     "names-versions": names_versions,
     "upstream-head": upstream_head,
     "readme-example": readme_example,

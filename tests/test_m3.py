@@ -59,6 +59,40 @@ def test_columns_slice_keeps_status_and_never_confirms(tmp_path):
                              vendored_on="2020-01-01")
 
 
+def test_columns_slice_keeps_verification_and_independence_flag(tmp_path):
+    # bc-dataset D-54 to D-56: a column backed by BCU and the wiki sample is
+    # verification cross-checked with independence_unproven true (cross-checked*),
+    # while its registry status stays single-source, so it is never applied.
+    reg = tmp_path / "SYNTHETIC_columns.yml"
+    reg.write_text(
+        "columns:\n"
+        "- {table: t, name: syn_star, raw_file: DataLocal/t_unit.csv, raw_index: 0,"
+        " transform: raw, higher_is_better: 'true', status: single-source,"
+        " verification: cross-checked, independence_unproven: true, sources: []}\n"
+        "- {table: t, name: syn_one, raw_file: DataLocal/t_unit.csv, raw_index: 1,"
+        " transform: raw, higher_is_better: 'true', status: single-source,"
+        " verification: single-source, independence_unproven: false, sources: []}\n")
+    data = vendor.columns_slice(reg, source_commit="0" * 40, expected_sha256=None,
+                                vendored_on="2020-01-01")
+    got = {c["registry_name"]: (c["status"], c["verification"], c["independence_unproven"])
+           for c in data["columns"]}
+    assert got == {"syn_star": ("single-source", "cross-checked", True),
+                   "syn_one": ("single-source", "single-source", False)}
+    from bc_changes.label import Registry
+    assert Registry(data["columns"]).confirmed_count == 0
+
+
+def test_committed_columns_slice_carries_each_registry_label():
+    import yaml
+    reg = yaml.safe_load((ROOT / "docs/inputs/bc-dataset/columns.yml").read_text("utf-8"))
+    by_key = {(c["table"], c["name"]): c for c in reg["columns"]}
+    cols = json.loads((ROOT / "labels" / "columns.json").read_text(encoding="utf-8"))
+    for c in cols["columns"]:
+        src = by_key[(c["registry_table"], c["registry_name"])]
+        assert (c["status"], c["verification"], c["independence_unproven"]) == (
+            src["status"], src.get("verification"), bool(src.get("independence_unproven")))
+
+
 def test_names_slice_from_a_zip(tmp_path):
     z = tmp_path / "SYNTHETIC_release.zip"
     rows = ("region,game_version,lang,entity_type,unit_id,form,enemy_id,name\n"

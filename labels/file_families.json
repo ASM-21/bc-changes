@@ -6,7 +6,7 @@
         "independence_unproven": false,
         "kind": "enemy_by_row",
         "rule": "enemy_id = row index - 2; rows 0 and 1 are header lines and belong to no enemy",
-        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset b584f08): bc-dataset labels enemy_id single-source: Battle Cats Ultimate only; nyanko does not count (its D-29)",
+        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset b584f08, unchanged at f48d1eb): bc-dataset labels enemy_id single-source: Battle Cats Ultimate only; nyanko does not count (its D-29)",
         "status": "single-source"
       },
       "family": "t_unit",
@@ -29,7 +29,7 @@
         "independence_unproven": false,
         "kind": "unit_by_row",
         "rule": "unit_id = row index",
-        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset b584f08): its unitbuy.csv columns read by row (row = unit_id) are single-source; battlecatsinfo took its formulas from Battle Cats Ultimate (its D-53; DECISIONS D64)",
+        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset b584f08, unchanged at f48d1eb): its unitbuy.csv columns read by row (row = unit_id) are single-source; battlecatsinfo took its formulas from Battle Cats Ultimate (its D-53; DECISIONS D64)",
         "status": "single-source"
       },
       "family": "unitbuy",
@@ -52,7 +52,7 @@
         "independence_unproven": false,
         "kind": "unit_by_row",
         "rule": "unit_id = row index",
-        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset b584f08): bc-dataset labels the unitlevel.csv columns it reads by row (row = unit_id) single-source: Battle Cats Ultimate only",
+        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset b584f08, unchanged at f48d1eb): bc-dataset labels the unitlevel.csv columns it reads by row (row = unit_id) single-source: Battle Cats Ultimate only",
         "status": "single-source"
       },
       "family": "unitlevel",
@@ -73,7 +73,7 @@
         "independence_unproven": false,
         "kind": "unit_form_by_file",
         "rule": "unit_id = number in the file name - 1; form = row index",
-        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset b584f08): unit_id and form are both single-source (its D-53; DECISIONS D64)",
+        "source": "docs/inputs/bc-dataset/ID_SCHEME.md and registry/columns.yml (bc-dataset b584f08, unchanged at f48d1eb): unit_id and form are both single-source (its D-53; DECISIONS D64)",
         "status": "single-source"
       },
       "family": "unit_stats",
