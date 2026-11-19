@@ -1,0 +1,83 @@
+{
+  "accepted_mass_changes": [],
+  "basis": "derived",
+  "content": {
+    "enemies_added": [],
+    "enemies_removed": [],
+    "forms_added": [],
+    "forms_removed": [],
+    "placeholders_filled": [],
+    "units_added": [],
+    "units_removed": []
+  },
+  "entities_touched": {
+    "enemy_ids": [],
+    "unit_ids": []
+  },
+  "events": [],
+  "files": [],
+  "from": {
+    "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+    "commit_date_utc": "2026-10-24T09:49:37Z",
+    "datalocal_tree": "7e3d68c75b32b57c67e4832e112a262e00568c2f",
+    "date_kind": "commit_read",
+    "folder": "game_data/tw/14.7.0",
+    "game_version": "14.7.0",
+    "region": "tw",
+    "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git"
+  },
+  "labels": {
+    "confirmed_columns": 0,
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit b584f08. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "vendored_columns": 97
+  },
+  "names": {
+    "game_version": "14.7.0",
+    "lang": "tw",
+    "region": "tw",
+    "registry_status": "single-source",
+    "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
+    "source_repo": "https://github.com/ASM-21/bc-dataset",
+    "verification": "single-source"
+  },
+  "normalization": [
+    "strip_bom",
+    "strip_padding",
+    "unify_newlines",
+    "strip_comment",
+    "decode_utf8",
+    "split_fields",
+    "drop_trailing_empty_fields",
+    "strip_trailing_blank_lines"
+  ],
+  "region": "tw",
+  "report_type": "version_change",
+  "schema_version": "1.0.0",
+  "source": {
+    "name": "BCData (fieryhenry), Forgejo",
+    "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git",
+    "scope": "DataLocal"
+  },
+  "summary": {
+    "appended_values": 0,
+    "cells_changed": 0,
+    "files_added": 0,
+    "files_changed": 0,
+    "files_compared": 8292,
+    "files_removed": 0,
+    "hunks": 0,
+    "rows_added": 0,
+    "rows_removed": 0
+  },
+  "to": {
+    "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+    "commit_date_utc": "2026-10-24T09:49:37Z",
+    "datalocal_tree": "7e3d68c75b32b57c67e4832e112a262e00568c2f",
+    "date_kind": "commit_read",
+    "folder": "game_data/tw/14.7.1",
+    "game_version": "14.7.1",
+    "region": "tw",
+    "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git"
+  }
+}

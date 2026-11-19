@@ -6,7 +6,7 @@ bc-changes shows what changed in The Battle Cats game data between versions, for
 
 <!-- caveat:readme-raw-diff -->These are raw data diffs. No column meaning is confirmed yet, so every changed value is shown as a column number (`col_14`), not as "attack" or "health", and buff or nerf is always "unknown". Read a report together with the [Battle Cats Wiki](https://battlecats.miraheze.org/) for what a change means.
 
-<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 14.7.0, JP 11.7.2 to 15.0.0, KR 12.4.1 to 14.7.0, TW 12.4.1 to 14.7.0<!-- /claim -->.
+<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 15.6.1, JP 11.7.2 to 15.7.2, KR 12.4.1 to 15.6.1, TW 12.4.1 to 15.6.1<!-- /claim -->.
 
 ## Use it in 30 seconds
 
@@ -35,60 +35,15 @@ $ bc-changes diff fixtures/real/t_unit_appended_column/12.2.0en fixtures/real/t_
 
 Real output from the newest EN report, copied here by `make claims`:<!-- claim:readme-example -->
 
-From [changes/en/14.6.0__14.7.0.md](changes/en/14.6.0__14.7.0.md):
+From [changes/en/15.6.0__15.6.1.md](changes/en/15.6.0__15.6.1.md):
 
-#### Summary
 
-| Count | Value |
-|---|---|
-| Files compared | 8295 |
-| Files added | 160 |
-| Files removed | 0 |
-| Files changed | 56 |
-| New units | 7 |
-| New enemy rows (placeholder rows included) | 6 |
-| Rows added (row-keyed files, including whole new files) | 40 |
-| Rows removed (row-keyed files, including whole removed files) | 0 |
-| Values changed (row-keyed files) | 27 |
-| Values in appended columns | 198 |
-| Changed runs of rows (list files) | 8 |
-
-#### New units
-
-| unit_id | Name (form 0) | Evidence |
-|---|---|---|
-| 823 | (no name) | unit824.csv added; unitbuy.csv row 823 added; unitlevel.csv row 823 added |
-| 824 | Sorceress Sidmi | unit825.csv added; unitbuy.csv row 824 added; unitlevel.csv row 824 added |
-| 825 | (no name) | unit826.csv added; unitbuy.csv row 825 added; unitlevel.csv row 825 added |
-| 826 | (no name) | unit827.csv added; unitbuy.csv row 826 added; unitlevel.csv row 826 added |
-| 827 | (no name) | unit828.csv added; unitbuy.csv row 827 added; unitlevel.csv row 827 added |
-| 828 | (no name) | unit829.csv added; unitbuy.csv row 828 added; unitlevel.csv row 828 added |
-| 829 | (no name) | unit830.csv added; unitbuy.csv row 829 added; unitlevel.csv row 829 added |
-
-#### New forms of existing units
-
-| unit_id | form | Name |
-|---|---|---|
-| 360 | 3 | Mizunade |
-
-#### New enemies
-
-A placeholder row is an exact copy of the enemy table's template row (a single-source rule); it is listed but is not counted as new content by the cross-check.
-
-| enemy_id | Name | Placeholder row |
-|---|---|---|
-| 744 | Deathshund | no |
-| 745 | Darkmadillo | no |
-| 746 | (no name) | no |
-| 747 | (no name) | yes |
-| 748 | (no name) | no |
-| 749 | (no name) | no |
 
 <!-- /claim -->
 
-Reports have <!-- claim:published-pairs -->108<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->4<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
+Reports have <!-- claim:published-pairs -->157<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->4<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 
-The parity report compares <!-- claim:parity-versions -->JP 15.0.0 (uploaded 2025-11-06) versus EN 14.7.0 (uploaded 2025-10-21)<!-- /claim -->: <!-- claim:parity-units -->7<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> form and <!-- claim:parity-enemies -->10<!-- /claim --> enemies are in JP data only. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
+The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24) versus EN 15.6.1 (uploaded 2026-10-24)<!-- /claim -->: <!-- claim:parity-units -->6<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> form and <!-- claim:parity-enemies -->4<!-- /claim --> enemies are in JP data only. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
 
 ## What it is not
 

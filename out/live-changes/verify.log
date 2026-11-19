@@ -1,0 +1,42 @@
+uv run --frozen python -m ruff check .
+All checks passed!
+uv run --frozen python -m pytest
+........................................................................ [ 26%]
+........................................................................ [ 52%]
+........................................................................ [ 78%]
+..........ss..............................................               [100%]
+272 passed, 2 skipped in 4.14s
+(node:11283) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/bc-suite-wip/bc-suite-wip/bc-changes/site/lib.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/bc-suite-wip/bc-suite-wip/bc-changes/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ versions compare as integer tuples (5.072494ms)
+✔ escape (0.601028ms)
+✔ jsonl skips header (0.539746ms)
+✔ entity text (0.102575ms)
+✔ search by id and by name (4.341378ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 564.601499
+uv run --frozen python tools/validate_schemas.py
+validate_schemas: ok (16 schema(s), 3249 data file(s))
+uv run --frozen python tools/data_dictionary.py --check
+data_dictionary: ok (docs/DATA_DICTIONARY.md is current)
+uv run --frozen python tools/claims.py
+warning: producer 'failed-pairs' is not used by any marker
+warning: producer 'family-count' is not used by any marker
+warning: producer 'pairs-total' is not used by any marker
+warning: producer 'upstream-head' is not used by any marker
+claims: ok (36 marker(s), 12 caveat(s))
+uv run --frozen python tools/examples.py
+examples: ok (3 command(s) in 3 example block(s))
+uv run --frozen python tools/site_offline_check.py
+site_offline_check: ok (no external loads)
+uv run --frozen python tools/social_preview.py --check
+social_preview: ok (social-preview.png matches project.json)
+verify: all checks passed

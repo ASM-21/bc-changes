@@ -1,14 +1,14 @@
 # Parity: in JP data, not in EN data
 
-`parity/jp_vs_en.md` compares the newest JP data version with the newest EN data version in the source. Right now that is <!-- claim:parity-versions -->JP 15.0.0 (uploaded 2025-11-06) versus EN 14.7.0 (uploaded 2025-10-21)<!-- /claim -->.
+`parity/jp_vs_en.md` compares the newest JP data version with the newest EN data version in the source. Right now that is <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24) versus EN 15.6.1 (uploaded 2026-10-24)<!-- /claim -->.
 
 ## What it lists
 
-- Units, forms and enemies in JP data only, by ID and with their JP names: <!-- claim:parity-units -->7<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> forms, <!-- claim:parity-enemies -->10<!-- /claim --> enemies.
+- Units, forms and enemies in JP data only, by ID and with their JP names: <!-- claim:parity-units -->6<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> forms, <!-- claim:parity-enemies -->4<!-- /claim --> enemies.
 - Files in JP data only, and files in EN data only (often language files).
 - Rows in JP data only, in tables where each row is one thing.
-- "Same row, different value": the same unit or enemy row has a different number in each region (<!-- claim:parity-cells -->664<!-- /claim --> values). The two sides are different data versions, so a difference can be a regional difference or a change made between the two versions; the report cannot tell which.
-- "Same row, column in one region only": the row exists in both, but one region's file has more columns (<!-- claim:parity-cells-one-side -->1265<!-- /claim --> values). This is a format difference, not a value, and is counted apart.
+- "Same row, different value": the same unit or enemy row has a different number in each region (<!-- claim:parity-cells -->694<!-- /claim --> values). The two sides are different data versions, so a difference can be a regional difference or a change made between the two versions; the report cannot tell which.
+- "Same row, column in one region only": the row exists in both, but one region's file has more columns (<!-- claim:parity-cells-one-side -->534<!-- /claim --> values). This is a format difference, not a value, and is counted apart.
 - Stage and map files are compared as whole files: there is no stage ID to group them by.
 
 Placeholder rows (exact copies of the template row) are left out.

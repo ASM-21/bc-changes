@@ -1,0 +1,341 @@
+{
+  "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+  "commit_date_utc": "2026-10-24T09:49:37Z",
+  "folders": [
+    {
+      "datalocal_tree": "4c6e31fa43b5b597e3bd16d9dc62343f37c0a0fa",
+      "folder": "game_data/en/14.7.0",
+      "game_version": "14.7.0",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "4c6e31fa43b5b597e3bd16d9dc62343f37c0a0fa",
+      "folder": "game_data/en/14.7.1",
+      "game_version": "14.7.1",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "c92d9ffed720d0038984227963baec67f06f07a1",
+      "folder": "game_data/en/15.0.0",
+      "game_version": "15.0.0",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "c92d9ffed720d0038984227963baec67f06f07a1",
+      "folder": "game_data/en/15.0.1",
+      "game_version": "15.0.1",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "c92d9ffed720d0038984227963baec67f06f07a1",
+      "folder": "game_data/en/15.0.2",
+      "game_version": "15.0.2",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "c92d9ffed720d0038984227963baec67f06f07a1",
+      "folder": "game_data/en/15.0.3",
+      "game_version": "15.0.3",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "f18623e2280247cde79e7023a4c05948b9f3e4f6",
+      "folder": "game_data/en/15.1.0",
+      "game_version": "15.1.0",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "f18623e2280247cde79e7023a4c05948b9f3e4f6",
+      "folder": "game_data/en/15.1.1",
+      "game_version": "15.1.1",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "9895071febbca748f177a5e5a4ad3c79fda54fcd",
+      "folder": "game_data/en/15.2.0",
+      "game_version": "15.2.0",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "4b916f94a944d5f24d202a3247b679bc95a987d8",
+      "folder": "game_data/en/15.3.0",
+      "game_version": "15.3.0",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "5e4b13f9b099653c20927987bc0ac686cfbbdecf",
+      "folder": "game_data/en/15.4.0",
+      "game_version": "15.4.0",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "384546d684fb9e7bc5624f2cec7c7695a9cb7fd1",
+      "folder": "game_data/en/15.5.0",
+      "game_version": "15.5.0",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "8de7d7ce87541650b293412f77ebd64dca136547",
+      "folder": "game_data/en/15.6.0",
+      "game_version": "15.6.0",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "8de7d7ce87541650b293412f77ebd64dca136547",
+      "folder": "game_data/en/15.6.1",
+      "game_version": "15.6.1",
+      "region": "en"
+    },
+    {
+      "datalocal_tree": "cf8529f1c6fcc8fbb28a78fcd13f95d71ea91e5c",
+      "folder": "game_data/jp/14.7.0",
+      "game_version": "14.7.0",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "cf8529f1c6fcc8fbb28a78fcd13f95d71ea91e5c",
+      "folder": "game_data/jp/14.7.2",
+      "game_version": "14.7.2",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "dd67e22853dc969558eff521467328224fbcdb25",
+      "folder": "game_data/jp/15.0.0",
+      "game_version": "15.0.0",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "7d8667c3c6ce860685f05571467a9e327ed3e8e3",
+      "folder": "game_data/jp/15.1.0",
+      "game_version": "15.1.0",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "54974c3b729032e2881bb771ec12c7cbddf34b13",
+      "folder": "game_data/jp/15.1.1",
+      "game_version": "15.1.1",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "09c7a2b682b7ff25dadc50ca9b9b0b926f84cbc0",
+      "folder": "game_data/jp/15.2.0",
+      "game_version": "15.2.0",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "09c7a2b682b7ff25dadc50ca9b9b0b926f84cbc0",
+      "folder": "game_data/jp/15.2.1",
+      "game_version": "15.2.1",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "e80791a0f8ef90757c3c208b3231701ca56a412c",
+      "folder": "game_data/jp/15.3.0",
+      "game_version": "15.3.0",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "e80791a0f8ef90757c3c208b3231701ca56a412c",
+      "folder": "game_data/jp/15.3.1",
+      "game_version": "15.3.1",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "1b94498c97b0912e05630bdc5d67ea5871664faa",
+      "folder": "game_data/jp/15.4.0",
+      "game_version": "15.4.0",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "1b94498c97b0912e05630bdc5d67ea5871664faa",
+      "folder": "game_data/jp/15.4.1",
+      "game_version": "15.4.1",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "a506e36bb0bab28292c40efe9332eaae66e69ff3",
+      "folder": "game_data/jp/15.5.0",
+      "game_version": "15.5.0",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "d30f8f963a0d706a573a29a333c6f8445b12ef15",
+      "folder": "game_data/jp/15.5.1",
+      "game_version": "15.5.1",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "a738a2143ac5749b8008aff2e109a9cfbe546723",
+      "folder": "game_data/jp/15.6.0",
+      "game_version": "15.6.0",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "e2677b32a092109412274ae5925af54c0d5a7acf",
+      "folder": "game_data/jp/15.7.2",
+      "game_version": "15.7.2",
+      "region": "jp"
+    },
+    {
+      "datalocal_tree": "76c23ec6e7ffba40c1b759e21675af722264f27e",
+      "folder": "game_data/kr/14.7.0",
+      "game_version": "14.7.0",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "76c23ec6e7ffba40c1b759e21675af722264f27e",
+      "folder": "game_data/kr/14.7.1",
+      "game_version": "14.7.1",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "b5fb226907534e5120cccef303f3268dc73ebbfe",
+      "folder": "game_data/kr/15.0.0",
+      "game_version": "15.0.0",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "b5fb226907534e5120cccef303f3268dc73ebbfe",
+      "folder": "game_data/kr/15.0.1",
+      "game_version": "15.0.1",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "b5fb226907534e5120cccef303f3268dc73ebbfe",
+      "folder": "game_data/kr/15.0.2",
+      "game_version": "15.0.2",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "b5fb226907534e5120cccef303f3268dc73ebbfe",
+      "folder": "game_data/kr/15.0.3",
+      "game_version": "15.0.3",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "5fe3762fdd531c88161d4a3b2527eb065b39c83c",
+      "folder": "game_data/kr/15.1.0",
+      "game_version": "15.1.0",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "4276ff45e30b4da75c30d817c360dd9696ee38ce",
+      "folder": "game_data/kr/15.2.0",
+      "game_version": "15.2.0",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "2760e899ea7700d075a8aa0d09b656a1dc4488ef",
+      "folder": "game_data/kr/15.3.0",
+      "game_version": "15.3.0",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "ad5aecf62e0dfc2a60e74652f612cece42b7da1c",
+      "folder": "game_data/kr/15.4.0",
+      "game_version": "15.4.0",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "1f3889731f18f4d7147f99e72dce0c0fbedb069e",
+      "folder": "game_data/kr/15.5.0",
+      "game_version": "15.5.0",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "5e323a1bd6d884fad533b0d9c74b96a48043f0fa",
+      "folder": "game_data/kr/15.6.0",
+      "game_version": "15.6.0",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "5e323a1bd6d884fad533b0d9c74b96a48043f0fa",
+      "folder": "game_data/kr/15.6.1",
+      "game_version": "15.6.1",
+      "region": "kr"
+    },
+    {
+      "datalocal_tree": "7e3d68c75b32b57c67e4832e112a262e00568c2f",
+      "folder": "game_data/tw/14.7.0",
+      "game_version": "14.7.0",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "7e3d68c75b32b57c67e4832e112a262e00568c2f",
+      "folder": "game_data/tw/14.7.1",
+      "game_version": "14.7.1",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "6604c7421ec98141458a75b5b00c8dccac1fbce2",
+      "folder": "game_data/tw/15.0.0",
+      "game_version": "15.0.0",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "6604c7421ec98141458a75b5b00c8dccac1fbce2",
+      "folder": "game_data/tw/15.0.1",
+      "game_version": "15.0.1",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "6604c7421ec98141458a75b5b00c8dccac1fbce2",
+      "folder": "game_data/tw/15.0.2",
+      "game_version": "15.0.2",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "6604c7421ec98141458a75b5b00c8dccac1fbce2",
+      "folder": "game_data/tw/15.0.3",
+      "game_version": "15.0.3",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "94febbb0dfaeb55afa9e6daadb145cc42456c101",
+      "folder": "game_data/tw/15.1.0",
+      "game_version": "15.1.0",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "f0d276225f7e04d07a706f71f55ea0ab1bc292f0",
+      "folder": "game_data/tw/15.2.0",
+      "game_version": "15.2.0",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "9e7fbed5fc361c2e4a809540ca289660252e02fc",
+      "folder": "game_data/tw/15.3.0",
+      "game_version": "15.3.0",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "9133d57bb43b5c6891841cfc004543f02d5bd38d",
+      "folder": "game_data/tw/15.4.0",
+      "game_version": "15.4.0",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "a7b4bc1d4911acc20b60feef03a5d68b00171f4f",
+      "folder": "game_data/tw/15.5.0",
+      "game_version": "15.5.0",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "a3f185b04ba9a14eb645c7209cd7b505f249c76a",
+      "folder": "game_data/tw/15.6.0",
+      "game_version": "15.6.0",
+      "region": "tw"
+    },
+    {
+      "datalocal_tree": "a3f185b04ba9a14eb645c7209cd7b505f249c76a",
+      "folder": "game_data/tw/15.6.1",
+      "game_version": "15.6.1",
+      "region": "tw"
+    }
+  ],
+  "layout": "game_data/<region>/<version>/DataLocal",
+  "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git",
+  "retrieved_utc": "2026-11-15T05:27:19Z",
+  "schema_version": "1.0.0",
+  "user_agent": "bc-changes (+https://github.com/ASM-21/bc-changes)"
+}

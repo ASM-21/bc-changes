@@ -1,0 +1,3 @@
+data/crosscheck/en_13.7.0.yml: ok_explained, 11 matched; explained differences: unit 111 form 2, unit 303 form 2, unit 568 form 2, unit 649 form 2, unit 683 form 2
+data/crosscheck/en_14.7.0.yml: ok_explained, 13 matched; explained differences: enemy 747, unit 517 form 2
+data/crosscheck/jp_15.0.0.yml: ok, 18 matched

@@ -1,0 +1,4 @@
+{"file":"MapStageDataA_076.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"MapStageDataA_076.csv","new_count":1,"new_rows":[["60","1800","3","99","184","1","248","2","-3","-1"]],"new_start":3,"old_count":1,"old_rows":[["60","1800","3","99","184","1","231","2","-3","-1"]],"old_start":3,"record":"hunk"}
+{"file":"MapStageDataA_076.csv","new_count":1,"new_rows":[["180","5400","185","100","185","1","248","3","-3","-1"]],"new_start":9,"old_count":1,"old_rows":[["180","5400","185","100","185","1","231","3","-3","-1"]],"old_start":9,"record":"hunk"}
+{"file":"MapStageDataA_076.csv","new_count":1,"new_rows":[["220","6600","185","100","185","1","248","3","-3","-1"]],"new_start":11,"old_count":1,"old_rows":[["220","6600","185","100","185","1","231","3","-3","-1"]],"old_start":11,"record":"hunk"}

@@ -1,13 +1,13 @@
-# Battle Cats parity: JP 15.0.0 versus EN 14.7.0
+# Battle Cats parity: JP 15.7.2 versus EN 15.6.1
 
 | | Ahead | Behind |
 |---|---|---|
 | Region | jp | en |
-| Data version | 15.0.0 (folder `15.0.0jp`) | 14.7.0 (folder `14.7.0en`) |
-| Upstream commit | `17c3935` | `f5303ad` |
-| Commit date (UTC) | 2025-11-06 | 2025-10-21 |
+| Data version | 15.7.2 (folder `game_data/jp/15.7.2`) | 15.6.1 (folder `game_data/en/15.6.1`) |
+| Upstream commit | `8644713` | `8644713` |
+| Commit date (UTC) | 2026-10-24 (date of the commit read; the folder may be older) | 2026-10-24 (date of the commit read; the folder may be older) |
 
-Rows and files listed here are in jp data 15.0.0 (folder 15.0.0jp, upstream commit 17c3935, committed 2025-11-06) but not in en data 14.7.0 (folder 14.7.0en, upstream commit f5303ad, committed 2025-10-21). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. Commit dates are when the data was uploaded, not release dates. Rows that are exact copies of a family's placeholder row are left out; that rule rests on one source.
+Rows and files listed here are in jp data 15.7.2 (folder game_data/jp/15.7.2, upstream commit 8644713, committed 2026-10-24 or earlier) but not in en data 15.6.1 (folder game_data/en/15.6.1, upstream commit 8644713, committed 2026-10-24 or earlier). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. Commit dates are when the data was uploaded, not release dates. Rows that are exact copies of a family's placeholder row are left out; that rule rests on one source.
 
 IDs follow bc-dataset's ID scheme. Names are from bc-dataset's names table for jp 15.0.0 (bc-dataset commit `b584f08`), shown for every version because IDs do not change; status: registry single-source, suite label single-source.
 
@@ -17,200 +17,131 @@ Full data: `jp_vs_en.json` and its detail files.
 
 | Count | Value |
 |---|---|
-| Units only in jp data | 7 |
+| Units only in jp data | 6 |
 | Forms only in jp data (units in both) | 1 |
-| Enemies only in jp data | 10 |
-| Files only in jp data | 115 |
-| Files only in en data | 13 |
-| Rows only in jp data (row-keyed files) | 25 |
+| Enemies only in jp data | 4 |
+| Files only in jp data | 61 |
+| Files only in en data | 14 |
+| Rows only in jp data (row-keyed files) | 17 |
 | Placeholder rows left out | 0 |
 | Rows only in en data (row-keyed files) | 0 |
-| Same row, different value (both have the column) | 664 |
-| Same row, column in one region only | 1265 |
+| Same row, different value (both have the column) | 694 |
+| Same row, column in one region only | 534 |
 | Other files whose content differs | 137 |
 
 ## Units only in jp data
 
 | unit_id | Name (form 0) | Evidence |
 |---|---|---|
-| 830 | 獅子番長ラクレス | unit831.csv only in jp; unitbuy.csv row 830 only in jp; unitlevel.csv row 830 only in jp |
-| 831 | スカーフにゃんこ | unit832.csv only in jp; unitbuy.csv row 831 only in jp; unitlevel.csv row 831 only in jp |
-| 832 | ハットにゃんこ | unit833.csv only in jp; unitbuy.csv row 832 only in jp; unitlevel.csv row 832 only in jp |
-| 833 | ヘルメットにゃんこ | unit834.csv only in jp; unitbuy.csv row 833 only in jp; unitlevel.csv row 833 only in jp |
-| 834 | ゴーグルにゃんこ | unit835.csv only in jp; unitbuy.csv row 834 only in jp; unitlevel.csv row 834 only in jp |
-| 835 | リボンにゃんこ | unit836.csv only in jp; unitbuy.csv row 835 only in jp; unitlevel.csv row 835 only in jp |
-| 836 | ニャンコオー | unit837.csv only in jp; unitbuy.csv row 836 only in jp; unitlevel.csv row 836 only in jp |
+| 876 | (no name) | unit877.csv only in jp; unitbuy.csv row 876 only in jp; unitlevel.csv row 876 only in jp |
+| 877 | (no name) | unit878.csv only in jp; unitbuy.csv row 877 only in jp; unitlevel.csv row 877 only in jp |
+| 878 | (no name) | unit879.csv only in jp; unitbuy.csv row 878 only in jp; unitlevel.csv row 878 only in jp |
+| 879 | (no name) | unit880.csv only in jp; unitbuy.csv row 879 only in jp; unitlevel.csv row 879 only in jp |
+| 880 | (no name) | unit881.csv only in jp; unitbuy.csv row 880 only in jp; unitlevel.csv row 880 only in jp |
+| 881 | (no name) | unit882.csv only in jp; unitbuy.csv row 881 only in jp; unitlevel.csv row 881 only in jp |
 
 ## Forms only in jp data
 
 | unit_id | form | Name |
 |---|---|---|
-| 137 | 3 | ウルトラかさじぞう |
+| 401 | 3 | (no name) |
 
 ## Enemies only in jp data
 
 | enemy_id | Name |
 |---|---|
-| 750 | 怪人わんこ |
-| 751 | ワルザベス |
-| 752 | ミセス・ペン |
-| 753 | カオ男爵 |
-| 754 | ビッグカオ男爵 |
-| 755 | コワラッキョ夫人 |
-| 756 | ダイコワラッキョ夫人 |
-| 757 | 極悪大帝ワルモーン |
-| 758 | 超極悪大帝ワルモーン |
-| 759 | 13周年記念ケーキわんこ |
+| 788 | (no name) |
+| 789 | (no name) |
+| 790 | (no name) |
+| 791 | (no name) |
 
 ## Files only in jp data
 
 | File | How compared | Rows |
 |---|---|---|
+| `AdjustTrackEventToken_Day1_ja.tsv` | file_only | 2 |
+| `AdjustTrackEventToken_ExternalPurchase_ja.tsv` | file_only | 18 |
 | `AdjustTrackEventToken_Gacha_ja.tsv` | file_only | 11 |
 | `AdjustTrackEventToken_LegendStageClear_ja.tsv` | file_only | 4 |
-| `AdjustTrackEventToken_Purchase_ja.tsv` | file_only | 87 |
+| `AdjustTrackEventToken_Purchase_ja.tsv` | file_only | 88 |
 | `AdjustTrackEventToken_StageClear_ja.tsv` | file_only | 40 |
 | `AdjustTrackEventToken_UserRank_ja.tsv` | file_only | 12 |
 | `BeaconEventData.csv` | file_only | 1 |
 | `BeaconSetting.csv` | file_only | 1 |
-| `GamatotoExpedition_SpecialDropItem.csv` | file_only | 2 |
-| `MapData_049.csv` | file_only | 46 |
-| `MapData_050.csv` | file_only | 7 |
-| `MapStageDataA_075.csv` | positional | 12 |
-| `MapStageDataA_076.csv` | positional | 12 |
-| `MapStageDataND_025.csv` | positional | 8 |
-| `MapStageDataRE_077.csv` | positional | 12 |
-| `MapStageDataR_038.csv` | positional | 3 |
-| `MapStageDataR_039.csv` | positional | 3 |
-| `MapStageDataSR_017.csv` | positional | 7 |
-| `MapStageDataS_412.csv` | positional | 12 |
-| `MapStageDataS_413.csv` | positional | 7 |
-| `MapStageDataS_414.csv` | positional | 7 |
-| `MapStageDataS_415.csv` | positional | 12 |
-| `MapStageDataS_416.csv` | positional | 7 |
-| `MapStageDataS_417.csv` | positional | 3 |
-| `Slot_pattern_007.csv` | file_only | 4 |
-| `bg1096.json` | file_only | 1 |
-| `nyankoPictureBookData_CharaGet.csv` | file_only | 1 |
-| `slot_imagegroup_007.csv` | file_only | 6 |
-| `stageEX077_00.csv` | positional | 23 |
-| `stageEX077_01.csv` | positional | 23 |
-| `stageEX077_02.csv` | positional | 10 |
-| `stageEX077_03.csv` | positional | 10 |
-| `stageEX077_04.csv` | positional | 20 |
-| `stageEX077_05.csv` | positional | 20 |
-| `stageEX077_06.csv` | positional | 21 |
-| `stageEX077_07.csv` | positional | 21 |
-| `stageEX077_08.csv` | positional | 27 |
-| `stageEX077_09.csv` | positional | 27 |
-| `stageRA075_00.csv` | positional | 29 |
-| `stageRA075_01.csv` | positional | 29 |
-| `stageRA075_02.csv` | positional | 29 |
-| `stageRA075_03.csv` | positional | 29 |
-| `stageRA075_04.csv` | positional | 29 |
-| `stageRA075_05.csv` | positional | 28 |
-| `stageRA075_06.csv` | positional | 28 |
-| `stageRA075_07.csv` | positional | 28 |
-| `stageRA075_08.csv` | positional | 28 |
-| `stageRA075_09.csv` | positional | 28 |
-| `stageRA076_00.csv` | positional | 23 |
-| `stageRA076_01.csv` | positional | 23 |
-| `stageRA076_02.csv` | positional | 23 |
-| `stageRA076_03.csv` | positional | 23 |
-| `stageRA076_04.csv` | positional | 23 |
-| `stageRA076_05.csv` | positional | 20 |
-| `stageRA076_06.csv` | positional | 20 |
-| `stageRA076_07.csv` | positional | 20 |
-| `stageRA076_08.csv` | positional | 20 |
-| `stageRA076_09.csv` | positional | 20 |
-| `stageRND025_00.csv` | positional | 29 |
-| `stageRND025_01.csv` | positional | 27 |
-| `stageRND025_02.csv` | positional | 12 |
-| `stageRND025_03.csv` | positional | 11 |
-| `stageRND025_04.csv` | positional | 8 |
-| `stageRND025_05.csv` | positional | 11 |
-| `stageRR038_00.csv` | positional | 56 |
-| `stageRR039_00.csv` | positional | 218 |
-| `stageRS364_03.csv` | positional | 25 |
-| `stageRS412_00.csv` | positional | 12 |
-| `stageRS412_01.csv` | positional | 16 |
-| `stageRS412_02.csv` | positional | 17 |
-| `stageRS412_03.csv` | positional | 9 |
-| `stageRS412_04.csv` | positional | 17 |
-| `stageRS412_05.csv` | positional | 26 |
-| `stageRS412_06.csv` | positional | 28 |
-| `stageRS412_07.csv` | positional | 25 |
-| `stageRS412_08.csv` | positional | 24 |
-| `stageRS412_09.csv` | positional | 20 |
-| `stageRS413_00.csv` | positional | 23 |
-| `stageRS413_01.csv` | positional | 23 |
-| `stageRS413_02.csv` | positional | 29 |
-| `stageRS413_03.csv` | positional | 31 |
-| `stageRS413_04.csv` | positional | 29 |
-| `stageRS414_00.csv` | positional | 9 |
-| `stageRS414_01.csv` | positional | 24 |
-| `stageRS414_02.csv` | positional | 26 |
-| `stageRS414_03.csv` | positional | 31 |
-| `stageRS414_04.csv` | positional | 29 |
-| `stageRS415_00.csv` | positional | 25 |
-| `stageRS415_01.csv` | positional | 24 |
-| `stageRS415_02.csv` | positional | 21 |
-| `stageRS415_03.csv` | positional | 23 |
-| `stageRS415_04.csv` | positional | 21 |
-| `stageRS415_05.csv` | positional | 17 |
-| `stageRS415_06.csv` | positional | 22 |
-| `stageRS415_07.csv` | positional | 12 |
-| `stageRS415_08.csv` | positional | 21 |
-| `stageRS415_09.csv` | positional | 9 |
-| `stageRS416_00.csv` | positional | 17 |
-| `stageRS416_01.csv` | positional | 18 |
-| `stageRS416_02.csv` | positional | 20 |
-| `stageRS416_03.csv` | positional | 19 |
-| `stageRS416_04.csv` | positional | 21 |
-| `stageRS417_00.csv` | positional | 25 |
-| `stageRSR017_00.csv` | positional | 19 |
-| `stageRSR017_01.csv` | positional | 19 |
-| `stageRSR017_02.csv` | positional | 19 |
-| `stageRSR017_03.csv` | positional | 21 |
-| `stageRSR017_04.csv` | positional | 21 |
-| `unit831.csv` | keyed | 3 |
-| `unit832.csv` | keyed | 3 |
-| `unit833.csv` | keyed | 3 |
-| `unit834.csv` | keyed | 3 |
-| `unit835.csv` | keyed | 3 |
-| `unit836.csv` | keyed | 3 |
-| `unit837.csv` | keyed | 3 |
-| `zombie_lottery.csv` | file_only | 6 |
+| `MapStageDataC_273.csv` | positional | 7 |
+| `MapStageDataC_274.csv` | positional | 7 |
+| `MapStageDataC_275.csv` | positional | 7 |
+| `MapStageDataC_276.csv` | positional | 5 |
+| `MapStageDataND_035.csv` | positional | 8 |
+| `MapStageDataND_036.csv` | positional | 8 |
+| `MapStageDataR_049.csv` | positional | 3 |
+| `MapStageDataSR_028.csv` | positional | 7 |
+| `Treasure_gauge.json` | file_only | 6 |
+| `bg1103.json` | file_only | 1 |
+| `stageRC273_00.csv` | positional | 21 |
+| `stageRC273_01.csv` | positional | 25 |
+| `stageRC273_02.csv` | positional | 26 |
+| `stageRC273_03.csv` | positional | 24 |
+| `stageRC273_04.csv` | positional | 28 |
+| `stageRC274_00.csv` | positional | 23 |
+| `stageRC274_01.csv` | positional | 20 |
+| `stageRC274_02.csv` | positional | 26 |
+| `stageRC274_03.csv` | positional | 20 |
+| `stageRC274_04.csv` | positional | 21 |
+| `stageRC275_00.csv` | positional | 28 |
+| `stageRC275_01.csv` | positional | 26 |
+| `stageRC275_02.csv` | positional | 26 |
+| `stageRC275_03.csv` | positional | 20 |
+| `stageRC275_04.csv` | positional | 23 |
+| `stageRC276_00.csv` | positional | 29 |
+| `stageRC276_01.csv` | positional | 21 |
+| `stageRC276_02.csv` | positional | 28 |
+| `stageRND035_00.csv` | positional | 14 |
+| `stageRND035_01.csv` | positional | 28 |
+| `stageRND035_02.csv` | positional | 12 |
+| `stageRND035_03.csv` | positional | 14 |
+| `stageRND035_04.csv` | positional | 12 |
+| `stageRND035_05.csv` | positional | 13 |
+| `stageRND036_00.csv` | positional | 10 |
+| `stageRND036_01.csv` | positional | 30 |
+| `stageRND036_02.csv` | positional | 13 |
+| `stageRND036_03.csv` | positional | 20 |
+| `stageRND036_04.csv` | positional | 12 |
+| `stageRND036_05.csv` | positional | 13 |
+| `stageRR049_00.csv` | positional | 57 |
+| `stageRSR028_00.csv` | positional | 28 |
+| `stageRSR028_01.csv` | positional | 24 |
+| `stageRSR028_02.csv` | positional | 23 |
+| `stageRSR028_03.csv` | positional | 23 |
+| `stageRSR028_04.csv` | positional | 26 |
+| `unit877.csv` | keyed | 1 |
+| `unit878.csv` | keyed | 3 |
+| `unit879.csv` | keyed | 3 |
+| `unit880.csv` | keyed | 3 |
+| `unit881.csv` | keyed | 3 |
+| `unit882.csv` | keyed | 3 |
 
 ## Rows only in jp data
 
 | File | Row | Entity | Values |
 |---|---|---|---|
-| `t_unit.csv` | 752 | enemy 750 (怪人わんこ) | `90,3,30,8,10,120,15,0,320,0,1,0` and 99 more |
-| `t_unit.csv` | 753 | enemy 751 (ワルザベス) | `50000,1,6,700,0,150,600,0,320,0,0,1` and 99 more |
-| `t_unit.csv` | 754 | enemy 752 (ミセス・ペン) | `12000,3,12,825,0,130,550,0,320,0,0,1` and 99 more |
-| `t_unit.csv` | 755 | enemy 753 (カオ男爵) | `60000,2,2,2000,55,340,4000,0,320,0,1,1` and 99 more |
-| `t_unit.csv` | 756 | enemy 754 (ビッグカオ男爵) | `600000,2,2,33000,120,490,4000,0,320,0,1,1` and 99 more |
-| `t_unit.csv` | 757 | enemy 755 (コワラッキョ夫人) | `320000,5,7,1700,30,200,1500,0,320,0,0,1` and 99 more |
-| `t_unit.csv` | 758 | enemy 756 (ダイコワラッキョ夫人) | `900000,5,7,14000,100,600,1500,0,320,0,0,1` and 99 more |
-| `t_unit.csv` | 759 | enemy 757 (極悪大帝ワルモーン) | `110000,3,5,1000,100,420,3000,0,320,0,0,1` and 99 more |
-| `t_unit.csv` | 760 | enemy 758 (超極悪大帝ワルモーン) | `150000,3,5,3000,180,420,3000,0,320,0,0,1` and 99 more |
-| `t_unit.csv` | 761 | enemy 759 (13周年記念ケーキわんこ) | `30,1,3,1,0,110,7,0,320,0,0,1` and 99 more |
-| `unit138.csv` | 3 | unit 137 form 3 (ウルトラかさじぞう) | `1100,3,19,400,40,320,500,190,0,320,0,0` and 105 more |
-| `unitbuy.csv` | 830 | unit 830 (獅子番長ラクレス) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitbuy.csv` | 831 | unit 831 (スカーフにゃんこ) | `0,0,1500,2000,3200,4800,6800,9200,12000,15200,18800,22800` and 51 more |
-| `unitbuy.csv` | 832 | unit 832 (ハットにゃんこ) | `0,0,1500,2000,3200,4800,6800,9200,12000,15200,18800,22800` and 51 more |
-| `unitbuy.csv` | 833 | unit 833 (ヘルメットにゃんこ) | `0,0,1500,2000,3200,4800,6800,9200,12000,15200,18800,22800` and 51 more |
-| `unitbuy.csv` | 834 | unit 834 (ゴーグルにゃんこ) | `0,0,1500,2000,3200,4800,6800,9200,12000,15200,18800,22800` and 51 more |
-| `unitbuy.csv` | 835 | unit 835 (リボンにゃんこ) | `0,0,1500,2000,3200,4800,6800,9200,12000,15200,18800,22800` and 51 more |
-| `unitbuy.csv` | 836 | unit 836 (ニャンコオー) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitlevel.csv` | 830 | unit 830 (獅子番長ラクレス) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
-| `unitlevel.csv` | 831 | unit 831 (スカーフにゃんこ) | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
-| `unitlevel.csv` | 832 | unit 832 (ハットにゃんこ) | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
-| `unitlevel.csv` | 833 | unit 833 (ヘルメットにゃんこ) | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
-| `unitlevel.csv` | 834 | unit 834 (ゴーグルにゃんこ) | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
-| `unitlevel.csv` | 835 | unit 835 (リボンにゃんこ) | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
-| `unitlevel.csv` | 836 | unit 836 (ニャンコオー) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `t_unit.csv` | 790 | enemy 788 | `35000,2,8,1600,150,360,3000,0,320,0,0,1` and 101 more |
+| `t_unit.csv` | 791 | enemy 789 | `10000,5,10,500,60,400,2000,0,320,0,0,1` and 101 more |
+| `t_unit.csv` | 792 | enemy 790 | `528000,1,10,4730,40,350,3000,0,320,0,0,1` and 101 more |
+| `t_unit.csv` | 793 | enemy 791 | `1600000,2,12,100000,85,410,3000,0,320,0,0,1` and 101 more |
+| `unit402.csv` | 3 | unit 401 form 3 | `3800,3,20,2000,50,370,2550,1375,0,320,0,0` and 106 more |
+| `unitbuy.csv` | 876 | unit 876 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 877 | unit 877 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 878 | unit 878 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 879 | unit 879 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 880 | unit 880 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 881 | unit 881 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitlevel.csv` | 876 | unit 876 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 877 | unit 877 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 878 | unit 878 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 879 | unit 879 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 880 | unit 880 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 881 | unit 881 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
 
 ## Same row, different value or column in one region only
 
@@ -218,213 +149,214 @@ Full data: `jp_vs_en.json` and its detail files.
 
 | File | Row | Entity | Column | jp | en |
 |---|---|---|---|---|---|
-| `t_unit.csv` | 0 |  | col_110 | `0` | (none) |
-| `t_unit.csv` | 1 |  | col_110 | `0` | (none) |
-| `t_unit.csv` | 2 | enemy 0 (わんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 3 | enemy 1 (にょろ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 4 | enemy 2 (例のヤツ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 5 | enemy 3 (カバちゃん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 6 | enemy 4 (ブタヤロウ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 7 | enemy 5 (ジャッキー・ペン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 8 | enemy 6 (ゴリさん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 9 | enemy 7 (メェメェ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 10 | enemy 8 (ゴマさま) | col_110 | `0` | (none) |
-| `t_unit.csv` | 11 | enemy 9 (パオン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 12 | enemy 10 (カ・ンガリュ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 13 | enemy 11 (一角くん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 14 | enemy 12 (クマ先生) | col_110 | `0` | (none) |
-| `t_unit.csv` | 15 | enemy 13 (ワニック) | col_110 | `0` | (none) |
-| `t_unit.csv` | 16 | enemy 14 (ウサ銀) | col_110 | `0` | (none) |
-| `t_unit.csv` | 17 | enemy 15 (リッスントゥミー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 18 | enemy 16 (ブラックマ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 19 | enemy 17 (赤羅我王) | col_110 | `0` | (none) |
-| `t_unit.csv` | 20 | enemy 18 (カオル君) | col_110 | `0` | (none) |
-| `t_unit.csv` | 21 | enemy 19 | col_110 | `0` | (none) |
-| `t_unit.csv` | 22 | enemy 20 | col_110 | `0` | (none) |
-| `t_unit.csv` | 23 | enemy 21 (カンバン娘) | col_110 | `0` | (none) |
-| `t_unit.csv` | 24 | enemy 22 (ガガガガ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 25 | enemy 23 (悪の帝王 ニャンダム) | col_110 | `0` | (none) |
-| `t_unit.csv` | 26 | enemy 24 (ぶんぶん先生) | col_110 | `0` | (none) |
-| `t_unit.csv` | 27 | enemy 25 | col_110 | `0` | (none) |
-| `t_unit.csv` | 28 | enemy 26 | col_110 | `0` | (none) |
-| `t_unit.csv` | 29 | enemy 27 | col_110 | `0` | (none) |
-| `t_unit.csv` | 30 | enemy 28 | col_110 | `0` | (none) |
-| `t_unit.csv` | 31 | enemy 29 | col_110 | `0` | (none) |
-| `t_unit.csv` | 32 | enemy 30 | col_110 | `0` | (none) |
-| `t_unit.csv` | 33 | enemy 31 (師匠) | col_110 | `0` | (none) |
-| `t_unit.csv` | 34 | enemy 32 (ダチョウ同好会) | col_110 | `0` | (none) |
-| `t_unit.csv` | 35 | enemy 33 (フルぼっこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 36 | enemy 34 (コアラッキョ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 37 | enemy 35 (こぶへい) | col_110 | `0` | (none) |
-| `t_unit.csv` | 38 | enemy 36 (アヒルンルン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 39 | enemy 37 (まゆげどり) | col_110 | `0` | (none) |
-| `t_unit.csv` | 40 | enemy 38 (イノシャシ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 41 | enemy 39 (ナマルケモルル) | col_110 | `0` | (none) |
-| `t_unit.csv` | 42 | enemy 40 (ナカイくん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 43 | enemy 41 (だっふんど) | col_110 | `0` | (none) |
-| `t_unit.csv` | 44 | enemy 42 (セレブ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 45 | enemy 43 (ハイ・エナジー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 46 | enemy 44 (ダディ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 47 | enemy 45 (ウルフとウルルン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 48 | enemy 46 (殺意のわんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 49 | enemy 47 (メタルカバちゃん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 50 | enemy 48 (エリザベス2世) | col_110 | `0` | (none) |
-| `t_unit.csv` | 51 | enemy 49 (赤井ブン太郎) | col_110 | `0` | (none) |
-| `t_unit.csv` | 52 | enemy 50 (ブラックブンブン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 53 | enemy 51 (ブラッゴリ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 54 | enemy 52 (シャドウボクサー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 55 | enemy 53 (クロサワ監督) | col_110 | `0` | (none) |
-| `t_unit.csv` | 56 | enemy 54 (超メタルカバちゃん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 57 | enemy 55 | col_110 | `0` | (none) |
-| `t_unit.csv` | 58 | enemy 56 (メタルサイボーグ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 59 | enemy 57 (メタックマ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 60 | enemy 58 (メタルカオル君) | col_110 | `0` | (none) |
-| `t_unit.csv` | 61 | enemy 59 (メタルゴマさま) | col_110 | `0` | (none) |
-| `t_unit.csv` | 62 | enemy 60 | col_110 | `0` | (none) |
-| `t_unit.csv` | 63 | enemy 61 | col_110 | `0` | (none) |
-| `t_unit.csv` | 64 | enemy 62 (ペ課長) | col_110 | `0` | (none) |
-| `t_unit.csv` | 65 | enemy 63 (悪魔王サンタ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 66 | enemy 64 (レッドサイクロン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 67 | enemy 65 (獅子カバブー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 68 | enemy 66 (福の神) | col_110 | `0` | (none) |
-| `t_unit.csv` | 69 | enemy 67 (クマトーク) | col_110 | `0` | (none) |
-| `t_unit.csv` | 70 | enemy 68 | col_110 | `0` | (none) |
-| `t_unit.csv` | 71 | enemy 69 (ホワイトサイクロン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 72 | enemy 70 (ブラックサイクロン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 73 | enemy 71 (メタルサイクロン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 74 | enemy 72 | col_110 | `0` | (none) |
-| `t_unit.csv` | 75 | enemy 73 | col_110 | `0` | (none) |
-| `t_unit.csv` | 76 | enemy 74 | col_110 | `0` | (none) |
-| `t_unit.csv` | 77 | enemy 75 (狂乱のネコ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 78 | enemy 76 (狂乱のタンクネコ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 79 | enemy 77 (狂乱のバトルネコ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 80 | enemy 78 (狂乱のキモネコ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 81 | enemy 79 (狂乱のウシネコ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 82 | enemy 80 (狂乱のネコノトリ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 83 | enemy 81 (狂乱のネコフィッシュ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 84 | enemy 82 (狂乱のネコトカゲ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 85 | enemy 83 (狂乱の巨神ネコ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 86 | enemy 84 (高校教師) | col_110 | `0` | (none) |
-| `t_unit.csv` | 87 | enemy 85 (武者わんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 88 | enemy 86 (メガにゃんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 89 | enemy 87 (ゴリ婿) | col_110 | `0` | (none) |
-| `t_unit.csv` | 90 | enemy 88 (セレス) | col_110 | `0` | (none) |
-| `t_unit.csv` | 91 | enemy 89 (ノノ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 92 | enemy 90 (オルガ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 93 | enemy 91 (ノルン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 94 | enemy 92 (よいち) | col_110 | `0` | (none) |
-| `t_unit.csv` | 95 | enemy 93 (セラム) | col_110 | `0` | (none) |
-| `t_unit.csv` | 96 | enemy 94 (フウ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 97 | enemy 95 (アウラ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 98 | enemy 96 (レイ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 99 | enemy 97 (ワイバーン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 100 | enemy 98 (癒術士) | col_110 | `0` | (none) |
-| `t_unit.csv` | 101 | enemy 99 (夏セレブ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 102 | enemy 100 (ビキニグマ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 103 | enemy 101 (閻魔大王) | col_110 | `0` | (none) |
-| `t_unit.csv` | 104 | enemy 102 (ハシル君) | col_110 | `0` | (none) |
-| `t_unit.csv` | 105 | enemy 103 (ゴーストわんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 106 | enemy 104 (ゴーストにょろ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 107 | enemy 105 (ゴーストメェメェ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 108 | enemy 106 (花火職人（高空）) | col_110 | `0` | (none) |
-| `t_unit.csv` | 109 | enemy 107 (花火職人（低空）) | col_110 | `0` | (none) |
-| `t_unit.csv` | 110 | enemy 108 (バトルクマッチョ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 111 | enemy 109 (ぺ仙人) | col_110 | `0` | (none) |
-| `t_unit.csv` | 112 | enemy 110 (マスターダッフン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 113 | enemy 111 (豚戦わんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 114 | enemy 112 (エンジェルサイクロン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 115 | enemy 113 (天使カバちゃん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 116 | enemy 114 (天使ガブリエル) | col_110 | `0` | (none) |
-| `t_unit.csv` | 117 | enemy 115 (天使ゴンザレス) | col_110 | `0` | (none) |
-| `t_unit.csv` | 118 | enemy 116 (天使愛好家) | col_110 | `0` | (none) |
-| `t_unit.csv` | 119 | enemy 117 (カベわんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 120 | enemy 118 (赤毛のにょろ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 121 | enemy 119 (マンボーグ鈴木) | col_110 | `0` | (none) |
-| `t_unit.csv` | 122 | enemy 120 | col_110 | `0` | (none) |
-| `t_unit.csv` | 123 | enemy 121 | col_110 | `0` | (none) |
-| `t_unit.csv` | 124 | enemy 122 | col_110 | `0` | (none) |
-| `t_unit.csv` | 125 | enemy 123 (ド鳩・サブ・レー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 126 | enemy 124 (ブラッコ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 127 | enemy 125 (天使スレイプニール) | col_110 | `0` | (none) |
-| `t_unit.csv` | 128 | enemy 126 (日の出わんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 129 | enemy 127 (ネコマッチョ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 130 | enemy 128 (ネコダンサー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 131 | enemy 129 (Hyper Mr.) | col_110 | `0` | (none) |
-| `t_unit.csv` | 132 | enemy 130 (猫縛り極上) | col_110 | `0` | (none) |
-| `t_unit.csv` | 133 | enemy 131 (暗黒嬢) | col_110 | `0` | (none) |
-| `t_unit.csv` | 134 | enemy 132 (重機C・A・T) | col_110 | `0` | (none) |
-| `t_unit.csv` | 135 | enemy 133 (ネコぺろきゃん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 136 | enemy 134 (イチリンリン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 137 | enemy 135 (ムササビネコ忍者) | col_110 | `0` | (none) |
-| `t_unit.csv` | 138 | enemy 136 (ネコボーン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 139 | enemy 137 (ネコパティシエ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 140 | enemy 138 (ネコにぎり) | col_110 | `0` | (none) |
-| `t_unit.csv` | 141 | enemy 139 (ネコアミーゴ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 142 | enemy 140 (ねこななふん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 143 | enemy 141 | col_110 | `0` | (none) |
-| `t_unit.csv` | 144 | enemy 142 | col_110 | `0` | (none) |
-| `t_unit.csv` | 145 | enemy 143 | col_110 | `0` | (none) |
-| `t_unit.csv` | 146 | enemy 144 | col_110 | `0` | (none) |
-| `t_unit.csv` | 147 | enemy 145 | col_110 | `0` | (none) |
-| `t_unit.csv` | 148 | enemy 146 (はぐれたヤツ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 149 | enemy 147 (メタルわんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 150 | enemy 148 (コニャンダム) | col_110 | `0` | (none) |
-| `t_unit.csv` | 151 | enemy 149 (松 黒蔵) | col_110 | `0` | (none) |
-| `t_unit.csv` | 152 | enemy 150 (工房マンボウ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 153 | enemy 151 (マンボ王) | col_110 | `0` | (none) |
-| `t_unit.csv` | 154 | enemy 152 (ハマンボ崎あゆみ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 155 | enemy 153 (タスマニアオオガニ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 156 | enemy 154 (イワシ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 157 | enemy 155 (イカ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 158 | enemy 156 (マーチン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 159 | enemy 157 | col_110 | `0` | (none) |
-| `t_unit.csv` | 160 | enemy 158 (タクヤ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 161 | enemy 159 (ユキ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 162 | enemy 160 (天使ヒオコエル) | col_110 | `0` | (none) |
-| `t_unit.csv` | 163 | enemy 161 | col_110 | `0` | (none) |
-| `t_unit.csv` | 164 | enemy 162 | col_110 | `0` | (none) |
-| `t_unit.csv` | 165 | enemy 163 (ハルシュト) | col_110 | `0` | (none) |
-| `t_unit.csv` | 166 | enemy 164 (コーネリア) | col_110 | `0` | (none) |
-| `t_unit.csv` | 167 | enemy 165 (アロイス) | col_110 | `0` | (none) |
-| `t_unit.csv` | 168 | enemy 166 (にゃんこ化癒術士) | col_110 | `0` | (none) |
-| `t_unit.csv` | 169 | enemy 167 (エイリワン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 170 | enemy 168 (ワーニック) | col_110 | `0` | (none) |
-| `t_unit.csv` | 171 | enemy 169 (カーバチャン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 172 | enemy 170 (ゴマサーマン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 173 | enemy 171 (レディ・ガ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 174 | enemy 172 (デカメガネル) | col_110 | `0` | (none) |
-| `t_unit.csv` | 175 | enemy 173 (ヤドカリー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 176 | enemy 174 (カヲルさん) | col_110 | `0` | (none) |
-| `t_unit.csv` | 177 | enemy 175 (クマンチュー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 178 | enemy 176 (破壊生物クオリネン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 179 | enemy 177 (イノヴァルカン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 180 | enemy 178 (エリザベス56世) | col_110 | `0` | (none) |
-| `t_unit.csv` | 181 | enemy 179 (スペースサイクロン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 182 | enemy 180 (ギャラクシーニャンダム) | col_110 | `0` | (none) |
-| `t_unit.csv` | 183 | enemy 181 (反逆のヴァルキリー) | col_110 | `0` | (none) |
-| `t_unit.csv` | 184 | enemy 182 (ハサミーマン) | col_110 | `0` | (none) |
-| `t_unit.csv` | 185 | enemy 183 (サイバーX) | col_110 | `0` | (none) |
-| `t_unit.csv` | 186 | enemy 184 (プドール夫人) | col_110 | `0` | (none) |
-| `t_unit.csv` | 187 | enemy 185 (教授) | col_110 | `0` | (none) |
-| `t_unit.csv` | 188 | enemy 186 (1億1000万DL記念ケーキわんこ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 189 | enemy 187 | col_110 | `0` | (none) |
-| `t_unit.csv` | 190 | enemy 188 | col_110 | `0` | (none) |
-| `t_unit.csv` | 191 | enemy 189 (マーズピープル) | col_110 | `0` | (none) |
-| `t_unit.csv` | 192 | enemy 190 (モーデン元帥) | col_110 | `0` | (none) |
-| `t_unit.csv` | 193 | enemy 191 (アレン・オニール) | col_110 | `0` | (none) |
-| `t_unit.csv` | 194 | enemy 192 (マルコ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 195 | enemy 193 (SV-001) | col_110 | `0` | (none) |
-| `t_unit.csv` | 196 | enemy 194 (ヒュージハーミット) | col_110 | `0` | (none) |
-| `t_unit.csv` | 197 | enemy 195 (ジュピターキング) | col_110 | `0` | (none) |
-| `t_unit.csv` | 198 | enemy 196 (ハイ・ドゥ) | col_110 | `0` | (none) |
-| `t_unit.csv` | 199 | enemy 197 (わんぷきん) | col_110 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_85 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_86 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_87 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_88 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_89 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_90 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_91 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_92 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_93 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_94 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_95 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_96 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_97 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_98 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_99 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_100 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_101 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_102 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_103 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_104 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_105 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_106 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_107 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_108 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_109 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_110 | `-1` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_111 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_112 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_113 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_114 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_115 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_116 | `0` | (none) |
+| `unit402.csv` | 0 | unit 401 form 0 (雷の精霊ボルト) | col_117 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_85 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_86 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_87 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_88 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_89 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_90 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_91 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_92 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_93 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_94 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_95 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_96 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_97 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_98 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_99 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_100 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_101 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_102 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_103 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_104 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_105 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_106 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_107 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_108 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_109 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_110 | `-1` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_111 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_112 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_113 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_114 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_115 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_116 | `0` | (none) |
+| `unit402.csv` | 1 | unit 401 form 1 (天雷の精霊ピカボルト) | col_117 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_85 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_86 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_87 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_88 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_89 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_90 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_91 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_92 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_93 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_94 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_95 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_96 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_97 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_98 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_99 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_100 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_101 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_102 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_103 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_104 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_105 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_106 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_107 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_108 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_109 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_110 | `-1` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_111 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_112 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_113 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_114 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_115 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_116 | `0` | (none) |
+| `unit402.csv` | 2 | unit 401 form 2 (天雷の精霊王ギガボルト) | col_117 | `0` | (none) |
+| `unit498.csv` | 0 | unit 497 form 0 | col_0 | `100` | `150` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_2 | `10` | `5` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_4 | `15` | `14` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_5 | `140` | `150` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_6 | `50` | `80` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_7 | `75` | `100` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_52 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_53 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_54 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_55 | (none) | `-1` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_56 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_57 | (none) | `-1` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_58 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_59 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_60 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_61 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_62 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_63 | (none) | `1` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_64 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_65 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_66 | (none) | `-1` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_67 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_68 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_69 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_70 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_71 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_72 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_73 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_74 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_75 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_76 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_77 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_78 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_79 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_80 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_81 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_82 | (none) | `0` |
+| `unit498.csv` | 0 | unit 497 form 0 | col_83 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_0 | `100` | `150` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_2 | `10` | `5` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_4 | `15` | `14` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_5 | `140` | `150` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_6 | `50` | `80` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_7 | `75` | `100` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_52 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_53 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_54 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_55 | (none) | `-1` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_56 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_57 | (none) | `-1` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_58 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_59 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_60 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_61 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_62 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_63 | (none) | `1` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_64 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_65 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_66 | (none) | `-1` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_67 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_68 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_69 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_70 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_71 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_72 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_73 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_74 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_75 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_76 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_77 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_78 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_79 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_80 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_81 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_82 | (none) | `0` |
+| `unit498.csv` | 1 | unit 497 form 1 | col_83 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_0 | `200` | `150` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_2 | `10` | `5` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_3 | `16` | `8` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_4 | `15` | `14` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_5 | `140` | `150` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_6 | `50` | `80` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_7 | `75` | `100` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_52 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_53 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_54 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_55 | (none) | `-1` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_56 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_57 | (none) | `-1` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_58 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_59 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_60 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_61 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_62 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_63 | (none) | `1` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_64 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_65 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_66 | (none) | `-1` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_67 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_68 | (none) | `0` |
+| `unit498.csv` | 2 | unit 497 form 2 | col_69 | (none) | `0` |
 
-1729 more entries are in `jp_vs_en.json` and its detail files.
+1028 more entries are in `jp_vs_en.json` and its detail files.
 
 ## Files only in en data
 
 | File | How compared | Rows |
 |---|---|---|
+| `AdjustTrackEventToken_Day1_en.tsv` | file_only | 2 |
 | `AdjustTrackEventToken_Gacha_de.tsv` | file_only | 11 |
 | `AdjustTrackEventToken_Gacha_en.tsv` | file_only | 11 |
 | `AdjustTrackEventToken_Gacha_es.tsv` | file_only | 11 |

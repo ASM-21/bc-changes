@@ -1,0 +1,6 @@
+warning: producer 'failed-pairs' is not used by any marker
+warning: producer 'family-count' is not used by any marker
+warning: producer 'pairs-total' is not used by any marker
+warning: producer 'upstream-head' is not used by any marker
+claims: rewrote markers in 2 file(s)
+claims: ok (36 marker(s), 12 caveat(s))

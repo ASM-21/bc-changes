@@ -1,0 +1,2 @@
+{"file":"stageRA078_13.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
+{"file":"stageRA078_13.csv","new_count":1,"new_rows":[["4000","10","1","1","11","50","680","0","0","0"]],"new_start":1,"old_count":1,"old_rows":[["3600","10","1","1","11","50","680","0","0","0"]],"old_start":1,"record":"hunk"}
