@@ -67,3 +67,13 @@ Breaking changes to outputs or schemas happen only in major versions.
   data-file size limit (DECISIONS D65).
 - docs/HUMAN_VERIFICATION.md step 4 gives the exact files of the four held
   pairs and what to decide (DECISIONS D68).
+- The README example now shows the newest EN report that changed at least one
+  file (DECISIONS D69).
+
+### Fixed
+
+- The README example block was empty when the newest EN report had no
+  "Format events" section (DECISIONS D69).
+- The parity dates in README.md and docs/PARITY.md said "uploaded" for the
+  date of a live commit read; they now say "uploaded <date> or earlier" for
+  Forgejo data and "uploaded <date>" for the GitHub copy (DECISIONS D69).
