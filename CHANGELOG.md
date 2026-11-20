@@ -71,8 +71,10 @@ Breaking changes to outputs or schemas happen only in major versions.
   file (DECISIONS D69).
 - Column registry and names re-vendored from bc-dataset `f48d1eb` (live data:
   EN, KR and TW 15.6.1, JP 15.7.2). Sixteen stat columns are now labeled
-  cross-checked* there; none is confirmed, so no column name is applied. The
-  reports pick up the new names at the next live run (DECISIONS D70).
+  cross-checked* there; none is confirmed, so no column name is applied
+  (DECISIONS D70).
+- Every report and the parity report rebuilt with those names (GitHub Actions
+  run 44633423220); no diff value changed (DECISIONS D71).
 - Docs say how stand-in unit files and unit rows above the form count show in
   reports and parity (OPEN_QUESTIONS Q18, Q19).
 

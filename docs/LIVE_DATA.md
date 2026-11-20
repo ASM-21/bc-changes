@@ -62,9 +62,20 @@ Commit back: `changes/`, `parity/`, `lag/`, `site/index.html`, and the README an
 
 Each live run whose outputs were committed, newest first. The numbers are those of the run, at the time.
 
+### 2026-11-19: run 44633423220, rebuild with bc-dataset `f48d1eb` names
+
+- Run: GitHub Actions run 44633423220 of `bcchanges-live.yml`, from this repo at `1604b89`, with the commands above. The runner now makes `repo.patch` from the index (`git add -A`, then `git diff --cached`), so deletions are kept. Its files are in `out/live-changes/`, unchanged. Outputs committed in `24efb41` (DECISIONS D71).
+- Why: the names and registry slices moved to bc-dataset `f48d1eb` (D70). They are part of every pair's fingerprint, so every pair was rebuilt.
+- Source (`fetch_manifest.json`): BCData on Forgejo at the same commit `8644713249966c10a880e056c2f3e58fe21cd4a3`, retrieved 2026-11-19T22:58:08Z, the same 55 version folders. History: the GitHub copy at `ce139aa`.
+- Exit codes: fetch_history 0, fetch_live 0, build 3 (the four held pairs only), claims 0, verify 0 (284 tests passed, 2 skipped), crosscheck 0.
+- Built: 161 pairs, 0 reused: 157 published, 4 held (the same four 14.3 to 14.4 pairs, `unitbuy.csv` 98.6% of rows changed); parity JP 15.7.2 versus EN 15.6.1 rebuilt. 670 files changed: 661 under `changes/`, 8 under `parity/`, and README.md (claim markers). The patch matches `changed_files.txt` exactly; neither lists a deletion.
+- What changed: only names, the registry note and the input fingerprints. With those fields left out, all 511 changed JSON and JSONL files equal the previous ones; the Markdown reports differ only in name cells and their "Names are from" line. Every published report and the parity report now name bc-dataset `f48d1eb` (EN, KR and TW 15.6.1, JP 15.7.2).
+- Wiki cross-check (`bc-changes crosscheck`): the three filled lists pass as before.
+- Cross-check with bc-dataset (2026-11-20), the method of the first run below: 18,588 values compared, 0 different; 4,004 on unit rows above bc-dataset's `form_count`, not comparable. The same as before the rebuild, as expected when only names changed. The names of all 1,382 new units, forms and enemies in the reports and the parity report equal bc-dataset's names tables; that is a plumbing check, not a second source, since the names were vendored from those tables.
+
 ### 2026-11-15: run 43681134056, the first live run
 
-- Run: GitHub Actions run 43681134056 of `bcchanges-live.yml` (the suite's private runner), from this repo at `75b7c04`, with the commands above. Its files are in `out/live-changes/`, unchanged: the logs, `exit_codes.txt`, `fetch_manifest.json`, `problems.json`, `changed_files.txt`, `sizes.txt` and the runner's `RUN.txt`. Outputs committed in `4058c7c` (DECISIONS D68).
+- Run: GitHub Actions run 43681134056 of `bcchanges-live.yml` (the suite's private runner), from this repo at `75b7c04`, with the commands above. Its files, unchanged (the logs, `exit_codes.txt`, `fetch_manifest.json`, `problems.json`, `changed_files.txt`, `sizes.txt` and the runner's `RUN.txt`), were in `out/live-changes/` until the next run replaced them; they are in commit `4058c7c`, with the outputs (DECISIONS D68).
 - Source (`fetch_manifest.json`): BCData on Forgejo at commit `8644713249966c10a880e056c2f3e58fe21cd4a3` (committed 2026-10-24T09:49:37Z), retrieved 2026-11-15T05:27:19Z, 55 version folders: EN 14 (14.7.0 to 15.6.1), JP 15 (14.7.0 to 15.7.2), KR 13 and TW 13 (14.7.0 to 15.6.1). History: the GitHub copy at `ce139aa`.
 - Exit codes: fetch_history 0, fetch_live 0, build 3 (some pairs held, as expected), claims 0, verify 0 (272 tests passed, 2 skipped), crosscheck 0.
 - Meeting point: the live copies of EN, KR and TW 14.7.0 and of JP 14.7.0, 14.7.2 and 15.0.0 have the same DataLocal tree ids as the GitHub copy (`changes/index.json`, `source.live.overlap`).

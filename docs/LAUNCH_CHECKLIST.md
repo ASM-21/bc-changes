@@ -19,7 +19,7 @@ Done 2026-10-22 through the GitHub search API (docs/RECON.md section 11): no rep
 ## Before announcing
 
 - fieryhenry (BCData, tbcml): done. On 2026-11-09 he agreed to automated fetches from his Forgejo and to publishing derived outputs, asking only for credit (DECISIONS D67). The credit line he suggested is in the README, NOTICE, the site footer and every report. Let him know when the repo goes public.
-- bc-dataset: snapshot `f48d1eb` is vendored (live data: EN, KR and TW 15.6.1, JP 15.7.2; DECISIONS D70). Its delta audit of the changes since `b584f08` has not run yet. Run the live workflow once so every report uses the new names (docs/LIVE_DATA.md), then re-vendor `labels/` from bc-dataset's first published release (docs/MAINTAINING.md) and rebuild.
+- bc-dataset: snapshot `f48d1eb` is vendored (live data: EN, KR and TW 15.6.1, JP 15.7.2; DECISIONS D70). Its delta audit of the changes since `b584f08` has not run yet. Every report uses its names since the rebuild of 2026-11-19 (D71). When bc-dataset publishes its first release, re-vendor `labels/` from it (docs/MAINTAINING.md) and rebuild.
 - The Battle Cats Wiki editors (Miraheze community pages): reports may help version pages; ask whether linking from the wiki is welcome.
 
 ## Where to announce
