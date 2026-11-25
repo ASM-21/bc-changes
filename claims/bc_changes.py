@@ -297,7 +297,23 @@ def release_date_range() -> str:
     return f"{vs[0]} to {vs[-1]}" if vs else "none"
 
 
+def release_date_regions() -> str:
+    """The version range with a release date, per region (jp, en, kr, tw order),
+    so one region's range is never stated for another."""
+    from bc_changes.versions import version_key
+
+    entries = _yaml("data/release_dates.yml").get("entries") or []
+    parts = []
+    for region in ("jp", "en", "kr", "tw"):
+        vs = sorted({e["game_version"] for e in entries if e["region"] == region},
+                    key=version_key)
+        if vs:
+            parts.append(f"{region.upper()} {vs[0]} to {vs[-1]}")
+    return ", ".join(parts) if parts else "none"
+
+
 CLAIMS.update({
+    "release-date-regions": release_date_regions,
     "lag-summary": lag_summary,
     "lag-forecast": lag_forecast,
     "release-date-range": release_date_range,

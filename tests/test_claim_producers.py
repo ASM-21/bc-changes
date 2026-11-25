@@ -156,3 +156,22 @@ def test_starred_label_producers(tmp_path):
     p = load_producers(tmp_path)
     assert p.starred_label_count() == "3"
     assert p.starred_label_columns() == "`unitNNN.csv` columns 0 and 4; `t_unit.csv` column 3"
+
+
+def test_release_date_regions_names_each_region_range(tmp_path):
+    # The README said "JP and EN dates for versions 12.0.0 to 16.0.0" when EN
+    # had no 16.0.0 date (delta audit 2). Each region gets its own range.
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "release_dates.yml").write_text(
+        "entries:\n"
+        "  - {region: jp, game_version: '1.0.0', release_date: '2020-01-01'}\n"
+        "  - {region: en, game_version: '1.0.0', release_date: '2020-02-01'}\n"
+        "  - {region: jp, game_version: '1.10.0', release_date: '2020-03-01'}\n"
+        "  - {region: jp, game_version: '1.2.0', release_date: '2020-02-15'}\n"
+        "  - {region: en, game_version: '1.2.0', release_date: '2020-03-15'}\n",
+        encoding="utf-8")
+    m = load_producers(tmp_path)
+    assert m.release_date_regions() == "JP 1.0.0 to 1.10.0, EN 1.0.0 to 1.2.0"
+    assert m.release_date_range() == "1.0.0 to 1.10.0"
+    (tmp_path / "data" / "release_dates.yml").write_text("entries: []\n", encoding="utf-8")
+    assert m.release_date_regions() == "none"

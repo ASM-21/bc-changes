@@ -86,7 +86,7 @@ The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 202
 
 - Not a wiki. For what a unit, enemy or stage does, use the [Battle Cats Wiki](https://battlecats.miraheze.org/).
 - Not patch notes from PONOS. It compares data files; it does not know why something changed.
-- Not a source of release dates. Upload dates of the data are not release dates. Release dates come only from cited sources in `data/release_dates.yml`: JP and EN dates for versions <!-- claim:release-date-range -->12.0.0 to 16.0.0<!-- /claim --> from one wiki page ([docs/LAG.md](docs/LAG.md)).
+- Not a source of release dates. Upload dates of the data are not release dates. Release dates come only from cited sources in `data/release_dates.yml`: dates for <!-- claim:release-date-regions -->JP 12.0.0 to 16.0.0, EN 12.0.0 to 15.7.0<!-- /claim --> from one wiki page ([docs/LAG.md](docs/LAG.md)).
 - Not complete: it covers the data tables packed in the app (`DataLocal`). Changes the game downloads from its servers are not seen.
 - Not a save editor or account tool, and it never will be.
 
