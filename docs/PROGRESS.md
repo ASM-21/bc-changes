@@ -2,6 +2,12 @@ Status: STAGE 3 COMPLETE
 
 # PROGRESS
 
+## Delta audit 2 of `bd1c9ea..2386ab6` (live data), complete on 2026-11-25
+
+Fresh session: docs/AUDIT.md, section "Delta audit 2: bd1c9ea..HEAD (live data)". Verdict: ship after the listed fixes. Findings: 0 blocker, 2 major (both fixed: `229abf4` the live host was asked for the parity pair's files on every run; `56dc0a6` a build without `--live` replaced parity with older data), 7 minor (4 fixed: `d2e4193`, `99eaaa9`, `9b97270`; 3 open with reasons). 32 of 32 sampled lines (seed 20261125; 23 from the raw Forgejo files through audit-rederive run 45625433266) match; both run patches equal the committed outputs; the bc-dataset cross-check reproduces (18,588 values, 0 different). `make verify` and `make ship-check` pass from a fresh clone.
+
+Next: the full live rebuild for report format 9 (`99eaaa9`), in the same run as the builder's record of Andrew's 2026-11-25 acceptance of the four held pairs; then LAUNCH_CHECKLIST.md.
+
 ## Delta audit of the post-audit changes, complete on 2026-11-06
 
 Fresh session, scope `faf3e80..41e1353`: docs/AUDIT.md, section "Delta audit: post-audit changes". Verdict: ship. Findings: 0 blocker, 0 major, 7 minor (5 fixed: `34b5bf2`, `477c6b0`, `3b1d06b`, `997588f` and the commit that adds the section; 2 partly open with reasons). No diff record changed since `faf3e80`; a full rebuild at `41e1353` changed 0 files; 14 of 14 sampled records (seed 20261105) matched raw BCData. `make verify` and `make ship-check` pass from a fresh clone after the fixes. Nothing new needs Andrew before shipping.
@@ -43,7 +49,7 @@ On 2026-11-19 the bc-dataset inputs moved to `f48d1eb`, whose tables are the liv
 | `24efb41` | Live rebuild 44633423220: every pair and parity with the `f48d1eb` names, and `out/live-changes/` (D71). |
 | this commit | Run record in docs/LIVE_DATA.md, D71, ACCURACY, CHANGELOG, LAUNCH_CHECKLIST, AUDIT row, PROGRESS. |
 
-Resume prompt: Run a delta audit of `bd1c9ea..HEAD` in a fresh session that did not build this repo, the way the 2026-11-06 delta audit did (docs/AUDIT.md, first section): fresh clone, `make verify` and `make ship-check`; check each commit in the table above against its decision (D66 to D71); re-derive a random sample of records from the live pairs from raw BCData on Forgejo commit `8644713` (in GitHub Actions; this sandbox cannot reach it); check that the `unit138.csv.jsonl` removal in `4058c7c` matches the first run's `changed_files.txt` (in that commit) and that `24efb41` matches the rebuild's; repeat the bc-dataset cross-check of docs/LIVE_DATA.md "Runs"; and check the D69 producer fixes and their tests, including the choice of the newest EN pair that changed a file for the README example; check the D70 re-vendor (rerun `bc-changes vendor` and expect no change; the 16 cross-checked* columns against bc-dataset's registry) and its placeholder and form-count findings (Q18, Q19); and check the rebuild of D71: only names, the registry note and fingerprints changed, and every report names bc-dataset `f48d1eb`. The repo is clean at the PROGRESS commit and nothing waits for a run. After that, Andrew's steps: HUMAN_VERIFICATION step 4 (the held pairs), then LAUNCH_CHECKLIST.md.
+Resume prompt: Run a delta audit of `bd1c9ea..HEAD` in a fresh session that did not build this repo, the way the 2026-11-06 delta audit did (docs/AUDIT.md, first section): fresh clone, `make verify` and `make ship-check`; check each commit in the table above against its decision (D66 to D71); re-derive a random sample of records from the live pairs from raw BCData on Forgejo commit `8644713` (in GitHub Actions; this sandbox cannot reach it); check that the `unit138.csv.jsonl` removal in `4058c7c` matches the first run's `changed_files.txt` (in that commit) and that `24efb41` matches the rebuild's; repeat the bc-dataset cross-check of docs/LIVE_DATA.md "Runs"; and check the D69 producer fixes and their tests, including the choice of the newest EN pair that changed a file for the README example; check the D70 re-vendor (rerun `bc-changes vendor` and expect no change; the 16 cross-checked* columns against bc-dataset's registry) and its placeholder and form-count findings (Q18, Q19); and check the rebuild of D71: only names, the registry note and fingerprints changed, and every report names bc-dataset `f48d1eb`. The repo is clean at the PROGRESS commit and nothing waits for a run. (Done on 2026-11-25: see "Delta audit 2" above; that audit leaves one full live rebuild to run.) After that, Andrew's steps: HUMAN_VERIFICATION step 4 (the held pairs), then LAUNCH_CHECKLIST.md.
 
 ## Stage 2 record
 
@@ -78,9 +84,10 @@ Not verified here: the site in a browser, and the first run in GitHub Actions (F
 ## Open items
 - The live Forgejo source is on since D67 (fieryhenry agreed on 2026-11-09); the first live run (D68) and the rebuild with the `f48d1eb` names (D71) are applied. The scheduled update workflow in the public repo has not run yet (FIRST_RUN_CHECKLIST).
 - Four held pairs, 14.3 to 14.4, wait for Andrew's review (HUMAN_VERIFICATION step 4).
-- Reports and the parity note keep the fixed sentence "Commit dates are when the data was uploaded" next to live dates that say "date of the commit read"; tightening it needs a new report format and a rebuild (D69).
+- Report format 9 (delta audit 2, `99eaaa9`) fixes the date sentence that D69 left open and names both sources in a mixed pair; the committed reports change at the next full live rebuild, which must run before tagging.
+- Delta audit 2 open items: the EN 12.0.0 folder stamp (minor 7), four scheduled Forgejo reads a day across the suite (minor 8, for Andrew), and skipping runs when the live commit has not moved (minor 9).
 - Stand-in unit files and rows above the form count: proposals Q18 and Q19, for Andrew (Q18 follows bc-dataset D-61, which also waits for him).
-- bc-dataset's delta audit of its changes since `b584f08` has not run; if it changes its registry, IDs or names, re-vendor and rebuild (Q16, MAINTAINING).
+- bc-dataset's delta audit of its changes since `b584f08` ran on 2026-11-25 (its Audit 4, verdict ship) and changed none of the files vendored here; re-vendor from its first published release (Q16, MAINTAINING).
 
 ## Resume prompt at the end of Stage 2 (superseded: the current one is near the top)
 Stage 2 is complete. Start Stage 3 with its own audit prompt in a fresh session.

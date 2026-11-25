@@ -1,3 +1,233 @@
+# Delta audit 2: bd1c9ea..HEAD (live data)
+
+Independent delta audit of the changes made after the last audited head `bd1c9ea`, by a fresh session that did not build this repo, run 2026-11-20 to 2026-11-25 (UTC) in a cloud sandbox, with pauses for usage limits. Scope: `bd1c9ea..2386ab6`, 14 commits: the wiki checks (D66), the Forgejo live source and report format 8 (D67), the two live runs applied (D68, D71), the claim producer fixes (D69), and the re-vendored bc-dataset `f48d1eb` names and labels with the parser parity notes (D70). Every "done", "verified", "matches" and "passes" in the repo was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks below. The repo after this audit is at the commit that adds this section.
+
+## Summary
+
+**Verdict: ship after the listed fixes.** The fixes are committed. One step is left before the `v1.0.0` tag: one full live rebuild in GitHub Actions, because report format 9 rewrites the date sentence of every report. The core held up. 32 sampled lines (seed `20261125`) were re-derived with an independent parser, 23 of them from the raw Forgejo files, and all 32 match. 269 report file entries agree with the raw files' digests. Both run patches equal the committed outputs. The bc-dataset cross-check reproduces exactly with code written for this audit.
+
+| Severity | Found | Fixed | Open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 2 | 2 | 0 |
+| Minor | 7 | 4 | 3 |
+
+Top risks:
+
+1. **The live host was asked for more than a run reads (major 1, fixed).** Every scheduled run starts from an empty runner folder and fetched the parity pair's file contents again, about 1,300 files at the history's JP 15.0.0 versus EN 14.7.0, twice a day, even when nothing was rebuilt. That broke the documented promise of "exactly the file contents the run reads". It now fetches them only when parity is rebuilt.
+2. **A documented command rolled the published parity report back (major 2, fixed).** README and MAINTAINING.md gave `bc-changes build --source DIR` without `--live`. On today's outputs that rebuilds parity from JP 15.0.0 versus EN 14.7.0 and drops `source.live` from the index. It now stops with exit code 1 and writes nothing.
+3. **The suite reads the Forgejo four times a day (minor 8, open, for Andrew).** bc-changes runs at 07:41 and 19:41 UTC and bc-dataset at 05:41 and 17:41. The message fieryhenry agreed to described one workflow running at most twice a day.
+
+What held up:
+
+- The live fetch is git only: one shallow, blobless fetch of trees, then one batched blob fetch, with lazy fetching off everywhere else. The User-Agent names the repo, and 403 or 429 stops the run with exit code 4 and no retry. No web, raw or API path is used.
+- Run apply: run 43681134056's `repo.patch`, applied to `75b7c04`, equals `4058c7c` except for the `unit138.csv.jsonl` deletion. That deletion is in the run's `changed_files.txt` (line 11, `D`). Run 44633423220's patch, applied to `1604b89`, equals `24efb41` exactly. All 12 files in `out/live-changes/` are byte-equal to the run folders. Nothing was hand-edited.
+- No mixed pair exists today: the live copies of all six overlapping versions have the same DataLocal tree as the GitHub copy.
+- The three D70 cases:
+  - `Map_option.csv` is `file_only` in every report and in parity. In the raw files its rows grow from 17 to 18, 19 and 20 cells at 15.1.0, 15.3.0 and 15.6.0.
+  - All 20 live "new form" entries are within bc-dataset's form count. Rows above the count occur only inside whole new unit files: 154 rows, of which 4,004 values map to bc-dataset columns (154 × 26).
+  - The placeholder-turns-real case (JP 11.9.0 to 11.10.0) reads as changed values, as Q18 says.
+- The D69 README example rule picks EN 15.5.0 to 15.6.0. EN 15.6.0 to 15.6.1 has the same tree. The example's summary (16 rows added, 33 values, 243 appended values) re-derives from raw.
+
+## Fixes made
+
+| Commit | Severity | Fix | Test |
+|---|---|---|---|
+| `229abf4` | major 1 | The parity pair's file contents were added to the live batch on every run, so a fresh runner downloaded them even when parity was not rebuilt. Now only when parity is due (`_parity_due`, shared with the rebuild check). docs/LIVE_DATA.md says so. | `tests/test_live.py::test_fresh_fetch_with_nothing_new_fetches_no_file_contents` (also checks that a due parity still fetches) |
+| `56dc0a6` | major 2 | A build without `--live` after a live build replaced parity with older data and nulled `source.live`. Now `LiveRequired`, exit 1, nothing written. README's command table and MAINTAINING.md give the `--live` commands. MAINTAINING.md also said the workflow runs weekly from one source. | `tests/test_live.py::test_build_without_live_after_a_live_build_fails_closed` |
+| `d2e4193` | minor 3 | README said "JP and EN dates for versions 12.0.0 to 16.0.0", but EN's newest date is 15.7.0. New producer `release-date-regions` gives each region's range. | `tests/test_claim_producers.py::test_release_date_regions_names_each_region_range` |
+| `99eaaa9` | minor 4 | Report format 9. The fixed sentence "Commit dates are when the data was uploaded" contradicted the live date cell; D69 had left this open. It now follows each side's `date_kind`, and so does the parity note. A pair joining the GitHub copy and the Forgejo named only the Forgejo; it now names both. The `commit_date_utc` schema descriptions, and so DATA_DICTIONARY.md, follow `date_kind`. **The committed reports change on the next full live rebuild.** | `tests/test_live.py::test_report_wording_follows_each_side_source_and_date_kind` |
+| `9b97270` | minors 5, 6 | NOTICE pinned bc-dataset at `b584f08`; the slices are from `f48d1eb`. Stale docs: LAUNCH_CHECKLIST (bc-dataset's Audit 4 has now run; rebuild before tagging; "every changed number" was too wide), HUMAN_VERIFICATION step 4 and MAINTAINING.md (where the reviewer's note appears; the ordinary edits in the held pairs), and OPEN_QUESTIONS Q16. | `tests/test_notice.py::test_notice_names_the_vendored_bc_dataset_commit` |
+
+Each new test was run against the code without its fix and failed, then passed with it. `make verify` (289 passed, 2 skipped) and `make ship-check` pass from a fresh clone of the commit that adds this section.
+
+## Findings: blocker
+
+None.
+
+## Findings: major
+
+### Major 1. The parity pair was re-downloaded from the live host on every run (fixed, `229abf4`)
+
+Evidence: in `pipeline.run` at `2386ab6`, `add(*sides)` for the parity pair ran without a condition. The batch skips contents already in the local store. update.yml fetches into `$RUNNER_TEMP`, which is empty on every run, so every scheduled run fetched the parity pair's differing files from fieryhenry's Forgejo. That holds even when no pair and no parity report would be rebuilt. At the history's JP 15.0.0 versus EN 14.7.0, 757 files differ, which is 1,331 contents. The live parity pair is of the same order, out of the 2,779 a full build fetches. The existing test `test_new_live_commit_with_same_trees_rebuilds_nothing` passed only because it reused the same fetch folder.
+
+Reproduce: run the new test against `2386ab6`'s `pipeline.py`: 3 contents fetched on a run that builds nothing.
+
+### Major 2. `build` without `--live` replaced the parity report with older data (fixed, `56dc0a6`)
+
+Evidence: `bc-changes build --source <GitHub copy> --rebuild`, run in a fresh clone of `2386ab6`, exited 3. It rebuilt the 112 history pairs byte for byte, but rewrote `parity/jp_vs_en.*` to JP 15.0.0 versus EN 14.7.0 (8 files) and set `source.live` to null in `changes/index.json`. This is the command README and MAINTAINING.md gave. Committing it would publish an older parity report. CLAUDE.md A7 says a run that is not valid writes nothing. This is the same class as the first audit's MAJ-2.
+
+## Findings: minor
+
+3. **README release-date range said EN had a 16.0.0 date (fixed, `d2e4193`).** `release_date_range` took every ledger version regardless of region. LAG.md uses the same producer correctly, for the whole ledger.
+4. **Live date wording; mixed-pair source (fixed in code, `99eaaa9`; outputs wait for the rebuild).** D69 recorded the date sentence as loose and left it open. A synthetic run shows the mixed-pair case: the live source lacks the history's newest version, the older side's commit comes from the GitHub copy, and the Markdown said "Source: BCData (fieryhenry), Forgejo". No committed pair is mixed today. The JSON was right, since each side carries its `repo_url`.
+5. **NOTICE named the old bc-dataset commit (fixed, `9b97270`).** Reproduce: `grep "| bc-dataset" NOTICE` at `2386ab6` against `provenance.source_commit` in `labels/columns.json`.
+6. **Docs out of date (fixed, `56dc0a6`, `9b97270`):**
+   - MAINTAINING.md: "runs weekly", one source, history-only local commands.
+   - LAUNCH_CHECKLIST: "Its delta audit ... has not run yet". bc-dataset's Audit 4 ran on 2026-11-25, verdict ship, and changed none of the vendored files: `registry/columns.yml`, ID_SCHEME.md and the names are the same at its `a06b9be`.
+   - The draft announcement's "every changed number": whole files keep counts and hashes only.
+   - HUMAN_VERIFICATION step 4 and MAINTAINING.md said the reviewer's note goes "at the top" of the report. It is in a section "Large changes released by a maintainer".
+   - Step 4 asked whether every value except column 14 stays the same. In each pair 3 to 8 lines also carry ordinary edits; step 4 now says so.
+7. **One history side's commit and folder do not name a real path (open, before this scope).** EN 12.0.0 is stamped with commit `58ed07a` and folder `12.0.0`. At `58ed07a` the folder was `12.0.0en`; `d307543` renamed it. So `git show 58ed07a:12.0.0/DataLocal/...` fails for `changes/en/11.10.0__12.0.0` and `12.0.0__12.1.0`. It is 1 of 116 history sides, and the same at `faf3e80`. The `datalocal_tree` added in format 8 is correct, so the content is identified exactly. Left open: a fix changes the history walker (stamp the folder name the first commit had) and needs a rebuild. It is worth doing with the next rebuild.
+8. **Suite fetch frequency (open, for Andrew).** Each tool keeps to twice a day, but the two schedules together read the Forgejo four times a day. HUMAN_ACTIONS item 1's message described "a scheduled GitHub Actions workflow ... at most twice a day". Options: run one of the two once a day, or tell fieryhenry that two tools each read twice a day.
+9. **Every run fetches all of HEAD's trees (open, suggestion).** The first fetch is not sparse: it brings the trees of all 55 version folders, even when the live commit has not moved since the last run. A `git ls-remote` against `source.live.commit` in `changes/index.json` could skip the run's fetches. That would be a new step, so it is not made here.
+
+Carried over, still open and cosmetic: the first audit's minors 5, 7 and 8, and the first delta audit's minors 3 (four `note` fields in `labels/file_families.json`) and 4 (width of the `inputs` size exemption). The `inputs` folder still holds the only large tracked inputs file.
+
+Observations that are not findings:
+
+- The first live pair of each region starts from the Forgejo copy of the history's newest version, which has the same tree. So EN 14.7.0 is dated "2026-10-24 (date of the commit read)" in the live pairs and with its upload date in the history pair. Both are labelled.
+- The stand-in rule depends on how it compares. Under strict raw-row equality with `unit001.csv`, only JP 497 to 500 are stand-ins in the 15.x folders read. Their files equal the Cat row for row. bc-dataset's rule compares published stat columns of listed forms and also catches JP 740 to 745, whose files are 112 cells wide against the Cat's wider rows. D70's 727 parity records rest on bc-dataset's rule. A decision on Q18 should name the rule.
+- The README example's three new units (873 to 875) are not stand-ins under either rule. The raw rows differ from the Cat's, and bc-dataset lists real stats for them.
+
+## Step 1: fresh clone, `make verify`, `make ship-check`
+
+| Commit | Command | Result |
+|---|---|---|
+| `2386ab6` | `make verify` | pass: ruff clean, 284 passed and 2 skipped, 5 node tests, 16 schemas over 3,249 data files, dictionary current, 39 claims and 14 caveats, 3 console examples, site offline, social preview |
+| `2386ab6` | `make ship-check` | pass |
+| `9b97270` | both | pass (289 passed, 2 skipped) |
+| final | both | pass |
+
+Clones were made with `git clone` of the local repo into the audit's scratch folder.
+
+## Step 2: each change in `bd1c9ea..2386ab6`
+
+| Change | Does what it says | Notes |
+|---|---|---|
+| D66 wiki checks (`58dd81e`) | yes. Three cross-check lists pass (`crosscheck`: EN 13.7.0 11 matched with 5 explained, EN 14.7.0 13 matched with 2 explained, JP 15.0.0 18 matched). 65 release dates, all citing one revision. The golden case is labelled as wiki evidence, so verified-in-game stays 0. | Lag recomputed by hand: median 27.0, 16 to 40, n = 32 |
+| D67 live source, format 8 (`dddc92d`, `75b7c04`) | yes. Git only; batched blob fetch; lazy fetch off; UA; 403/429 means exit 4; overlap check by tree id. | major 1, minor 4 |
+| D68 first run (`4058c7c`, `ec52b94`, `be18f19`) | yes, patch equal; the one deletion added by hand is recorded in the run's `changed_files.txt` | |
+| D69 producer fixes (`969b317`, `b43190e`) | yes; 8 tests; example rule checked | date sentence left open there, fixed here (minor 4) |
+| D70 re-vendor, parity notes (`b14029e`, `b3f23ac`, `1604b89`) | yes. `bc-changes vendor --inputs docs/inputs/bc-dataset` changes nothing. The 16 cross-checked* columns come from the registry. The three parity cases are checked above. | NOTICE pin, minor 5 |
+| D71 rebuild (`24efb41`, `2386ab6`) | yes, patch equal; `2386ab6` changes docs only | |
+| update.yml twice a day | yes, `41 7,19 * * *` | minor 8 |
+
+Held-pairs gate: in a scratch clone of `2386ab6`, entries for EN and KR 14.3.0 to 14.4.0 were added to `data/accepted_mass_changes.yml` (marked SYNTHETIC, not a review, never committed), followed by a build of EN and KR. Both pairs published, with the note in "Large changes released by a maintainer". `unitbuy.csv` lists 788 rows with column 14 changed, 12 rows added and the same 11 unchanged rows as the orchestrator's pre-check. The rows that also change other columns are EN units 76, 623, 723 and 776, and KR units 76, 342, 375, 623, 635, 689, 723 and 726, as the pre-check says. Rows 100, 300, 500 and 700 give the pre-check's values (2207 to 2010060, 1205 to 1525000, 1298 to 1546030, 1095 to 1050050). So an accepted pair reports those edits as normal value changes. The eight links in HUMAN_VERIFICATION step 4 resolve to the tree ids in `changes/index.json`.
+
+## Step 3: re-derived lines
+
+Method. `sample.py` reads only the committed outputs and draws with `random.Random(20261125)` per stratum: history versus live, and the kind of line. For each drawn line, `bcchanges_delta2.py` reads the raw files with its own parser and writes only derived values: single cells, counts, booleans, and sha256 of parsed rows. The parser strips BOM and padding, unifies line endings, cuts at `//`, splits, trims and drops trailing empties; it does not use the repo's normalizer. The script uses the standard library only and imports nothing from the repo. `compare.py` then checks each value against the committed line.
+
+- Live raw files: GitHub Actions run 45625433266 of the suite's `audit-rederive.yml`, BCData on Forgejo at `8644713`, 515 raw files in 19 folders. The script (sha256 `859cead9...9bf1`) was reviewed and committed by the orchestrator at `24c77e3`; it exited 0 with empty stderr.
+- History files: the GitHub copy, read by each side's `datalocal_tree`.
+- Fixed requests: the README example pair and one placeholder-turns-real pair as a whole.
+
+| # | Stratum (population) | Line | Raw upstream | Result |
+|---|---|---|---|---|
+| S01 | history cell (5,999) | EN 11.10.0 to 12.0.0, `unitbuy.csv` row 143 col 50 | 50 to 60 | match |
+| S02 | history cell | JP 11.9.0 to 11.10.0, `unit680.csv` row 2 col 4 (stand-in turning real) | 15 to 58 | match |
+| S03 | history new enemy (454) | JP 14.1.1 to 14.2.0, enemy 715 | `t_unit.csv` 717 to 723 rows; not a template copy | match |
+| S04 | history whole file (3,381) | KR 13.4.1 to 13.5.0, `SkillAcquisition.csv` | 151 to 153 rows, both digests equal | match |
+| S05 | history new form (65) | JP 14.6.0 to 14.7.0, unit 360 form 3 | `unit361.csv` 3 to 4 rows | match |
+| S06 | history list file (1,595) | EN 11.7.1 to 11.8.0, `stageSpace09_Invasion_00.csv` | old row 4 and new row 4, digests equal | match |
+| S07 | history added row (2,902) | KR 14.1.1 to 14.2.0, `unitlevel.csv` row 784 | 20 values, absent before, digest equal | match |
+| S08 | history new unit (503) | JP 13.1.1 to 13.2.0, unit 733 | `unit734.csv` new, 3 rows; `unitbuy` and `unitlevel` 733 to 737 rows | match |
+| H01 | fixed | JP 11.9.0 to 11.10.0, `unit678.csv` to `unit680.csv` | all rows equal the Cat's in 11.9.0; 123 values changed and 504 appended values in 11.10.0 | match |
+| S09 | live cell (955) | EN 15.4.0 to 15.5.0, `unitbuy.csv` row 455 col 35 | 0 to 1 | match |
+| S10 | live cell | KR 15.5.0 to 15.6.0, `unit734.csv` row 2 col 30 | 0 to 1 | match |
+| S11 | live cell | KR 14.7.1 to 15.0.0, `unitbuy.csv` row 517 col 23 | 0 to 15518 | match |
+| S12 | live new enemy (146) | EN 15.4.0 to 15.5.0, enemy 781 | `t_unit.csv` 781 to 788 rows; not a template copy | match |
+| S13 | live new enemy | KR 14.7.1 to 15.0.0, enemy 756 | 752 to 762 rows; not a template copy | match |
+| S14 | live whole file (1,220) | TW 14.7.1 to 15.0.0, `GatyaDataSetN2.csv` | 116 to 101 rows, digests equal | match |
+| S15 | live new form (20) | EN 15.2.0 to 15.3.0, unit 427 form 3 | `unit428.csv` 3 to 4 rows | match |
+| S16 | live new form | JP 15.6.0 to 15.7.2, unit 401 form 3 | `unit402.csv` 3 to 4 rows | match |
+| S17 | live list file (608) | EN 15.2.0 to 15.3.0, `stageRNA031_03.csv` | old row 1 and new row 1, digests equal | match |
+| S18 | live list file | EN 15.1.1 to 15.2.0, `MapStageDataS_337.csv` | old row 0 and new row 0, digests equal | match |
+| S19 | parity different value (694) | `unitbuy.csv` row 752 col 57 | JP 130400, EN 130500 | match |
+| S20 | parity one side (534) | `unit500.csv` row 0 col 52 | JP has no column 52, EN 0 | match |
+| S21 | parity row (17) | `unitbuy.csv` row 876 | 63 values in JP, no row in EN | match |
+| S22 | parity unit (6) | unit 880 | `unit881.csv` only in JP; `unitbuy` 876 (EN) and 882 (JP) rows | match |
+| S23 | live added row (1,039) | EN 15.2.0 to 15.3.0, `unitbuy.csv` row 859 | 63 values, absent before, digest equal | match |
+| S24 | live added row | JP 15.6.0 to 15.7.2, `unit880.csv` row 2 (whole new file) | 119 values, digest equal | match |
+| S25 | live new unit (183) | JP 15.3.1 to 15.4.0, unit 861 | `unit862.csv` new; `unitbuy` and `unitlevel` 861 to 866 rows | match |
+| S26 | live new unit | KR 15.1.0 to 15.2.0, unit 850 | `unit851.csv` new; 840 to 854 rows | match |
+| R01 | README example | EN 15.5.0 to 15.6.0, unit 873 | `unit874.csv` new, 3 rows; `unitbuy` and `unitlevel` 873 to 876 rows | match |
+| R02 | README example | unit 196 form 3 | `unit197.csv` 3 to 4 rows | match |
+| R03 | README example | enemy 786 | `t_unit.csv` 788 to 790 rows; not a template copy | match |
+| R04 | README example | `Map_option.csv` (whole file) | 1,287 to 1,291 rows, digests equal | match |
+| R05 | README example | summary of the 9 keyed files | 16 rows added, 33 values changed, 243 appended values | match |
+
+32 of 32 match, 23 of them from live pairs. Every surveyed raw file was also compared with every report entry that names it at that version: 114 history entries and 155 live entries, 0 different.
+
+bc-dataset cross-check, repeated with code written for this audit (`bcds_crosscheck.py`) from the method in docs/LIVE_DATA.md "Runs". It compares the last value of every listed cell of the four keyed families with the `raw`, `x2` and `flag` columns of bc-dataset's live tables. Result: 18,588 compared, 0 different (EN, KR and TW 4,717 each, JP 4,437), and 4,004 with no bc-dataset row, the same figures as D68 and D71. This is a consistency check between two derivations of the same files, not a second source.
+
+## Step 4: headline claims under varied choices
+
+| Claim | Choice varied | Result | Survives? |
+|---|---|---|---|
+| 157 published, 4 held | mass-change limit | live pairs: no file of 20 rows or more changes more than 5% of its rows, so no change from 5% to 90%. History: 40% to 90% as in the first audit. | yes |
+| Coverage EN 11.7.1 to 15.6.1 and the rest | 19 live pairs join folders with the same tree (EN 6, KR 5, TW 5, JP 3) | ranges unchanged; those reports are all zeros | yes |
+| README example EN 15.5.0 to 15.6.0 | "newest EN pair" without "changed a file" | EN 15.6.0 to 15.6.1, all zeros (why D69 exists) | yes, under D69's rule |
+| same: 3 new units | stand-in rule (Q18) | 873 to 875 are real under both rules | yes |
+| same: 16 rows added | form-count rule (Q19) | `unit875.csv` has 3 rows, bc-dataset counts 2 forms; 1 row is above the count | the number moves by 1 under Q19 |
+| Parity: 6 units, 1 form, 4 enemies | stand-in rule; form-count rule; placeholder rule | 876 to 881 are not stand-ins; unit 401 form 3 is within JP's count of 4; 0 placeholder rows | yes |
+| Parity: 694 different values (PARITY.md) | stand-in rule | 325 of them come from JP stand-in files under bc-dataset's rule (727 records with the one-side cells); 115 under strict row equality | moves; PARITY.md says so |
+| Parity dates "uploaded 2026-10-24 or earlier" | date of the commit read versus upload date | a depth-1 fetch has no history, so "or earlier" is the honest form | yes |
+| Lag median 27.0, 16 to 40, n = 32 | window | since 14.0: 25.0 (n = 16); since 15.0: 21.5 (n = 8); time zones are not given, so each lag can be off by a day | yes as stated (all cited dates); the recent lag is shorter |
+| Release dates "12.0.0 to 16.0.0" | per region | EN ends at 15.7.0 | no; fixed (minor 3) |
+| Accuracy counts 0, 0, 1, 23, 1 | is the wiki independent of Battle Cats Ultimate? | the 16 columns stay cross-checked* until shown | yes |
+| 0 column meanings confirmed | n/a | 97 entries, 0 confirmed | yes |
+| bc-dataset check: 18,588 values, 0 different | reimplemented | same figures | yes |
+
+## Step 5: legal and content sweep of the diff
+
+- Raw data: the reports and parity files hold derived diffs. Whole new keyed files list their rows, as Andrew decided (D63). `out/live-changes/` holds logs and a manifest of folder names and tree ids. No file under `game_data/` or `resLocal` and no whole upstream file was added. The largest new blobs are the bc-dataset registry copy (334 KB, under `docs/inputs/`) and reports (232 KB at most).
+- Secrets and personal data: ship-check passes. The range adds only the maintainer's public profile and noreply address.
+- Commit addresses: all 65 commits use `77601626+ASM-21@users.noreply.github.com`, and this audit's commits end with the two trailers.
+- Non-affiliation text: verbatim in README, NOTICE, the site footer, TAKEDOWN.md and every report.
+- TAKEDOWN.md: present and plain.
+- fieryhenry's credit, as he asked for it: verbatim with both links in README, docs/LIVE_DATA.md, data/source.yml and the footer of every report and of parity. NOTICE has it in plain-text form, and the site footer as links.
+- His permission: README, NOTICE and D67 say he agreed to automated fetches and to publishing derived outputs, asking only for credit, and that for his part there is no licence or terms. That matches captures/2026-11-09-fieryhenry-reply.md, items 1 to 3. PONOS's rights caveat stays. The GitLab mirror he offered is not used, for the robots.txt reason recorded in D67.
+
+## Step 6: docs, site and commands
+
+- Commands, run in a fresh clone:
+  - `--help` for all 8 subcommands: exit 0, at least two examples each.
+  - `fetch` (GitHub copy, twice), `lag`, `crosscheck`, `vendor` (no change), `site` (no change), `issues --dry-run` (4 problems): all work.
+  - `fetch --live` and `build --live` need the Forgejo, which this sandbox cannot reach. docs/LIVE_DATA.md marks them as runner commands.
+  - `make examples` runs the README's console blocks.
+- Claim markers: `tools/claims.py --lint-numbers` finds only non-output numbers in the README: "30 seconds", a version in a link path, exit codes, HTTP codes, licence 2.0.
+- LAUNCH_CHECKLIST against the repo: `.nojekyll`, the social preview, the three labels, the description (153 characters) and the topics are present; stale items fixed (minor 6). The draft is 119 words.
+- Scope words: "complete", "accurate" and "verified" appear only as headings, scoped statements or status names.
+- Site: Chromium through Playwright, 360 by 740, light and dark, with and without JavaScript, a fresh clone served on a local port. `scrollWidth` is 360 on load, after choosing a pair, after opening a file's values and after a search. A search for "Koneko" gives units 783 and 873. There are 11 requests with JavaScript and 2 without, all to the page's own origin, and no console errors.
+
+## Step 7: DECISIONS, PROGRESS and ACCURACY
+
+Read after the checks above.
+
+- Every change in scope has a decision with its basis: D66 (the capture), D67 (fieryhenry's reply and the layout survey), D68 and D71 (the run records), D69 (D68's findings), D70 (bc-dataset `f48d1eb` and its D-54 to D-66).
+- D70's figures check out: 20 of 20 forms within the count, 727 stand-in records, 4,004 values on rows above the count.
+- Every ACCURACY row cites its evidence. The golden case is wiki evidence and is not counted as verified-in-game.
+- PROGRESS lists the four held pairs and Q18 and Q19 as open for Andrew. HUMAN_VERIFICATION step 4 gives the exact files, the question and how to record the answer.
+
+## Open items
+
+| Item | Why open | Who |
+|---|---|---|
+| Full live rebuild for report format 9 | Changes every report's date sentence; needs the Forgejo | orchestrator (bcchanges-live.yml), before tagging |
+| Four held 14.3 to 14.4 pairs | Andrew decided on 2026-11-25 to accept them on the orchestrator's pre-check; the builder records the entries after this audit, so they are still held here. This audit's simulation shows what the published pairs will hold. | builder, then the same rebuild |
+| Minor 7, EN 12.0.0 folder stamp | history walker change and rebuild | builder, with the next rebuild |
+| Minor 8, four Forgejo reads a day | a promise to a third party | Andrew |
+| Minor 9, skip unchanged runs | a new step | later |
+| Q18 stand-ins, Q19 form count | need Andrew's decision (and bc-dataset D-61) | Andrew; name the stand-in rule |
+
+Items for a browser: none left. The site check above ran in Chromium here.
+
+## Appendix: scripts
+
+Kept in the audit's scratch folder, not in the repo: `/home/claude/scratch/delta-bc-changes/rederive/`. The scripts are `sample.py`, `make_requests.py`, `bcchanges_delta2.py` (runner copy in `audit/`, as committed to the suite's runner at `24c77e3`), `layout_history.py`, `compare.py` and `bcds_crosscheck.py`. Run as:
+
+```
+python3 -I sample.py <bc-changes checkout> 20261125 sample.json
+python3 -I make_requests.py . <bc-changes checkout>
+python3 -I bcchanges_delta2.py --input <game_data> --out <dir> [--requests hist_requests.json]
+python3 -I compare.py <bc-changes checkout> sample.json <dir> live|history
+python3 -I bcds_crosscheck.py <bc-changes checkout> <unzipped bc-dataset tables>
+```
+
+The live output is in the runner's `audit-rederive` branch at `runs/2026-11-25-bcchanges-delta2-45625433266/`. It has the script hash, the BCData commit and the sha256 of the 515 raw files read.
+
 # Delta audit: post-audit changes
 
 Independent delta audit of the changes made after the Stage 3 audit, by a fresh session that did not build or audit this repo, run 2026-11-05 and 2026-11-06 (UTC) in a cloud sandbox. Scope: `faf3e80..41e1353` (16 commits: D59 to D65, their rebuilt outputs and the input snapshots). Every claim about these changes was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks below. Fixes are listed with their commits; the repo after this audit is at the commit that adds this section.
