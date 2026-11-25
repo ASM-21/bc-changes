@@ -120,6 +120,29 @@ def test_new_live_commit_with_same_trees_rebuilds_nothing(history, tmp_path):
     assert res.built == [] and not res.parity_built and res.blobs_fetched == 0
 
 
+def test_fresh_fetch_with_nothing_new_fetches_no_file_contents(history, tmp_path):
+    # The scheduled workflow fetches into an empty temp folder on every run.
+    # With nothing new upstream it must not download any file contents again,
+    # the parity pair's included, since no report is rebuilt (delta audit 2).
+    root = make_root(tmp_path / "SYNTHETIC_root")
+    up = make_live(tmp_path)
+    pipeline.run(root, fetch.GitHistory(history), live=fetched(tmp_path, up),
+                 log=lambda _m: None)
+    dest = tmp_path / "SYNTHETIC_fetch_next_run"
+    live.fetch_live(dest, f"file://{up}")
+    res = pipeline.run(root, fetch.GitHistory(history), live=live.LiveRepo(dest),
+                       log=lambda _m: None)
+    assert res.built == [] and not res.parity_built
+    assert res.blobs_fetched == 0
+    # A parity report that must be rebuilt still gets its file contents.
+    (root / "parity/jp_vs_en.json").unlink()
+    dest2 = tmp_path / "SYNTHETIC_fetch_third_run"
+    live.fetch_live(dest2, f"file://{up}")
+    res = pipeline.run(root, fetch.GitHistory(history), live=live.LiveRepo(dest2),
+                       log=lambda _m: None)
+    assert res.built == [] and res.parity_built and res.blobs_fetched > 0
+
+
 def test_live_base_that_differs_from_history_fails_closed(history, tmp_path):
     root = make_root(tmp_path / "SYNTHETIC_root")
     repo = fetched(tmp_path, make_live(tmp_path, en_base="0\n0\n1,9\n"))

@@ -176,7 +176,9 @@ def run(root: Path, git: GitHistory, *, live: LiveRepo | None = None,
                 if h.tree != lv.tree and any(o is lv for o, _ in todo):
                     add(h, lv)
         sides = _parity_sides(histories, live, source) if with_parity else None
-        if sides:
+        # Only when parity is rebuilt: a fresh runner holds no file contents, so
+        # adding the parity pair unconditionally re-downloaded it on every run.
+        if sides and _parity_due(root, ctx, source, sides, rebuild):
             add(*sides)
         result.blobs_fetched = live.fetch_blobs(need)
         log(f"live: {result.blobs_fetched} file content(s) fetched in one batch")
@@ -239,11 +241,7 @@ def run(root: Path, git: GitHistory, *, live: LiveRepo | None = None,
             a, b = sides
             ahead, behind = source["parity"]["ahead"], source["parity"]["behind"]
             fp = ctx.fingerprint(ahead, behind)
-            path = root / "parity" / f"{ahead}_vs_{behind}.json"
-            prev = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            if (rebuild or prev is None or prev.get("inputs_sha256") != fp
-                    or prev["ahead"].get("datalocal_tree") != a.tree
-                    or prev["behind"].get("datalocal_tree") != b.tree):
+            if _parity_due(root, ctx, source, sides, rebuild):
                 sa, sb = snap(a), snap(b)
                 full = parity.compare(sa, sb, ctx.families, ctx.registry, ctx.source(sa),
                                       ctx.names(ahead))
@@ -253,6 +251,19 @@ def run(root: Path, git: GitHistory, *, live: LiveRepo | None = None,
                 log(f"parity {ahead} vs {behind}: built")
     result.changed += write_lag(root, source)
     return result
+
+
+def _parity_due(root: Path, ctx: Context, source: dict, sides: tuple[Side, Side],
+                rebuild: bool) -> bool:
+    """Whether the parity report must be rebuilt: asked to, never built, its
+    inputs changed, or either side's content (DataLocal tree id) changed."""
+    a, b = sides
+    ahead, behind = source["parity"]["ahead"], source["parity"]["behind"]
+    path = root / "parity" / f"{ahead}_vs_{behind}.json"
+    prev = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    return (rebuild or prev is None or prev.get("inputs_sha256") != ctx.fingerprint(ahead, behind)
+            or prev["ahead"].get("datalocal_tree") != a.tree
+            or prev["behind"].get("datalocal_tree") != b.tree)
 
 
 def _parity_sides(histories, live: LiveRepo | None, source: dict) -> tuple[Side, Side] | None:
