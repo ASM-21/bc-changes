@@ -160,6 +160,58 @@ def test_mass_change_holds_until_accepted():
     assert ok.report["accepted_mass_changes"][0]["changed_rows_pct"] == 100.0
 
 
+def test_accepted_mass_change_still_lists_ordinary_edits():
+    # SYNTHETIC rows shaped like the accepted 14.3 to 14.4 unitbuy.csv pairs (D72): column 14
+    # is re-coded on almost every row, one row also has an ordinary edit in another column,
+    # and rows are added at the end. Accepting the mass change must not hide the other edit.
+    from bc_changes.key import FamilyTable
+    fams = FamilyTable.load(build.Path(__file__).resolve().parents[1] / "labels"
+                            / "file_families.json")
+    def row(i, c14, c3=7):
+        cells = ["0"] * 16
+        cells[3], cells[14] = str(c3), str(c14)
+        return ",".join(cells)
+    old = "\n".join(row(i, i % 5 + 1) for i in range(30)) + "\n"
+    new_rows = [row(i, (i % 5 + 1) * 10) for i in range(28)]
+    new_rows += [row(28, 28 % 5 + 1), row(29, 29 % 5 + 1)]  # unchanged
+    new_rows[12] = row(12, (12 % 5 + 1) * 10, c3=9)  # the ordinary edit
+    new = "\n".join(new_rows + [row(30, 10), row(31, 20)]) + "\n"
+    a, b = snap({"unitbuy.csv": old}), snap({"unitbuy.csv": new}, version="1.1.0")
+    c = build.Context(fams, EMPTY_REGISTRY, [], repo_url="SYNTHETIC")
+    assert build.build_pair(a, b, c).status == "held"
+    entry = {"region": "en", "from_version": "1.0.0", "to_version": "1.1.0",
+             "file": "unitbuy.csv", "reviewed_by": "SYNTHETIC", "reviewed_on": "2020-01-01",
+             "reason": "SYNTHETIC: column 14 re-coded, one ordinary edit"}
+    c = build.Context(fams, EMPTY_REGISTRY, [entry], repo_url="SYNTHETIC")
+    ok = build.build_pair(a, b, c)
+    assert ok.status == "published"
+    [f] = ok.report["files"]
+    cells = {(x["row_index"], x["column_index"]): (x["old"], x["new"]) for x in f["cells"]}
+    assert cells[(12, 3)] == ("7", "9")
+    assert sum(1 for (_, col) in cells if col == 14) == 28
+    assert [r["row_index"] for r in f["rows_added"]] == [30, 31]
+    md = build.change_markdown(ok.report, "x.json", fams, build.Names("en"))
+    assert "## Large changes released by a maintainer" in md
+    assert "SYNTHETIC: column 14 re-coded, one ordinary edit" in md
+    assert "| `unitbuy.csv` | 12 | unit 12 | col_3 | `7` | `9` |" in md
+
+
+def test_committed_accepted_entries_release_exactly_the_held_pairs():
+    import yaml
+    root = build.Path(__file__).resolve().parents[1]
+    entries = yaml.safe_load((root / "data" / "accepted_mass_changes.yml").read_text())["entries"]
+    keys = {(e["region"], e["from_version"], e["to_version"]) for e in entries}
+    assert keys == {("en", "14.3.0", "14.4.0"), ("jp", "14.3.3", "14.4.0"),
+                    ("kr", "14.3.0", "14.4.0"), ("tw", "14.3.0", "14.4.0")}
+    assert all(e["file"] == "unitbuy.csv" and e["reviewed_by"] == "ASM-21"
+               and e["reviewed_on"] == "2026-11-25" for e in entries)
+    index = json.loads((root / "changes" / "index.json").read_text())
+    for p in index["pairs"]:
+        k = (p["region"], p["from_version"], p["to_version"])
+        if k in keys:
+            assert p["status"] in ("held", "published")  # held until the next rebuild
+
+
 def test_rows_removed_from_keyed_file_hold_the_pair():
     out = build.build_pair(snap({KEYED: "0\n0\n1\n2\n"}),
                            snap({KEYED: "0\n0\n1\n"}, version="1.1.0"), ctx())

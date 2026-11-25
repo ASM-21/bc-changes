@@ -3,4 +3,56 @@
 # rows, or when a keyed file loses rows. Before adding an entry, compare the
 # two raw upstream files by hand and say what you checked in "reason".
 schema_version: "1.0.0"
-entries: []
+entries:
+- region: en
+  from_version: "14.3.0"
+  to_version: "14.4.0"
+  file: unitbuy.csv
+  reviewed_by: ASM-21
+  reviewed_on: "2026-11-25"
+  reason: >-
+    Rests on the orchestrator's line-by-line pre-check of 2026-11-19 of both raw files
+    (captures/2026-11-19-held-pairs-precheck.md, in the suite folder): column 14 re-coded on
+    788 of 799 common lines, no cell shifts (every common line keeps its cell count), 12 lines
+    added at the end, and 4 lines with ordinary per-unit edits (units 76, 623, 723 and 776),
+    which the report lists as normal value changes. Accepted by Andrew in chat on 2026-11-25
+    (DECISIONS D72).
+- region: jp
+  from_version: "14.3.3"
+  to_version: "14.4.0"
+  file: unitbuy.csv
+  reviewed_by: ASM-21
+  reviewed_on: "2026-11-25"
+  reason: >-
+    Rests on the orchestrator's line-by-line pre-check of 2026-11-19 of both raw files
+    (captures/2026-11-19-held-pairs-precheck.md, in the suite folder): column 14 re-coded on
+    788 of 799 common lines, no cell shifts (every common line keeps its cell count), 12 lines
+    added at the end, and 3 lines with ordinary per-unit edits (units 76, 623 and 723), which
+    the report lists as normal value changes. Accepted by Andrew in chat on 2026-11-25
+    (DECISIONS D72).
+- region: kr
+  from_version: "14.3.0"
+  to_version: "14.4.0"
+  file: unitbuy.csv
+  reviewed_by: ASM-21
+  reviewed_on: "2026-11-25"
+  reason: >-
+    Rests on the orchestrator's line-by-line pre-check of 2026-11-19 of both raw files
+    (captures/2026-11-19-held-pairs-precheck.md, in the suite folder): column 14 re-coded on
+    788 of 799 common lines, no cell shifts (every common line keeps its cell count), 12 lines
+    added at the end, and 8 lines with ordinary per-unit edits (units 76, 342, 375, 623, 635,
+    689, 723 and 726), which the report lists as normal value changes. Accepted by Andrew in
+    chat on 2026-11-25 (DECISIONS D72).
+- region: tw
+  from_version: "14.3.0"
+  to_version: "14.4.0"
+  file: unitbuy.csv
+  reviewed_by: ASM-21
+  reviewed_on: "2026-11-25"
+  reason: >-
+    Rests on the orchestrator's line-by-line pre-check of 2026-11-19 of both raw files
+    (captures/2026-11-19-held-pairs-precheck.md, in the suite folder): column 14 re-coded on
+    788 of 799 common lines, no cell shifts (every common line keeps its cell count), 12 lines
+    added at the end, and 7 lines with ordinary per-unit edits (units 76, 342, 375, 623, 635,
+    689 and 723), which the report lists as normal value changes. Accepted by Andrew in chat
+    on 2026-11-25 (DECISIONS D72).

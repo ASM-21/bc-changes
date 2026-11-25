@@ -49,6 +49,8 @@ fieryhenry agreed to automated fetches from his Forgejo and to publishing
 derived outputs, asking only for credit, and said that for his part there is
 no licence or terms ("the data is from the game so don't worry about a
 license or terms (from me anyway)").
+Across the suite, scheduled reads of his Forgejo total two a day: bc-changes
+once at 17:41 UTC and bc-dataset once at 05:41 UTC (bc-changes DECISIONS D75).
 
 The game data, including unit and enemy names, is the property of PONOS. This
 repository holds derived diffs, names, and two short unmodified excerpts of

@@ -19,7 +19,7 @@ Credit, in the words BCData's maintainer suggested: game data sourced from [BCDa
 - The User-Agent is `bc-changes (+https://github.com/ASM-21/bc-changes)`. Nothing is retried. An HTTP 403 or 429 stops the run at once with exit code 4: do not rerun at once; wait at least a day.
 - No web path is used: no raw, source view, archive, API or release URL. The host's robots.txt disallows those for every user agent; git's own fetch paths are not listed (RECON section 11). The GitLab mirror is not used: gitlab.com's robots.txt disallows the paths it sits on.
 - Only `DataLocal/` is compared. `resLocal` text is never read.
-- The scheduled workflow (`.github/workflows/update.yml`) runs at most twice a day.
+- The scheduled workflow (`.github/workflows/update.yml`) runs once a day, at 17:41 UTC. bc-dataset, the suite's other tool that reads the Forgejo, runs once a day at 05:41 UTC, so the suite's scheduled reads total two a day, the most fieryhenry was told (DECISIONS D75). Runs started by hand come on top and are rare.
 
 ## Commands for GitHub Actions
 

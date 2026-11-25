@@ -100,7 +100,7 @@ The lockfile is uv.lock, made with uv 0.11.32; CI installs the same uv version. 
 
 ### The update workflow
 
-`.github/workflows/update.yml` runs twice a day (07:41 and 19:41 UTC) and by hand ("Run workflow"; tick "rebuild" to rebuild every pair). It:
+`.github/workflows/update.yml` runs once a day (17:41 UTC) and by hand ("Run workflow"; tick "rebuild" to rebuild every pair). It:
 
 1. fetches the two sources named in `data/source.yml` into the runner's temp folder: the history with `bc-changes fetch` (a blobless git clone of the GitHub copy) and the live source with `bc-changes fetch --live` (one shallow fetch of trees from the Forgejo; docs/LIVE_DATA.md); nothing upstream enters the repo;
 2. runs `bc-changes build --live`, which builds only pairs that are new or whose upstream commit or inputs changed, then parity, lag, the entity index and the generated parts of `site/index.html`;

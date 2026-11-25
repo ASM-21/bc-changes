@@ -1,7 +1,7 @@
 # Builds new version-pair reports from the upstream data repositories: the
 # GitHub copy of BCData (history) and BCData on fieryhenry's Forgejo (newer
 # versions, with his agreement; docs/LIVE_DATA.md, DECISIONS D67).
-# Twice a day at most, and by hand. Fails closed: if the build or `make verify` fails,
+# Once a day, and by hand. Fails closed: if the build or `make verify` fails,
 # nothing is committed, the last good outputs stay, and one issue is opened
 # or updated per failure key. Commits only when an output file changed.
 # Only derived outputs are committed; upstream files are read from a
@@ -11,9 +11,10 @@ name: update
 
 on:
   schedule:
-    # Twice a day, 07:41 and 19:41 UTC (off the hour on purpose). The live
-    # host is fetched at most this often (D67).
-    - cron: "41 7,19 * * *"
+    # Once a day at 17:41 UTC (off the hour on purpose). With bc-dataset's
+    # one run at 05:41 UTC, the suite's scheduled reads of the live host total
+    # two a day, the most fieryhenry was told (D67, D75).
+    - cron: "41 17 * * *"
   workflow_dispatch:
     inputs:
       rebuild:

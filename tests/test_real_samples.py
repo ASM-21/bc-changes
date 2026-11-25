@@ -37,6 +37,7 @@ def test_provenance_matches_samples(name):
 def test_real_mass_change_is_held_then_released_by_acceptance():
     _, (old, new) = pair("unitbuy_mass_change")
     c = ctx()
+    c.accepted = []  # without data/accepted_mass_changes.yml's real entry (D72)
     out = build.build_pair(old, new, c)
     assert out.status == "held" and out.reasons[0].startswith("unitbuy.csv:")
     c.accepted = [{"region": "en", "from_version": "14.3.0", "to_version": "14.4.0",
