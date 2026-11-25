@@ -126,7 +126,7 @@ def _problem_issues(result) -> list[dict]:
 def cmd_build(args: argparse.Namespace) -> int:
     from bc_changes.fetch import GitError, GitHistory
     from bc_changes.live import HostRefused
-    from bc_changes.pipeline import SourceError, run
+    from bc_changes.pipeline import LiveRequired, SourceError, run
     from bc_changes.site import write_site
     from bc_changes.versions import REGIONS
 
@@ -159,6 +159,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     except GitError as exc:
         raise CliError(f"reading the upstream clone failed: {exc}. Check that {source} is a "
                        "git clone made by `bc-changes fetch`.") from exc
+    except LiveRequired as exc:
+        raise CliError(f"{exc}. Nothing was written.") from exc
     except SourceError as exc:
         raise CliError(f"{exc}. Nothing was written. Check that {source} is a clone of the "
                        "repository in data/source.yml, made by `bc-changes fetch`.") from exc

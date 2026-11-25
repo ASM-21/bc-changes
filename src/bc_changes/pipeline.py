@@ -45,6 +45,11 @@ class SourceError(RuntimeError):
     written, so the last good outputs stay (CLAUDE.md A7)."""
 
 
+class LiveRequired(SourceError):
+    """The outputs hold live versions, but no live source was given. Nothing is
+    written (CLAUDE.md A7)."""
+
+
 @dataclass
 class RunResult:
     built: list[Outcome] = field(default_factory=list)
@@ -130,7 +135,17 @@ def run(root: Path, git: GitHistory, *, live: LiveRepo | None = None,
         raise SourceError(f"no data version for {', '.join(regions)} in {live.url} at "
                           f"{live.commit[:7]}: no game_data/<region>/<version>/DataLocal "
                           "folder was found")
-    old_index = {_key(e): e for e in load_index(root)["pairs"]}
+    loaded = load_index(root)
+    prev_live = (loaded.get("source") or {}).get("live")
+    if live is None and prev_live:
+        # Fail closed: without the live source the newest versions are not seen,
+        # so parity would be rebuilt from older data and source.live dropped.
+        raise LiveRequired(f"the outputs include versions from the live source "
+                          f"({prev_live['repo_url']} at {prev_live['commit'][:7]}), so a build "
+                          "from the history alone would replace the parity report with older "
+                          "data. Run `bc-changes fetch --live --dest DIR` and build with "
+                          "`--live DIR` (docs/LIVE_DATA.md)")
+    old_index = {_key(e): e for e in loaded["pairs"]}
     entries = dict(old_index)
     result = RunResult()
 

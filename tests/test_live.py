@@ -143,6 +143,19 @@ def test_fresh_fetch_with_nothing_new_fetches_no_file_contents(history, tmp_path
     assert res.built == [] and res.parity_built and res.blobs_fetched > 0
 
 
+def test_build_without_live_after_a_live_build_fails_closed(history, tmp_path):
+    # Outputs built with the live source must not be rebuilt from the history
+    # alone: that would put an older parity pair in place of the newer one and
+    # drop source.live from the index (delta audit 2).
+    root = make_root(tmp_path / "SYNTHETIC_root")
+    pipeline.run(root, fetch.GitHistory(history), live=fetched(tmp_path, make_live(tmp_path)),
+                 log=lambda _m: None)
+    before = {p: p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+    with pytest.raises(pipeline.SourceError, match="--live"):
+        pipeline.run(root, fetch.GitHistory(history), log=lambda _m: None)
+    assert {p: p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()} == before
+
+
 def test_live_base_that_differs_from_history_fails_closed(history, tmp_path):
     root = make_root(tmp_path / "SYNTHETIC_root")
     repo = fetched(tmp_path, make_live(tmp_path, en_base="0\n0\n1,9\n"))

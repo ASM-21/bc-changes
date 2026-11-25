@@ -100,17 +100,17 @@ The lockfile is uv.lock, made with uv 0.11.32; CI installs the same uv version. 
 
 ### The update workflow
 
-`.github/workflows/update.yml` runs weekly (Monday 07:41 UTC) and by hand ("Run workflow"; tick "rebuild" to rebuild every pair). It:
+`.github/workflows/update.yml` runs twice a day (07:41 and 19:41 UTC) and by hand ("Run workflow"; tick "rebuild" to rebuild every pair). It:
 
-1. clones the upstream named in `data/source.yml` with `bc-changes fetch` (a blobless git clone in the runner's temp folder; nothing upstream enters the repo);
-2. runs `bc-changes build`, which builds only pairs that are new or whose upstream commit or inputs changed, then parity, lag, the entity index and the generated parts of `site/index.html`;
+1. fetches the two sources named in `data/source.yml` into the runner's temp folder: the history with `bc-changes fetch` (a blobless git clone of the GitHub copy) and the live source with `bc-changes fetch --live` (one shallow fetch of trees from the Forgejo; docs/LIVE_DATA.md); nothing upstream enters the repo;
+2. runs `bc-changes build --live`, which builds only pairs that are new or whose upstream commit or inputs changed, then parity, lag, the entity index and the generated parts of `site/index.html`;
 3. rewrites claim markers and runs `make verify`; if anything fails, nothing is committed;
 4. commits `changes/`, `parity/`, `lag/`, `site/index.html`, README.md and docs/ as the GitHub Actions bot, only if a file changed;
 5. opens or updates one issue per held or failed pair (`bc-changes issues`), and one `pipeline:update` issue if the run failed.
 
 Gates (CLAUDE.md A7, DECISIONS D3 to D6, D25, D29, D49): a version whose commits hold different content fails its pairs (`repeat-commit/...`); a changed key scheme or removed or shifted columns fails the pair (`format-change/...`); a row-keyed file with more than half its rows changed, or with rows removed, holds the pair (`held/...`); a report larger than the size limit fails (`too-large/...`). A pair that was published keeps its files when a later rebuild is held or failed.
 
-To run the same locally: `bc-changes fetch --dest /tmp/bcdata`, then `bc-changes build --source /tmp/bcdata`. A second run with nothing new builds nothing.
+To run the same locally: `bc-changes fetch --dest /tmp/bcdata` and `bc-changes fetch --live --dest /tmp/bcdata-live`, then `bc-changes build --source /tmp/bcdata --live /tmp/bcdata-live`. The suite keeps to at most two live fetches a day, scheduled runs included (docs/LIVE_DATA.md). A build without `--live` stops with exit code 1 once the outputs hold live versions, because it would replace the parity report with older data. A second run with nothing new builds nothing.
 
 ### When a pair is held or failed
 

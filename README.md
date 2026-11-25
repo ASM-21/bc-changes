@@ -112,8 +112,9 @@ Install from a git tag (no PyPI): `pip install git+https://github.com/ASM-21/bc-
 
 | Command | What it does |
 |---|---|
-| `bc-changes fetch --dest DIR` | Clone the upstream data repository (blobless) into DIR. |
-| `bc-changes build --source DIR` | Build every new or changed version pair, the parity report, lag and site files. |
+| `bc-changes fetch --dest DIR` | Clone the history source, BCData's GitHub copy (blobless), into DIR. |
+| `bc-changes fetch --live --dest LIVE` | Fetch the live source's newest commit (trees only) into LIVE. |
+| `bc-changes build --source DIR --live LIVE` | Build every new or changed version pair, the parity report, lag and site files. |
 | `bc-changes diff OLD NEW --region en` | Diff two local folders and print a report. |
 | `bc-changes lag` | Check `data/release_dates.yml` and recompute `lag/lag.json`. |
 | `bc-changes crosscheck` | Compare reports with the wiki lists in `data/crosscheck/`. |
