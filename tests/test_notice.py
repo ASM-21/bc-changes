@@ -18,3 +18,19 @@ def test_raw_fixture_excerpts_are_declared():
         assert "Nothing from it is copied in raw form" not in text, name
     for folder in folders:
         assert (folder / "PROVENANCE.json").is_file(), folder
+
+
+def test_notice_names_the_vendored_bc_dataset_commit():
+    # NOTICE pinned bc-dataset at b584f08 after the slices were re-vendored
+    # from f48d1eb (delta audit 2). Its bc-dataset row must name the commit
+    # every vendored slice records.
+    import json
+
+    commits = {json.loads((ROOT / "labels" / "columns.json").read_text(
+        encoding="utf-8"))["provenance"]["source_commit"]}
+    for p in sorted((ROOT / "labels" / "names").glob("*.json")):
+        commits.add(json.loads(p.read_text(encoding="utf-8"))["provenance"]["source_commit"])
+    assert len(commits) == 1, commits
+    row = [ln for ln in (ROOT / "NOTICE").read_text(encoding="utf-8").splitlines()
+           if ln.startswith("| bc-dataset")]
+    assert len(row) == 1 and commits.pop() in row[0], row

@@ -19,7 +19,8 @@ Done 2026-10-22 through the GitHub search API (docs/RECON.md section 11): no rep
 ## Before announcing
 
 - fieryhenry (BCData, tbcml): done. On 2026-11-09 he agreed to automated fetches from his Forgejo and to publishing derived outputs, asking only for credit (DECISIONS D67). The credit line he suggested is in the README, NOTICE, the site footer and every report. Let him know when the repo goes public.
-- bc-dataset: snapshot `f48d1eb` is vendored (live data: EN, KR and TW 15.6.1, JP 15.7.2; DECISIONS D70). Its delta audit of the changes since `b584f08` has not run yet. Every report uses its names since the rebuild of 2026-11-19 (D71). When bc-dataset publishes its first release, re-vendor `labels/` from it (docs/MAINTAINING.md) and rebuild.
+- bc-dataset: snapshot `f48d1eb` is vendored (live data: EN, KR and TW 15.6.1, JP 15.7.2; DECISIONS D70). Its delta audit of those changes (its Audit 4, 2026-11-25, verdict ship) changed none of the files vendored here: `registry/columns.yml`, ID_SCHEME.md and the names are the same at its `a06b9be`. Every report uses its names since the rebuild of 2026-11-19 (D71). When bc-dataset publishes its first release, re-vendor `labels/` from it (docs/MAINTAINING.md) and rebuild.
+- Outputs: report format 9 (delta audit 2, docs/AUDIT.md) changes the date sentence in every report and the parity note, so run the full live rebuild in GitHub Actions (docs/LIVE_DATA.md, commands) and commit its outputs before tagging `v1.0.0`. The first scheduled run would do the same rebuild on its own.
 - The Battle Cats Wiki editors (Miraheze community pages): reports may help version pages; ask whether linking from the wiki is welcome.
 
 ## Where to announce
@@ -28,4 +29,4 @@ r/battlecats, the Miraheze wiki community pages, and Battle Cats Discord servers
 
 ## Draft announcement
 
-> bc-changes is a free, open-source list of what changed in Battle Cats game data between versions, for EN, JP, KR and TW. Each update gets a plain report: new units, forms and enemies by ID and name, and every changed number. A second report lists what is in JP data but not yet in EN data, with both data dates, because a gap can also mean the source is behind. It reads fieryhenry's BCData and does not explain mechanics; the wiki does that. Column meanings are not confirmed yet, so changes show as column numbers. Corrections and release dates with sources are welcome through the issue forms. Unofficial fan project, not affiliated with PONOS.
+> bc-changes is a free, open-source list of what changed in Battle Cats game data between versions, for EN, JP, KR and TW. Each update gets a plain report: new units, forms and enemies by ID and name, and changed numbers in unit, enemy and stage tables. A second report lists what is in JP data but not yet in EN data, with both data dates, because a gap can also mean the source is behind. It reads fieryhenry's BCData and does not explain mechanics; the wiki does that. Column meanings are not confirmed yet, so changes show as column numbers. Corrections and release dates with sources are welcome through the issue forms. Unofficial fan project, not affiliated with PONOS.

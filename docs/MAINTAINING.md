@@ -114,7 +114,7 @@ To run the same locally: `bc-changes fetch --dest /tmp/bcdata` and `bc-changes f
 
 ### When a pair is held or failed
 
-- `held/<region>/<from>__<to>`: compare the named file in both upstream versions by hand (five rows are enough to see the pattern). If the change is real, add one entry per file to `data/accepted_mass_changes.yml` with what you checked in `reason`; the next build publishes the pair with your note at the top of the report. If it looks broken, leave it held and say so in the issue.
+- `held/<region>/<from>__<to>`: compare the named file in both upstream versions by hand (five rows are enough to see the pattern). If the change is real, add one entry per file to `data/accepted_mass_changes.yml` with what you checked in `reason`; the next build publishes the pair with your note in its "Large changes released by a maintainer" section. If it looks broken, leave it held and say so in the issue.
 - `repeat-commit/...`: the same version folder changed content between upstream commits. Read both commits; decide which one is right and record it in docs/DECISIONS.md before changing anything.
 - `format-change/...`: columns were removed or moved, or a file stopped being text. Check the upstream file. If the format really changed, the file family rule in `labels/file_families.json` needs review, with sources, before the pair can be built.
 - `too-large/...`: one report would pass the 256 KB limit. Do not raise the limit without a line in docs/DECISIONS.md; the detail split in `src/bc_changes/output.py` is the place to look.
