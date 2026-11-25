@@ -85,3 +85,12 @@ Breaking changes to outputs or schemas happen only in major versions.
 - The parity dates in README.md and docs/PARITY.md said "uploaded" for the
   date of a live commit read; they now say "uploaded <date> or earlier" for
   Forgejo data and "uploaded <date>" for the GitHub copy (DECISIONS D69).
+- Delta audit 2 (docs/AUDIT.md): a run with nothing new no longer downloads
+  the parity pair's files from the live host again; a build without `--live`
+  stops instead of replacing the parity report with older data; the README
+  release-date range is given per region.
+- Report format 9: the fixed date sentence in each report and in the parity
+  note says what a live date means (the date of the commit read, data
+  uploaded then or earlier), and a pair joining the GitHub copy and the
+  Forgejo names both repositories. The committed reports change on the next
+  full rebuild, which needs the live source (docs/LIVE_DATA.md).

@@ -156,6 +156,36 @@ def test_build_without_live_after_a_live_build_fails_closed(history, tmp_path):
     assert {p: p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()} == before
 
 
+def test_report_wording_follows_each_side_source_and_date_kind(history, tmp_path):
+    # Live reports said "Commit dates are when the data was uploaded" next to a
+    # date of the commit read, and a pair joining the two sources named only
+    # the Forgejo, though its older commit is the GitHub copy's (delta audit 2).
+    from bc_changes.report import READ_DATES, UPLOAD_DATES
+
+    up = tmp_path / "SYNTHETIC_live_no_base"
+    up.mkdir()
+    git(up, "init", "-q")
+    git(up, "config", "uploadpack.allowFilter", "true")
+    git(up, "config", "uploadpack.allowAnySHA1InWant", "true")
+    commit_tree(up, {"game_data/en/1.2.0/DataLocal/" + KEYED: "0\n0\n1,6\n",
+                     "game_data/jp/1.3.0/DataLocal/" + KEYED: "0\n0\n1,2\n3,4\n"},
+                "SYNTHETIC live without the history's newest", "2020-05-01T00:00:00Z")
+    root = make_root(tmp_path / "SYNTHETIC_root")
+    pipeline.run(root, fetch.GitHistory(history), live=fetched(tmp_path, up),
+                 log=lambda _m: None)
+    hist_md = (root / "changes/en/1.0.0__1.1.0.md").read_text()
+    mixed = json.loads((root / "changes/en/1.1.0__1.2.0.json").read_text())
+    mixed_md = (root / "changes/en/1.1.0__1.2.0.md").read_text()
+    assert UPLOAD_DATES in hist_md and READ_DATES not in hist_md
+    assert READ_DATES in mixed_md and UPLOAD_DATES not in mixed_md
+    assert mixed["from"]["repo_url"] == str(history)
+    assert f"the older side from {history}, the newer side from {live.LIVE_SOURCE_NAME}" \
+        in mixed_md
+    assert "Sources:" not in hist_md
+    note = json.loads((root / "parity/jp_vs_en.json").read_text())["staleness_note"]
+    assert "or earlier" in note and "uploaded, not release dates" not in note
+
+
 def test_live_base_that_differs_from_history_fails_closed(history, tmp_path):
     root = make_root(tmp_path / "SYNTHETIC_root")
     repo = fetched(tmp_path, make_live(tmp_path, en_base="0\n0\n1,9\n"))

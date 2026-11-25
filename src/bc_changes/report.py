@@ -53,6 +53,28 @@ def _date(stamp: str | None) -> str:
     return stamp[:10] if stamp else "(unknown)"
 
 
+UPLOAD_DATES = "Commit dates are when the data was uploaded, not when the update was released."
+READ_DATES = ("Commit dates are when the data was uploaded; a date marked as the date of the "
+              "commit read is when the live source was read, and its data was uploaded then or "
+              "earlier. No date here is a release date.")
+
+
+def date_sentence(*sides: dict) -> str:
+    """The fixed sentence about dates, true for every side shown (D67, delta audit 2)."""
+    return READ_DATES if any(s.get("date_kind") == "commit_read" for s in sides) else UPLOAD_DATES
+
+
+def _source_sentence(report: dict) -> str:
+    """Name the repository of each side. A pair can join the history (GitHub copy)
+    and the live source (Forgejo); the report's source block is the newer side's."""
+    src, old = report["source"], report["from"]
+    text = f"Source: {src['name']} ({src['repo_url']})"
+    if old.get("repo_url") and src.get("repo_url") and old["repo_url"] != src["repo_url"]:
+        text = (f"Sources: the older side from {old['repo_url']}, the newer side from "
+                f"{src['name']} ({src['repo_url']})")
+    return text
+
+
 def _values(values: list[str]) -> str:
     shown = ",".join(v if v else "" for v in values[:VALUES_SHOWN])
     more = len(values) - VALUES_SHOWN
@@ -137,9 +159,8 @@ def change_markdown(report: dict, json_name: str, families: FamilyTable, names: 
         f"| Upstream commit | {_short(old['commit'])} | {_short(new['commit'])} |",
         f"| Commit date (UTC) | {_dated(old)} | {_dated(new)} |",
         "",
-        f"Source: {report['source']['name']} ({report['source']['repo_url']}), "
-        f"{report['source']['scope']} files only. Commit dates are when the data was uploaded, "
-        "not when the update was released. This is a raw data diff: column meanings are not "
+        f"{_source_sentence(report)}, {report['source']['scope']} files only. "
+        f"{date_sentence(old, new)} This is a raw data diff: column meanings are not "
         "confirmed unless a column has a name instead of `col_<index>`, and buff or nerf is "
         "shown only for confirmed columns. Row numbers count from 0; add 1 for the line in a "
         "text editor. Values that are not plain numbers are shown as `[text]`. Full data: "

@@ -77,7 +77,7 @@
           "x-unit": null
         },
         "commit_date_utc": {
-          "description": "Committer date of that commit, ISO 8601 UTC. This is when the data was uploaded, NOT the game's release date.",
+          "description": "Committer date of that commit, ISO 8601 UTC. With date_kind first_commit_with_content it is when the data was uploaded; with commit_read it is the date of the commit read, so the data was uploaded then or earlier. Never the game's release date.",
           "examples": [
             "2025-10-21T14:21:45Z"
           ],

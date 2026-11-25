@@ -38,7 +38,7 @@ STALENESS_NOTE = (
     "(folder {b_folder}, upstream commit {b_commit}, committed {b_date}). A gap means one of "
     "two things, and this report cannot tell which: the {b_region} game has not received it "
     "yet, or the {b_region} data in the source repository is older than the {b_region} game. "
-    "Commit dates are when the data was uploaded, not release dates. Rows that are exact "
+    "{date_note} Rows that are exact "
     "copies of a family's placeholder row are left out; that rule rests on one source."
 )
 
@@ -63,8 +63,14 @@ def staleness_note(ahead: Snapshot, behind: Snapshot) -> str:
             return f"{s.commit_date_utc[:10]} or earlier"
         return s.commit_date_utc[:10]
 
+    if "commit_read" in (ahead.date_kind, behind.date_kind):
+        note = ("A date marked \"or earlier\" is the date of the commit read from the live "
+                "source: the data was uploaded then or earlier. No date here is a release date.")
+    else:
+        note = "Commit dates are when the data was uploaded, not release dates."
     return STALENESS_NOTE.format(
-        a_region=ahead.region, a_version=ahead.version, a_folder=ahead.folder, a_commit=c(ahead),
+        date_note=note, a_region=ahead.region, a_version=ahead.version, a_folder=ahead.folder,
+        a_commit=c(ahead),
         a_date=d(ahead), b_region=behind.region, b_version=behind.version,
         b_folder=behind.folder, b_commit=c(behind), b_date=d(behind))
 
