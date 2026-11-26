@@ -10,9 +10,17 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "カオランタタラン",
+        "unit_id": 712
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

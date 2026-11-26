@@ -1,2 +1,2 @@
 {"file":"unit648.csv","part":1,"parts":1,"record":"header","schema_version":"1.0.0"}
-{"column":"col_23","column_index":23,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"헌트리스 테룬ζ","type":"unit_form","unit_id":647},"file":"unit648.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"1","old":"0","record":"cell","row_index":2}
+{"column":"col_23","column_index":23,"direction":"unknown","entity":{"enemy_id":null,"form":2,"name":"헌트리스 테룬ζ","stand_in":false,"type":"unit_form","unit_id":647},"file":"unit648.csv","filled_placeholder":false,"kind":"changed","label_status":"not_confirmed","new":"1","old":"0","record":"cell","row_index":2}

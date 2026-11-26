@@ -35,9 +35,42 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "メタフィリバスター",
+        "unit_id": 462
+      },
+      {
+        "form": 2,
+        "name": "覚醒戦士ドグえもん",
+        "unit_id": 464
+      },
+      {
+        "form": 2,
+        "name": "覚醒のミケとウルス",
+        "unit_id": 532
+      },
+      {
+        "form": 2,
+        "name": "覚醒ネコ神面ドロン",
+        "unit_id": 613
+      },
+      {
+        "form": 2,
+        "name": "真ネコ超人",
+        "unit_id": 643
+      },
+      {
+        "form": 2,
+        "name": "覚醒古獣ナーラ",
+        "unit_id": 653
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -44,6 +44,69 @@
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [
+      {
+        "change": "added",
+        "evidence": [
+          "unit741.csv added",
+          "unitbuy.csv row 740 added",
+          "unitlevel.csv row 740 added"
+        ],
+        "name": null,
+        "unit_id": 740
+      },
+      {
+        "change": "added",
+        "evidence": [
+          "unit742.csv added",
+          "unitbuy.csv row 741 added",
+          "unitlevel.csv row 741 added"
+        ],
+        "name": null,
+        "unit_id": 741
+      },
+      {
+        "change": "added",
+        "evidence": [
+          "unit743.csv added",
+          "unitbuy.csv row 742 added",
+          "unitlevel.csv row 742 added"
+        ],
+        "name": null,
+        "unit_id": 742
+      },
+      {
+        "change": "added",
+        "evidence": [
+          "unit744.csv added",
+          "unitbuy.csv row 743 added",
+          "unitlevel.csv row 743 added"
+        ],
+        "name": null,
+        "unit_id": 743
+      },
+      {
+        "change": "added",
+        "evidence": [
+          "unit745.csv added",
+          "unitbuy.csv row 744 added",
+          "unitlevel.csv row 744 added"
+        ],
+        "name": null,
+        "unit_id": 744
+      },
+      {
+        "change": "added",
+        "evidence": [
+          "unit746.csv added",
+          "unitbuy.csv row 745 added",
+          "unitlevel.csv row 745 added"
+        ],
+        "name": null,
+        "unit_id": 745
+      }
+    ],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [
@@ -71,60 +134,6 @@
         ],
         "name": null,
         "unit_id": 739
-      },
-      {
-        "evidence": [
-          "unit741.csv added",
-          "unitbuy.csv row 740 added",
-          "unitlevel.csv row 740 added"
-        ],
-        "name": null,
-        "unit_id": 740
-      },
-      {
-        "evidence": [
-          "unit742.csv added",
-          "unitbuy.csv row 741 added",
-          "unitlevel.csv row 741 added"
-        ],
-        "name": null,
-        "unit_id": 741
-      },
-      {
-        "evidence": [
-          "unit743.csv added",
-          "unitbuy.csv row 742 added",
-          "unitlevel.csv row 742 added"
-        ],
-        "name": null,
-        "unit_id": 742
-      },
-      {
-        "evidence": [
-          "unit744.csv added",
-          "unitbuy.csv row 743 added",
-          "unitlevel.csv row 743 added"
-        ],
-        "name": null,
-        "unit_id": 743
-      },
-      {
-        "evidence": [
-          "unit745.csv added",
-          "unitbuy.csv row 744 added",
-          "unitlevel.csv row 744 added"
-        ],
-        "name": null,
-        "unit_id": 744
-      },
-      {
-        "evidence": [
-          "unit746.csv added",
-          "unitbuy.csv row 745 added",
-          "unitlevel.csv row 745 added"
-        ],
-        "name": null,
-        "unit_id": 745
       }
     ],
     "units_removed": []

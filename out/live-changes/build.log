@@ -1,4 +1,4 @@
-live: 2779 file content(s) fetched in one batch
+live: 3018 file content(s) fetched in two batches (2780 and 238)
 en 11.7.1__11.8.0: published
 en 11.8.0__11.9.0: published
 en 11.9.0__11.10.0: published
@@ -28,7 +28,7 @@ en 14.0.0__14.1.0: published
 en 14.1.0__14.1.1: published
 en 14.1.1__14.2.0: published
 en 14.2.0__14.3.0: published
-en 14.3.0__14.4.0: held
+en 14.3.0__14.4.0: published
 en 14.4.0__14.5.0: published
 en 14.5.0__14.6.0: published
 en 14.6.0__14.7.0: published
@@ -73,7 +73,7 @@ jp 14.1.1__14.2.0: published
 jp 14.2.0__14.2.1: published
 jp 14.2.1__14.3.0: published
 jp 14.3.0__14.3.3: published
-jp 14.3.3__14.4.0: held
+jp 14.3.3__14.4.0: published
 jp 14.4.0__14.4.1: published
 jp 14.4.1__14.5.0: published
 jp 14.5.0__14.5.1: published
@@ -111,7 +111,7 @@ kr 14.0.0__14.1.0: published
 kr 14.1.0__14.1.1: published
 kr 14.1.1__14.2.0: published
 kr 14.2.0__14.3.0: published
-kr 14.3.0__14.4.0: held
+kr 14.3.0__14.4.0: published
 kr 14.4.0__14.5.0: published
 kr 14.5.0__14.6.0: published
 kr 14.6.0__14.7.0: published
@@ -144,7 +144,7 @@ tw 14.0.0__14.1.0: published
 tw 14.1.0__14.1.1: published
 tw 14.1.1__14.2.0: published
 tw 14.2.0__14.3.0: published
-tw 14.3.0__14.4.0: held
+tw 14.3.0__14.4.0: published
 tw 14.4.0__14.5.0: published
 tw 14.5.0__14.6.0: published
 tw 14.6.0__14.7.0: published
@@ -161,8 +161,4 @@ tw 15.4.0__15.5.0: published
 tw 15.5.0__15.6.0: published
 tw 15.6.0__15.6.1: published
 parity jp vs en: built
-build: 161 pair(s) built (157 published, 4 held or failed), 0 unchanged, 669 output file(s) changed
-  held/en/14.3.0__14.4.0: Version pair held for review: en 14.3.0 to 14.4.0
-  held/jp/14.3.3__14.4.0: Version pair held for review: jp 14.3.3 to 14.4.0
-  held/kr/14.3.0__14.4.0: Version pair held for review: kr 14.3.0 to 14.4.0
-  held/tw/14.3.0__14.4.0: Version pair held for review: tw 14.3.0 to 14.4.0
+build: 161 pair(s) built (161 published, 0 held or failed), 0 unchanged, 1878 output file(s) changed

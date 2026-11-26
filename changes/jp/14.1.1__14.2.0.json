@@ -40,10 +40,22 @@
         "form": 3,
         "name": "究極勇者ウルトラコスモ",
         "unit_id": 135
+      },
+      {
+        "form": 2,
+        "name": "ネコバブル",
+        "unit_id": 545
+      },
+      {
+        "form": 2,
+        "name": "鬼襲戦艇コヅチマル",
+        "unit_id": 692
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -20,10 +20,17 @@
         "form": 3,
         "name": "永恆貓俠",
         "unit_id": 196
+      },
+      {
+        "form": 2,
+        "name": "白籠的姵卡薩ν",
+        "unit_id": 733
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

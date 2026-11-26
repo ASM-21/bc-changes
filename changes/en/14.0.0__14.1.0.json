@@ -27,13 +27,35 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "Ultimate Madoka",
+        "unit_id": 288
+      },
+      {
+        "form": 2,
+        "name": "Devil Homura",
+        "unit_id": 289
+      },
+      {
         "form": 3,
         "name": "Bazifenix",
         "unit_id": 359
+      },
+      {
+        "form": 2,
+        "name": "Law of Cycles Nagisa",
+        "unit_id": 440
+      },
+      {
+        "form": 2,
+        "name": "God-Emperor Daliasan",
+        "unit_id": 660
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -70,9 +70,67 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "ニャイバーン＆アレク",
+        "unit_id": 119
+      },
+      {
+        "form": 2,
+        "name": "閻魔総長エマ",
+        "unit_id": 559
+      },
+      {
+        "form": 2,
+        "name": "洗脳されしネコモヒカン",
+        "unit_id": 629
+      },
+      {
+        "form": 2,
+        "name": "洗脳されしゴムネコ",
+        "unit_id": 636
+      },
+      {
+        "form": 2,
+        "name": "洗脳されし暗黒ネコ",
+        "unit_id": 645
+      },
+      {
+        "form": 2,
+        "name": "洗脳されしムキあしネコ",
+        "unit_id": 654
+      },
+      {
+        "form": 2,
+        "name": "洗脳されしネコライオン",
+        "unit_id": 662
+      },
+      {
+        "form": 2,
+        "name": "洗脳されし天空のネコ",
+        "unit_id": 667
+      },
+      {
+        "form": 2,
+        "name": "洗脳されしネコ島",
+        "unit_id": 684
+      },
+      {
+        "form": 2,
+        "name": "洗脳されしネコキングドラゴン",
+        "unit_id": 688
+      },
+      {
+        "form": 2,
+        "name": "洗脳されしネコジャラミ",
+        "unit_id": 694
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

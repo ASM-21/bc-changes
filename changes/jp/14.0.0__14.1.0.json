@@ -30,12 +30,18 @@
         "form": 3,
         "name": "火炎の大精霊メラフェニックス",
         "unit_id": 359
+      },
+      {
+        "form": 2,
+        "name": "海龍皇帝ダライアサン",
+        "unit_id": 660
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
-    "units_added": [
+    "stand_ins": [
       {
+        "change": "added",
         "evidence": [
           "unit779.csv added",
           "unitbuy.csv row 778 added",
@@ -43,7 +49,10 @@
         ],
         "name": "ネコまどか＆ほむら",
         "unit_id": 778
-      },
+      }
+    ],
+    "stand_ins_filled": [],
+    "units_added": [
       {
         "evidence": [
           "unit780.csv added",

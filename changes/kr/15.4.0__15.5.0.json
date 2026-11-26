@@ -45,10 +45,27 @@
         "form": 3,
         "name": "극지하전대 그란돈",
         "unit_id": 417
+      },
+      {
+        "form": 2,
+        "name": "스타라이트 모모코",
+        "unit_id": 455
+      },
+      {
+        "form": 2,
+        "name": "아이언 고양이",
+        "unit_id": 507
+      },
+      {
+        "form": 2,
+        "name": "미식극락 닌자 토모에",
+        "unit_id": 725
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

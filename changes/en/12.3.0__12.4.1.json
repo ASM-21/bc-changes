@@ -30,9 +30,42 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "Val Val Cat",
+        "unit_id": 123
+      },
+      {
+        "form": 2,
+        "name": "Reunion Li'l Rei",
+        "unit_id": 409
+      },
+      {
+        "form": 2,
+        "name": "Determined Unit-01 & Cat",
+        "unit_id": 413
+      },
+      {
+        "form": 2,
+        "name": "Vanished NNN Wunder",
+        "unit_id": 488
+      },
+      {
+        "form": 2,
+        "name": "Cat Researcher",
+        "unit_id": 621
+      },
+      {
+        "form": 2,
+        "name": "Grand Chunchun Haunters",
+        "unit_id": 633
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

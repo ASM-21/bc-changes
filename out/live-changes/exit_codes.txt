@@ -1,6 +1,6 @@
 fetch_history 0
 fetch_live 0
-build 3
+build 0
 claims 0
 verify 0
 crosscheck 0

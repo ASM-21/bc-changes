@@ -40,10 +40,17 @@
         "form": 3,
         "name": "Heavenly Cat Heroes",
         "unit_id": 427
+      },
+      {
+        "form": 2,
+        "name": "Adamankachi",
+        "unit_id": 719
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

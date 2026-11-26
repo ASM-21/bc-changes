@@ -55,10 +55,17 @@
         "form": 3,
         "name": "B.C.S. Beartooth",
         "unit_id": 305
+      },
+      {
+        "form": 2,
+        "name": "Immortal Master Tengu",
+        "unit_id": 668
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

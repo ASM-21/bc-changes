@@ -15,9 +15,17 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "신마기사 키클롭스",
+        "unit_id": 634
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -44,6 +44,36 @@
         "form": 3,
         "name": "天雷の大精霊テラボルタ",
         "unit_id": 401
+      },
+      {
+        "form": 2,
+        "name": "ブラックライスト",
+        "unit_id": 471
+      },
+      {
+        "form": 2,
+        "name": "デカネロン",
+        "unit_id": 472
+      },
+      {
+        "form": 2,
+        "name": "グミネコソーダ",
+        "unit_id": 479
+      },
+      {
+        "form": 2,
+        "name": "雷電のチビクロプスネコ",
+        "unit_id": 567
+      },
+      {
+        "form": 2,
+        "name": "不殺の流浪人・緋村剣心",
+        "unit_id": 746
+      },
+      {
+        "form": 2,
+        "name": "智謀の武神・明智光秀",
+        "unit_id": 754
       }
     ],
     "units": [
@@ -1059,126 +1089,6 @@
     },
     {
       "counts": {
-        "cells_different": 19,
-        "cells_one_side_only": 96,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit498.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit498.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 36,
-        "cells_one_side_only": 96,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit499.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit499.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 30,
-        "cells_one_side_only": 96,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit500.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit500.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 30,
-        "cells_one_side_only": 96,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit501.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit501.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 42,
-        "cells_one_side_only": 3,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit741.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit741.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 42,
-        "cells_one_side_only": 3,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit742.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit742.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 36,
-        "cells_one_side_only": 3,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit743.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit743.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 36,
-        "cells_one_side_only": 3,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit744.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit744.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 27,
-        "cells_one_side_only": 3,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit745.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit745.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 27,
-        "cells_one_side_only": 3,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit746.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit746.csv"
-    },
-    {
-      "counts": {
         "cells_different": 6,
         "cells_one_side_only": 18,
         "rows_only_in_ahead": 0
@@ -1203,7 +1113,7 @@
     },
     {
       "counts": {
-        "cells_different": 359,
+        "cells_different": 349,
         "cells_one_side_only": 0,
         "rows_only_in_ahead": 6
       },
@@ -1226,7 +1136,7 @@
       "file": "unitlevel.csv"
     }
   ],
-  "inputs_sha256": "ffec740c9a78bdd25c5c2e6fa6de56027dbb008ecb2f1e8b6c7bd8da0dbad732",
+  "inputs_sha256": "e509a03a76249bbc0358a57058d6117d15e7b4c8a2fa3b265419bfa6ba03e542",
   "names": {
     "game_version": "15.7.2",
     "lang": "ja",
@@ -1243,15 +1153,89 @@
     "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git",
     "scope": "DataLocal"
   },
-  "staleness_note": "Rows and files listed here are in jp data 15.7.2 (folder game_data/jp/15.7.2, upstream commit 8644713, committed 2026-10-24 or earlier) but not in en data 15.6.1 (folder game_data/en/15.6.1, upstream commit 8644713, committed 2026-10-24 or earlier). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. Commit dates are when the data was uploaded, not release dates. Rows that are exact copies of a family's placeholder row are left out; that rule rests on one source.",
+  "staleness_note": "Rows and files listed here are in jp data 15.7.2 (folder game_data/jp/15.7.2, upstream commit 8644713, committed 2026-10-24 or earlier) but not in en data 15.6.1 (folder game_data/en/15.6.1, upstream commit 8644713, committed 2026-10-24 or earlier). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. A date marked \"or earlier\" is the date of the commit read from the live source: the data was uploaded then or earlier. No date here is a release date. Rows that are exact copies of a family's placeholder row are left out, and so are stand-in units (files that repeat the Cat's values); both rules rest on one source.",
+  "stand_in_units": [
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 497,
+      "values_left_out": 116
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 498,
+      "values_left_out": 133
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 499,
+      "values_left_out": 127
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 500,
+      "values_left_out": 127
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 740,
+      "values_left_out": 46
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 741,
+      "values_left_out": 46
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 742,
+      "values_left_out": 40
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 743,
+      "values_left_out": 40
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 744,
+      "values_left_out": 31
+    },
+    {
+      "ahead": true,
+      "behind": false,
+      "name": null,
+      "unit_id": 745,
+      "values_left_out": 31
+    }
+  ],
   "summary": {
-    "cells_different": 694,
-    "cells_one_side_only": 534,
+    "cells_different": 359,
+    "cells_one_side_only": 132,
     "files_content_differs": 137,
     "files_only_in_ahead": 61,
     "files_only_in_behind": 14,
     "placeholder_rows_excluded": 0,
     "rows_only_in_ahead": 17,
-    "rows_only_in_behind": 0
+    "rows_only_in_behind": 0,
+    "stand_in_units_excluded": 10,
+    "stand_in_values_excluded": 737
   }
 }

@@ -50,6 +50,11 @@
         "form": 3,
         "name": "聖魔探偵ゼログラヴィティー",
         "unit_id": 431
+      },
+      {
+        "form": 2,
+        "name": "虚影の加護女神ベガ",
+        "unit_id": 682
       }
     ],
     "forms_removed": [],
@@ -59,6 +64,19 @@
         "name": null
       }
     ],
+    "stand_ins": [
+      {
+        "change": "added",
+        "evidence": [
+          "unit789.csv added",
+          "unitbuy.csv row 788 added",
+          "unitlevel.csv row 788 added"
+        ],
+        "name": null,
+        "unit_id": 788
+      }
+    ],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [
@@ -68,15 +86,6 @@
         ],
         "name": "冥護の天女ルナーシャ",
         "unit_id": 787
-      },
-      {
-        "evidence": [
-          "unit789.csv added",
-          "unitbuy.csv row 788 added",
-          "unitlevel.csv row 788 added"
-        ],
-        "name": null,
-        "unit_id": 788
       },
       {
         "evidence": [

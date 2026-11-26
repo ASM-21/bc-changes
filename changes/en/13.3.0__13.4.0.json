@@ -35,10 +35,17 @@
         "form": 3,
         "name": "The Spectral Cat",
         "unit_id": 212
+      },
+      {
+        "form": 2,
+        "name": "Fried Chicken Cat",
+        "unit_id": 553
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

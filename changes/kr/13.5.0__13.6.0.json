@@ -25,10 +25,22 @@
         "form": 3,
         "name": "천주Z 사쿠라",
         "unit_id": 397
+      },
+      {
+        "form": 2,
+        "name": "고양이 젤리만쥬",
+        "unit_id": 527
+      },
+      {
+        "form": 2,
+        "name": "빙결의 정령왕 블리자레나",
+        "unit_id": 655
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

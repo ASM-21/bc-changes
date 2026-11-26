@@ -45,10 +45,22 @@
         "form": 3,
         "name": "極地底戦隊グランドン",
         "unit_id": 417
+      },
+      {
+        "form": 2,
+        "name": "アイアンにゃん",
+        "unit_id": 507
+      },
+      {
+        "form": 2,
+        "name": "美食極楽忍者トモエ",
+        "unit_id": 725
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

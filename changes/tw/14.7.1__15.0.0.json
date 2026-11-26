@@ -60,10 +60,17 @@
         "form": 3,
         "name": "超級斗笠地藏",
         "unit_id": 137
+      },
+      {
+        "form": 2,
+        "name": "紅蓮格鬥王肯",
+        "unit_id": 517
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -45,11 +45,33 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "死神ネコ",
+        "unit_id": 227
+      },
+      {
+        "form": 2,
+        "name": "仮装・ハロウィンねねこ",
+        "unit_id": 228
+      },
+      {
+        "form": 2,
+        "name": "ハロウィンナイトバルス",
+        "unit_id": 570
+      },
+      {
+        "form": 2,
+        "name": "怨嗟の魔神・天草四郎",
+        "unit_id": 618
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
-    "units_added": [
+    "stand_ins": [
       {
+        "change": "added",
         "evidence": [
           "unit678.csv added",
           "unitbuy.csv row 677 added",
@@ -59,6 +81,7 @@
         "unit_id": 677
       },
       {
+        "change": "added",
         "evidence": [
           "unit679.csv added",
           "unitbuy.csv row 678 added",
@@ -68,6 +91,7 @@
         "unit_id": 678
       },
       {
+        "change": "added",
         "evidence": [
           "unit680.csv added",
           "unitbuy.csv row 679 added",
@@ -75,7 +99,10 @@
         ],
         "name": "雨取千佳＆ネコ",
         "unit_id": 679
-      },
+      }
+    ],
+    "stand_ins_filled": [],
+    "units_added": [
       {
         "evidence": [
           "unit681.csv added",

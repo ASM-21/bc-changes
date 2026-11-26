@@ -15,9 +15,22 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "빨간 머리 불끈 고양이 유키",
+        "unit_id": 340
+      },
+      {
+        "form": 2,
+        "name": "극대노 파사란",
+        "unit_id": 625
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

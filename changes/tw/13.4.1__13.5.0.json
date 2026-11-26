@@ -20,10 +20,27 @@
         "form": 3,
         "name": "貓咪嬰兒世界",
         "unit_id": 59
+      },
+      {
+        "form": 2,
+        "name": "無雙劍神・宮本武藏",
+        "unit_id": 448
+      },
+      {
+        "form": 2,
+        "name": "皇家衛兵貓",
+        "unit_id": 528
+      },
+      {
+        "form": 2,
+        "name": "大狩獵女孩媞倫ζ",
+        "unit_id": 647
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

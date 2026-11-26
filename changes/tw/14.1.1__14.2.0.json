@@ -37,13 +37,30 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "躍動的白貓諾諾CC",
+        "unit_id": 111
+      },
+      {
         "form": 3,
         "name": "究極勇者・超級小宇宙",
         "unit_id": 135
+      },
+      {
+        "form": 2,
+        "name": "泡泡貓",
+        "unit_id": 545
+      },
+      {
+        "form": 2,
+        "name": "鬼襲戰艇小槌號",
+        "unit_id": 692
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -50,6 +50,11 @@
         "form": 3,
         "name": "성마탐정 제로그라티비",
         "unit_id": 431
+      },
+      {
+        "form": 2,
+        "name": "허영의 가호여신 베가",
+        "unit_id": 682
       }
     ],
     "forms_removed": [],
@@ -59,6 +64,8 @@
         "name": null
       }
     ],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

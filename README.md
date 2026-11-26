@@ -19,7 +19,7 @@ $ bc-changes crosscheck
 ...
 ```
 
-That compares the reports with lists of new units, forms and enemies taken from three wiki version pages, one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 pending (its report predates the current inputs); EN 14.7.0 pending (its report predates the current inputs); JP 15.0.0 pending (its report predates the current inputs)<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
+That compares the reports with lists of new units, forms and enemies taken from three wiki version pages, one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 ok_explained, 15 matched, 5 explained; EN 14.7.0 ok_explained, 13 matched, 2 explained; JP 15.0.0 ok_explained, 18 matched, 1 explained<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
 
 To diff two folders of data files yourself:
 
@@ -44,6 +44,7 @@ From [changes/en/15.5.0__15.6.0.md](changes/en/15.5.0__15.6.0.md):
 | Files removed | 0 |
 | Files changed | 64 |
 | New units | 3 |
+| Stand-in units (not counted as new) | 0 |
 | New enemy rows (placeholder rows included) | 2 |
 | Rows added (row-keyed files, including whole new files) | 16 |
 | Rows removed (row-keyed files, including whole removed files) | 0 |
@@ -61,9 +62,12 @@ From [changes/en/15.5.0__15.6.0.md](changes/en/15.5.0__15.6.0.md):
 
 #### New forms of existing units
 
+A form is new when the unit's form count rises: cell 2 of its row in `nyankoPictureBookData.csv`, at most its file's rows (bc-dataset's rule, single-source). A row of a unit file above that count is shown as a row, not as a form.
+
 | unit_id | form | Name |
 |---|---|---|
 | 196 | 3 | Catman Forever |
+| 733 | 2 | Divine Pegasa ν |
 
 #### New enemies
 
@@ -76,9 +80,9 @@ A placeholder row is an exact copy of the enemy table's template row (a single-s
 
 <!-- /claim -->
 
-Reports have <!-- claim:published-pairs -->157<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->4<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
+Reports have <!-- claim:published-pairs -->161<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->0<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 
-The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24 or earlier) versus EN 15.6.1 (uploaded 2026-10-24 or earlier)<!-- /claim -->: <!-- claim:parity-units -->6<!-- /claim --> units, <!-- claim:parity-forms -->1<!-- /claim --> form and <!-- claim:parity-enemies -->4<!-- /claim --> enemies are in JP data only. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
+The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24 or earlier) versus EN 15.6.1 (uploaded 2026-10-24 or earlier)<!-- /claim -->: <!-- claim:parity-units -->6<!-- /claim --> units, <!-- claim:parity-forms -->7<!-- /claim --> form and <!-- claim:parity-enemies -->4<!-- /claim --> enemies are in JP data only. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
 
 ## What it is not
 

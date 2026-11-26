@@ -35,10 +35,17 @@
         "form": 3,
         "name": "스펙트르 캣",
         "unit_id": 212
+      },
+      {
+        "form": 2,
+        "name": "고양이 플라잉 치킨",
+        "unit_id": 553
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

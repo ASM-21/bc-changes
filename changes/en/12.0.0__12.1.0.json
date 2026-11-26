@@ -15,9 +15,22 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "Yaminora",
+        "unit_id": 631
+      },
+      {
+        "form": 2,
+        "name": "Minty Love Mekako",
+        "unit_id": 644
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [
@@ -5406,7 +5419,7 @@
     "commit_date_utc": "2023-01-10T20:46:43Z",
     "datalocal_tree": "2134bca11e3b55a80b84c4437923df732f829f68",
     "date_kind": "first_commit_with_content",
-    "folder": "12.0.0",
+    "folder": "12.0.0en",
     "game_version": "12.0.0",
     "region": "en",
     "repo_url": "https://github.com/fieryhenry/BCData.git"

@@ -40,10 +40,17 @@
         "form": 3,
         "name": "流水の大精霊ミズマリナーデ",
         "unit_id": 360
+      },
+      {
+        "form": 2,
+        "name": "紅蓮の格闘王ケン",
+        "unit_id": 517
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

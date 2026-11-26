@@ -37,13 +37,30 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "하얀 고양이 노노CC",
+        "unit_id": 111
+      },
+      {
         "form": 3,
         "name": "궁극용사 울트라 코스모",
         "unit_id": 135
+      },
+      {
+        "form": 2,
+        "name": "고양이 버블",
+        "unit_id": 545
+      },
+      {
+        "form": 2,
+        "name": "귀습전투함 방망-E",
+        "unit_id": 692
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -25,10 +25,22 @@
         "form": 3,
         "name": "Sacred Blade Sakura Z",
         "unit_id": 397
+      },
+      {
+        "form": 2,
+        "name": "Jelly Dumpling Cat",
+        "unit_id": 527
+      },
+      {
+        "form": 2,
+        "name": "Blizarena",
+        "unit_id": 655
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -30,10 +30,52 @@
         "form": 3,
         "name": "多聞天軍神・上杉謙信",
         "unit_id": 158
+      },
+      {
+        "form": 2,
+        "name": "黃金超巨型戰車CC",
+        "unit_id": 222
+      },
+      {
+        "form": 2,
+        "name": "黃金木星王者CC",
+        "unit_id": 223
+      },
+      {
+        "form": 2,
+        "name": "黃金惡魔化身・莫丁CC",
+        "unit_id": 224
+      },
+      {
+        "form": 2,
+        "name": "海德MK III CC",
+        "unit_id": 225
+      },
+      {
+        "form": 2,
+        "name": "打飯貓",
+        "unit_id": 303
+      },
+      {
+        "form": 2,
+        "name": "異弟:NX",
+        "unit_id": 568
+      },
+      {
+        "form": 2,
+        "name": "絕影忍神・服部半藏",
+        "unit_id": 649
+      },
+      {
+        "form": 2,
+        "name": "吸血鬼公爵・真田幸村",
+        "unit_id": 683
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

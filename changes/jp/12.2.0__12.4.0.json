@@ -65,9 +65,52 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "ヴァルヴァルにゃんこ",
+        "unit_id": 123
+      },
+      {
+        "form": 2,
+        "name": "赤髪のビューティムキにゃん",
+        "unit_id": 340
+      },
+      {
+        "form": 2,
+        "name": "再会のちびレイ",
+        "unit_id": 409
+      },
+      {
+        "form": 2,
+        "name": "決意のエヴァ初号機＆ネコ",
+        "unit_id": 413
+      },
+      {
+        "form": 2,
+        "name": "神殺しの船NNNネコヴンダー",
+        "unit_id": 488
+      },
+      {
+        "form": 2,
+        "name": "邪龍皇帝ヘヴィジャーク",
+        "unit_id": 620
+      },
+      {
+        "form": 2,
+        "name": "にゃんこ研究家",
+        "unit_id": 621
+      },
+      {
+        "form": 2,
+        "name": "大妖怪結社チュンチュン",
+        "unit_id": 633
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

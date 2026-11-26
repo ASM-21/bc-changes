@@ -37,13 +37,30 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "Frolicking Nono CC",
+        "unit_id": 111
+      },
+      {
         "form": 3,
         "name": "Supernova Cosmo",
         "unit_id": 135
+      },
+      {
+        "form": 2,
+        "name": "Bubble Cat",
+        "unit_id": 545
+      },
+      {
+        "form": 2,
+        "name": "Oni Battlepod Kozuchimaru",
+        "unit_id": 692
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

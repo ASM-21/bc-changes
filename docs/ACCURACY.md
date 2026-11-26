@@ -63,7 +63,7 @@ Release dates are no longer unverified: `data/release_dates.yml` has <!-- claim:
 
 <!-- caveat:accuracy-list-files -->Stage and map files have no row identity. Their changes are listed as runs of inserted, removed or replaced rows. A whole stage or map file added or removed is listed with its row count only, because its rows have no identity and would copy the upstream file (D49). A new unit's stats file is different: its rows are listed with their values, as numbers, like any added row (D63).
 
-<!-- caveat:accuracy-held-pairs -->Pairs where one row-keyed file changed in more than half its rows are held until a maintainer reviews them by hand. They have no report: <!-- claim:held-pairs -->4<!-- /claim --> pairs are held now.
+<!-- caveat:accuracy-held-pairs -->Pairs where one row-keyed file changed in more than half its rows are held until a maintainer reviews them by hand. They have no report: <!-- claim:held-pairs -->0<!-- /claim --> pairs are held now.
 
 ## Self-check (not the audit)
 

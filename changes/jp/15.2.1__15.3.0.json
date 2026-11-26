@@ -40,10 +40,17 @@
         "form": 3,
         "name": "ネコクエストヘブン",
         "unit_id": 427
+      },
+      {
+        "form": 2,
+        "name": "鋼鉄の精霊王ガンテツカッチン",
+        "unit_id": 719
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

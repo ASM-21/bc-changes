@@ -30,10 +30,52 @@
         "form": 3,
         "name": "Hellrider Kenshin",
         "unit_id": 158
+      },
+      {
+        "form": 2,
+        "name": "GOLDEN HUGE HERMIT CC",
+        "unit_id": 222
+      },
+      {
+        "form": 2,
+        "name": "GOLDEN JUPITER CC",
+        "unit_id": 223
+      },
+      {
+        "form": 2,
+        "name": "GOLDEN MORDEN CC",
+        "unit_id": 224
+      },
+      {
+        "form": 2,
+        "name": "HI-DO MK III",
+        "unit_id": 225
+      },
+      {
+        "form": 2,
+        "name": "Cafeteria Cat",
+        "unit_id": 303
+      },
+      {
+        "form": 2,
+        "name": "Idi:NX",
+        "unit_id": 568
+      },
+      {
+        "form": 2,
+        "name": "Immortal Hanzo",
+        "unit_id": 649
+      },
+      {
+        "form": 2,
+        "name": "Vampiric Yukimura",
+        "unit_id": 683
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

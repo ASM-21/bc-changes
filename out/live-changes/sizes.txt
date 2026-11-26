@@ -1,2 +1,2 @@
-32M	changes
-384K	parity
+35M	changes
+208K	parity

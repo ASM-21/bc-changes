@@ -37,13 +37,25 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "ブライトサマーキャット",
+        "unit_id": 275
+      },
+      {
         "form": 3,
         "name": "極飛行戦艦ボルボンバー",
         "unit_id": 306
+      },
+      {
+        "form": 2,
+        "name": "ライトニングジャック",
+        "unit_id": 698
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

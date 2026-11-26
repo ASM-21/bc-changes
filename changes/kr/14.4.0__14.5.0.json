@@ -37,13 +37,25 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "브라이트 서머 캣",
+        "unit_id": 275
+      },
+      {
         "form": 3,
         "name": "극비행전함 보르본바",
         "unit_id": 306
+      },
+      {
+        "form": 2,
+        "name": "라이트닝 잭",
+        "unit_id": 698
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

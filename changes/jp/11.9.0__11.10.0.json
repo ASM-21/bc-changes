@@ -15,7 +15,13 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "Gグランドルシファー",
+        "unit_id": 642
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [
       {
@@ -39,7 +45,52 @@
         "name": null
       }
     ],
+    "stand_ins": [],
+    "stand_ins_filled": [
+      {
+        "evidence": [
+          "unit678.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "三雲修＆ネコ",
+        "unit_id": 677
+      },
+      {
+        "evidence": [
+          "unit679.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "空閑遊真＆ネコ",
+        "unit_id": 678
+      },
+      {
+        "evidence": [
+          "unit680.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "雨取千佳＆ネコ",
+        "unit_id": 679
+      }
+    ],
     "units_added": [
+      {
+        "evidence": [
+          "unit678.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "三雲修＆ネコ",
+        "unit_id": 677
+      },
+      {
+        "evidence": [
+          "unit679.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "空閑遊真＆ネコ",
+        "unit_id": 678
+      },
+      {
+        "evidence": [
+          "unit680.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "雨取千佳＆ネコ",
+        "unit_id": 679
+      },
       {
         "evidence": [
           "unit687.csv added",

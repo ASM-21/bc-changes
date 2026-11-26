@@ -20,10 +20,27 @@
         "form": 3,
         "name": "ネコベビーワールド",
         "unit_id": 59
+      },
+      {
+        "form": 2,
+        "name": "無双の剣神・宮本武蔵",
+        "unit_id": 448
+      },
+      {
+        "form": 2,
+        "name": "ネコ近衛兵",
+        "unit_id": 528
+      },
+      {
+        "form": 2,
+        "name": "大狩猟娘テルンζ",
+        "unit_id": 647
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -70,9 +70,62 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "염라 대장 엠마",
+        "unit_id": 559
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 고양이 모히칸",
+        "unit_id": 629
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 고무 고양이",
+        "unit_id": 636
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 암흑 고양이",
+        "unit_id": 645
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 불끈다리 고양이",
+        "unit_id": 654
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 고양이 라이온",
+        "unit_id": 662
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 천공의 고양이",
+        "unit_id": 667
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 고양이 섬",
+        "unit_id": 684
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 고양이 킹드래곤",
+        "unit_id": 688
+      },
+      {
+        "form": 2,
+        "name": "세뇌된 고양이 쟈라미",
+        "unit_id": 694
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

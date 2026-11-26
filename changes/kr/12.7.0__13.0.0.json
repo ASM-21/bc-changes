@@ -50,10 +50,22 @@
         "form": 3,
         "name": "패룡대제 디오라무스",
         "unit_id": 177
+      },
+      {
+        "form": 2,
+        "name": "눈의 요정 스노우 카이μ",
+        "unit_id": 241
+      },
+      {
+        "form": 2,
+        "name": "고양이 가면신 우리르",
+        "unit_id": 554
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

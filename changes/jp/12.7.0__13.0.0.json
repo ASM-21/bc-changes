@@ -50,10 +50,22 @@
         "form": 3,
         "name": "大覇龍皇帝ディオラムス",
         "unit_id": 177
+      },
+      {
+        "form": 2,
+        "name": "雪妖精のスノーカイμ",
+        "unit_id": 241
+      },
+      {
+        "form": 2,
+        "name": "ネコ神面のウリル",
+        "unit_id": 554
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -30,10 +30,22 @@
         "form": 3,
         "name": "天雷の大精霊テラボルタ",
         "unit_id": 401
+      },
+      {
+        "form": 2,
+        "name": "不殺の流浪人・緋村剣心",
+        "unit_id": 746
+      },
+      {
+        "form": 2,
+        "name": "智謀の武神・明智光秀",
+        "unit_id": 754
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

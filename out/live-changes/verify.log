@@ -1,20 +1,17 @@
 uv run --frozen python -m ruff check .
 All checks passed!
 uv run --frozen python -m pytest
-........................................................................ [ 25%]
-........................................................................ [ 50%]
-........................................................................ [ 75%]
-......................ss..............................................   [100%]
-284 passed, 2 skipped in 5.73s
-(node:117727) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/bc-suite-wip/bc-suite-wip/bc-changes/site/lib.test.js is not specified and it doesn't parse as CommonJS.
-Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
-To eliminate this warning, add "type": "module" to /home/runner/work/bc-suite-wip/bc-suite-wip/bc-changes/package.json.
-(Use `node --trace-warnings ...` to show where the warning was created)
-✔ versions compare as integer tuples (0.980862ms)
-✔ escape (0.763803ms)
-✔ jsonl skips header (0.685858ms)
-✔ entity text (0.143891ms)
-✔ search by id and by name (0.885592ms)
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 69%]
+.............................................ss......................... [ 93%]
+.....................                                                    [100%]
+307 passed, 2 skipped in 7.12s
+✔ versions compare as integer tuples (1.455305ms)
+✔ escape (0.134378ms)
+✔ jsonl skips header (0.693672ms)
+✔ entity text (0.195278ms)
+✔ search by id and by name (1.277462ms)
 ℹ tests 5
 ℹ suites 0
 ℹ pass 5
@@ -22,17 +19,13 @@ To eliminate this warning, add "type": "module" to /home/runner/work/bc-suite-wi
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 490.743195
+ℹ duration_ms 294.746649
 uv run --frozen python tools/validate_schemas.py
-validate_schemas: ok (16 schema(s), 3249 data file(s))
+validate_schemas: ok (17 schema(s), 3335 data file(s))
 uv run --frozen python tools/data_dictionary.py --check
 data_dictionary: ok (docs/DATA_DICTIONARY.md is current)
 uv run --frozen python tools/claims.py
-warning: producer 'failed-pairs' is not used by any marker
-warning: producer 'family-count' is not used by any marker
-warning: producer 'pairs-total' is not used by any marker
-warning: producer 'upstream-head' is not used by any marker
-claims: ok (39 marker(s), 14 caveat(s))
+claims: ok (41 marker(s), 14 caveat(s))
 uv run --frozen python tools/examples.py
 examples: ok (3 command(s) in 3 example block(s))
 uv run --frozen python tools/site_offline_check.py

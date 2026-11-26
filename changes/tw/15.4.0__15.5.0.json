@@ -45,10 +45,27 @@
         "form": 3,
         "name": "極地底戰隊・土龍鑽",
         "unit_id": 417
+      },
+      {
+        "form": 2,
+        "name": "星光桃子",
+        "unit_id": 455
+      },
+      {
+        "form": 2,
+        "name": "鋼鐵超人貓",
+        "unit_id": 507
+      },
+      {
+        "form": 2,
+        "name": "美食極樂忍者多萌耶",
+        "unit_id": 725
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

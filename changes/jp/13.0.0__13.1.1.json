@@ -22,6 +22,26 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "ゴールデンヒュージハーミットCC",
+        "unit_id": 222
+      },
+      {
+        "form": 2,
+        "name": "ゴールデンジュピターCC",
+        "unit_id": 223
+      },
+      {
+        "form": 2,
+        "name": "ゴールデンモーデンCC",
+        "unit_id": 224
+      },
+      {
+        "form": 2,
+        "name": "ハイ・ドゥ MK III CC",
+        "unit_id": 225
+      },
+      {
         "form": 3,
         "name": "極撃滅戦車ギガパルド",
         "unit_id": 304
@@ -29,6 +49,8 @@
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

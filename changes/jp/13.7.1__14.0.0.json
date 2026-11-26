@@ -55,11 +55,33 @@
         "form": 3,
         "name": "極無敵艦隊シーガレオン",
         "unit_id": 305
+      },
+      {
+        "form": 2,
+        "name": "大神仙ネコ天狗",
+        "unit_id": 668
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [
+      {
+        "evidence": [
+          "unit759.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "謎の傭兵トリクシー",
+        "unit_id": 758
+      }
+    ],
     "units_added": [
+      {
+        "evidence": [
+          "unit759.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "謎の傭兵トリクシー",
+        "unit_id": 758
+      },
       {
         "evidence": [
           "unit775.csv added",

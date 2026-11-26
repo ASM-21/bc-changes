@@ -35,6 +35,11 @@
         "form": 3,
         "name": "スペクトルキャット",
         "unit_id": 212
+      },
+      {
+        "form": 2,
+        "name": "ネコフライングチキン",
+        "unit_id": 553
       }
     ],
     "forms_removed": [],
@@ -48,6 +53,19 @@
         "name": "瘋頭"
       }
     ],
+    "stand_ins": [
+      {
+        "change": "added",
+        "evidence": [
+          "unit759.csv added",
+          "unitbuy.csv row 758 added",
+          "unitlevel.csv row 758 added"
+        ],
+        "name": "謎の傭兵トリクシー",
+        "unit_id": 758
+      }
+    ],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [
@@ -156,15 +174,6 @@
         ],
         "name": "古びたタマゴ:N205",
         "unit_id": 757
-      },
-      {
-        "evidence": [
-          "unit759.csv added",
-          "unitbuy.csv row 758 added",
-          "unitlevel.csv row 758 added"
-        ],
-        "name": "謎の傭兵トリクシー",
-        "unit_id": 758
       }
     ],
     "units_removed": []

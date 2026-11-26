@@ -50,10 +50,22 @@
         "form": 3,
         "name": "大霸龍皇帝迪歐拉姆斯",
         "unit_id": 177
+      },
+      {
+        "form": 2,
+        "name": "雪妖精・雪白八戒貓μ",
+        "unit_id": 241
+      },
+      {
+        "form": 2,
+        "name": "貓咪神面烏嚕哩",
+        "unit_id": 554
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

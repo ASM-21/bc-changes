@@ -27,13 +27,40 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "野跳ねる白猫ノノCC",
+        "unit_id": 111
+      },
+      {
         "form": 3,
         "name": "毘沙門軍神・上杉謙信",
         "unit_id": 158
+      },
+      {
+        "form": 2,
+        "name": "ネコ給食当番",
+        "unit_id": 303
+      },
+      {
+        "form": 2,
+        "name": "イディ:NX",
+        "unit_id": 568
+      },
+      {
+        "form": 2,
+        "name": "絶影の忍神・服部半蔵",
+        "unit_id": 649
+      },
+      {
+        "form": 2,
+        "name": "吸血鬼公爵・真田幸村",
+        "unit_id": 683
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

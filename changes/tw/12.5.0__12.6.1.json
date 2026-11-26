@@ -15,9 +15,22 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "紅髮筋肉美腿小雪貓",
+        "unit_id": 340
+      },
+      {
+        "form": 2,
+        "name": "暴怒髮鞭白骨貓",
+        "unit_id": 625
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

@@ -37,13 +37,25 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "Brightsummer Cat",
+        "unit_id": 275
+      },
+      {
         "form": 3,
         "name": "NEK-03 Cloud Emperor",
         "unit_id": 306
+      },
+      {
+        "form": 2,
+        "name": "Lightning Jack",
+        "unit_id": 698
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

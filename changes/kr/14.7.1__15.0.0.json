@@ -60,10 +60,17 @@
         "form": 3,
         "name": "울트라 석공 냥돌이",
         "unit_id": 137
+      },
+      {
+        "form": 2,
+        "name": "홍련의 격투왕 켄",
+        "unit_id": 517
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

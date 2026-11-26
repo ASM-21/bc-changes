@@ -22,6 +22,11 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "냥이번&알렉",
+        "unit_id": 119
+      },
+      {
         "form": 3,
         "name": "극격멸전차 기가파르도",
         "unit_id": 304
@@ -29,6 +34,8 @@
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

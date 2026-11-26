@@ -20,9 +20,37 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "寂救のミスティカCC",
+        "unit_id": 188
+      },
+      {
+        "form": 2,
+        "name": "ネコ舞踊ゴージャス",
+        "unit_id": 282
+      },
+      {
+        "form": 2,
+        "name": "ネコ神面のウララー",
+        "unit_id": 383
+      },
+      {
+        "form": 2,
+        "name": "無名のアイウォルツCC",
+        "unit_id": 506
+      },
+      {
+        "form": 2,
+        "name": "大賢女リリンπ",
+        "unit_id": 619
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

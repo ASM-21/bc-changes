@@ -55,10 +55,17 @@
         "form": 3,
         "name": "極無敵艦隊・海皇錐",
         "unit_id": 305
+      },
+      {
+        "form": 2,
+        "name": "大神仙天狗貓",
+        "unit_id": 668
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

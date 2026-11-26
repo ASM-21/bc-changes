@@ -30,9 +30,32 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "ネコエッグ３",
+        "unit_id": 329
+      },
+      {
+        "form": 2,
+        "name": "天魔城龍バベル",
+        "unit_id": 450
+      },
+      {
+        "form": 2,
+        "name": "ニャッハー",
+        "unit_id": 539
+      },
+      {
+        "form": 2,
+        "name": "デビルハンターサトル",
+        "unit_id": 617
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

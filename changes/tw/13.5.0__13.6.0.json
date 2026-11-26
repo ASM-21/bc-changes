@@ -25,10 +25,22 @@
         "form": 3,
         "name": "天誅Z・風隼櫻",
         "unit_id": 397
+      },
+      {
+        "form": 2,
+        "name": "涼圓貓",
+        "unit_id": 527
+      },
+      {
+        "form": 2,
+        "name": "冰結精靈王布莉莎雷娜",
+        "unit_id": 655
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

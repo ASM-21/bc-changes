@@ -20,9 +20,27 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "Gorgeous Groovin' Cat",
+        "unit_id": 282
+      },
+      {
+        "form": 2,
+        "name": "Spiritual Yulala",
+        "unit_id": 383
+      },
+      {
+        "form": 2,
+        "name": "Divine Lilin π",
+        "unit_id": 619
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

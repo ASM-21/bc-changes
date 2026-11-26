@@ -15,9 +15,27 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "黒桜CC",
+        "unit_id": 456
+      },
+      {
+        "form": 2,
+        "name": "暗黒の精霊王ヤミノワールド",
+        "unit_id": 631
+      },
+      {
+        "form": 2,
+        "name": "LOVEミントメカ子",
+        "unit_id": 644
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

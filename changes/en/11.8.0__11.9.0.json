@@ -45,9 +45,37 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "Harbinger Cat",
+        "unit_id": 227
+      },
+      {
+        "form": 2,
+        "name": "Costumed Witchy Neneko",
+        "unit_id": 228
+      },
+      {
+        "form": 2,
+        "name": "Cat-Eared Souma",
+        "unit_id": 482
+      },
+      {
+        "form": 2,
+        "name": "Halloween Knight Vars",
+        "unit_id": 570
+      },
+      {
+        "form": 2,
+        "name": "Immortal Amakusa",
+        "unit_id": 618
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

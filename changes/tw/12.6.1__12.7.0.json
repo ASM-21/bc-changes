@@ -70,9 +70,62 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "閻魔總長艾瑪",
+        "unit_id": 559
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的摩西根貓",
+        "unit_id": 629
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的橡皮貓",
+        "unit_id": 636
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的暗黑貓",
+        "unit_id": 645
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的筋肉美腿貓",
+        "unit_id": 654
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的獅子貓",
+        "unit_id": 662
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的天空之貓",
+        "unit_id": 667
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的島貓",
+        "unit_id": 684
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的龍王貓",
+        "unit_id": 688
+      },
+      {
+        "form": 2,
+        "name": "遭洗腦的賈拉米貓",
+        "unit_id": 694
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

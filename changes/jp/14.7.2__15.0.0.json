@@ -64,7 +64,24 @@
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [
+      {
+        "evidence": [
+          "unit811.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "エージェント・スタール",
+        "unit_id": 810
+      }
+    ],
     "units_added": [
+      {
+        "evidence": [
+          "unit811.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "エージェント・スタール",
+        "unit_id": 810
+      },
       {
         "evidence": [
           "unit831.csv added",

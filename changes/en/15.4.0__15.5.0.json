@@ -45,10 +45,27 @@
         "form": 3,
         "name": "Subterra Saviors",
         "unit_id": 417
+      },
+      {
+        "form": 2,
+        "name": "Starlight MOMOCO",
+        "unit_id": 455
+      },
+      {
+        "form": 2,
+        "name": "Ironcat",
+        "unit_id": 507
+      },
+      {
+        "form": 2,
+        "name": "Sugar Rush Shinobi Tomoe",
+        "unit_id": 725
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

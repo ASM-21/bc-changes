@@ -22,6 +22,11 @@
     "enemies_removed": [],
     "forms_added": [
       {
+        "form": 2,
+        "name": "Wyvern and Alec",
+        "unit_id": 119
+      },
+      {
         "form": 3,
         "name": "CAT-10 Gigapult",
         "unit_id": 304
@@ -29,6 +34,8 @@
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

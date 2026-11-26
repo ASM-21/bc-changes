@@ -70,9 +70,62 @@
       }
     ],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "Hell Commissioner Emma",
+        "unit_id": 559
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed Mohawk Cat",
+        "unit_id": 629
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed Eraser Cat",
+        "unit_id": 636
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed Dark Cat",
+        "unit_id": 645
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed Macho Legs Cat",
+        "unit_id": 654
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed Lion Cat",
+        "unit_id": 662
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed Flying Cat",
+        "unit_id": 667
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed Island Cat",
+        "unit_id": 684
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed King Dragon Cat",
+        "unit_id": 688
+      },
+      {
+        "form": 2,
+        "name": "Brainwashed Jamiera Cat",
+        "unit_id": 694
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

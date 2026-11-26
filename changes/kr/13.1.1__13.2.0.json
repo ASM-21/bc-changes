@@ -30,10 +30,17 @@
         "form": 3,
         "name": "폭풍의 대정령 에어리얼",
         "unit_id": 361
+      },
+      {
+        "form": 2,
+        "name": "초기습괴광 유에포즈",
+        "unit_id": 674
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

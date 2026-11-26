@@ -25,10 +25,32 @@
         "form": 3,
         "name": "天誅Z・風隼さくら",
         "unit_id": 397
+      },
+      {
+        "form": 2,
+        "name": "ブラックライスト",
+        "unit_id": 471
+      },
+      {
+        "form": 2,
+        "name": "デカネロン",
+        "unit_id": 472
+      },
+      {
+        "form": 2,
+        "name": "ネコゼリーまんじゅう",
+        "unit_id": 527
+      },
+      {
+        "form": 2,
+        "name": "氷結の精霊王ブリザレーナ",
+        "unit_id": 655
       }
     ],
     "forms_removed": [],
     "placeholders_filled": [],
+    "stand_ins": [],
+    "stand_ins_filled": [],
     "units_added": [
       {
         "evidence": [

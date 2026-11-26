@@ -4,10 +4,44 @@
   "content": {
     "enemies_added": [],
     "enemies_removed": [],
-    "forms_added": [],
+    "forms_added": [
+      {
+        "form": 2,
+        "name": "アルティメットまどか",
+        "unit_id": 288
+      },
+      {
+        "form": 2,
+        "name": "悪魔ほむら",
+        "unit_id": 289
+      },
+      {
+        "form": 2,
+        "name": "円環の理の使者なぎさ",
+        "unit_id": 440
+      }
+    ],
     "forms_removed": [],
     "placeholders_filled": [],
-    "units_added": [],
+    "stand_ins": [],
+    "stand_ins_filled": [
+      {
+        "evidence": [
+          "unit779.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "ネコまどか＆ほむら",
+        "unit_id": 778
+      }
+    ],
+    "units_added": [
+      {
+        "evidence": [
+          "unit779.csv: its values no longer copy the Cat's (stand-in filled)"
+        ],
+        "name": "ネコまどか＆ほむら",
+        "unit_id": 778
+      }
+    ],
     "units_removed": []
   },
   "entities_touched": {
