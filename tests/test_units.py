@@ -177,6 +177,9 @@ def test_parity_leaves_stand_ins_out_and_counts_forms():
     buy_a = BUY.splitlines(True)
     buy_b = list(buy_a)
     buy_b[1] = buy_b[1].replace("0,0,0", "0,9,0", 1)  # unit 1's unitbuy row differs
+    # A real unit's row differs too, so the value loop runs before the form counts are read
+    # (a full history build caught a name clash there).
+    buy_b[2] = buy_b[2].replace("0,0,0", "0,8,0", 1)
     ahead = snap({**files(u002=CAT, u003=real, u004=CAT), "unitbuy.csv": "".join(buy_a),
                   "nyankoPictureBookData.csv": book(2, 2, 3, 2)}, region="jp")
     behind = snap({**files(u002="250,20,1,0,0,7\n260,21,0,0,0,7\n", u003=real),
@@ -191,6 +194,8 @@ def test_parity_leaves_stand_ins_out_and_counts_forms():
     left = {u["unit_id"]: (u["ahead"], u["behind"]) for u in full["stand_in_units"]}
     assert left == {1: (True, False), 3: (True, False)}
     assert full["summary"]["stand_in_units_excluded"] == 2
-    assert not any(f["file"] in ("unit002.csv", "unitbuy.csv") for f in full["files_rows_differ"])
+    differ = {f["file"]: f for f in full["files_rows_differ"]}
+    assert "unit002.csv" not in differ
+    assert {c["row_index"] for c in differ["unitbuy.csv"]["cells"]} == {2}  # unit 1 left out
     md = parity_markdown(full, "x.json", FAMS, Names("jp"), views=views)
     assert "## Stand-in units left out" in md

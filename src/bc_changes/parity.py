@@ -124,7 +124,7 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
     (ahead, behind) bc_changes.units.UnitView; `extra_units` are units whose file is the
     same in both regions but whose picture book row differs (their form count may)."""
     names = names or Names(ahead.region)
-    va, vb = views if views else (None, None)
+    view_a, view_b = views if views else (None, None)
     only_a, only_b, content, rows_files = [], [], [], []
     units: dict[int, list[str]] = {}
     forms, enemies = [], []
@@ -134,10 +134,10 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
 
     def stand_in(uid: int) -> bool:
         """Stand-in on either side; recorded for the report (D73)."""
-        if va is None:
+        if view_a is None:
             return False
-        a = va.stand_in(uid) if va.rows(uid) is not None else False
-        b = vb.stand_in(uid) if vb.rows(uid) is not None else False
+        a = view_a.stand_in(uid) if view_a.rows(uid) is not None else False
+        b = view_b.stand_in(uid) if view_b.rows(uid) is not None else False
         if a or b:
             stand.setdefault(uid, {"ahead": a, "behind": b, "values_left_out": 0})
         return a or b
@@ -200,7 +200,7 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
             if ent["type"] == "enemy":
                 enemies.append({"enemy_id": ent["enemy_id"], "name": names.name(ent)})
             elif ent["type"] == "unit_form":
-                if va is None:
+                if view_a is None:
                     forms.append({"form": ent["form"], "name": names.name(ent),
                                   "unit_id": ent["unit_id"]})
             else:
@@ -224,10 +224,10 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
         if extra or cells:
             rows_files.append({"cells": cells, "diff_mode": mode, "file": name,
                                "rows_only_in_ahead": extra})
-    for uid in sorted(count_units) if va is not None else ():
+    for uid in sorted(count_units) if view_a is not None else ():
         if uid in units or stand_in(uid):
             continue
-        a, b = va.form_count(uid), vb.form_count(uid)
+        a, b = view_a.form_count(uid), view_b.form_count(uid)
         if a is None or b is None:
             continue
         forms += [{"form": k, "name": names.unit_form(uid, k), "unit_id": uid}
