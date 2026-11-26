@@ -228,6 +228,20 @@ python3 -I bcds_crosscheck.py <bc-changes checkout> <unzipped bc-dataset tables>
 
 The live output is in the runner's `audit-rederive` branch at `runs/2026-11-25-bcchanges-delta2-45625433266/`. It has the script hash, the BCData commit and the sha256 of the 515 raw files read.
 
+## Post-audit changes (after delta audit 2)
+
+Made by the build session on 2026-11-25 and 2026-11-26, from Andrew's decisions of 2026-11-25. Not audited yet.
+
+| Item | Change | Commit |
+|---|---|---|
+| Held pairs (open item) | The four 14.3 to 14.4 `unitbuy.csv` pairs accepted on the orchestrator's pre-check; four entries in `data/accepted_mass_changes.yml`; a test that an accepted mass change still lists ordinary edits (DECISIONS D72). They publish at the next build. | `eb447d4` |
+| Minor 8, fetch cadence | update.yml once a day at 17:41 UTC; with bc-dataset's 05:41 run the suite reads the Forgejo twice a day; LIVE_DATA, NOTICE, MAINTAINING, FIRST_RUN_CHECKLIST (D75). | `eb447d4` |
+| Q18, stand-in units | bc-dataset's placeholder rule, single-source; stand-ins tagged, out of "New units" and parity, a new unit when filled; `labels/unit_rule.json` vendored; the name half at the newest version only (D73). Same stand-ins as bc-dataset's code on four raw folders. | `d0ffb57` |
+| Q19, form counts | Forms from `nyankoPictureBookData.csv` bounded by the file's rows; rows above are `unit_row`; a second live batch for unit files a count needs (D74). Same counts as bc-dataset's code on four raw folders; 247 True Forms found over the history. | `d0ffb57` |
+| Minor 7, folder stamp | A history snapshot names the folder as it was in its stamped commit (D76). | `d0ffb57` |
+| Carried-over minors | `file_families.json` notes cite D59; size exemption by path `docs/inputs/`; package.json `type: module`; unused claim producers removed and the inert `upstream-head` marker made active (D76). Minor 9 and the first audit's minor 5 stay open with reasons (D76). | `d0ffb57` |
+| Report format 10 | One new format for D73 and D74 (and format 9); new output fields optional in the schemas until the rebuild; the wiki cross-check is pending while reports predate the inputs; the three lists updated for format 10 (D77). A full history build in a scratch clone found a name clash in parity, fixed with a test. | `d0ffb57`, `8fbf3ab`, docs in the commit after them |
+
 # Delta audit: post-audit changes
 
 Independent delta audit of the changes made after the Stage 3 audit, by a fresh session that did not build or audit this repo, run 2026-11-05 and 2026-11-06 (UTC) in a cloud sandbox. Scope: `faf3e80..41e1353` (16 commits: D59 to D65, their rebuilt outputs and the input snapshots). Every claim about these changes was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks below. Fixes are listed with their commits; the repo after this audit is at the commit that adds this section.

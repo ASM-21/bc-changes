@@ -20,7 +20,7 @@ Done 2026-10-22 through the GitHub search API (docs/RECON.md section 11): no rep
 
 - fieryhenry (BCData, tbcml): done. On 2026-11-09 he agreed to automated fetches from his Forgejo and to publishing derived outputs, asking only for credit (DECISIONS D67). The credit line he suggested is in the README, NOTICE, the site footer and every report. Let him know when the repo goes public.
 - bc-dataset: snapshot `f48d1eb` is vendored (live data: EN, KR and TW 15.6.1, JP 15.7.2; DECISIONS D70). Its delta audit of those changes (its Audit 4, 2026-11-25, verdict ship) changed none of the files vendored here: `registry/columns.yml`, ID_SCHEME.md and the names are the same at its `a06b9be`. Every report uses its names since the rebuild of 2026-11-19 (D71). When bc-dataset publishes its first release, re-vendor `labels/` from it (docs/MAINTAINING.md) and rebuild.
-- Outputs: report format 9 (delta audit 2, docs/AUDIT.md) changes the date sentence in every report and the parity note, so run the full live rebuild in GitHub Actions (docs/LIVE_DATA.md, commands) and commit its outputs before tagging `v1.0.0`. The first scheduled run would do the same rebuild on its own.
+- Outputs: report format 10 (DECISIONS D73, D74, D77; it includes format 9's date sentence) changes every report and the parity report, and the four accepted 14.3 to 14.4 pairs publish with it (D72). Run the full live rebuild in GitHub Actions (docs/LIVE_DATA.md, commands) and commit its outputs before tagging `v1.0.0`. The first scheduled run would do the same rebuild on its own.
 - The Battle Cats Wiki editors (Miraheze community pages): reports may help version pages; ask whether linking from the wiki is welcome.
 
 ## Where to announce

@@ -86,7 +86,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         regions = sorted({f["region"] for f in m["folders"]})
         print(f"fetched {lu['url']} at {m['commit'][:7]} into {dest}: "
               f"{len(m['folders'])} version folder(s) ({', '.join(regions)}); trees only, "
-              "file contents are fetched in one batch by build")
+              "file contents are fetched in two batches by build")
         return EXIT_OK
     if (dest / ".git").exists() or (dest / "HEAD").exists():
         cmd = ["git", "-C", str(dest), "fetch", "--quiet", "--filter=blob:none", "origin",

@@ -9,6 +9,20 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- Stand-in units (DECISIONS D73): a unit file that repeats the Cat's published
+  values and has no name (bc-dataset's placeholder rule) is no longer a new
+  unit. Reports list it under "Stand-in units (not counted as new)"; when it
+  first gets values of its own it is a new unit and is listed under "Stand-in
+  units filled". Parity leaves stand-ins out. Over the history, 13 JP unit
+  files and unit 788 in EN and TW are stand-ins when added; 6 of them (JP 677
+  to 679, 758, 778 and 810) get values of their own later.
+- Forms from the picture book count (DECISIONS D74): a form is new when cell 2
+  of the unit's `nyankoPictureBookData.csv` row rises (at most the file's
+  rows), so 247 True Forms that fill a row the file already had are now
+  listed. A row above the count is shown as "not a listed form".
+- `labels/unit_rule.json`, vendored from bc-dataset's registry, and its schema.
+- The four 14.3 to 14.4 `unitbuy.csv` pairs are accepted (DECISIONS D72) and
+  publish at the next build.
 - Live source: versions newer than BCData's GitHub copy are read from BCData
   on fieryhenry's Forgejo by git (one shallow fetch of trees, then one batched
   fetch of the file contents a run needs), with his agreement and credit.
@@ -53,6 +67,16 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- Report format 10 (DECISIONS D77): the next live run rebuilds every pair and
+  the parity report.
+- The live build fetches in two batches (the second for unit files the form
+  count needs although they do not differ; D74).
+- update.yml runs once a day, at 17:41 UTC; with bc-dataset's run the suite
+  reads the Forgejo twice a day (DECISIONS D75).
+- `bc-changes crosscheck` reports a list as pending while its report predates
+  the current inputs (D77); the three lists are updated for format 10.
+- ship-check exempts `docs/inputs/` by path, not any folder named `inputs`
+  (D76).
 - After the audit: row-key and ID rules are single-source, because the sources
   that agreed were not independent (DECISIONS D59, D62, D64). No diff value
   changed.
@@ -80,6 +104,11 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- A history report named a renamed folder by its later name next to the
+  older commit it is stamped with (EN 12.0.0; D76).
+- A claim marker in docs/UPSTREAM.md sat inside a code span, so the commit it
+  states was never checked; unused claim producers removed; Node no longer
+  warns about the module type (D76).
 - The README example block was empty when the newest EN report had no
   "Format events" section (DECISIONS D69).
 - The parity dates in README.md and docs/PARITY.md said "uploaded" for the

@@ -18,6 +18,8 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | A row that copies `t_unit.csv` row 2 is a placeholder | single-source | derived | data inspection (D7, Q4) | yes, tagged |
 | `unit_id` is the number in `unitNNN.csv` minus 1 | single-source | source | bc-dataset ID_SCHEME at `f48d1eb`: Battle Cats Ultimate; battlecatsinfo agrees but took its formulas from it, so it is a consistency check, not a second source (D37, D64) | yes |
 | `form` is the row of `unitNNN.csv` | single-source | source | bc-dataset ID_SCHEME at `f48d1eb`: Battle Cats Ultimate only (D37, D62, D64) | yes |
+| A unit's listed forms: cell 2 of its `nyankoPictureBookData.csv` row, at most its file's rows; a row above that is not a form | single-source | derived | bc-dataset ID_SCHEME at `f48d1eb` (its D-60, D-66): BCSFE-Python reads that cell as the unit's number of forms; on the raw EN, KR and TW 14.7.0 and JP 15.0.0 folders every count agrees with bc-dataset's own code (D74) | yes |
+| A stand-in unit: its listed forms repeat the Cat's published values and it has no name; not a new unit | single-source | derived | bc-dataset ID_SCHEME at `f48d1eb` (its D-61, D-66); same stand-ins as bc-dataset's code on those folders; the wiki agrees for JP 740 (D73). The name half is checked at the newest version only (D39) | yes, tagged |
 | `enemy_id` is the `t_unit.csv` row minus 2 | single-source | source | bc-dataset ID_SCHEME at `f48d1eb`: Battle Cats Ultimate only (D37, D62, D64) | yes |
 | `unitbuy.csv` row is `unit_id` | single-source | source | bc-dataset registry at `f48d1eb`: its `unitbuy.csv` columns, read by row, are single-source (D37, D64) | yes |
 | `unitlevel.csv` row is `unit_id` | single-source | source | bc-dataset registry at `f48d1eb`: its `unitlevel.csv` columns are single-source (D37, D62, D64) | yes |
@@ -32,7 +34,7 @@ How far each output of this tool can be trusted (CLAUDE.md A3). Evidence for eve
 | JP to EN lag statistics | single-source | derived | from the cited dates; n is <!-- claim:lag-n -->32<!-- /claim --> (D66) | yes, with n |
 | EN arrival forecast | unverified | modeled | hidden below n <!-- claim:lag-min-n -->5<!-- /claim --> or on a failed backtest (D22); now <!-- claim:lag-forecast -->hidden: Backtest failed: largest error 13 days is above the allowed 7 days.<!-- /claim --> | no |
 
-Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 1, single-source 23, unverified 1<!-- /claim -->.
+Counts: <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 1, single-source 25, unverified 1<!-- /claim -->.
 
 ## What the statuses mean
 

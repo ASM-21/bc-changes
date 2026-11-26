@@ -2,11 +2,37 @@ Status: STAGE 3 COMPLETE
 
 # PROGRESS
 
+## After delta audit 2: Andrew's decisions of 2026-11-25 (builder, 2026-11-25 and 2026-11-26)
+
+Last audited head: `e824e33`, the commit that added delta audit 2's section to docs/AUDIT.md. Changes since then, each with its decision (docs/AUDIT.md, "Post-audit changes (after delta audit 2)"):
+
+1. The four held 14.3 to 14.4 `unitbuy.csv` pairs are accepted on the orchestrator's pre-check (D72); they publish at the next build, and their ordinary per-unit edits are listed like any change (test).
+2. Stand-in units, bc-dataset's placeholder rule (D73): not new units; a new unit when they first get values of their own ("Stand-in units filled"); left out of parity.
+3. Forms from the picture book count bounded by the file's rows (D74): a form is new when the count rises; rows above it are "not a listed form". The live build fetches in two batches.
+4. update.yml once a day at 17:41 UTC; with bc-dataset's 05:41 run, two scheduled Forgejo reads a day (D75).
+5. Delta audit 2's open minors and the carried-over ones: five fixed, two left open with reasons (D76).
+6. Report format 10 (D77): the next live run rebuilds every pair and the parity report.
+
+Both rules were checked against bc-dataset's own code on the raw EN, KR and TW 14.7.0 and JP 15.0.0 folders (every form count and both stand-in sets agree), and every history pair was built in memory with them (none fails; 247 more forms, 13 JP stand-ins and 788 in EN and TW, 6 filled later). The three wiki cross-check lists are updated for format 10 and are "pending" until the rebuild; built in memory they all pass with explained differences (EN 13.7.0: 111, and 222 to 225 as extra; EN 14.7.0: 517 and enemy 747; JP 15.0.0: 810 as extra), to recheck on the wiki (HUMAN_VERIFICATION step 8). `make verify` and `make ship-check` pass from a fresh clone at the PROGRESS commit.
+
+The branch is ready for the full live rebuild: bcchanges-live.yml, with the commands in docs/LIVE_DATA.md.
+
+### Commits since the last audited head `e824e33`
+
+| Commit | What |
+|---|---|
+| `eb447d4` | Held pairs accepted (D72); update.yml once a day (D75); tests. |
+| `d0ffb57` | Report format 10: form counts, stand-in units, `labels/unit_rule.json`, two-batch live fetch, folder stamp, pending cross-check, audit minors, tests (D73, D74, D76, D77). |
+| `8fbf3ab` | Parity: the cell loop no longer overwrites the unit views; found by a full history build in a scratch clone (D77). |
+| this commit | Docs: DECISIONS D73 to D77, LIVE_DATA, HOW_TO_READ_A_DIFF, PARITY, ACCURACY, MAINTAINING, OPEN_QUESTIONS Q18 and Q19 resolved, HUMAN_VERIFICATION step 8, LAUNCH_CHECKLIST, CHANGELOG, AUDIT rows, PROGRESS. |
+
+Resume prompt: (1) The orchestrator runs bcchanges-live.yml from this branch. Expect: every exit code 0, build included (no pair is held now: 161 built, 161 published), the log line "live: N file content(s) fetched in two batches (A and B)", `make verify` 0 and `crosscheck` 0 with three `ok_explained` lines. (2) A builder applies the run as docs/LIVE_DATA.md says (patch unchanged, `changed_files.txt` checked, run recorded under "Runs", a decision), repeats the bc-dataset cross-check, and checks that the stand-ins and new forms in the outputs match D73 and D74 (EN 13.7.0, JP 11.10.0, JP 15.0.0, the 14.4.0 pairs) and that parity lists JP 497 to 500 and 740 to 745 under "Stand-in units left out". (3) Then a delta audit of `e824e33..HEAD` in a fresh session, as delta audit 2 did. After that, LAUNCH_CHECKLIST.md.
+
 ## Delta audit 2 of `bd1c9ea..2386ab6` (live data), complete on 2026-11-25
 
 Fresh session: docs/AUDIT.md, section "Delta audit 2: bd1c9ea..HEAD (live data)". Verdict: ship after the listed fixes. Findings: 0 blocker, 2 major (both fixed: `229abf4` the live host was asked for the parity pair's files on every run; `56dc0a6` a build without `--live` replaced parity with older data), 7 minor (4 fixed: `d2e4193`, `99eaaa9`, `9b97270`; 3 open with reasons). 32 of 32 sampled lines (seed 20261125; 23 from the raw Forgejo files through audit-rederive run 45625433266) match; both run patches equal the committed outputs; the bc-dataset cross-check reproduces (18,588 values, 0 different). `make verify` and `make ship-check` pass from a fresh clone.
 
-Next: the full live rebuild for report format 9 (`99eaaa9`), in the same run as the builder's record of Andrew's 2026-11-25 acceptance of the four held pairs; then LAUNCH_CHECKLIST.md.
+Next (then): the full live rebuild for report format 9, after the builder's record of Andrew's 2026-11-25 decisions. Superseded by the section above: format 10 includes format 9.
 
 ## Delta audit of the post-audit changes, complete on 2026-11-06
 
@@ -30,7 +56,7 @@ Two claim-producer defects found during the redo (D68) were fixed the same day (
 
 On 2026-11-19 the bc-dataset inputs moved to `f48d1eb`, whose tables are the live data (D70). The vendored slices were regenerated: names for EN, KR and TW 15.6.1 and JP 15.7.2, and 16 stat columns labeled cross-checked* (none confirmed, so no column name is applied). The names are part of every pair's fingerprint, so every pair had to be rebuilt; that needs the Forgejo, so it ran in GitHub Actions: run 44633423220 rebuilt all 161 pairs (157 published, the same 4 held) and the parity report with the new names, and nothing else changed (D71; docs/LIVE_DATA.md "Runs"). The bc-dataset cross-check still gives 18,588 values, 0 different. bd1c9ea is checked as the last audited head: it is the commit that added the delta-audit section to docs/AUDIT.md.
 
-## Commits since the delta audit (last audited head `bd1c9ea`)
+## Commits audited by delta audit 2 (`bd1c9ea..2386ab6`)
 
 | Commit | What |
 |---|---|
@@ -49,7 +75,7 @@ On 2026-11-19 the bc-dataset inputs moved to `f48d1eb`, whose tables are the liv
 | `24efb41` | Live rebuild 44633423220: every pair and parity with the `f48d1eb` names, and `out/live-changes/` (D71). |
 | this commit | Run record in docs/LIVE_DATA.md, D71, ACCURACY, CHANGELOG, LAUNCH_CHECKLIST, AUDIT row, PROGRESS. |
 
-Resume prompt: Run a delta audit of `bd1c9ea..HEAD` in a fresh session that did not build this repo, the way the 2026-11-06 delta audit did (docs/AUDIT.md, first section): fresh clone, `make verify` and `make ship-check`; check each commit in the table above against its decision (D66 to D71); re-derive a random sample of records from the live pairs from raw BCData on Forgejo commit `8644713` (in GitHub Actions; this sandbox cannot reach it); check that the `unit138.csv.jsonl` removal in `4058c7c` matches the first run's `changed_files.txt` (in that commit) and that `24efb41` matches the rebuild's; repeat the bc-dataset cross-check of docs/LIVE_DATA.md "Runs"; and check the D69 producer fixes and their tests, including the choice of the newest EN pair that changed a file for the README example; check the D70 re-vendor (rerun `bc-changes vendor` and expect no change; the 16 cross-checked* columns against bc-dataset's registry) and its placeholder and form-count findings (Q18, Q19); and check the rebuild of D71: only names, the registry note and fingerprints changed, and every report names bc-dataset `f48d1eb`. The repo is clean at the PROGRESS commit and nothing waits for a run. (Done on 2026-11-25: see "Delta audit 2" above; that audit leaves one full live rebuild to run.) After that, Andrew's steps: HUMAN_VERIFICATION step 4 (the held pairs), then LAUNCH_CHECKLIST.md.
+Former resume prompt (done by delta audit 2): Run a delta audit of `bd1c9ea..HEAD` in a fresh session that did not build this repo, the way the 2026-11-06 delta audit did (docs/AUDIT.md, first section): fresh clone, `make verify` and `make ship-check`; check each commit in the table above against its decision (D66 to D71); re-derive a random sample of records from the live pairs from raw BCData on Forgejo commit `8644713` (in GitHub Actions; this sandbox cannot reach it); check that the `unit138.csv.jsonl` removal in `4058c7c` matches the first run's `changed_files.txt` (in that commit) and that `24efb41` matches the rebuild's; repeat the bc-dataset cross-check of docs/LIVE_DATA.md "Runs"; and check the D69 producer fixes and their tests, including the choice of the newest EN pair that changed a file for the README example; check the D70 re-vendor (rerun `bc-changes vendor` and expect no change; the 16 cross-checked* columns against bc-dataset's registry) and its placeholder and form-count findings (Q18, Q19); and check the rebuild of D71: only names, the registry note and fingerprints changed, and every report names bc-dataset `f48d1eb`. The repo is clean at the PROGRESS commit and nothing waits for a run. (Done on 2026-11-25: see "Delta audit 2" above; that audit leaves one full live rebuild to run.) After that, Andrew's steps: HUMAN_VERIFICATION step 4 (the held pairs), then LAUNCH_CHECKLIST.md.
 
 ## Stage 2 record
 
@@ -83,10 +109,10 @@ Not verified here: the site in a browser, and the first run in GitHub Actions (F
 
 ## Open items
 - The live Forgejo source is on since D67 (fieryhenry agreed on 2026-11-09); the first live run (D68) and the rebuild with the `f48d1eb` names (D71) are applied. The scheduled update workflow in the public repo has not run yet (FIRST_RUN_CHECKLIST).
-- Four held pairs, 14.3 to 14.4, wait for Andrew's review (HUMAN_VERIFICATION step 4).
-- Report format 9 (delta audit 2, `99eaaa9`) fixes the date sentence that D69 left open and names both sources in a mixed pair; the committed reports change at the next full live rebuild, which must run before tagging.
-- Delta audit 2 open items: the EN 12.0.0 folder stamp (minor 7), four scheduled Forgejo reads a day across the suite (minor 8, for Andrew), and skipping runs when the live commit has not moved (minor 9).
-- Stand-in unit files and rows above the form count: proposals Q18 and Q19, for Andrew (Q18 follows bc-dataset D-61, which also waits for him).
+- Four held pairs, 14.3 to 14.4: accepted on 2026-11-25 (D72); they publish at the next live rebuild.
+- Report format 10 (D77, including format 9's date sentence): every committed report changes at the next full live rebuild, which must run before tagging.
+- Delta audit 2 open items: minor 7 (folder stamp) fixed (D76); minor 8 (Forgejo reads) decided, once a day (D75); minor 9 (skip runs when the live commit has not moved) left open (D76).
+- Stand-in units and form counts: done (D73, D74). To recheck on the wiki: units 222 to 225 and 111 and 517 (EN), and unit 810 (JP) (HUMAN_VERIFICATION step 8).
 - bc-dataset's delta audit of its changes since `b584f08` ran on 2026-11-25 (its Audit 4, verdict ship) and changed none of the files vendored here; re-vendor from its first published release (Q16, MAINTAINING).
 
 ## Resume prompt at the end of Stage 2 (superseded: the current one is near the top)

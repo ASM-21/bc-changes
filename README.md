@@ -92,7 +92,7 @@ Sibling tools in the same suite: bc-dataset (clean tables of units and enemies, 
 
 ## How accurate it is
 
-Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 1, single-source 23, unverified 1<!-- /claim -->.
+Every rule this tool relies on has a status (details in [docs/ACCURACY.md](docs/ACCURACY.md)): <!-- claim:accuracy-counts -->verified-in-game 0, cross-checked 0, cross-checked* 1, single-source 25, unverified 1<!-- /claim -->.
 
 | Status | Meaning |
 |---|---|
@@ -131,6 +131,8 @@ Every output file is described field by field in [docs/DATA_DICTIONARY.md](docs/
 **Is this what is coming to EN next?** Partly. The parity report lists what JP data has and EN data lacks. Some of it may never come to EN, and the data here is older than the game. See [docs/PARITY.md](docs/PARITY.md).
 
 **Why does it say `col_14` instead of the stat name?** Column names are shown only when two independent sources and a wiki check agree on them. Some stat columns now have a code source and a passing wiki check, but the wiki has not been shown to be independent of that code source, so they are cross-checked*, not confirmed ([docs/ACCURACY.md](docs/ACCURACY.md)). None is confirmed yet. [docs/HOW_TO_READ_A_DIFF.md](docs/HOW_TO_READ_A_DIFF.md) explains how to read numbers without names.
+
+**Why is a new unit file under "Stand-in units", not "New units"?** Some unit files only repeat the Cat's values until the real unit arrives, for example a unit another region has first. The report tags them (bc-dataset's placeholder rule, single-source) and lists the unit as new when its file first gets values of its own. A form is new when the game's picture book file counts it, so a True Form can show as new while its row was already in the file ([docs/HOW_TO_READ_A_DIFF.md](docs/HOW_TO_READ_A_DIFF.md)).
 
 **Why is buff or nerf always "unknown"?** Whether a higher number helps depends on what the column means, which is not confirmed yet.
 

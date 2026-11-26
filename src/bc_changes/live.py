@@ -7,10 +7,12 @@ What a run does on the network, and nothing else:
    trees, no file contents. Version folders are listed from those trees:
    `game_data/<region>/<version>/DataLocal`. No latest.txt or metadata.json
    is read.
-2. `LiveRepo.fetch_blobs`: one batched fetch of exactly the file contents the
-   run needs (files that differ between the versions it compares). Every
-   other git call runs with lazy fetching switched off, so nothing else is
-   requested.
+2. `LiveRepo.fetch_blobs`: one batched fetch per call of exactly the file
+   contents the run needs. The pipeline calls it twice: files that differ
+   between the versions it compares plus the form and stand-in rules' context
+   files, then the unit files those rules need although they do not differ
+   (D74). Every other git call runs with lazy fetching switched off, so
+   nothing else is requested.
 
 The User-Agent names this repository. An HTTP 403 or 429 stops the run at
 once (HostRefused, exit code 4); nothing is retried. No web path (raw,

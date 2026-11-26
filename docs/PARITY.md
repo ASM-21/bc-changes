@@ -11,7 +11,7 @@
 - "Same row, column in one region only": the row exists in both, but one region's file has more columns (<!-- claim:parity-cells-one-side -->534<!-- /claim --> values). This is a format difference, not a value, and is counted apart.
 - Stage and map files are compared as whole files: there is no stage ID to group them by.
 
-Placeholder rows (exact copies of the template row) are left out. Stand-in unit files are not: where JP data holds a unit file that only repeats the Cat's values and EN data holds the real unit (bc-dataset lists JP `unit_id` 497 to 500 and 740 to 745 as such stand-ins), every value of that file is counted under "Same row, different value" or "column in one region only". Read those as "JP has no real unit here yet", not as a regional balance difference (DECISIONS D70, OPEN_QUESTIONS Q18).
+Placeholder rows (exact copies of the template row) are left out, and so are stand-in units: a unit whose file only repeats the Cat's values in either region (bc-dataset lists JP `unit_id` 497 to 500 and 740 to 745, and 155 and 788 in several regions; DECISIONS D73). Their unit file rows and their rows of `unitbuy.csv` and `unitlevel.csv` are not compared; the report lists them under "Stand-in units left out" with how many values that leaves out. Forms only in JP data come from the two regions' form counts (D74).
 
 ## What it does not mean
 
