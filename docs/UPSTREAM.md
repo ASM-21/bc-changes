@@ -6,7 +6,7 @@ bc-changes reads game data tables from BCData, a repository of extracted game da
 
 Game data sourced from [BCData](https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by [fieryhenry](https://codeberg.org/fieryhenry).
 
-- History: the GitHub copy, https://github.com/fieryhenry/BCData, last read at commit `<!-- claim:upstream-head -->ce139aa<!-- /claim -->`, for every version up to EN, KR and TW 14.7.0 and JP 15.0.0.
+- History: the GitHub copy, https://github.com/fieryhenry/BCData, last read at commit <!-- claim:upstream-head -->ce139aa<!-- /claim -->, for every version up to EN, KR and TW 14.7.0 and JP 15.0.0.
 - Live: BCData on fieryhenry's Forgejo, https://git.battlecatsmodding.org/fieryhenry/BCData, for every newer version. Its folders are `game_data/<region>/<version>/DataLocal`. It is read by git fetch only, never by web paths, which its robots.txt disallows; its maintainer agreed to automated fetches on 2026-11-09 (DECISIONS D67). How the two meet, and the exact commands: [LIVE_DATA.md](LIVE_DATA.md).
 - Both are set in `data/source.yml`.
 

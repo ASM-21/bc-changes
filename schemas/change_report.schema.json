@@ -583,7 +583,7 @@
     },
     "content": {
       "additionalProperties": false,
-      "description": "New and removed content by ID and name (spec section 5, layer 3). Placeholder enemy rows are listed with placeholder true.",
+      "description": "New and removed content by ID and name (spec section 5, layer 3). Placeholder enemy rows are listed with placeholder true. Forms come from each unit's form count (DECISIONS D74). Stand-in units are not new units; they are listed in stand_ins (D73).",
       "examples": [
         {
           "enemies_added": [],
@@ -591,6 +591,8 @@
           "forms_added": [],
           "forms_removed": [],
           "placeholders_filled": [],
+          "stand_ins": [],
+          "stand_ins_filled": [],
           "units_added": [],
           "units_removed": []
         }
@@ -709,7 +711,7 @@
           "x-unit": null
         },
         "forms_added": {
-          "description": "Rows added to unit stats files that exist in both versions.",
+          "description": "Forms of units in both versions that the newer version lists and the older does not: the unit's form count rose (DECISIONS D74).",
           "examples": [
             []
           ],
@@ -766,7 +768,7 @@
           "x-unit": null
         },
         "forms_removed": {
-          "description": "Rows removed from unit stats files that exist in both versions.",
+          "description": "Forms of units in both versions that the older version lists and the newer does not: the unit's form count fell (DECISIONS D74).",
           "examples": [
             []
           ],
@@ -868,8 +870,149 @@
           "type": "array",
           "x-unit": null
         },
+        "stand_ins": {
+          "description": "Stand-in units added, removed or made in this pair. They are not counted in units_added (DECISIONS D73). Written from report format 10 on.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "A stand-in unit file: it repeats the Cat's published values and has no name (D73).",
+            "examples": [
+              {
+                "change": "added",
+                "evidence": [
+                  "unit789.csv added"
+                ],
+                "name": null,
+                "unit_id": 788
+              }
+            ],
+            "properties": {
+              "change": {
+                "description": "added: the unit file is new and is a stand-in. removed: a stand-in file was removed. now_copies_the_cat: the file existed and its values now copy the Cat's.",
+                "enum": [
+                  "added",
+                  "removed",
+                  "now_copies_the_cat"
+                ],
+                "examples": [
+                  "added"
+                ],
+                "type": "string",
+                "x-unit": null
+              },
+              "evidence": {
+                "description": "Which files and rows show it.",
+                "examples": [
+                  [
+                    "unit789.csv added"
+                  ]
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name of form 0 from bc-dataset's names table, or null.",
+                "examples": [
+                  null
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "unit_id": {
+                "description": "Unit ID.",
+                "examples": [
+                  788
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "change",
+              "evidence",
+              "name",
+              "unit_id"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        },
+        "stand_ins_filled": {
+          "description": "Units that were stand-ins in the older version and have values of their own in the newer one. They are also in units_added (DECISIONS D73). Written from report format 10 on.",
+          "examples": [
+            []
+          ],
+          "items": {
+            "additionalProperties": false,
+            "description": "A stand-in unit that got values of its own.",
+            "examples": [
+              {
+                "evidence": [
+                  "unit789.csv added"
+                ],
+                "name": null,
+                "unit_id": 788
+              }
+            ],
+            "properties": {
+              "evidence": {
+                "description": "Which files and rows show it.",
+                "examples": [
+                  [
+                    "unit789.csv added"
+                  ]
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "x-unit": null
+              },
+              "name": {
+                "description": "Name of form 0 from bc-dataset's names table, or null.",
+                "examples": [
+                  null
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-unit": null
+              },
+              "unit_id": {
+                "description": "Unit ID.",
+                "examples": [
+                  788
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "evidence",
+              "name",
+              "unit_id"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "type": "array",
+          "x-unit": null
+        },
         "units_added": {
-          "description": "Units with a stats file added or a row added to a file keyed by unit_id.",
+          "description": "Units with a stats file added or a row added to a file keyed by unit_id, and stand-ins that got values of their own; never a stand-in (DECISIONS D73).",
           "examples": [
             []
           ],

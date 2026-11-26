@@ -128,6 +128,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     from bc_changes.live import HostRefused
     from bc_changes.pipeline import LiveRequired, SourceError, run
     from bc_changes.site import write_site
+    from bc_changes.units import RuleError
     from bc_changes.versions import REGIONS
 
     root = _root(args.root)
@@ -164,6 +165,10 @@ def cmd_build(args: argparse.Namespace) -> int:
     except SourceError as exc:
         raise CliError(f"{exc}. Nothing was written. Check that {source} is a clone of the "
                        "repository in data/source.yml, made by `bc-changes fetch`.") from exc
+    except RuleError as exc:
+        raise CliError(f"the form count or stand-in rule could not read the parity pair: "
+                       f"{exc}. The run stopped; do not commit its outputs. See "
+                       "docs/MAINTAINING.md, format-change (DECISIONS D74).") from exc
     result.changed += write_site(root)
     issues = _problem_issues(result)
     if args.problems_out:
@@ -247,6 +252,7 @@ def cmd_vendor(args: argparse.Namespace) -> int:
         load_provenance,
         name_status,
         names_slice,
+        unit_rule_slice,
     )
 
     root = _root(args.root)
@@ -263,6 +269,13 @@ def cmd_vendor(args: argparse.Namespace) -> int:
         cols = keep_date_if_unchanged(root / "labels" / "columns.json", cols)
         write_if_changed(root / "labels" / "columns.json", cols)
         print(f"labels/columns.json: {len(cols['columns'])} registry columns vendored")
+        rule = unit_rule_slice(inputs / "columns.yml", source_commit=commit,
+                               expected_sha256=prov["files_sha256"].get("columns.yml"),
+                               vendored_on=today, source_tag=prov.get("tag"))
+        rule = keep_date_if_unchanged(root / "labels" / "unit_rule.json", rule)
+        write_if_changed(root / "labels" / "unit_rule.json", rule)
+        print(f"labels/unit_rule.json: {len(rule['stat_columns'])} stat columns, "
+              f"{len(rule['abilities'])} abilities")
         status, verification = name_status(inputs / "columns.yml")
         assets = prov.get("release_assets") or prov.get("release_assets_dev_only") or {}
         for tag, asset in sorted(assets.items()):

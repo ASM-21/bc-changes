@@ -10,7 +10,8 @@ It fails on any of these (settings in tools/ship_check.toml):
   dashes        em dashes or en dashes in docs (.md, .txt, .cff, .html, NOTICE,
                 issue forms)
   media         image, audio, video or archive files other than allowed_media
-  data-size     data files over max_data_file_kb outside allowed_data_dirs
+  data-size     data files over max_data_file_kb outside allowed_data_dirs and the
+                optional allowed_data_paths (path prefixes, such as docs/inputs/)
   site          resource loads from other origins in site/
   secrets       token, key and password patterns
   authors       commit author addresses outside allowed_author_emails
@@ -148,6 +149,7 @@ def check_files(root: Path, files: list[str], config: dict) -> list[Failure]:
     failures: list[Failure] = []
     allowed_media = set(config["allowed_media"])
     data_dirs = set(config["allowed_data_dirs"])
+    data_paths = tuple(config.get("allowed_data_paths", ()))
     max_bytes = int(config["max_data_file_kb"]) * 1024
     for rel in files:
         path = root / rel
@@ -162,7 +164,8 @@ def check_files(root: Path, files: list[str], config: dict) -> list[Failure]:
         if suffix in MEDIA_SUFFIXES and rel not in allowed_media:
             failures.append(Failure("media", rel, "image, audio, video or archive files are "
                                     "not allowed (no game assets, no dumps)"))
-        if suffix in DATA_SUFFIXES and not data_dirs.intersection(parts[:-1]):
+        if (suffix in DATA_SUFFIXES and not data_dirs.intersection(parts[:-1])
+                and not rel.startswith(data_paths)):
             size = path.stat().st_size
             if size > max_bytes:
                 failures.append(Failure(

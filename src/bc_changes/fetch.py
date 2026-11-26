@@ -84,6 +84,7 @@ class TreeSeen:
     tree: str          # DataLocal tree id
     first_commit: str  # first commit where this tree appeared
     first_date_utc: str
+    folder: str = ""   # the folder's name in that commit (it can be renamed later)
 
 
 @dataclass
@@ -151,7 +152,8 @@ class GitHistory:
                 hist = seen.get(key)
                 if hist is None:
                     seen[key] = VersionHistory(parsed, commit, date_utc,
-                                               [TreeSeen(tree, commit, date_utc)], [folder])
+                                               [TreeSeen(tree, commit, date_utc, folder)],
+                                               [folder])
                     continue
                 if hist.last_commit == commit and hist.name.folder != folder:
                     raise GitError(f"commit {commit[:7]} has two folders for {key[0]} "
@@ -161,7 +163,7 @@ class GitHistory:
                 hist.name = parsed
                 hist.last_commit, hist.last_date_utc = commit, date_utc
                 if hist.trees[-1].tree != tree:
-                    hist.trees.append(TreeSeen(tree, commit, date_utc))
+                    hist.trees.append(TreeSeen(tree, commit, date_utc, folder))
         return seen
 
     def tree_files(self, tree: str) -> dict[str, str]:
@@ -204,7 +206,10 @@ class GitHistory:
         # later commit that only touched other folders.
         seen = next(t for t in reversed(hist.trees) if t.tree == tree)
         commit, date = seen.first_commit, seen.first_date_utc
-        return Snapshot(hist.name.region, hist.name.version, hist.name.folder, commit, date,
+        # The folder as it was named in that commit, so commit and folder name a real
+        # path (delta audit 2, minor 7: EN 12.0.0 was 12.0.0en at 58ed07a, renamed later).
+        folder = seen.folder or hist.name.folder
+        return Snapshot(hist.name.region, hist.name.version, folder, commit, date,
                         files, lambda name: self.read_blob(files[name]),
                         lambda oids: self.prefetch(tree, oids), tree=tree,
                         repo_url=self.url, source_name=HISTORY_SOURCE_NAME)

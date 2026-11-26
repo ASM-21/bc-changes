@@ -3,7 +3,9 @@
 IDs follow bc-dataset's docs/ID_SCHEME.md (DECISIONS D37). Each file family in
 labels/file_families.json names one of three fixed rules:
 
-- unit_form_by_file: `unitNNN.csv`; unit_id = NNN - 1, form = row index.
+- unit_form_by_file: `unitNNN.csv`; unit_id = NNN - 1, form = row index. With the
+  unit's form count known (bc_changes.units, D74), a row at or above the count is a
+  `unit_row`, not a form, and every row says whether its unit is a stand-in (D73).
 - unit_by_row: `unitbuy.csv`, `unitlevel.csv`; unit_id = row index.
 - enemy_by_row: `t_unit.csv`; enemy_id = row index - 2. Rows 0 and 1 are
   header lines and belong to no enemy.
@@ -26,21 +28,32 @@ _UNIT_FILE = re.compile(r"^unit([0-9]{3,})\.csv$")
 ENEMY_HEADER_ROWS = 2
 
 
-def entity_for(kind: str | None, file: str, row_index: int) -> dict | None:
-    """The entity a row belongs to under the family's rule, or None."""
+def entity_for(kind: str | None, file: str, row_index: int, view=None) -> dict | None:
+    """The entity a row belongs to under the family's rule, or None.
+
+    `view` (a bc_changes.units.UnitView of the row's side) decides, for a row of a unit
+    stats file, whether it is a listed form or a row above the form count, and whether
+    the unit is a stand-in. Without it every row is a form and `stand_in` is null."""
     if kind == "unit_form_by_file":
         m = _UNIT_FILE.match(file)
         if not m or int(m[1]) < 1:
             return None
-        return {"enemy_id": None, "form": row_index, "type": "unit_form",
-                "unit_id": int(m[1]) - 1}
+        uid = int(m[1]) - 1
+        if view is None:
+            return {"enemy_id": None, "form": row_index, "stand_in": None, "type": "unit_form",
+                    "unit_id": uid}
+        is_form = view.is_form(uid, row_index)
+        return {"enemy_id": None, "form": row_index if is_form else None,
+                "stand_in": view.stand_in(uid), "type": "unit_form" if is_form else "unit_row",
+                "unit_id": uid}
     if kind == "unit_by_row":
-        return {"enemy_id": None, "form": None, "type": "unit", "unit_id": row_index}
+        return {"enemy_id": None, "form": None, "stand_in": None, "type": "unit",
+                "unit_id": row_index}
     if kind == "enemy_by_row":
         if row_index < ENEMY_HEADER_ROWS:
             return None
-        return {"enemy_id": row_index - ENEMY_HEADER_ROWS, "form": None, "type": "enemy",
-                "unit_id": None}
+        return {"enemy_id": row_index - ENEMY_HEADER_ROWS, "form": None, "stand_in": None,
+                "type": "enemy", "unit_id": None}
     return None
 
 
@@ -121,4 +134,9 @@ def describe(ent: dict | None) -> str:
     else:
         text = f"unit {ent['unit_id']}"
     name = ent.get("name")
-    return f"{text} ({name})" if name else text
+    text = f"{text} ({name})" if name else text
+    if ent["type"] == "unit_row":
+        text += ", not a listed form"
+    if ent.get("stand_in"):
+        text += ", stand-in"
+    return text

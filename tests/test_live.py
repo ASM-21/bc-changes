@@ -203,3 +203,53 @@ def test_formatting_only_difference_at_the_meeting_point_is_accepted(history, tm
     res = pipeline.run(root, fetch.GitHistory(history), live=repo, log=lambda _m: None)
     assert {(o["region"], o["same_tree"]) for o in res.overlap} >= {("en", False)}
     assert all(o.status == "published" for o in res.built)
+
+
+def test_second_batch_fetches_unit_files_the_form_count_needs(tmp_path):
+    # D74: a picture book count can rise while the unit file stays the same. The live
+    # batch holds only files that differ (and the rules' context files), so the unit file
+    # comes in a second batch; without it the run would fail closed (lazy fetch is off).
+    import shutil
+
+    from tests.test_units import BUY, CAT, RULE, book
+
+    three = "300,30,0,0,0,1\n310,31,0,0,0,1\n320,32,0,0,0,1\n"
+    base = {"DataLocal/unit001.csv": CAT, "DataLocal/unit002.csv": three,
+            "DataLocal/unitbuy.csv": BUY}
+    hist = tmp_path / "SYNTHETIC_history_units"
+    hist.mkdir()
+    git(hist, "init", "-q")
+    for version, counts, date in (("1.0.0", (2, 2), "2020-01-01T00:00:00Z"),
+                                  ("1.1.0", (2, 2), "2020-02-01T00:00:00Z")):
+        tree = {f"{version}en/{k}": v for k, v in base.items()}
+        tree[f"{version}en/DataLocal/nyankoPictureBookData.csv"] = book(*counts)
+        commit_tree(hist, tree, f"SYNTHETIC en {version}", date)
+    up = tmp_path / "SYNTHETIC_live_units"
+    up.mkdir()
+    git(up, "init", "-q")
+    git(up, "config", "uploadpack.allowFilter", "true")
+    git(up, "config", "uploadpack.allowAnySHA1InWant", "true")
+    tree = {}
+    for version, counts in (("1.1.0", (2, 2)), ("1.2.0", (2, 3))):
+        tree.update({f"game_data/en/{version}/{k}": v for k, v in base.items()})
+        tree[f"game_data/en/{version}/DataLocal/nyankoPictureBookData.csv"] = book(*counts)
+    commit_tree(up, tree, "SYNTHETIC live", "2020-05-01T00:00:00Z")
+    root = make_root(tmp_path / "SYNTHETIC_root")
+    shutil.copy(pipeline.Path(__file__).resolve().parents[1] / "labels" / "file_families.json",
+                root / "labels" / "file_families.json")
+    (root / "labels" / "unit_rule.json").write_text(json.dumps({
+        "abilities": list(RULE.abilities), "provenance": RULE.provenance,
+        "schema_version": "1.0.0",
+        "stat_columns": [{"name": f"syn_{i}", "raw_index": i, "transform": t}
+                         for i, t in RULE.stat_columns]}))
+    logs = []
+    res = pipeline.run(root, fetch.GitHistory(hist), live=fetched(tmp_path, up),
+                       log=logs.append)
+    assert [o.status for o in res.built] == ["published", "published"]
+    report = json.loads((root / "changes/en/1.1.0__1.2.0.json").read_text())
+    assert [(f["unit_id"], f["form"]) for f in report["content"]["forms_added"]] == [(1, 2)]
+    [line] = [m for m in logs if m.startswith("live:")]
+    import re
+    first, second = (int(x) for x in re.search(r"\((\d+) and (\d+)\)$", line).groups())
+    assert first > 0
+    assert second == 1  # unit002.csv, the same content in both versions

@@ -173,10 +173,14 @@ def test_large_sibling_input_copy_is_allowed(clean, capsys):
     (clean / "docs" / "inputs" / "SYNTHETIC-sibling").mkdir(parents=True)
     (clean / "docs" / "inputs" / "SYNTHETIC-sibling" / "SYNTHETIC_columns.json").write_text(
         big, "utf-8")
-    (clean / "changes").mkdir()
+    (clean / "changes" / "inputs").mkdir(parents=True)
     (clean / "changes" / "SYNTHETIC_big.json").write_text(big, "utf-8")
+    # D76: a folder named inputs elsewhere is not exempt; only docs/inputs/ is.
+    (clean / "changes" / "inputs" / "SYNTHETIC_big.json").write_text(big, "utf-8")
     lines = failures_for(clean, capsys, "data-size")
-    assert len(lines) == 1 and "changes/SYNTHETIC_big.json" in lines[0]
+    assert len(lines) == 2
+    assert any("changes/SYNTHETIC_big.json" in line for line in lines)
+    assert any("changes/inputs/SYNTHETIC_big.json" in line for line in lines)
 
 
 def test_template_identity_and_citation_mismatch(clean, capsys):

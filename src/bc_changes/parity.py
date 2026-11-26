@@ -10,6 +10,12 @@ Scope (spec section 6, DECISIONS D7, D12, D37):
 - Row-level comparison only for keyed files. Positional and file_only files
   are compared as whole files.
 - Placeholder rows (family rule, single-source) are not counted as present.
+- Stand-in units (bc_changes.units, D73) are left out on either side: a unit file only in
+  the ahead region that is a stand-in there, every row of a unit file that is a stand-in in
+  either region, and that unit's rows of unitbuy.csv and unitlevel.csv. They are listed in
+  `stand_in_units` and counted, not shown as content or as different values.
+- Forms only in the ahead region come from the two form counts (D74), for units in both
+  regions; a row of a unit file above the count is a row, not a form.
 - A cell where only one region's row has the column (its file is wider) is
   counted apart from a cell where both regions have a value and the values
   differ, because a missing column is a format difference, not a regional
@@ -39,7 +45,8 @@ STALENESS_NOTE = (
     "two things, and this report cannot tell which: the {b_region} game has not received it "
     "yet, or the {b_region} data in the source repository is older than the {b_region} game. "
     "{date_note} Rows that are exact "
-    "copies of a family's placeholder row are left out; that rule rests on one source."
+    "copies of a family's placeholder row are left out, and so are stand-in units (files that "
+    "repeat the Cat's values); both rules rest on one source."
 )
 
 
@@ -75,6 +82,23 @@ def staleness_note(ahead: Snapshot, behind: Snapshot) -> str:
         b_folder=behind.folder, b_commit=c(behind), b_date=d(behind))
 
 
+def _row_differences(a: list[str], b: list[str]) -> int:
+    """Cells of one row pair that a parity report would list (different, or one side
+    only)."""
+    n = 0
+    for col in range(max(len(a), len(b))):
+        va = a[col] if col < len(a) else None
+        vb = b[col] if col < len(b) else None
+        if va is None or vb is None or not nz.values_equal(va, vb):
+            n += 1
+    return n
+
+
+def _differing_values(ta: list[list[str]], tb: list[list[str]]) -> int:
+    return sum(_row_differences(ta[i], tb[i]) for i in range(min(len(ta), len(tb)))
+               if not nz.rows_equal(ta[i], tb[i]))
+
+
 def _both(cell: dict) -> bool:
     """True when both regions have a value in this cell (they differ)."""
     return cell["ahead_value"] is not None and cell["behind_value"] is not None
@@ -94,13 +118,29 @@ def _same_text(name: str, a: bytes, b: bytes) -> bool:
 
 
 def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: Registry,
-            source: dict, names: Names | None = None) -> dict:
-    """Full parity report, with row-level lists inside `files_rows_differ`."""
+            source: dict, names: Names | None = None, views=None,
+            extra_units: set[int] | frozenset = frozenset()) -> dict:
+    """Full parity report, with row-level lists inside `files_rows_differ`. `views` is
+    (ahead, behind) bc_changes.units.UnitView; `extra_units` are units whose file is the
+    same in both regions but whose picture book row differs (their form count may)."""
     names = names or Names(ahead.region)
+    va, vb = views if views else (None, None)
     only_a, only_b, content, rows_files = [], [], [], []
     units: dict[int, list[str]] = {}
     forms, enemies = [], []
     rows_b = placeholders = 0
+    stand: dict[int, dict] = {}
+    count_units: set[int] = set(extra_units)
+
+    def stand_in(uid: int) -> bool:
+        """Stand-in on either side; recorded for the report (D73)."""
+        if va is None:
+            return False
+        a = va.stand_in(uid) if va.rows(uid) is not None else False
+        b = vb.stand_in(uid) if vb.rows(uid) is not None else False
+        if a or b:
+            stand.setdefault(uid, {"ahead": a, "behind": b, "values_left_out": 0})
+        return a or b
     for snapshot, other in ((ahead, behind), (behind, ahead)):
         if snapshot.prefetch:
             snapshot.prefetch({oid for n, oid in snapshot.files.items()
@@ -114,7 +154,7 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
             only_a.append({"diff_mode": mode, "file": name,
                            "rows": _rows_of(name, ahead.read(name))})
             uid = unit_id_of_file(name) if kind == "unit_form_by_file" else None
-            if uid is not None:
+            if uid is not None and not stand_in(uid):
                 units.setdefault(uid, []).append(f"{name} only in {ahead.region}")
             continue
         if in_b and not in_a:
@@ -133,14 +173,25 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
         except nz.NotText:
             content.append({"diff_mode": "file_only", "file": name})
             continue
+        file_uid = unit_id_of_file(name) if kind == "unit_form_by_file" else None
+        if file_uid is not None:
+            if stand_in(file_uid):
+                stand[file_uid]["values_left_out"] += sum(
+                    len(r) for r in ta[len(tb):]) + _differing_values(ta, tb)
+                continue
+            count_units.add(file_uid)
         ph = set()
         t = fam.placeholder_template_row
         if t is not None and t < len(ta) and ta[t]:
             ph = {i for i, r in enumerate(ta) if i != t and nz.rows_equal(r, ta[t])}
+        by_row = kind == "unit_by_row"
         extra, cells = [], []
         for i in range(len(tb), len(ta)):
             if i in ph:
                 placeholders += 1
+                continue
+            if by_row and stand_in(i):
+                stand[i]["values_left_out"] += len(ta[i])
                 continue
             extra.append({"row_index": i, "values": [shown(v) for v in ta[i]]})
             ent = entity_for(kind, name, i)
@@ -149,14 +200,18 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
             if ent["type"] == "enemy":
                 enemies.append({"enemy_id": ent["enemy_id"], "name": names.name(ent)})
             elif ent["type"] == "unit_form":
-                forms.append({"form": ent["form"], "name": names.name(ent),
-                              "unit_id": ent["unit_id"]})
+                if va is None:
+                    forms.append({"form": ent["form"], "name": names.name(ent),
+                                  "unit_id": ent["unit_id"]})
             else:
                 units.setdefault(ent["unit_id"], []).append(
                     f"{name} row {i} only in {ahead.region}")
         rows_b += max(0, len(tb) - len(ta))
         for i in range(min(len(ta), len(tb))):
             if nz.rows_equal(ta[i], tb[i]):
+                continue
+            if by_row and stand_in(i):
+                stand[i]["values_left_out"] += _row_differences(ta[i], tb[i])
                 continue
             for col in range(max(len(ta[i]), len(tb[i]))):
                 va = ta[i][col] if col < len(ta[i]) else None
@@ -169,6 +224,14 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
         if extra or cells:
             rows_files.append({"cells": cells, "diff_mode": mode, "file": name,
                                "rows_only_in_ahead": extra})
+    for uid in sorted(count_units) if va is not None else ():
+        if uid in units or stand_in(uid):
+            continue
+        a, b = va.form_count(uid), vb.form_count(uid)
+        if a is None or b is None:
+            continue
+        forms += [{"form": k, "name": names.unit_form(uid, k), "unit_id": uid}
+                  for k in range(b, a)]
     return {
         "ahead": ahead.ref(),
         "basis": "derived",
@@ -188,6 +251,10 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
         "schema_version": SCHEMA_VERSION,
         "source": source,
         "staleness_note": staleness_note(ahead, behind),
+        "stand_in_units": [{"ahead": e["ahead"], "behind": e["behind"],
+                            "name": names.unit_form(uid, 0), "unit_id": uid,
+                            "values_left_out": e["values_left_out"]}
+                           for uid, e in sorted(stand.items())],
         "summary": {
             "cells_different": sum(_both(c) for f in rows_files for c in f["cells"]),
             "cells_one_side_only": sum(not _both(c) for f in rows_files for c in f["cells"]),
@@ -197,23 +264,28 @@ def compare(ahead: Snapshot, behind: Snapshot, families: FamilyTable, registry: 
             "placeholder_rows_excluded": placeholders,
             "rows_only_in_ahead": sum(len(f["rows_only_in_ahead"]) for f in rows_files),
             "rows_only_in_behind": rows_b,
+            "stand_in_units_excluded": len(stand),
+            "stand_in_values_excluded": sum(e["values_left_out"] for e in stand.values()),
         },
     }
 
 
-def split(full: dict, base: str, families: FamilyTable, names: Names
+def split(full: dict, base: str, families: FamilyTable, names: Names, views=None
           ) -> tuple[dict, dict[str, list[dict]]]:
-    """(parity report without row values, {detail path: records})."""
+    """(parity report without row values, {detail path: records}). Rows are labelled by
+    the ahead region's UnitView (`views[0]`)."""
+    va = views[0] if views else None
     details: dict[str, list[dict]] = {}
     entries = []
     for f in full["files_rows_differ"]:
         fam = families.match(f["file"])
         kind = fam.entity_kind if fam else None
-        records = [{"entity": named(entity_for(kind, f["file"], r["row_index"]), names),
+        records = [{"entity": named(entity_for(kind, f["file"], r["row_index"], va), names),
                     "file": f["file"], "record": "row_only_in_ahead",
                     "row_index": r["row_index"], "values": r["values"]}
                    for r in f["rows_only_in_ahead"]]
-        records += [{**c, "entity": named(entity_for(kind, f["file"], c["row_index"]), names),
+        records += [{**c, "entity": named(entity_for(kind, f["file"], c["row_index"], va),
+                                          names),
                      "file": f["file"], "record": "value_differs"} for c in f["cells"]]
         paths = detail_files(base, f["file"], records)
         details.update(paths)
@@ -227,18 +299,20 @@ def split(full: dict, base: str, families: FamilyTable, names: Names
     return report, details
 
 
-def write(root: Path, full: dict, families: FamilyTable, names: Names) -> list[Path]:
+def write(root: Path, full: dict, families: FamilyTable, names: Names, views=None
+          ) -> list[Path]:
     from bc_changes.output import write_details
     from bc_changes.report import parity_markdown
     from tools.stable_json import write_if_changed, write_text_if_changed
 
     stem = f"{full['ahead']['region']}_vs_{full['behind']['region']}"
     base = f"parity/{stem}"
-    report, details = split(full, base, families, names)
+    report, details = split(full, base, families, names, views)
     changed = write_details(root, base, details)
     if write_if_changed(root / f"{base}.json", report):
         changed.append(root / f"{base}.json")
     if write_text_if_changed(root / f"{base}.md", parity_markdown(full, f"{stem}.json",
-                                                                  families, names)):
+                                                                  families, names,
+                                                                  views=views)):
         changed.append(root / f"{base}.md")
     return changed

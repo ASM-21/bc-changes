@@ -13,7 +13,7 @@
       "file_regex": "^t_unit\\.csv$",
       "key_independence_unproven": false,
       "key_status": "single-source",
-      "note": "Row index is the key. Battle Cats Ultimate and tbcml read the file one line per entry in order after two leading lines; nyanko skips the same two header lines. tbcml credits Battle Cats Ultimate for CSV meanings, so the two are not fully independent. Placeholder rule: JP history has rows that are exact copies of row 2 and later receive real values (RECON 3.6); data inspection only. Status single-source under A3 (DECISIONS D59): tbcml credits Battle Cats Ultimate for its CSV meanings, so the two are not independent, and nyanko does not count as a source (Andrew's decision of 2026-10-31, bc-dataset D-29).",
+      "note": "Row index is the key. Battle Cats Ultimate and tbcml read the file one line per entry in order after two leading lines; nyanko skips the same two header lines. tbcml credits Battle Cats Ultimate for CSV meanings, so the two are not fully independent. Placeholder rule: JP history has rows that are exact copies of row 2 and later receive real values (RECON 3.6); data inspection only. Status single-source under A3 (DECISIONS D59): tbcml credits Battle Cats Ultimate for its CSV meanings, so the two are not independent, and nyanko does not count as a source (DECISIONS D59, bc-dataset D-29).",
       "placeholder_status": "single-source",
       "placeholder_template_row": 2,
       "sources": [
@@ -36,7 +36,7 @@
       "file_regex": "^unitbuy\\.csv$",
       "key_independence_unproven": false,
       "key_status": "single-source",
-      "note": "Row index is the key: one line per entry in order. tbcml takes the entry count as the number of lines. Same independence caveat as t_unit. nyanko: a line's position in the file is that unit's identifier (DECISIONS D37). Status single-source under A3 (DECISIONS D59): tbcml credits Battle Cats Ultimate for its CSV meanings, so the two are not independent, and nyanko does not count as a source (Andrew's decision of 2026-10-31, bc-dataset D-29).",
+      "note": "Row index is the key: one line per entry in order. tbcml takes the entry count as the number of lines. Same independence caveat as t_unit. nyanko: a line's position in the file is that unit's identifier (DECISIONS D37). Status single-source under A3 (DECISIONS D59): tbcml credits Battle Cats Ultimate for its CSV meanings, so the two are not independent, and nyanko does not count as a source (DECISIONS D59, bc-dataset D-29).",
       "placeholder_status": null,
       "placeholder_template_row": null,
       "sources": [
@@ -59,7 +59,7 @@
       "file_regex": "^unitlevel\\.csv$",
       "key_independence_unproven": false,
       "key_status": "single-source",
-      "note": "Row index is the key: Battle Cats Ultimate reads one line per entry in order, and nyanko keys each line by its position (read 2026-10-23, DECISIONS D38). tbcml at the pinned commit does not read this file. Status single-source under A3 (DECISIONS D59): nyanko does not count as a source (Andrew's decision of 2026-10-31, bc-dataset D-29), which leaves Battle Cats Ultimate only.",
+      "note": "Row index is the key: Battle Cats Ultimate reads one line per entry in order, and nyanko keys each line by its position (read 2026-10-23, DECISIONS D38). tbcml at the pinned commit does not read this file. Status single-source under A3 (DECISIONS D59): nyanko does not count as a source (DECISIONS D59, bc-dataset D-29), which leaves Battle Cats Ultimate only.",
       "placeholder_status": null,
       "placeholder_template_row": null,
       "sources": [
@@ -80,7 +80,7 @@
       "file_regex": "^unit[0-9]{3,}\\.csv$",
       "key_independence_unproven": false,
       "key_status": "single-source",
-      "note": "One file per entry; file name plus row index is the key, one row per form. Same independence caveat as t_unit. Which unit a file belongs to follows bc-dataset's ID scheme (DECISIONS D37). Status single-source under A3 (DECISIONS D59): tbcml credits Battle Cats Ultimate for its CSV meanings, so the two are not independent, and nyanko does not count as a source (Andrew's decision of 2026-10-31, bc-dataset D-29).",
+      "note": "One file per entry; file name plus row index is the key, one row per form. Same independence caveat as t_unit. Which unit a file belongs to follows bc-dataset's ID scheme (DECISIONS D37). Status single-source under A3 (DECISIONS D59): tbcml credits Battle Cats Ultimate for its CSV meanings, so the two are not independent, and nyanko does not count as a source (DECISIONS D59, bc-dataset D-29).",
       "placeholder_status": null,
       "placeholder_template_row": null,
       "sources": [

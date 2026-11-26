@@ -22,6 +22,10 @@ test("entity text", () => {
     "unit 1 form 2 (SYNTHETIC)");
   assert.equal(describeEntity({ type: "enemy", enemy_id: 3, name: null }), "enemy 3");
   assert.equal(describeEntity(null), "");
+  assert.equal(describeEntity({ type: "unit_row", unit_id: 830, form: null, name: "SYNTHETIC",
+    stand_in: false }), "unit 830 (SYNTHETIC), not a listed form");
+  assert.equal(describeEntity({ type: "unit_form", unit_id: 788, form: 0, name: null,
+    stand_in: true }), "unit 788 form 0, stand-in");
 });
 
 test("search by id and by name", () => {

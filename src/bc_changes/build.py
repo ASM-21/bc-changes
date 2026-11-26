@@ -32,17 +32,18 @@ from bc_changes.key import FamilyTable
 from bc_changes.label import Registry
 from bc_changes.output import content_of, split, write_details
 from bc_changes.report import change_markdown
+from bc_changes.units import RuleError, UnitRule, UnitView, picture_book_changed_units
 
 SCHEMA_VERSION = "1.0.0"
 # Bump when the meaning or shape of written outputs changes, so every pair
 # is rebuilt on the next run.
-REPORT_FORMAT = "9"
+REPORT_FORMAT = "10"
 DEFAULT_MASS_SHARE_PCT = 50.0
 DEFAULT_MASS_MIN_ROWS = 20
 # A report file above this size fails its pair instead of being written: the
 # size limit for data files is 256 KB (tools/ship_check.toml, DECISIONS D49).
 REPORT_MAX_BYTES = 248 * 1024
-INPUT_FILES = ("labels/file_families.json", "labels/columns.json",
+INPUT_FILES = ("labels/file_families.json", "labels/columns.json", "labels/unit_rule.json",
                "data/accepted_mass_changes.yml", "data/folder_aliases.yml")
 
 
@@ -60,6 +61,7 @@ class Context:
     mass_share_pct: float = DEFAULT_MASS_SHARE_PCT
     mass_min_rows: int = DEFAULT_MASS_MIN_ROWS
     root: Path | None = None
+    unit_rule: UnitRule = field(default_factory=UnitRule)
     _names: dict[str, Names] = field(default_factory=dict, repr=False)
 
     @classmethod
@@ -68,7 +70,8 @@ class Context:
                                   .read_text(encoding="utf-8")) or {}
         return cls(FamilyTable.load(root / "labels" / "file_families.json"),
                    Registry.load(root / "labels" / "columns.json"),
-                   accepted.get("entries") or [], repo_url=repo_url, root=root)
+                   accepted.get("entries") or [], repo_url=repo_url, root=root,
+                   unit_rule=UnitRule.load(root / "labels" / "unit_rule.json"))
 
     def names(self, region: str) -> Names:
         if region not in self._names:
@@ -86,6 +89,11 @@ class Context:
             h.update(rel.encode() + b"\n")
             h.update(path.read_bytes() if path.exists() else b"(missing)")
         return h.hexdigest()
+
+    def unit_view(self, snap: Snapshot) -> UnitView:
+        """Form counts and stand-ins of one snapshot (D73, D74). The names half of the
+        stand-in rule uses the region's names, which apply to its newest version only."""
+        return UnitView(snap, self.unit_rule, self.names(snap.region))
 
     def source(self, snap: Snapshot | None = None) -> dict:
         """Source block for a report; the snapshot's own source when it has one."""
@@ -122,6 +130,7 @@ class Outcome:
     inputs_sha256: str | None = None
     from_tree: str | None = None
     to_tree: str | None = None
+    views: tuple | None = field(default=None, repr=False)  # (older, newer) UnitView
 
     @property
     def stem(self) -> str:
@@ -192,10 +201,20 @@ def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
         out.failure_key = f"held/{pair}"
         return out
     names = ctx.names(region)
+    views = (ctx.unit_view(old), ctx.unit_view(new))
+    try:
+        content = content_of(d.files, ctx.families, names, views,
+                             picture_book_changed_units(*views))
+        _label_units(d.files, ctx.families, views)
+    except RuleError as exc:
+        out.status, out.reasons = "failed", [str(exc)]
+        out.failure_key = f"format-change/{pair}"
+        return out
+    out.views = views
     out.report = {
         "accepted_mass_changes": accepted,
         "basis": "derived",
-        "content": content_of(d.files, ctx.families, names),
+        "content": content,
         "entities_touched": touched(d.files, ctx.families),
         "events": d.events,
         "files": d.files,
@@ -211,6 +230,19 @@ def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
         "to": new.ref(),
     }
     return out
+
+
+def _label_units(files: list[dict], families: FamilyTable, views: tuple) -> None:
+    """Read every form count and stand-in status the written records will show, so a
+    value the rules cannot read fails the pair here, not while writing (D74)."""
+    for f in files:
+        fam = families.match(f["file"])
+        if not fam or fam.entity_kind != "unit_form_by_file":
+            continue
+        for side, rows in ((views[0], f["rows_removed"]),
+                           (views[1], f["rows_added"] + f["cells"])):
+            for r in rows:
+                entity_for(fam.entity_kind, f["file"], r["row_index"], side)
 
 
 def version_problems(git: GitHistory, histories: dict[tuple[str, str], VersionHistory],
@@ -284,7 +316,7 @@ def write_pair(root: Path, o: Outcome, ctx: Context) -> list[Path]:
         return []
     base = f"changes/{o.region}/{o.stem}"
     names = ctx.names(o.region)
-    report, details = split(o.report, base, ctx.families, names)
+    report, details = split(o.report, base, ctx.families, names, o.views)
     size = len(dumps(report).encode("utf-8"))
     if size > REPORT_MAX_BYTES:
         raise ReportTooLarge(f"{base}.json would be {size // 1024} KB, above the "
@@ -292,7 +324,7 @@ def write_pair(root: Path, o: Outcome, ctx: Context) -> list[Path]:
     changed = write_details(root, base, details)
     if write_if_changed(root / f"{base}.json", report):
         changed.append(root / f"{base}.json")
-    md = change_markdown(o.report, f"{o.stem}.json", ctx.families, names)
+    md = change_markdown(o.report, f"{o.stem}.json", ctx.families, names, views=o.views)
     if write_text_if_changed(root / f"{base}.md", md):
         changed.append(root / f"{base}.md")
     return changed

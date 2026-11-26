@@ -4,7 +4,10 @@
 # Data files (.json, .jsonl, .csv, .yml and similar) larger than this fail the
 # check unless a folder in their path is named in allowed_data_dirs.
 max_data_file_kb = 256
-allowed_data_dirs = ["fixtures", "samples", "data", "inputs"]  # inputs: DECISIONS D65
+allowed_data_dirs = ["fixtures", "samples", "data"]
+# Exact path prefixes also exempt: sibling-repo copies with provenance (DECISIONS D65),
+# by path so that a folder named inputs elsewhere is not exempt (D76).
+allowed_data_paths = ["docs/inputs/"]
 
 # Image, audio, video and archive files are refused except these exact paths.
 allowed_media = [".github/social-preview.png"]

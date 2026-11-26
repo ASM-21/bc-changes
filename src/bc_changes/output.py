@@ -31,21 +31,24 @@ def _kind(families: FamilyTable, file: str) -> str | None:
     return fam.entity_kind if fam else None
 
 
-def detail_records(entry: dict, families: FamilyTable, names: Names) -> list[dict]:
-    """Row-level records of one file entry, in a fixed order."""
+def detail_records(entry: dict, families: FamilyTable, names: Names, views=None) -> list[dict]:
+    """Row-level records of one file entry, in a fixed order. `views` is the pair's
+    (older, newer) bc_changes.units.UnitView: removed rows are labelled by the older
+    side, added rows and changed values by the newer side (D73, D74)."""
     file = entry["file"]
     kind = _kind(families, file)
+    old, new = views if views else (None, None)
     out = []
     for r in entry["rows_removed"]:
-        out.append({"entity": named(entity_for(kind, file, r["row_index"]), names),
+        out.append({"entity": named(entity_for(kind, file, r["row_index"], old), names),
                     "file": file, "placeholder": r["placeholder"], "record": "row_removed",
                     "row_index": r["row_index"], "values": r["values"]})
     for r in entry["rows_added"]:
-        out.append({"entity": named(entity_for(kind, file, r["row_index"]), names),
+        out.append({"entity": named(entity_for(kind, file, r["row_index"], new), names),
                     "file": file, "placeholder": r["placeholder"], "record": "row_added",
                     "row_index": r["row_index"], "values": r["values"]})
     for c in entry["cells"]:
-        out.append({**c, "entity": named(entity_for(kind, file, c["row_index"]), names),
+        out.append({**c, "entity": named(entity_for(kind, file, c["row_index"], new), names),
                     "file": file, "record": "cell"})
     for h in entry["hunks"]:
         out.append({**h, "file": file, "record": "hunk"})
@@ -102,19 +105,31 @@ def _unit_row(uid: int, names: Names) -> dict:
     return {"name": names.unit_form(uid, 0), "unit_id": uid}
 
 
-def content_of(files: list[dict], families: FamilyTable, names: Names) -> dict:
+def content_of(files: list[dict], families: FamilyTable, names: Names, views=None,
+               extra_units: set[int] | frozenset = frozenset()) -> dict:
     """New and removed content by ID and name (spec section 5, layer 3).
 
-    Units: a unit stats file added or removed, or a row added to or removed
-    from a file keyed by unit_id. Forms: rows added to or removed from a unit
-    stats file that exists on both sides. Enemies: rows added to or removed
-    from the enemy table. Filled placeholders: enemy rows that were a
-    placeholder copy and now hold other values. Placeholder rows are listed
-    with placeholder true and are not counted as new content.
+    Units: a unit stats file added or removed, or a row added to or removed from a file
+    keyed by unit_id. Enemies: rows added to or removed from the enemy table. Filled
+    placeholders: enemy rows that were a placeholder copy and now hold other values.
+    Placeholder rows are listed with placeholder true and are not counted as new content.
+
+    With `views` (the pair's older and newer bc_changes.units.UnitView):
+    - Forms of a unit in both versions come from its form count: a form is new when the
+      count rises, removed when it falls (D74). `extra_units` are units whose count may
+      change while their file does not (their picture book row changed).
+    - A stand-in unit (D73) is not a new unit: its file and rows go to `stand_ins`. A
+      stand-in that gets real values is a new unit, also listed in `stand_ins_filled`.
+    Without views (tests, local folders), forms are rows added to or removed from a unit
+    file, and no unit is a stand-in.
     """
+    old_v, new_v = views if views else (None, None)
     units_added: dict[int, list[str]] = {}
     units_removed: dict[int, list[str]] = {}
+    stand_ins: dict[int, dict] = {}
     forms_added, forms_removed, enemies_added, enemies_removed, filled = [], [], [], [], []
+    stand_ins_filled: dict[int, list[str]] = {}
+    count_units: set[int] = set(extra_units)
     for f in files:
         kind = _kind(families, f["file"])
         if kind == "unit_form_by_file":
@@ -122,16 +137,35 @@ def content_of(files: list[dict], families: FamilyTable, names: Names) -> dict:
             if uid is None:
                 continue
             if f["change"] == "added":
-                units_added.setdefault(uid, []).append(f"{f['file']} added")
+                if new_v is not None and new_v.stand_in(uid):
+                    stand_ins.setdefault(uid, {"change": "added", "evidence": []})[
+                        "evidence"].append(f"{f['file']} added")
+                else:
+                    units_added.setdefault(uid, []).append(f"{f['file']} added")
             elif f["change"] == "removed":
-                units_removed.setdefault(uid, []).append(f"{f['file']} removed")
-            else:
+                if old_v is not None and old_v.stand_in(uid):
+                    stand_ins.setdefault(uid, {"change": "removed", "evidence": []})[
+                        "evidence"].append(f"{f['file']} removed")
+                else:
+                    units_removed.setdefault(uid, []).append(f"{f['file']} removed")
+            elif views is None:
                 for r in f["rows_added"]:
                     forms_added.append({"form": r["row_index"], "name":
                                         names.unit_form(uid, r["row_index"]), "unit_id": uid})
                 for r in f["rows_removed"]:
                     forms_removed.append({"form": r["row_index"], "name":
                                           names.unit_form(uid, r["row_index"]), "unit_id": uid})
+            else:
+                was, now = old_v.stand_in(uid), new_v.stand_in(uid)
+                if was and not now:
+                    ev = f"{f['file']}: its values no longer copy the Cat's (stand-in filled)"
+                    units_added.setdefault(uid, []).append(ev)
+                    stand_ins_filled.setdefault(uid, []).append(ev)
+                elif now and not was:
+                    stand_ins.setdefault(uid, {"change": "now_copies_the_cat", "evidence": []})[
+                        "evidence"].append(f"{f['file']}: its values now copy the Cat's")
+                elif not now:
+                    count_units.add(uid)
         elif kind == "unit_by_row":
             for r in f["rows_added"]:
                 units_added.setdefault(r["row_index"], []).append(
@@ -153,6 +187,23 @@ def content_of(files: list[dict], families: FamilyTable, names: Names) -> dict:
                 ent = entity_for(kind, f["file"], i)
                 if ent is not None:
                     filled.append({"enemy_id": ent["enemy_id"], "name": names.name(ent)})
+    # Rows of unitbuy.csv or unitlevel.csv for a stand-in are evidence of the stand-in.
+    for found in (units_added, units_removed):
+        for uid in [u for u in found if u in stand_ins and u not in stand_ins_filled]:
+            stand_ins[uid]["evidence"].extend(found.pop(uid))
+    if views is not None:
+        for uid in sorted(count_units):
+            if uid in units_added or uid in units_removed or uid in stand_ins:
+                continue
+            if old_v.stand_in(uid) or new_v.stand_in(uid):
+                continue
+            a, b = old_v.form_count(uid), new_v.form_count(uid)
+            if a is None or b is None:
+                continue
+            forms_added += [{"form": k, "name": names.unit_form(uid, k), "unit_id": uid}
+                            for k in range(a, b)]
+            forms_removed += [{"form": k, "name": names.unit_form(uid, k), "unit_id": uid}
+                              for k in range(b, a)]
 
     def units(found: dict[int, list[str]]) -> list[dict]:
         return [{**_unit_row(uid, names), "evidence": sorted(ev)}
@@ -166,18 +217,21 @@ def content_of(files: list[dict], families: FamilyTable, names: Names) -> dict:
         "forms_added": sorted(forms_added, key=key_form),
         "forms_removed": sorted(forms_removed, key=key_form),
         "placeholders_filled": sorted(filled, key=key_enemy),
+        "stand_ins": [{**_unit_row(uid, names), "change": e["change"],
+                       "evidence": sorted(e["evidence"])} for uid, e in sorted(stand_ins.items())],
+        "stand_ins_filled": units(stand_ins_filled),
         "units_added": units(units_added),
         "units_removed": units(units_removed),
     }
 
 
-def split(full: dict, base: str, families: FamilyTable, names: Names
+def split(full: dict, base: str, families: FamilyTable, names: Names, views=None
           ) -> tuple[dict, dict[str, list[dict]]]:
     """(report without row values, {detail path: records}) for a full report."""
     details: dict[str, list[dict]] = {}
     entries = []
     for entry in full["files"]:
-        paths = detail_files(base, entry["file"], detail_records(entry, families, names))
+        paths = detail_files(base, entry["file"], detail_records(entry, families, names, views))
         details.update(paths)
         entries.append(file_summary(entry, sorted(paths, key=_part_order)))
     report = {k: v for k, v in full.items() if k != "files"}

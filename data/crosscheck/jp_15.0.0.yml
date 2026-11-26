@@ -119,7 +119,15 @@ expected:
   enemy_id: 759
   name: 13th Anniv. Doge Cake
   wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_15.0_Update&oldid=516786
-explained: []
+explained:
+- side: extra
+  item: unit 810
+  reason: Not on the Version 15.0 page's list of new units. In the raw files the stats file of unit 810
+    repeats the Cat's published values from JP 14.4.0 to 14.7.2 (a stand-in, DECISIONS D73) and has values
+    of its own in 15.0.0, so the report lists it as a new unit and under 'Stand-in units filled'. Its
+    JP name in bc-dataset's 15.7.2 names table is エージェント・スタール. Whether the unit came with 15.0 or its
+    values arrived before its release is not settled; to recheck on the wiki (checked from the raw files,
+    2026-11-26).
 notes:
 - 'Enemy IDs: the capture gives the version page''s enemy numbers (750 to 759) and the rule ''wiki enemy
   number = enemy_id + 2'', which would make these enemy_id 748 to 757. The names do not fit that rule:

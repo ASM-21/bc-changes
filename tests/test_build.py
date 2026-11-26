@@ -85,6 +85,11 @@ def test_renamed_folder_and_alias(repo):
     assert hist[("en", "1.10.0")].folders == ["1.10.0en", "1.10.0"]
     assert hist[("en", "1.10.0")].name.folder == "1.10.0"
     assert ("en", "1.10.0") in hist and len(hist[("en", "1.10.0")].trees) == 1
+    # Delta audit 2, minor 7: the snapshot is stamped with the commit that first held the
+    # content, so its folder must be the name the folder had in that commit.
+    snap_ = fetch.GitHistory(repo).snapshot(hist[("en", "1.10.0")])
+    assert snap_.folder == "1.10.0en"
+    assert git(repo, "ls-tree", "--name-only", snap_.commit, f"{snap_.folder}/DataLocal/")
 
 
 def test_region_with_one_version_has_no_pairs(repo):

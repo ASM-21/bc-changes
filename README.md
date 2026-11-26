@@ -16,12 +16,10 @@ Or, from a clone with [uv](https://docs.astral.sh/uv/) installed, run `uv sync` 
 
 ```console example
 $ bc-changes crosscheck
-data/crosscheck/en_13.7.0.yml: ok_explained, 11 matched; explained differences: unit 111 form 2, unit 303 form 2, unit 568 form 2, unit 649 form 2, unit 683 form 2
-data/crosscheck/en_14.7.0.yml: ok_explained, 13 matched; explained differences: enemy 747, unit 517 form 2
-data/crosscheck/jp_15.0.0.yml: ok, 18 matched
+...
 ```
 
-That compares the reports with lists of new units, forms and enemies taken from three wiki version pages. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded").
+That compares the reports with lists of new units, forms and enemies taken from three wiki version pages, one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 pending (its report predates the current inputs); EN 14.7.0 pending (its report predates the current inputs); JP 15.0.0 pending (its report predates the current inputs)<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
 
 To diff two folders of data files yourself:
 

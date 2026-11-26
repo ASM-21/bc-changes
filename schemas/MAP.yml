@@ -2,6 +2,7 @@
 # Used by tools/validate_schemas.py.
 "labels/file_families.json": schemas/file_families.schema.json
 "labels/columns.json": schemas/column_registry.schema.json
+"labels/unit_rule.json": schemas/unit_rule.schema.json
 "labels/names/*.json": schemas/names.schema.json
 "data/source.yml": schemas/source.schema.json
 "data/release_dates.yml": schemas/release_dates.schema.json

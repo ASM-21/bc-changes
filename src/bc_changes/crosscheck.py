@@ -11,6 +11,12 @@ A difference that a person has investigated can be listed under
 `explained` with its reason. It then no longer fails the check, but it is
 still printed. An explanation for an item that is not actually different
 fails the check, so explanations cannot go stale silently.
+
+The lists describe the reports the current code writes. When a report predates
+the current inputs (its fingerprint in changes/index.json differs: a new report
+format or new vendored slices, waiting for the rebuild in GitHub Actions), the
+list is `pending`: not compared, not failed, and compared again once the pair
+is rebuilt (DECISIONS D77).
 """
 
 from __future__ import annotations
@@ -25,7 +31,7 @@ import yaml
 @dataclass
 class Result:
     path: str
-    status: str  # skipped, ok, ok_explained, mismatch, missing_report
+    status: str  # skipped, pending, ok, ok_explained, mismatch, missing_report
     missing: list[str] = field(default_factory=list)  # on the wiki, not in the report
     extra: list[str] = field(default_factory=list)  # in the report, not on the wiki list
     matched: int = 0
@@ -42,6 +48,9 @@ class Result:
             return f"{self.path}: template, not filled yet (skipped)"
         if self.status == "missing_report":
             return f"{self.path}: no published report for this pair"
+        if self.status == "pending":
+            return (f"{self.path}: pending, the report predates the current inputs; it is "
+                    "compared again after the rebuild")
         text = f"{self.path}: {self.status}, {self.matched} matched"
         if self.missing:
             text += f"; on the wiki list but not in the report: {', '.join(self.missing)}"
@@ -83,6 +92,8 @@ def check(root: Path, path: Path) -> Result:
     report = root / "changes" / spec["region"] / f"{stem}.json"
     if not report.exists():
         return Result(rel, "missing_report")
+    if _stale(root, spec):
+        return Result(rel, "pending")
     content = json.loads(report.read_text(encoding="utf-8"))["content"]
     got, want = report_items(content), expected_items(spec)
     key = lambda s: [int(p) if p.isdigit() else p for p in s.split()]  # noqa: E731
@@ -98,6 +109,24 @@ def check(root: Path, path: Path) -> Result:
     passed = "ok_explained" if explained else "ok"
     status = "mismatch" if missing or extra or stale else passed
     return Result(rel, status, missing, extra, len(want & got), explained, stale)
+
+
+def _stale(root: Path, spec: dict) -> bool:
+    """True when the pair's index entry was built from other inputs than today's."""
+    index = root / "changes" / "index.json"
+    if not index.exists():
+        return False
+    from bc_changes.build import Context
+    from bc_changes.key import FamilyTable
+    from bc_changes.label import Registry
+
+    # The fingerprint hashes input files only, so a bare context is enough.
+    current = Context(FamilyTable([]), Registry([]), [], root=root).fingerprint(spec["region"])
+    key = (spec["region"], spec["from_version"], spec["to_version"])
+    for p in json.loads(index.read_text(encoding="utf-8"))["pairs"]:
+        if (p["region"], p["from_version"], p["to_version"]) == key:
+            return p.get("inputs_sha256") != current
+    return False
 
 
 def run_all(root: Path) -> list[Result]:

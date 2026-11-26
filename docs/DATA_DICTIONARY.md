@@ -86,7 +86,7 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `accepted_mass_changes[].reason` | string | yes | no | none | Reviewer's reason, copied from the ledger. | `"Checked by hand: one column multiplied by 10 in every row."` |
 | `accepted_mass_changes[].reviewed_by` | string | yes | no | none | GitHub user name of the reviewer. | `"ASM-21"` |
 | `basis` | string | yes | no | none | Output basis (CLAUDE.md A3). Diffs are a deterministic computation from upstream files. | `"derived"` |
-| `content` | object | yes | no | none | New and removed content by ID and name (spec section 5, layer 3). Placeholder enemy rows are listed with placeholder true. | `{"enemies_added": [], "enemies_removed": [], "forms_added...` |
+| `content` | object | yes | no | none | New and removed content by ID and name (spec section 5, layer 3). Placeholder enemy rows are listed with placeholder true. Forms come from each unit's form count (DECISIONS D74). Stand-in units are not new units; they are listed in stand_ins (D73). | `{"enemies_added": [], "enemies_removed": [], "forms_added...` |
 | `content.enemies_added` | array | yes | no | none | Enemy rows added. | `[]` |
 | `content.enemies_added[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
 | `content.enemies_added[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
@@ -95,18 +95,27 @@ Diff between two consecutive data versions of one region (changes/<region>/<from
 | `content.enemies_removed[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
 | `content.enemies_removed[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
 | `content.enemies_removed[].placeholder` | boolean | yes | no | none | true when the row is an exact copy of the placeholder template row (single-source rule). | `false` |
-| `content.forms_added` | array | yes | no | none | Rows added to unit stats files that exist in both versions. | `[]` |
+| `content.forms_added` | array | yes | no | none | Forms of units in both versions that the newer version lists and the older does not: the unit's form count rose (DECISIONS D74). | `[]` |
 | `content.forms_added[].form` | integer | yes | no | none | Form index. | `2` |
 | `content.forms_added[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
 | `content.forms_added[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
-| `content.forms_removed` | array | yes | no | none | Rows removed from unit stats files that exist in both versions. | `[]` |
+| `content.forms_removed` | array | yes | no | none | Forms of units in both versions that the older version lists and the newer does not: the unit's form count fell (DECISIONS D74). | `[]` |
 | `content.forms_removed[].form` | integer | yes | no | none | Form index. | `2` |
 | `content.forms_removed[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
 | `content.forms_removed[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
 | `content.placeholders_filled` | array | yes | no | none | Enemy rows that were a placeholder copy and now hold other values. | `[]` |
 | `content.placeholders_filled[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
 | `content.placeholders_filled[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
-| `content.units_added` | array | yes | no | none | Units with a stats file added or a row added to a file keyed by unit_id. | `[]` |
+| `content.stand_ins` | array | no | no | none | Stand-in units added, removed or made in this pair. They are not counted in units_added (DECISIONS D73). Written from report format 10 on. | `[]` |
+| `content.stand_ins[].change` | string | yes | no | none | added: the unit file is new and is a stand-in. removed: a stand-in file was removed. now_copies_the_cat: the file existed and its values now copy the Cat's. | `"added"` |
+| `content.stand_ins[].evidence` | array | yes | no | none | Which files and rows show it. | `["unit789.csv added"]` |
+| `content.stand_ins[].name` | string or null | yes | yes | none | Name of form 0 from bc-dataset's names table, or null. | `null` |
+| `content.stand_ins[].unit_id` | integer | yes | no | none | Unit ID. | `788` |
+| `content.stand_ins_filled` | array | no | no | none | Units that were stand-ins in the older version and have values of their own in the newer one. They are also in units_added (DECISIONS D73). Written from report format 10 on. | `[]` |
+| `content.stand_ins_filled[].evidence` | array | yes | no | none | Which files and rows show it. | `["unit789.csv added"]` |
+| `content.stand_ins_filled[].name` | string or null | yes | yes | none | Name of form 0 from bc-dataset's names table, or null. | `null` |
+| `content.stand_ins_filled[].unit_id` | integer | yes | no | none | Unit ID. | `788` |
+| `content.units_added` | array | yes | no | none | Units with a stats file added or a row added to a file keyed by unit_id, and stand-ins that got values of their own; never a stand-in (DECISIONS D73). | `[]` |
 | `content.units_added[].evidence` | array | yes | no | none | Which files and rows show it. | `["unit043.csv added"]` |
 | `content.units_added[].name` | string or null | yes | yes | none | Name of form 0 from bc-dataset's names table, or null. | `"(a name)"` |
 | `content.units_added[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
@@ -421,7 +430,7 @@ Content in one region's data but not another's (parity/<ahead>_vs_<behind>.json)
 | `entities_only_in_ahead.enemies` | array | yes | no | none | Enemy rows only in the ahead data, placeholder rows left out. | `[]` |
 | `entities_only_in_ahead.enemies[].enemy_id` | integer | yes | no | none | Enemy ID. | `600` |
 | `entities_only_in_ahead.enemies[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
-| `entities_only_in_ahead.forms` | array | yes | no | none | Rows of unit stats files present in both regions that only the ahead data has. | `[]` |
+| `entities_only_in_ahead.forms` | array | yes | no | none | Forms of units in both regions that the ahead region lists and the behind region does not: the ahead region's form count is higher (DECISIONS D74). | `[]` |
 | `entities_only_in_ahead.forms[].form` | integer | yes | no | none | Form index. | `2` |
 | `entities_only_in_ahead.forms[].name` | string or null | yes | yes | none | Name from bc-dataset's names table, or null when it has none. | `"(a name)"` |
 | `entities_only_in_ahead.forms[].unit_id` | integer | yes | no | none | Unit ID. | `42` |
@@ -458,6 +467,12 @@ Content in one region's data but not another's (parity/<ahead>_vs_<behind>.json)
 | `source.repo_url` | string | yes | no | none | Repository the files were read from, or a local folder path for fixtures. | `"https://github.com/fieryhenry/BCData.git"` |
 | `source.scope` | string | yes | no | none | Which part of each version folder is compared. v1 compares DataLocal only. | `"DataLocal"` |
 | `staleness_note` | string | yes | no | none | Fixed text explaining what a gap does and does not mean, with both versions and commit dates filled in. | `"In jp data 15.0.0 (committed 2025-11-06) but not in en d...` |
+| `stand_in_units` | array | no | no | none | Stand-in units left out of this report: a unit whose file is a stand-in in either region (DECISIONS D73). Its unit file rows and its rows of unitbuy.csv and unitlevel.csv are not compared. Written from report format 10 on. | `[]` |
+| `stand_in_units[].ahead` | boolean | yes | no | none | Stand-in in the ahead region. | `true` |
+| `stand_in_units[].behind` | boolean | yes | no | none | Stand-in in the behind region. | `false` |
+| `stand_in_units[].name` | string or null | yes | yes | none | Name of form 0 from the ahead region's names table, or null. | `null` |
+| `stand_in_units[].unit_id` | integer | yes | no | none | Unit ID. | `497` |
+| `stand_in_units[].values_left_out` | integer | yes | no | values | Cells this report would otherwise list for the unit (different, one region only, or rows only in the ahead region). | `115` |
 | `summary` | object | yes | no | none | Counts. | `{"cells_different": 0, "cells_one_side_only": 0, "files_c...` |
 | `summary.cells_different` | integer | yes | no | values | Cells of the same row where both regions have a value and the values differ, over all files in files_rows_differ. | `273` |
 | `summary.cells_one_side_only` | integer | yes | no | values | Cells of the same row where only one region's row has the column (its file is wider), over all files in files_rows_differ. A format difference, not a regional value. | `752` |
@@ -467,6 +482,8 @@ Content in one region's data but not another's (parity/<ahead>_vs_<behind>.json)
 | `summary.placeholder_rows_excluded` | integer | yes | no | rows | Rows only in the ahead region that were left out because they are placeholder rows. | `2` |
 | `summary.rows_only_in_ahead` | integer | yes | no | rows | Rows only in the ahead region's data, over all files in files_rows_differ, placeholders left out. | `12` |
 | `summary.rows_only_in_behind` | integer | yes | no | rows | Rows in keyed files that exist only in the behind region (unusual; worth a look). | `0` |
+| `summary.stand_in_units_excluded` | integer | no | no | units | Stand-in units left out (DECISIONS D73). Written from report format 10 on. | `12` |
+| `summary.stand_in_values_excluded` | integer | no | no | values | Values of stand-in units left out (DECISIONS D73). Written from report format 10 on. | `727` |
 | `$defs.file_presence.diff_mode` | string | yes | no | none | keyed, positional or file_only. | `"keyed"` |
 | `$defs.file_presence.file` | string | yes | no | none | File name inside DataLocal. | `"unit900.csv"` |
 | `$defs.file_presence.rows` | integer | yes | no | rows | Row count after normalization. | `3` |
@@ -516,3 +533,34 @@ Where the pipeline reads game data from (data/source.yml; DECISIONS D34, D41).
 | `parity.behind` | string | yes | no | none | Region code. | `"en"` |
 | `repo_url` | string | yes | no | none | Git URL the pipeline clones. | `"https://github.com/fieryhenry/BCData.git"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
+
+## Unit form values slice
+
+File: `schemas/unit_rule.schema.json`
+
+The values bc-dataset publishes for a unit form (labels/unit_rule.json), vendored from its registry. Used only by the stand-in rule, which compares them with unit 0's (DECISIONS D73); no diff value is relabeled with them.
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `abilities` | array | yes | no | none | Unit abilities, in registry order. | `[]` |
+| `abilities[].ability` | string | yes | no | none | Ability key in bc-dataset's registry. | `"attacks_only"` |
+| `abilities[].kind` | string | yes | no | none | Ability kind in bc-dataset's registry. | `"flag"` |
+| `abilities[].params` | object | yes | no | none | Parameters by name. | `{}` |
+| `abilities[].present` | object | yes | no | none | When the ability is present. | `{"raw_index": 23, "rule": "eq1"}` |
+| `abilities[].present.raw_index` | integer | yes | no | none | Column index in the row, 0-based. | `0` |
+| `abilities[].present.rule` | string | yes | no | none | How a rule cell is tested: eq1, eq2, ne1, ne0 or gt0 (bc-dataset's ability rules). | `"eq1"` |
+| `abilities[].when` | null or object | yes | yes | none | A second cell that must also pass, or null. | `null` |
+| `abilities[].when.raw_index` | integer | yes | no | none | Column index in the row, 0-based. | `0` |
+| `abilities[].when.rule` | string | yes | no | none | How a rule cell is tested: eq1, eq2, ne1, ne0 or gt0 (bc-dataset's ability rules). | `"eq1"` |
+| `provenance` | object | yes | no | none | Where the slice came from (CLAUDE.md section 8). | `{"note": "Vendored from bc-dataset.", "sha256": null, "so...` |
+| `provenance.note` | string | yes | no | none | Plain note on the source and its state. | `"bc-dataset has not published a registry yet (DECISIONS D...` |
+| `provenance.sha256` | string or null | yes | yes | none | sha256 of the source registry file, or null when there is none. | `null` |
+| `provenance.source_commit` | string or null | yes | yes | none | bc-dataset commit the slice was read from, or null. | `"17e53266ed28a26d561f740e82436f2a8b1d763b"` |
+| `provenance.source_repo` | string or null | yes | yes | none | Source repository URL, or null when there is none. | `"https://github.com/ASM-21/bc-dataset"` |
+| `provenance.source_tag` | string or null | yes | yes | none | Release tag of the source, or null. | `"v1.0.0"` |
+| `provenance.vendored_on` | string or null | yes | yes | none | Date the slice was copied, YYYY-MM-DD, or null. | `"2026-11-01"` |
+| `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
+| `stat_columns` | array | yes | no | none | Stat columns of unit_form_stats read from one cell of unitNNN.csv, in registry order. | `[]` |
+| `stat_columns[].name` | string | yes | no | none | Column name in bc-dataset's registry. | `"hp"` |
+| `stat_columns[].raw_index` | integer | yes | no | none | Column index in the row, 0-based. | `0` |
+| `stat_columns[].transform` | string | yes | no | none | raw, x2 (times 2) or flag (true when the cell is 1). | `"raw"` |

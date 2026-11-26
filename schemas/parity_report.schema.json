@@ -275,7 +275,7 @@
           "x-unit": null
         },
         "forms": {
-          "description": "Rows of unit stats files present in both regions that only the ahead data has.",
+          "description": "Forms of units in both regions that the ahead region lists and the behind region does not: the ahead region's form count is higher (DECISIONS D74).",
           "examples": [
             []
           ],
@@ -794,6 +794,83 @@
       "type": "string",
       "x-unit": null
     },
+    "stand_in_units": {
+      "description": "Stand-in units left out of this report: a unit whose file is a stand-in in either region (DECISIONS D73). Its unit file rows and its rows of unitbuy.csv and unitlevel.csv are not compared. Written from report format 10 on.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "description": "A stand-in unit left out.",
+        "examples": [
+          {
+            "ahead": true,
+            "behind": false,
+            "name": null,
+            "unit_id": 497,
+            "values_left_out": 115
+          }
+        ],
+        "properties": {
+          "ahead": {
+            "description": "Stand-in in the ahead region.",
+            "examples": [
+              true
+            ],
+            "type": "boolean",
+            "x-unit": null
+          },
+          "behind": {
+            "description": "Stand-in in the behind region.",
+            "examples": [
+              false
+            ],
+            "type": "boolean",
+            "x-unit": null
+          },
+          "name": {
+            "description": "Name of form 0 from the ahead region's names table, or null.",
+            "examples": [
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "unit_id": {
+            "description": "Unit ID.",
+            "examples": [
+              497
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "values_left_out": {
+            "description": "Cells this report would otherwise list for the unit (different, one region only, or rows only in the ahead region).",
+            "examples": [
+              115
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": "values"
+          }
+        },
+        "required": [
+          "ahead",
+          "behind",
+          "name",
+          "unit_id",
+          "values_left_out"
+        ],
+        "type": "object",
+        "x-unit": null
+      },
+      "type": "array",
+      "x-unit": null
+    },
     "summary": {
       "additionalProperties": false,
       "description": "Counts.",
@@ -806,7 +883,9 @@
           "files_only_in_behind": 0,
           "placeholder_rows_excluded": 0,
           "rows_only_in_ahead": 0,
-          "rows_only_in_behind": 0
+          "rows_only_in_behind": 0,
+          "stand_in_units_excluded": 0,
+          "stand_in_values_excluded": 0
         }
       ],
       "properties": {
@@ -881,17 +960,35 @@
           "minimum": 0,
           "type": "integer",
           "x-unit": "rows"
+        },
+        "stand_in_units_excluded": {
+          "description": "Stand-in units left out (DECISIONS D73). Written from report format 10 on.",
+          "examples": [
+            12
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "units"
+        },
+        "stand_in_values_excluded": {
+          "description": "Values of stand-in units left out (DECISIONS D73). Written from report format 10 on.",
+          "examples": [
+            727
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "values"
         }
       },
       "required": [
+        "cells_different",
+        "cells_one_side_only",
+        "files_content_differs",
         "files_only_in_ahead",
         "files_only_in_behind",
-        "files_content_differs",
-        "rows_only_in_ahead",
-        "rows_only_in_behind",
         "placeholder_rows_excluded",
-        "cells_different",
-        "cells_one_side_only"
+        "rows_only_in_ahead",
+        "rows_only_in_behind"
       ],
       "type": "object",
       "x-unit": null

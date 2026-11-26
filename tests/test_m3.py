@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_entity_rules_follow_the_id_scheme():
     assert entity.entity_for("unit_form_by_file", "unit001.csv", 2) == {
-        "enemy_id": None, "form": 2, "type": "unit_form", "unit_id": 0}
+        "enemy_id": None, "form": 2, "stand_in": None, "type": "unit_form", "unit_id": 0}
     assert entity.entity_for("unit_form_by_file", "unit000.csv", 0) is None
     assert entity.entity_for("unit_by_row", "unitbuy.csv", 5)["unit_id"] == 5
     assert entity.entity_for("enemy_by_row", "t_unit.csv", 1) is None  # header line
@@ -175,7 +175,26 @@ def test_crosscheck_explained_differences(tmp_path):
 
 
 def test_committed_crosscheck_templates_are_valid():
+    # Pending lists (their report predates the current inputs) do not fail (D77).
     assert all(r.failed == 0 for r in crosscheck.run_all(ROOT))
+
+
+def test_crosscheck_is_pending_while_the_report_predates_the_inputs(tmp_path):
+    root = _crosscheck_root(tmp_path, [{"type": "unit", "unit_id": 9, "name": "SYNTHETIC",
+                                         "wiki_url": "https://example.invalid/SYNTHETIC"}])
+    entry = {"region": "en", "from_version": "1.0.0", "to_version": "1.1.0",
+             "inputs_sha256": "0" * 64}
+    (root / "changes" / "index.json").write_text(json.dumps({"pairs": [entry]}))
+    [r] = crosscheck.run_all(root)
+    assert r.status == "pending" and r.failed == 0 and "after the rebuild" in r.line()
+    from bc_changes import build
+    from bc_changes.key import FamilyTable
+    from bc_changes.label import Registry
+    entry["inputs_sha256"] = build.Context(FamilyTable([]), Registry([]), [],
+                                           root=root).fingerprint("en")
+    (root / "changes" / "index.json").write_text(json.dumps({"pairs": [entry]}))
+    [r] = crosscheck.run_all(root)
+    assert r.status in ("ok", "mismatch")  # compared again
 
 
 def test_cli_help_has_examples_and_errors_are_messages(capsys):
@@ -249,7 +268,9 @@ def _vendor_inputs(tmp_path, prov_extra):
     inputs.mkdir()
     (inputs / "columns.yml").write_text(
         "columns:\n- {table: names, name: name, status: single-source,"
-        " verification: single-source}\n", "utf-8")
+        " verification: single-source}\n"
+        "- {table: unit_form_stats, name: syn_hp, raw_file: DataLocal/unitNNN.csv, raw_index: 0,"
+        " transform: raw, status: single-source}\n", "utf-8")
     z = tmp_path / "SYNTHETIC_bc-dataset-en-1.0.0.zip"
     with zipfile.ZipFile(z, "w") as zf:
         zf.writestr("csv/names.csv", "region,game_version,lang,entity_type,unit_id,form,"

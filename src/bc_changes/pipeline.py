@@ -36,6 +36,12 @@ from bc_changes.build import (
 from bc_changes.diff import diff_snapshots
 from bc_changes.fetch import GitHistory, ordered
 from bc_changes.live import LIVE_SOURCE_NAME, LiveRepo, needed_oids
+from bc_changes.units import (
+    context_oids,
+    picture_book_changed_units,
+    unit_file,
+    unit_row_changed_units,
+)
 from bc_changes.versions import REGIONS, load_aliases, version_key
 
 
@@ -174,12 +180,18 @@ def run(root: Path, git: GitHistory, *, live: LiveRepo | None = None,
             result.overlap.append({"game_version": version, "region": region,
                                    "same_tree": h.tree == lv.tree})
 
-    # Live side: one batched fetch of every file content this run reads.
+    # Live side: two batched fetches of exactly the file contents this run reads. The
+    # first: files that differ, plus the files the form and stand-in rules read on both
+    # sides (D73, D74). The second: unit files those rules need although they do not
+    # differ (a picture book row changed; for parity, a unitbuy or unitlevel row).
+    parity_sides = _parity_sides(histories, live, source) if with_parity else None
+    parity_due = bool(parity_sides) and _parity_due(root, ctx, source, parity_sides, rebuild)
     if live is not None:
         need: set[str] = set()
 
         def add(x: Side, y: Side) -> None:
-            ids = needed_oids(snap(x), snap(y))
+            sx, sy = snap(x), snap(y)
+            ids = needed_oids(sx, sy) | context_oids(sx) | context_oids(sy)
             for side in (x, y):
                 if side.kind == "live":
                     need.update(ids & set(live.tree_files(side.tree).values()))
@@ -190,13 +202,34 @@ def run(root: Path, git: GitHistory, *, live: LiveRepo | None = None,
             for h, lv in overlap.values():
                 if h.tree != lv.tree and any(o is lv for o, _ in todo):
                     add(h, lv)
-        sides = _parity_sides(histories, live, source) if with_parity else None
         # Only when parity is rebuilt: a fresh runner holds no file contents, so
         # adding the parity pair unconditionally re-downloaded it on every run.
-        if sides and _parity_due(root, ctx, source, sides, rebuild):
-            add(*sides)
-        result.blobs_fetched = live.fetch_blobs(need)
-        log(f"live: {result.blobs_fetched} file content(s) fetched in one batch")
+        if parity_due:
+            add(*parity_sides)
+        first = live.fetch_blobs(need)
+        more: set[str] = set()
+
+        def add_more(x: Side, y: Side, for_parity: bool = False) -> None:
+            if x.kind != "live" and y.kind != "live":
+                return
+            vx, vy = ctx.unit_view(snap(x)), ctx.unit_view(snap(y))
+            units = picture_book_changed_units(vx, vy)
+            if for_parity:
+                units |= unit_row_changed_units(vx, vy)
+            for side, view in ((x, vx), (y, vy)):
+                if side.kind == "live":
+                    more.update(view.snap.files[unit_file(u)] for u in units
+                                if unit_file(u) in view.snap.files)
+
+        for todo, _overlap in plans.values():
+            for older, newer in todo:
+                add_more(older, newer)
+        if parity_due:
+            add_more(*parity_sides, for_parity=True)
+        second = live.fetch_blobs(more)
+        result.blobs_fetched = first + second
+        log(f"live: {result.blobs_fetched} file content(s) fetched in two batches "
+            f"({first} and {second})")
 
     for region in regions:
         todo, overlap = plans[region]
@@ -258,10 +291,13 @@ def run(root: Path, git: GitHistory, *, live: LiveRepo | None = None,
             fp = ctx.fingerprint(ahead, behind)
             if _parity_due(root, ctx, source, sides, rebuild):
                 sa, sb = snap(a), snap(b)
+                views = (ctx.unit_view(sa), ctx.unit_view(sb))
                 full = parity.compare(sa, sb, ctx.families, ctx.registry, ctx.source(sa),
-                                      ctx.names(ahead))
+                                      ctx.names(ahead), views=views,
+                                      extra_units=picture_book_changed_units(*views))
                 full["inputs_sha256"] = fp
-                result.changed += parity.write(root, full, ctx.families, ctx.names(ahead))
+                result.changed += parity.write(root, full, ctx.families, ctx.names(ahead),
+                                               views=views)
                 result.parity_built = True
                 log(f"parity {ahead} vs {behind}: built")
     result.changed += write_lag(root, source)

@@ -110,39 +110,44 @@ expected:
 explained:
 - side: missing
   item: unit 111 form 2
-  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
-    row (form 2) in the older version, and the update changed values in that row, so the report lists
-    it under 'Values changed' for unit 111 form 2, not as a new form (checked in the pair's detail file,
-    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
-    results).
-- side: missing
-  item: unit 303 form 2
-  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
-    row (form 2) in the older version, and the update changed values in that row, so the report lists
-    it under 'Values changed' for unit 303 form 2, not as a new form (checked in the pair's detail file,
-    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
-    results).
-- side: missing
-  item: unit 568 form 2
-  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
-    row (form 2) in the older version, and the update changed values in that row, so the report lists
-    it under 'Values changed' for unit 568 form 2, not as a new form (checked in the pair's detail file,
-    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
-    results).
-- side: missing
-  item: unit 649 form 2
-  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
-    row (form 2) in the older version, and the update changed values in that row, so the report lists
-    it under 'Values changed' for unit 649 form 2, not as a new form (checked in the pair's detail file,
-    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
-    results).
-- side: missing
-  item: unit 683 form 2
-  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
-    row (form 2) in the older version, and the update changed values in that row, so the report lists
-    it under 'Values changed' for unit 683 form 2, not as a new form (checked in the pair's detail file,
-    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
-    results).
+  reason: 'True Form shown by the wiki as new in this update. In the data the unit file already had a
+    third row before the update, and the unit''s form count stays 2 in both versions: cell 2 of its nyankoPictureBookData.csv
+    row is 2 in 13.6.3 and in 13.7.0 (checked from the raw files, 2026-11-26). Under the form count rule
+    (bc-dataset D-60, D-66; DECISIONS D74), which bc-dataset uses too, the third row is not a listed form,
+    so the report does not list it as a new form; the changed values of that row are under ''Values changed''.
+    Why the picture book does not count the True Form here is not known.'
+- side: extra
+  item: unit 222 form 2
+  reason: Not on the Version 13.7 page's list. In the raw files the unit's picture book count rises from
+    2 in 13.6.3 to 3 in 13.7.0 (cells 2 and 3 of its nyankoPictureBookData.csv row go from 2 and 0 to
+    3 and 1), so under the form count rule (DECISIONS D74) its third row becomes a listed form. Units
+    222 to 225 are the Metal Slug collaboration units, whose third names are GOLDEN ... CC in both versions.
+    Whether the wiki page leaves these forms out or they were released another way is not settled; to
+    recheck on the wiki (checked from the raw files, 2026-11-26).
+- side: extra
+  item: unit 223 form 2
+  reason: Not on the Version 13.7 page's list. In the raw files the unit's picture book count rises from
+    2 in 13.6.3 to 3 in 13.7.0 (cells 2 and 3 of its nyankoPictureBookData.csv row go from 2 and 0 to
+    3 and 1), so under the form count rule (DECISIONS D74) its third row becomes a listed form. Units
+    222 to 225 are the Metal Slug collaboration units, whose third names are GOLDEN ... CC in both versions.
+    Whether the wiki page leaves these forms out or they were released another way is not settled; to
+    recheck on the wiki (checked from the raw files, 2026-11-26).
+- side: extra
+  item: unit 224 form 2
+  reason: Not on the Version 13.7 page's list. In the raw files the unit's picture book count rises from
+    2 in 13.6.3 to 3 in 13.7.0 (cells 2 and 3 of its nyankoPictureBookData.csv row go from 2 and 0 to
+    3 and 1), so under the form count rule (DECISIONS D74) its third row becomes a listed form. Units
+    222 to 225 are the Metal Slug collaboration units, whose third names are GOLDEN ... CC in both versions.
+    Whether the wiki page leaves these forms out or they were released another way is not settled; to
+    recheck on the wiki (checked from the raw files, 2026-11-26).
+- side: extra
+  item: unit 225 form 2
+  reason: Not on the Version 13.7 page's list. In the raw files the unit's picture book count rises from
+    2 in 13.6.3 to 3 in 13.7.0 (cells 2 and 3 of its nyankoPictureBookData.csv row go from 2 and 0 to
+    3 and 1), so under the form count rule (DECISIONS D74) its third row becomes a listed form. Units
+    222 to 225 are the Metal Slug collaboration units, whose third names are GOLDEN ... CC in both versions.
+    Whether the wiki page leaves these forms out or they were released another way is not settled; to
+    recheck on the wiki (checked from the raw files, 2026-11-26).
 notes:
 - 'Enemy IDs: the capture gives the version page''s enemy numbers (698 to 701) and the rule ''wiki enemy
   number = enemy_id + 2'', which would make these enemy_id 696 to 699. The names do not fit that rule:

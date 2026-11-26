@@ -1,0 +1,369 @@
+{
+  "$id": "https://github.com/ASM-21/bc-changes/schemas/unit_rule.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The values bc-dataset publishes for a unit form (labels/unit_rule.json), vendored from its registry. Used only by the stand-in rule, which compares them with unit 0's (DECISIONS D73); no diff value is relabeled with them.",
+  "properties": {
+    "abilities": {
+      "description": "Unit abilities, in registry order.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "description": "One ability.",
+        "examples": [
+          {
+            "ability": "attacks_only",
+            "kind": "flag",
+            "params": {},
+            "present": {
+              "raw_index": 32,
+              "rule": "eq1"
+            },
+            "when": null
+          }
+        ],
+        "properties": {
+          "ability": {
+            "description": "Ability key in bc-dataset's registry.",
+            "examples": [
+              "attacks_only"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "kind": {
+            "description": "Ability kind in bc-dataset's registry.",
+            "examples": [
+              "flag"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "params": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "description": "A parameter cell and its transform.",
+              "examples": [
+                {
+                  "raw_index": 35,
+                  "transform": "raw"
+                }
+              ],
+              "properties": {
+                "raw_index": {
+                  "description": "Column index in the row, 0-based.",
+                  "examples": [
+                    0
+                  ],
+                  "minimum": 0,
+                  "type": "integer",
+                  "x-unit": null
+                },
+                "transform": {
+                  "description": "raw, or div4 (integer division by 4 toward zero).",
+                  "enum": [
+                    "raw",
+                    "div4"
+                  ],
+                  "examples": [
+                    "raw"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "raw_index",
+                "transform"
+              ],
+              "type": "object",
+              "x-unit": null
+            },
+            "description": "Parameters by name.",
+            "examples": [
+              {}
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "present": {
+            "additionalProperties": false,
+            "description": "When the ability is present.",
+            "examples": [
+              {
+                "raw_index": 23,
+                "rule": "eq1"
+              }
+            ],
+            "properties": {
+              "raw_index": {
+                "description": "Column index in the row, 0-based.",
+                "examples": [
+                  0
+                ],
+                "minimum": 0,
+                "type": "integer",
+                "x-unit": null
+              },
+              "rule": {
+                "description": "How a rule cell is tested: eq1, eq2, ne1, ne0 or gt0 (bc-dataset's ability rules).",
+                "enum": [
+                  "eq1",
+                  "eq2",
+                  "ne1",
+                  "ne0",
+                  "gt0"
+                ],
+                "examples": [
+                  "eq1"
+                ],
+                "type": "string",
+                "x-unit": null
+              }
+            },
+            "required": [
+              "raw_index",
+              "rule"
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "when": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "description": "A cell and how it is tested.",
+                "examples": [
+                  {
+                    "raw_index": 23,
+                    "rule": "eq1"
+                  }
+                ],
+                "properties": {
+                  "raw_index": {
+                    "description": "Column index in the row, 0-based.",
+                    "examples": [
+                      0
+                    ],
+                    "minimum": 0,
+                    "type": "integer",
+                    "x-unit": null
+                  },
+                  "rule": {
+                    "description": "How a rule cell is tested: eq1, eq2, ne1, ne0 or gt0 (bc-dataset's ability rules).",
+                    "enum": [
+                      "eq1",
+                      "eq2",
+                      "ne1",
+                      "ne0",
+                      "gt0"
+                    ],
+                    "examples": [
+                      "eq1"
+                    ],
+                    "type": "string",
+                    "x-unit": null
+                  }
+                },
+                "required": [
+                  "raw_index",
+                  "rule"
+                ],
+                "type": "object",
+                "x-unit": null
+              }
+            ],
+            "description": "A second cell that must also pass, or null.",
+            "examples": [
+              null
+            ],
+            "x-unit": null
+          }
+        },
+        "required": [
+          "ability",
+          "kind",
+          "params",
+          "present",
+          "when"
+        ],
+        "type": "object",
+        "x-unit": null
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "description": "Where the slice came from (CLAUDE.md section 8).",
+      "examples": [
+        {
+          "note": "Vendored from bc-dataset.",
+          "sha256": null,
+          "source_commit": null,
+          "source_repo": null,
+          "source_tag": null,
+          "vendored_on": null
+        }
+      ],
+      "properties": {
+        "note": {
+          "description": "Plain note on the source and its state.",
+          "examples": [
+            "bc-dataset has not published a registry yet (DECISIONS D9)."
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "sha256": {
+          "description": "sha256 of the source registry file, or null when there is none.",
+          "examples": [
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "source_commit": {
+          "description": "bc-dataset commit the slice was read from, or null.",
+          "examples": [
+            "17e53266ed28a26d561f740e82436f2a8b1d763b"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "source_repo": {
+          "description": "Source repository URL, or null when there is none.",
+          "examples": [
+            "https://github.com/ASM-21/bc-dataset",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "source_tag": {
+          "description": "Release tag of the source, or null.",
+          "examples": [
+            "v1.0.0",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "vendored_on": {
+          "description": "Date the slice was copied, YYYY-MM-DD, or null.",
+          "examples": [
+            "2026-11-01",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        }
+      },
+      "required": [
+        "note",
+        "sha256",
+        "source_commit",
+        "source_repo",
+        "source_tag",
+        "vendored_on"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "stat_columns": {
+      "description": "Stat columns of unit_form_stats read from one cell of unitNNN.csv, in registry order.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "description": "One stat column.",
+        "examples": [
+          {
+            "name": "hp",
+            "raw_index": 0,
+            "transform": "raw"
+          }
+        ],
+        "properties": {
+          "name": {
+            "description": "Column name in bc-dataset's registry.",
+            "examples": [
+              "hp"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "raw_index": {
+            "description": "Column index in the row, 0-based.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "x-unit": null
+          },
+          "transform": {
+            "description": "raw, x2 (times 2) or flag (true when the cell is 1).",
+            "enum": [
+              "raw",
+              "x2",
+              "flag"
+            ],
+            "examples": [
+              "raw"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "name",
+          "raw_index",
+          "transform"
+        ],
+        "type": "object",
+        "x-unit": null
+      },
+      "type": "array",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "abilities",
+    "provenance",
+    "schema_version",
+    "stat_columns"
+  ],
+  "title": "Unit form values slice",
+  "type": "object"
+}

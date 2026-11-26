@@ -38,7 +38,12 @@ export function describeEntity(entity) {
   if (entity.type === "enemy") text = `enemy ${entity.enemy_id}`;
   else if (entity.type === "unit_form") text = `unit ${entity.unit_id} form ${entity.form}`;
   else text = `unit ${entity.unit_id}`;
-  return entity.name ? `${text} (${entity.name})` : text;
+  if (entity.name) text = `${text} (${entity.name})`;
+  // A row above the unit's form count is not a listed form; a stand-in repeats the Cat's
+  // values (DECISIONS D73, D74). Same wording as the Markdown reports.
+  if (entity.type === "unit_row") text += ", not a listed form";
+  if (entity.stand_in) text += ", stand-in";
+  return text;
 }
 
 /**

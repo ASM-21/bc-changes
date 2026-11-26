@@ -105,11 +105,12 @@ expected:
 explained:
 - side: missing
   item: unit 517 form 2
-  reason: True Form shown by the wiki as new in this update. In the data the unit file already had a third
-    row (form 2) in the older version, and the update changed values in that row, so the report lists
-    it under 'Values changed' for unit 517 form 2, not as a new form (checked in the pair's detail file,
-    2026-11-11). A new form that fills an existing row is not detected as new content (docs/HUMAN_VERIFICATION.md,
-    results).
+  reason: 'True Form shown by the wiki as new in this update. In the data the unit file already had a
+    third row before the update, and the unit''s form count stays 2 in both versions: cell 2 of its nyankoPictureBookData.csv
+    row is 2 in 14.6.0 and in 14.7.0 (checked from the raw files, 2026-11-26). Under the form count rule
+    (bc-dataset D-60, D-66; DECISIONS D74), which bc-dataset uses too, the third row is not a listed form,
+    so the report does not list it as a new form; the changed values of that row are under ''Values changed''.
+    Why the picture book does not count the True Form here is not known.'
 - side: missing
   item: enemy 747
   reason: 'The data has a new row for enemy_id 747 in 14.7.0, but it is an exact copy of the t_unit.csv

@@ -17,10 +17,6 @@ def _yaml(rel: str):
     return yaml.safe_load((ROOT / rel).read_text(encoding="utf-8")) or {}
 
 
-def family_count() -> str:
-    return str(len(_json("labels/file_families.json")["families"]))
-
-
 def keyed_family_count() -> str:
     fams = _json("labels/file_families.json")["families"]
     return str(sum(1 for f in fams if f["diff_mode"] == "keyed"))
@@ -58,7 +54,6 @@ def folder_alias_count() -> str:
 
 
 CLAIMS = {
-    "family-count": family_count,
     "keyed-family-count": keyed_family_count,
     "positional-family-count": positional_family_count,
     "confirmed-label-count": confirmed_label_count,
@@ -78,14 +73,6 @@ def _pairs() -> list[dict]:
 
 def held_pairs() -> str:
     return str(sum(1 for p in _pairs() if p["status"] == "held"))
-
-
-def failed_pairs() -> str:
-    return str(sum(1 for p in _pairs() if p["status"] == "failed"))
-
-
-def pairs_total() -> str:
-    return str(len(_pairs()))
 
 
 def coverage() -> str:
@@ -238,6 +225,26 @@ def readme_example() -> str:
     return f"\n\nFrom [{p['md_path']}]({p['md_path']}):\n\n{body}\n\n"
 
 
+def crosscheck_results() -> str:
+    """One short result per filled wiki cross-check list (bc_changes.crosscheck)."""
+    from bc_changes.crosscheck import run_all
+
+    parts = []
+    for r in run_all(ROOT):
+        if r.status == "skipped":
+            continue
+        region, version = Path(r.path).stem.split("_", 1)
+        label = f"{region.upper()} {version}"
+        if r.status == "pending":
+            parts.append(f"{label} pending (its report predates the current inputs)")
+            continue
+        text = f"{label} {r.status}, {r.matched} matched"
+        if r.explained:
+            text += f", {len(r.explained)} explained"
+        parts.append(text)
+    return "; ".join(parts) if parts else "no filled list"
+
+
 def accuracy_counts() -> str:
     text = (ROOT / "docs" / "ACCURACY.md").read_text(encoding="utf-8")
     table = text.split("## Status table", 1)[1].split("\n## ", 1)[0]
@@ -252,8 +259,6 @@ def accuracy_counts() -> str:
 
 CLAIMS.update({
     "held-pairs": held_pairs,
-    "failed-pairs": failed_pairs,
-    "pairs-total": pairs_total,
     "coverage": coverage,
     "parity-versions": parity_versions,
     "parity-units": parity_units,
@@ -268,6 +273,7 @@ CLAIMS.update({
     "upstream-head": upstream_head,
     "readme-example": readme_example,
     "accuracy-counts": accuracy_counts,
+    "crosscheck-results": crosscheck_results,
 })
 
 

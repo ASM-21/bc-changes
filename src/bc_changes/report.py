@@ -91,10 +91,23 @@ def _capped(lines: list[str], header: list[str], cap: int, json_name: str) -> li
     return out + [""]
 
 
-def _entity(families: FamilyTable, names: Names, file: str, row: int) -> str:
+def _entity(families: FamilyTable, names: Names, file: str, row: int, view=None) -> str:
     fam = families.match(file)
-    return _esc(describe(named(entity_for(fam.entity_kind if fam else None, file, row),
+    return _esc(describe(named(entity_for(fam.entity_kind if fam else None, file, row, view),
                                names)))
+
+
+STAND_IN_NOTE = ("A stand-in unit file repeats the Cat's (unit 0) published values and has no "
+                 "name in this region, so it holds no real unit yet (bc-dataset's placeholder "
+                 "rule, single-source). It is not counted as a new unit. When it first gets "
+                 "values of its own, it is listed under \"New units\" and under \"Stand-in units "
+                 "filled\".")
+STAND_IN_CHANGE = {"added": "file added as a stand-in", "removed": "stand-in file removed",
+                   "now_copies_the_cat": "values now copy the Cat's"}
+FORM_COUNT_NOTE = ("A form is new when the unit's form count rises: cell 2 of its row in "
+                   "`nyankoPictureBookData.csv`, at most its file's rows (bc-dataset's rule, "
+                   "single-source). A row of a unit file above that count is shown as a row, "
+                   "not as a form.")
 
 
 def names_line(meta: dict | None) -> str:
@@ -114,10 +127,14 @@ def content_sections(content: dict, cap: int, json_name: str) -> list[str]:
                     for u in content["units_added"]],
                    ["## New units", "", "| unit_id | Name (form 0) | Evidence |",
                     "|---|---|---|"], cap, json_name)
+    out += _capped([f"| {u['unit_id']} | {_name(u['name'])} | {_esc('; '.join(u['evidence']))} |"
+                    for u in content.get("stand_ins_filled", [])],
+                   ["## Stand-in units filled", "", STAND_IN_NOTE, "",
+                    "| unit_id | Name (form 0) | Evidence |", "|---|---|---|"], cap, json_name)
     out += _capped([f"| {f['unit_id']} | {f['form']} | {_name(f['name'])} |"
                     for f in content["forms_added"]],
-                   ["## New forms of existing units", "", "| unit_id | form | Name |",
-                    "|---|---|---|"], cap, json_name)
+                   ["## New forms of existing units", "", FORM_COUNT_NOTE, "",
+                    "| unit_id | form | Name |", "|---|---|---|"], cap, json_name)
     out += _capped([f"| {e['enemy_id']} | {_name(e['name'])} | "
                     f"{'yes' if e['placeholder'] else 'no'} |" for e in content["enemies_added"]],
                    ["## New enemies", "", "A placeholder row is an exact copy of the enemy "
@@ -140,11 +157,17 @@ def content_sections(content: dict, cap: int, json_name: str) -> list[str]:
                     for e in content["enemies_removed"]],
                    ["## Removed enemies", "", "| enemy_id | Name |", "|---|---|"],
                    cap, json_name)
+    out += _capped([f"| {u['unit_id']} | {STAND_IN_CHANGE[u['change']]} | "
+                    f"{_esc('; '.join(u['evidence']))} |" for u in content.get("stand_ins", [])],
+                   ["## Stand-in units (not counted as new)", "", STAND_IN_NOTE, "",
+                    "| unit_id | Change | Evidence |", "|---|---|---|"], cap, json_name)
     return out
 
 
 def change_markdown(report: dict, json_name: str, families: FamilyTable, names: Names,
-                    cap: int = DEFAULT_CAP) -> str:
+                    cap: int = DEFAULT_CAP, views=None) -> str:
+    """`views`: the pair's (older, newer) UnitView, for the labels of unit file rows."""
+    old_v, new_v = views if views else (None, None)
     region = report["region"].upper()
     old, new = report["from"], report["to"]
     s = report["summary"]
@@ -177,6 +200,7 @@ def change_markdown(report: dict, json_name: str, families: FamilyTable, names: 
         f"| Files removed | {s['files_removed']} |",
         f"| Files changed | {s['files_changed']} |",
         f"| New units | {len(report['content']['units_added'])} |",
+        f"| Stand-in units (not counted as new) | {len(report['content'].get('stand_ins', []))} |",
         f"| New enemy rows (placeholder rows included) | "
         f"{len(report['content']['enemies_added'])} |",
         f"| Rows added (row-keyed files, including whole new files) | {s['rows_added']} |",
@@ -217,19 +241,19 @@ def change_markdown(report: dict, json_name: str, families: FamilyTable, names: 
 
     keyed = [f for f in files if f["diff_mode"] == "keyed" and f["change"] == "changed"]
     rows_added = [f"| `{f['file']}` | {r['row_index']} | "
-                  f"{_entity(families, names, f['file'], r['row_index'])} | "
+                  f"{_entity(families, names, f['file'], r['row_index'], new_v)} | "
                   f"{'yes' if r['placeholder'] else 'no'} | {_values(r['values'])} |"
                   for f in keyed for r in f["rows_added"]]
     out += _capped(rows_added, ["## Rows added", "",
                                 "| File | Row | Entity | Placeholder row | Values |",
                                 "|---|---|---|---|---|"], cap, json_name)
     rows_removed = [f"| `{f['file']}` | {r['row_index']} | "
-                    f"{_entity(families, names, f['file'], r['row_index'])} | "
+                    f"{_entity(families, names, f['file'], r['row_index'], old_v)} | "
                     f"{_values(r['values'])} |" for f in keyed for r in f["rows_removed"]]
     out += _capped(rows_removed, ["## Rows removed", "", "| File | Row | Entity | Values |",
                                   "|---|---|---|---|"], cap, json_name)
     cells = [f"| `{f['file']}` | {c['row_index']} | "
-             f"{_entity(families, names, f['file'], c['row_index'])} | {c['column']} | "
+             f"{_entity(families, names, f['file'], c['row_index'], new_v)} | {c['column']} | "
              f"{_cell(c['old'])} | {_cell(c['new'])} | {c['direction']} |"
              + (" filled placeholder |" if c["filled_placeholder"] else " |")
              for f in keyed for c in f["cells"]]
@@ -257,8 +281,9 @@ def change_markdown(report: dict, json_name: str, families: FamilyTable, names: 
 
 
 def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: Names,
-                    cap: int = DEFAULT_CAP) -> str:
+                    cap: int = DEFAULT_CAP, views=None) -> str:
     """Markdown for a full parity report (with row-level lists)."""
+    va = views[0] if views else None
     a, b = report["ahead"], report["behind"]
     s = report["summary"]
     ent = report["entities_only_in_ahead"]
@@ -291,6 +316,8 @@ def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: 
         f"| Files only in {b['region']} data | {s['files_only_in_behind']} |",
         f"| Rows only in {a['region']} data (row-keyed files) | {s['rows_only_in_ahead']} |",
         f"| Placeholder rows left out | {s['placeholder_rows_excluded']} |",
+        f"| Stand-in units left out | {s.get('stand_in_units_excluded', 0)} |",
+        f"| Values of stand-in units left out | {s.get('stand_in_values_excluded', 0)} |",
         f"| Rows only in {b['region']} data (row-keyed files) | {s['rows_only_in_behind']} |",
         f"| Same row, different value (both have the column) | {s['cells_different']} |",
         f"| Same row, column in one region only | {s['cells_one_side_only']} |",
@@ -303,8 +330,8 @@ def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: 
                     "| unit_id | Name (form 0) | Evidence |", "|---|---|---|"], cap, json_name)
     out += _capped([f"| {f['unit_id']} | {f['form']} | {_name(f['name'])} |"
                     for f in ent["forms"]],
-                   [f"## Forms only in {a['region']} data", "", "| unit_id | form | Name |",
-                    "|---|---|---|"], cap, json_name)
+                   [f"## Forms only in {a['region']} data", "", FORM_COUNT_NOTE, "",
+                    "| unit_id | form | Name |", "|---|---|---|"], cap, json_name)
     out += _capped([f"| {e['enemy_id']} | {_name(e['name'])} |" for e in ent["enemies"]],
                    [f"## Enemies only in {a['region']} data", "", "| enemy_id | Name |",
                     "|---|---|"], cap, json_name)
@@ -313,13 +340,14 @@ def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: 
     out += _capped(only_a, [f"## Files only in {a['region']} data", "",
                             "| File | How compared | Rows |", "|---|---|---|"], cap, json_name)
     rows = [f"| `{f['file']}` | {r['row_index']} | "
-            f"{_entity(families, names, f['file'], r['row_index'])} | {_values(r['values'])} |"
+            f"{_entity(families, names, f['file'], r['row_index'], va)} | "
+            f"{_values(r['values'])} |"
             for f in report["files_rows_differ"] for r in f["rows_only_in_ahead"]]
     out += _capped(rows, [f"## Rows only in {a['region']} data", "",
                           "| File | Row | Entity | Values |", "|---|---|---|---|"],
                    cap, json_name)
     diffs = [f"| `{f['file']}` | {c['row_index']} | "
-             f"{_entity(families, names, f['file'], c['row_index'])} | {c['column']} | "
+             f"{_entity(families, names, f['file'], c['row_index'], va)} | {c['column']} | "
              f"{_cell(c['ahead_value'])} | {_cell(c['behind_value'])} |"
              for f in report["files_rows_differ"] for c in f["cells"]]
     out += _capped(diffs, ["## Same row, different value or column in one region only", "",
@@ -327,6 +355,17 @@ def parity_markdown(report: dict, json_name: str, families: FamilyTable, names: 
                            "file is narrower, which is a format difference, not a value.", "",
                            f"| File | Row | Entity | Column | {a['region']} | {b['region']} |",
                            "|---|---|---|---|---|---|"], cap, json_name)
+    yes = lambda flag: "yes" if flag else "no"  # noqa: E731
+    out += _capped([f"| {u['unit_id']} | {_name(u['name'])} | {yes(u['ahead'])} | "
+                    f"{yes(u['behind'])} | {u['values_left_out']} |"
+                    for u in report.get("stand_in_units", [])],
+                   ["## Stand-in units left out", "", STAND_IN_NOTE.replace(
+                       " When it first gets values of its own, it is listed under \"New units\" "
+                       "and under \"Stand-in units filled\".",
+                       " Its rows are left out here, in both regions."), "",
+                    f"| unit_id | Name (form 0) | Stand-in in {a['region']} | Stand-in in "
+                    f"{b['region']} | Values left out |", "|---|---|---|---|---|"],
+                   cap, json_name)
     only_b = [f"| `{f['file']}` | {f['diff_mode']} | {f['rows']} |"
               for f in report["files_only_in_behind"]]
     out += _capped(only_b, [f"## Files only in {b['region']} data", "",

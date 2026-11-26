@@ -99,6 +99,59 @@ def columns_slice(registry_path: Path, *, source_commit: str, expected_sha256: s
     }
 
 
+UNIT_FILE = "DataLocal/unitNNN.csv"
+UNIT_STATS_TABLE = "unit_form_stats"
+
+
+def unit_rule_slice(registry_path: Path, *, source_commit: str, expected_sha256: str | None,
+                    vendored_on: str, source_tag: str | None = None) -> dict:
+    """labels/unit_rule.json: the values bc-dataset publishes for a unit form, which its
+    placeholder rule compares with unit 0's (bc-dataset D-61, D-66; DECISIONS D73): the
+    stat columns of `unit_form_stats` read from one raw index of `unitNNN.csv`, with their
+    transforms, and the unit abilities with their rules and parameters."""
+    digest = sha256_file(registry_path)
+    if expected_sha256 and digest != expected_sha256:
+        raise VendorError(f"{registry_path}: sha256 {digest} does not match the expected "
+                          f"{expected_sha256}")
+    data = yaml.safe_load(registry_path.read_text(encoding="utf-8")) or {}
+    stats = [{"name": c["name"], "raw_index": c["raw_index"],
+              "transform": c.get("transform") or "raw"}
+             for c in data.get("columns") or []
+             if c.get("table") == UNIT_STATS_TABLE and c.get("raw_file") == UNIT_FILE
+             and isinstance(c.get("raw_index"), int) and not isinstance(c["raw_index"], bool)]
+    allowed = {"raw", "x2", "flag"}
+    if not stats or any(c["transform"] not in allowed for c in stats):
+        raise VendorError(f"{registry_path}: unit stat columns missing or with a transform "
+                          f"other than {sorted(allowed)}")
+    abilities = []
+    for ab in data.get("abilities") or []:
+        params = {}
+        for name, spec in (ab.get("params") or {}).items():
+            if spec.get("transform", "raw") not in ("raw", "div4"):
+                raise VendorError(f"ability {ab['ability']}: parameter transform "
+                                  f"{spec.get('transform')!r} is not raw or div4")
+            params[name] = {"raw_index": spec["raw_index"],
+                            "transform": spec.get("transform", "raw")}
+        when = ab.get("when")
+        abilities.append({
+            "ability": ab["ability"], "kind": ab["kind"], "params": params,
+            "present": {"raw_index": ab["present"]["raw_index"], "rule": ab["present"]["rule"]},
+            "when": ({"raw_index": when["raw_index"], "rule": when["rule"]} if when else None),
+        })
+    note = (f"Vendored from bc-dataset registry/columns.yml at commit {source_commit[:7]}: "
+            f"{len(stats)} stat columns of unitNNN.csv and {len(abilities)} unit abilities, "
+            "the values bc-dataset publishes for a form. Used only to tell stand-in units "
+            "(DECISIONS D73); no value is relabeled with them.")
+    return {
+        "abilities": abilities,
+        "provenance": {"note": note, "sha256": digest, "source_commit": source_commit,
+                       "source_repo": DATASET_REPO, "source_tag": source_tag,
+                       "vendored_on": vendored_on},
+        "schema_version": SCHEMA_VERSION,
+        "stat_columns": stats,
+    }
+
+
 def _read_names_rows(release: Path) -> list[dict]:
     """Rows of the names table from a release zip or an unpacked release folder."""
     if release.is_file():

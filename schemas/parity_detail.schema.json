@@ -103,6 +103,7 @@
                   "enemy_id": 0,
                   "form": 1,
                   "name": "(a name)",
+                  "stand_in": false,
                   "type": "unit_form",
                   "unit_id": 42
                 }
@@ -121,7 +122,7 @@
                   "x-unit": null
                 },
                 "form": {
-                  "description": "Form index (row of unitNNN.csv: 0 normal, 1 evolved, 2 true, 3 ultra), or null.",
+                  "description": "Form index (row of unitNNN.csv: 0 normal, 1 evolved, 2 true, 3 ultra) for a listed form; null for a unit_row, a unit or an enemy.",
                   "examples": [
                     1
                   ],
@@ -143,10 +144,22 @@
                   ],
                   "x-unit": null
                 },
+                "stand_in": {
+                  "description": "For a row of a unit stats file: true when the unit is a stand-in on that row's side, a file that repeats the Cat's published values and has no name (bc-dataset's placeholder rule, single-source, DECISIONS D73); false when it is not. Null for other rows (not checked). Written from report format 10 on.",
+                  "examples": [
+                    false
+                  ],
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
                 "type": {
-                  "description": "unit_form: a row of a unit stats file. unit: a row of a file keyed by unit_id. enemy: a row of the enemy table.",
+                  "description": "unit_form: a row of a unit stats file that is a listed form. unit_row: a row of a unit stats file at or above the unit's form count, so not a listed form (DECISIONS D74). unit: a row of a file keyed by unit_id. enemy: a row of the enemy table.",
                   "enum": [
                     "unit_form",
+                    "unit_row",
                     "unit",
                     "enemy"
                   ],
@@ -311,6 +324,7 @@
                   "enemy_id": 0,
                   "form": 1,
                   "name": "(a name)",
+                  "stand_in": false,
                   "type": "unit_form",
                   "unit_id": 42
                 }
@@ -329,7 +343,7 @@
                   "x-unit": null
                 },
                 "form": {
-                  "description": "Form index (row of unitNNN.csv: 0 normal, 1 evolved, 2 true, 3 ultra), or null.",
+                  "description": "Form index (row of unitNNN.csv: 0 normal, 1 evolved, 2 true, 3 ultra) for a listed form; null for a unit_row, a unit or an enemy.",
                   "examples": [
                     1
                   ],
@@ -351,10 +365,22 @@
                   ],
                   "x-unit": null
                 },
+                "stand_in": {
+                  "description": "For a row of a unit stats file: true when the unit is a stand-in on that row's side, a file that repeats the Cat's published values and has no name (bc-dataset's placeholder rule, single-source, DECISIONS D73); false when it is not. Null for other rows (not checked). Written from report format 10 on.",
+                  "examples": [
+                    false
+                  ],
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
                 "type": {
-                  "description": "unit_form: a row of a unit stats file. unit: a row of a file keyed by unit_id. enemy: a row of the enemy table.",
+                  "description": "unit_form: a row of a unit stats file that is a listed form. unit_row: a row of a unit stats file at or above the unit's form count, so not a listed form (DECISIONS D74). unit: a row of a file keyed by unit_id. enemy: a row of the enemy table.",
                   "enum": [
                     "unit_form",
+                    "unit_row",
                     "unit",
                     "enemy"
                   ],
