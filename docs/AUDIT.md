@@ -1,3 +1,133 @@
+# Delta audit 3: e824e33..HEAD, before going public
+
+Independent delta audit of the changes made after delta audit 2 (last audited head `e824e33`), by a fresh session that did not build this repo, run 2026-11-27 (UTC) in a cloud sandbox, with one pause for a usage limit. Scope: `e824e33..c090700`, 7 commits, which carry out Andrew's decisions of 2026-11-25: the four held 14.3 to 14.4 pairs accepted on the orchestrator's pre-check (D72), stand-in units as bc-dataset's D-61 (D73, Q18), forms from the picture book count bounded by the file's rows (D74, Q19), one scheduled run a day (D75), report format 10 and its full live rebuild in GitHub Actions run 45912475276 (D77, D78), and file names instead of build-machine paths in the vendored inputs (D79). Every "done", "matches" and "passes" in the repo was treated as unverified. The repo after this audit is at the commit that adds this section.
+
+## Summary
+
+**Verdict: push after the listed fixes.** The code fixes are committed. One step is left, and it needs the live source: run the live workflow once with `--rebuild` and apply its patch unchanged. It should change exactly 8 output files, the four history reports that miss True Forms (major 1), besides the run's own files in `out/live-changes/` (docs/LAUNCH_CHECKLIST.md, "Outputs"). Then tag `v1.0.0` and push.
+
+| Severity | Found | Fixed | Open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 1 | 1 in code; the four reports wait for the rebuild | 0 |
+| Minor | 3 | 2 | 1 |
+
+Top risks:
+
+1. **15 True Forms are missing from four published history reports (major 1, fixed in code, outputs wait for the rebuild).** When the picture book count rose while the unit file changed only from CRLF to LF, the pair build never read the count. Affected: EN 12.0.0 to 12.1.0 (Savior Mystica CC, unit 188; Nameless Eyewaltz CC, 506), EN 12.6.1 to 12.7.0 (Crystal Li'l Gau Gau, 67), KR 12.6.1 to 12.7.0 (units 26, 66 to 69) and TW 12.6.1 to 12.7.0 (26, 66 to 69, 160, 161), each form 2. A player or wiki editor reading those reports would not see these True Forms under "New forms of existing units". A scheduled run will not correct them, because their inputs did not change.
+2. **Public readers met names they cannot look up (minor 2, fixed).** "The orchestrator" and `captures/...` files appear in four published reports, `data/` and the docs, with nothing saying what they are or that they are private.
+
+What held up:
+
+- Run apply: run 45912475276's `repo.patch` (sha256 `6e59f092...b9bd8b8f`, as recorded) passes `git apply --check` on `51a8017`, and the tree it gives equals `851a0fd` in every path except `out/live-changes/`. The 12 files there are byte-equal to the run folder (`repo.patch` itself is not committed). 1,881 file diffs, 10 of them deletions: the parity detail files of JP 497 to 500 and 740 to 745. `changed_files.txt` adds up: 1,781 M, 10 D, 8 new single files and 4 new folders (91 files: en 22, jp 19, kr 22, tw 28), with 9 of the M lines being run logs the patch leaves out. `851a0fd..c090700` touches no report output (README changes only in the wording around its claim markers). Nothing was hand-edited.
+- A history-only build at `c090700` from BCData's GitHub copy at `ce139aa`, in a scratch clone, reproduces all 112 history pairs byte for byte (2,567 files).
+- The accepted pairs' entries say truthfully what they rest on: the orchestrator's pre-check and Andrew's acceptance, with no claim that Andrew compared the files himself. Re-derived line by line from the eight raw files with this audit's own parser: in all four pairs 799 common lines, 788 changed, 0 changed cell counts, 788 with column 14 changed, 12 lines added and the same 11 unchanged lines (units 0, 729, 732, 734, 739, 755, 761, 764, 770, 775 and 782). The ordinary edits are on units 76, 623, 723 and 776 (EN), 76, 623 and 723 (JP), 76, 342, 375, 623, 635, 689, 723 and 726 (KR), and 76, 342, 375, 623, 635, 689 and 723 (TW). Each report's `unitbuy.csv` cell records equal the raw changed cells exactly (807, 806, 815 and 812).
+- Stand-in and form rules against bc-dataset's own code (`f48d1eb`, the vendored commit) on 22 history versions from the GitHub copy: EN 14.2.0, 14.3.0, 14.4.0, 14.7.0; KR and TW 14.3.0, 14.4.0; JP 11.8.0, 11.9.0, 11.10.0, 13.2.0, 13.3.0, 13.4.0, 13.7.1, 14.0.0, 14.1.0, 14.1.1, 14.3.3, 14.4.0, 14.7.2, 15.0.0. On the 15 versions bc-dataset can build (JP 14.0.0 on, and all EN, KR, TW ones), its `build_region` with that version's own name files gives the same stand-in sets and the same form count for all 11,967 units. On the 7 older JP versions its full build stops on a `Map_option.csv` layout it does not know, so its unit loop was run with its own functions: the sets and all counts agree in 6 (16,981 units over the 22 versions). The seventh is JP 11.9.0 (observation below).
+- Across all 112 history pairs, every change of a stand-in set is reported, as a stand-in added or as a filled stand-in, including the 18 pairs where the Cat's `unit001.csv` changed. A unit that turns real reads as added: JP 11.9.0 to 11.10.0 lists 677 to 679 under "New units" and "Stand-in units filled", and so do 758 (JP 14.0.0), 778 (JP 14.1.1) and 810 (JP 15.0.0).
+- Live pairs: the form changes the live reports list add up, unit by unit, to bc-dataset's `form_count` at EN, KR and TW 15.6.1 and JP 15.7.2 minus the count at the history's newest version (EN 13, JP 14, KR 13, TW 13 net forms; 0 units differ). So major 1 does not reach the live pairs.
+- Schedule: `update.yml` runs once a day (`41 17 * * *`) with one `fetch --live`; bc-dataset's `build.yml` runs at `41 5 * * *`; no other suite workflow reads the Forgejo.
+- Folder stamp (delta audit 2 minor 7): all 224 history sides now name a commit and folder whose `DataLocal` tree is the stated `datalocal_tree`.
+- D79: `bc-changes vendor --inputs docs/inputs/bc-dataset --releases <the dist folder>` changes nothing, and `tests/test_public_ready.py` fails when a build-machine path is put back into a tracked file.
+- The parity fix `8fbf3ab`: its test fails when the fix is reverted.
+
+Observations that are not findings:
+
+- JP 11.9.0 units 677 to 679 (World Trigger collaboration). Their unit files copy the Cat's published values, and so do their name files: `Unit_Explanation678_ja.csv` to `680` hold the Cat's names (ネコ, ネコビルダー, ネコモヒカン). bc-dataset's rule, given that version's names, would call them real units named after the Cat. bc-changes skips the name half before the region's newest version (D73), calls them stand-ins and lists them as new in 11.10.0, when they get values of their own; that is the better reading. bc-dataset cannot build JP 11.9.0 (those three files have Shift_JIS comments and its `Map_option.csv` layout is unknown to it), so the two tools publish nothing different.
+- A unit with no picture book row takes its count from `unitbuy.csv` (D74). If its evolution cells changed while its unit file stayed the same, the count would not be read. This does not happen in the 112 history pairs or, by the chain check above, in the live ones.
+
+## Fixes made
+
+| Commit | Severity | Fix | Test |
+|---|---|---|---|
+| `65a2593` | major 1 | The pair build reads the form count of every unit whose picture book row differs and whose file is on both sides, also when the file's content id differs but its text is equal after normalization. The second live batch keeps the same-content rule. The four reports change only with the live rebuild (D80). | `tests/test_units.py::test_a_rising_form_count_is_listed_when_the_file_changes_only_in_line_endings` |
+| `a5ebb76` | minor 2 | The top of DECISIONS.md and HUMAN_VERIFICATION.md says who the orchestrator is, that bc-suite-wip and the captures are private, and where their results are restated (D81). `data/accepted_mass_changes.yml` is left as it is, because it is a build input: any edit, even a comment, changes every pair's fingerprint. | `tests/test_public_ready.py::test_names_a_public_reader_cannot_look_up_are_explained` |
+| this commit | minor 3 | LAUNCH_CHECKLIST said "Outputs: done" and knew only bc-dataset's Audit 4. It now gives the rebuild step with its expected 8 files, tags after it, and records bc-dataset's Audit 5 (`63c1dd8`): since `a06b9be` that repo changed only stage, stage restriction and unit group columns and wording, not the unit rule, IDs or names. | docs only (the claim checks in `make verify` still pass) |
+
+Each new test was run against the code without its fix and failed, then passed with it.
+
+## Findings
+
+### Major 1. True Forms from the picture book count were not listed when the unit file changed only in its line endings (fixed in code, `65a2593`; outputs wait for the rebuild)
+
+Evidence: for every history pair, this audit computed every unit's form count on both sides with the repo's own `UnitView` and compared the rises with the report's `forms_added`. 108 pairs agree. In 4 pairs, 15 rises are not listed. In each case the picture book cell rose from 2 to 3, the unit file has 3 rows on both sides, and its content id differs while its text is equal after normalization. For example, EN 12.6.1 `unit068.csv` has CRLF line endings and 12.7.0 has LF. `content_of` read a count only for units whose file is in the report's file list, or for those `picture_book_changed_units` returned, which required the same content id on both sides. These files were neither. The prediction for the rebuild: a history-only build with the fix changes exactly the 8 files of the four reports (only `content.forms_added` and the "New forms of existing units" table), and the other 2,559 history files are byte-identical. Parity is not affected, since it reads the count of every unit file whose content id differs.
+
+Reproduce: revert `65a2593`'s change to `src/bc_changes/build.py` and run its test.
+
+### Minor 2. Names a public reader cannot look up (fixed, `a5ebb76`)
+
+The four accepted reports say "the orchestrator's line-by-line pre-check ... (captures/2026-11-19-held-pairs-precheck.md, in the suite folder)". `data/crosscheck/`, `data/release_dates.yml`, a golden case and the docs cite other captures. bc-dataset's audit 5 found and fixed the same (its A5-m4). The pre-check's numbers were already restated in D72, and every edit it found is listed in the reports.
+
+### Minor 3. LAUNCH_CHECKLIST out of date (fixed, the commit that adds this section)
+
+See the table above.
+
+### Minor 4. The stand-in sentence in reports says more than the rule checks (open, wording)
+
+Every report with a stand-in section says a stand-in "has no name in this region". Before the region's newest version the name half is not checked (D73, and HOW_TO_READ_A_DIFF says so). JP 11.8.0 to 11.9.0 lists 677 to 679 as stand-ins while its JSON gives them names from the newest names table. A fix is a template change, and every report with that section would change, so it belongs with the next report format. Suggested wording: "repeats the Cat's (unit 0) published values (and, at the region's newest version, has no name)".
+
+Carried over, still open: delta audit 2 minor 9 (every run fetches all of HEAD's trees; D76), and the cosmetic minors listed there.
+
+## Step 1: fresh clone, `make verify`, `make ship-check`
+
+| Commit | Command | Result |
+|---|---|---|
+| `c090700` | `make verify` | pass: ruff clean, 312 passed and 2 skipped, 5 node tests, 17 schemas over 3,335 data files, dictionary current, 41 claims and 14 caveats, 3 console examples, site offline, social preview |
+| `c090700` | `make ship-check` | pass |
+| final | both | pass (314 passed, 2 skipped) |
+
+Clones were made with `git clone` of the local repo into the audit's scratch folder. From a fresh clone, the README's commands work as a stranger would run them: `uv sync`, `bc-changes crosscheck` (three `ok_explained` lines, as the README claim says), `bc-changes fetch --dest DIR` against the GitHub copy, and `bc-changes build --source DIR` without `--live`, which stops with exit code 1, says why and writes nothing. `pip install git+...@v1.0.0` works once the tag exists (LAUNCH_CHECKLIST).
+
+## Step 2: each commit in `e824e33..c090700`
+
+| Commit | Does what it says | Notes |
+|---|---|---|
+| `eb447d4` D72, D75 | yes: four entries, truthful (above); cron once a day | the reason text cites a private capture (minor 2) |
+| `d0ffb57` D73, D74, D76, D77 | yes, except major 1: the rules match bc-dataset's code on 21 of 22 versions and the 22nd is the observation above; folder stamp fixed (224 of 224 sides) | the builder's own check of D73 left names out on both sides; this audit compared with that version's names |
+| `8fbf3ab` | yes; its test fails without the fix | |
+| `51a8017` | docs | |
+| `851a0fd` D78 | yes: the run's patch, unchanged, plus its 12 files | |
+| `5c5ac8e` D79 | yes: vendor rerun changes nothing; the test catches a planted path | the markers cover this sandbox's paths and session links only |
+| `c090700` | docs | LAUNCH_CHECKLIST, minor 3 |
+
+## Step 3: re-derived lines
+
+Method. `<scratch>/tools/sample.py` reads only the committed outputs of the history pairs and draws with `random.Random(f"20261127:{stratum}")`: **seed 20261127**. `<scratch>/tools/rederive.py` reads the raw files from BCData's GitHub copy (`git show <commit>:<folder>/DataLocal/<file>`, after checking the stated `datalocal_tree`) with its own parser: strip a BOM, unify line endings, cut at `//` on bytes, split, trim, drop trailing empty cells, drop blank lines at the end. It imports nothing from this repo. For "copies the Cat" it uses bc-dataset's own `_apply` and `ability_rows` (registry at `f48d1eb`), because the claimed rule is bc-dataset's. All 14 lines match.
+
+| # | Stratum (population) | Line | Raw upstream | Result |
+|---|---|---|---|---|
+| L01 | new unit (536) | JP 14.5.1 to 14.6.0, unit 818 | `unit819.csv` new; `unitbuy` and `unitlevel` 817 to 823 rows; does not copy the Cat | match |
+| L02 | new unit | EN 14.2.0 to 14.3.0, unit 787 | `unit788.csv` new; 787 to 799 rows; does not copy the Cat | match |
+| L03 | new form, row added (69) | KR 13.0.0 to 13.1.0, unit 304 form 3 | picture book 3 to 4; file 3 to 4 rows | match |
+| L04 | new form by count (243) | JP 13.0.0 to 13.1.1, unit 222 form 2 | picture book 2 to 3; file 3 rows on both sides | match |
+| L05 | new form by count | TW 12.7.0 to 13.0.0, unit 554 form 2 | picture book 2 to 3; 3 rows on both sides | match |
+| L06 | new form by count, file unchanged | EN 11.8.0 to 11.9.0, unit 482 form 2 (a True Form found only by the count) | picture book 2 to 3; `unit483.csv` the same | match |
+| L07 | stand-in added (15) | JP 13.2.0 to 13.3.0, unit 744 | `unit745.csv` new; its 2 listed forms copy the Cat's (Cat has 3) | match |
+| L08 | stand-in added | TW 14.2.0 to 14.3.0, unit 788 | `unit789.csv` new; 2 forms copy the Cat's | match |
+| L09 | stand-in filled (6) | JP 14.1.0 to 14.1.1, unit 778 | copies the Cat in 14.1.0, not in 14.1.1 | match |
+| L10 | accepted pair, column 14 (3,152) | KR 14.3.0 to 14.4.0, `unitbuy.csv` row 278 col 14 | 1200 to 1523000; the only cell changed on the line | match |
+| L11 | accepted pair, other column (88) | TW 14.3.0 to 14.4.0, row 76 col 41 | 0 to 170; line also changes cols 14, 24, 26, 38 to 44, 55 | match |
+| L12 | accepted pair, other column | KR 14.3.0 to 14.4.0, row 723 col 27 | 0 to 1000000; line also changes cols 14, 23, 25, 28 to 31 | match |
+| L13 | unit row above the count (678) | EN 12.6.1 to 12.7.0, `unit723.csv` row 2 (new file) | picture book 2, so row 2 is not a form; 109 values | match |
+| L14 | unit row above the count | JP 12.4.0 to 12.5.1, `unit715.csv` row 2 (new file) | picture book 2; 109 values | match |
+
+Not repeated here: the bc-dataset value cross-check of docs/LIVE_DATA.md "Runs" (18,588 values) and any re-derivation from the live Forgejo files, which this sandbox cannot reach. The live pairs were checked through the chain check above.
+
+## Step 4: public-readiness sweep
+
+| Check | Result |
+|---|---|
+| Secrets | none: no token, key or private key pattern in tracked files (ship-check's own scan passes too) |
+| Personal data | only the author's name, GitHub handle, noreply address and ORCID (CITATION.cff, CLAUDE.md), as the identity block sets |
+| Build-machine paths and session links in current files | none (`tests/test_public_ready.py`); session links appear only in commit trailers |
+| Commit addresses | all 74 commits (and the new ones) authored and committed by Andrew Morrissey, `77601626+ASM-21@users.noreply.github.com`; one branch, no tags |
+| Non-affiliation text | verbatim in README, NOTICE, docs/TAKEDOWN.md, the site footer and all 162 Markdown reports |
+| docs/TAKEDOWN.md | present: prompt removal, a GitHub issue or the maintainer's profile |
+| NOTICE | upstream table with pins and licence status; fieryhenry's statement quoted; the suite's two Forgejo reads a day |
+| fieryhenry's credit, in the words he suggested | README, NOTICE, docs/LIVE_DATA.md, docs/UPSTREAM.md, `data/source.yml`, the site footer and the footer of all 162 Markdown reports |
+| README links and commands | every relative link in README and docs resolves; commands checked in Step 1 |
+| docs/LAUNCH_CHECKLIST.md | out of date, fixed (minor 3) |
+| Private names | "the orchestrator" and the captures, fixed (minor 2) |
+
 # Delta audit 2: bd1c9ea..HEAD (live data)
 
 Independent delta audit of the changes made after the last audited head `bd1c9ea`, by a fresh session that did not build this repo, run 2026-11-20 to 2026-11-25 (UTC) in a cloud sandbox, with pauses for usage limits. Scope: `bd1c9ea..2386ab6`, 14 commits: the wiki checks (D66), the Forgejo live source and report format 8 (D67), the two live runs applied (D68, D71), the claim producer fixes (D69), and the re-vendored bc-dataset `f48d1eb` names and labels with the parser parity notes (D70). Every "done", "verified", "matches" and "passes" in the repo was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks below. The repo after this audit is at the commit that adds this section.

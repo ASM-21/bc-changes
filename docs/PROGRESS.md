@@ -2,6 +2,22 @@ Status: STAGE 3 COMPLETE
 
 # PROGRESS
 
+## Delta audit 3 of `e824e33..c090700`, before going public, complete on 2026-11-27
+
+Fresh session: docs/AUDIT.md, section "Delta audit 3: e824e33..HEAD, before going public". Verdict: push after the listed fixes. Findings: 0 blocker; 1 major, fixed in code (`65a2593`, D80: 15 True Forms from the picture book count missing from four history reports, EN 12.0.0 to 12.1.0 and EN, KR and TW 12.6.1 to 12.7.0, where the unit file changed only in its line endings); 3 minor (2 fixed: `a5ebb76`, D81, who the orchestrator is and that the captures are private; the AUDIT commit, LAUNCH_CHECKLIST; 1 open: the stand-in sentence in reports, for the next report format). 14 of 14 sampled lines (seed 20261127) re-derived from the GitHub copy's raw files match. Run 45912475276's patch equals `851a0fd`; a history-only build at `c090700` reproduces all 112 history pairs byte for byte; the stand-in and form rules agree with bc-dataset's own code on 21 of 22 history versions (the 22nd, JP 11.9.0, is an observation, not a defect). `make verify` and `make ship-check` pass from a fresh clone of the AUDIT commit.
+
+Next: the live rebuild D80 needs, then the tag and the push. (1) The orchestrator runs `bcchanges-live.yml` from this branch with `--rebuild`, as for D78. Expect every exit code 0 and, against `8644713`, exactly 8 changed output files: `changes/en/12.0.0__12.1.0`, `changes/en/12.6.1__12.7.0`, `changes/kr/12.6.1__12.7.0` and `changes/tw/12.6.1__12.7.0` (.json and .md; only `content.forms_added` and the "New forms of existing units" table), besides the run's own files in `out/live-changes/`. (2) A builder applies it unchanged as docs/LIVE_DATA.md says, records the run under "Runs" and as a decision, and checks those 15 forms. (3) Andrew: LAUNCH_CHECKLIST.md (tag `v1.0.0` after the rebuild, then push).
+
+Resume prompt: Apply the `--rebuild` live run that DECISIONS D80 asks for, the way D78 applied run 45912475276: patch unchanged after `git apply --check`, `changed_files.txt` checked, the run recorded in docs/LIVE_DATA.md "Runs" and in a decision, LAUNCH_CHECKLIST "Outputs" and this file updated. Any change beyond the 8 expected files (plus `out/live-changes/`) needs an explanation before it is committed (the Forgejo may have moved past `8644713`). Then `make verify` and `make ship-check` from a fresh clone.
+
+### Commits since `c090700`
+
+| Commit | What |
+|---|---|
+| `65a2593` | Form counts read for every unit whose picture book row differs, also when its file changed only in line endings; test (D80). |
+| `a5ebb76` | DECISIONS and HUMAN_VERIFICATION say who the orchestrator is and that the captures are private; test (D81). |
+| AUDIT commit | docs/AUDIT.md delta audit 3; D80, D81; LAUNCH_CHECKLIST; CHANGELOG; this file. |
+
 ## After delta audit 2: Andrew's decisions and the format 10 rebuild (builder, 2026-11-25 to 2026-11-27)
 
 Last audited head: `e824e33`, the commit that added delta audit 2's section to docs/AUDIT.md. Changes since then, each with its decision (docs/AUDIT.md, "Post-audit changes (after delta audit 2)"):
