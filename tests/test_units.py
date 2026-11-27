@@ -163,6 +163,26 @@ def test_a_rising_form_count_lists_a_form_and_rows_above_are_rows():
     assert "unit 1, not a listed form" in md
 
 
+def test_a_rising_form_count_is_listed_when_the_file_changes_only_in_line_endings():
+    # Delta audit 3: in EN 12.0.0 to 12.1.0, EN, KR and TW 12.6.1 to 12.7.0 the picture book
+    # count rose while the unit file changed only from CRLF to LF (EN 12.7.0 unit 67). The
+    # file's content id differed, so it was not a same-content extra unit, and its text was
+    # equal, so it was not a changed file: 15 forms were not listed. SYNTHETIC values.
+    three = "300,30,0,0,0,1\n310,31,0,0,0,1\n320,32,0,0,0,1\n"
+    crlf = three.replace("\n", "\r\n")
+    out = _pair({**files(u002=crlf), "nyankoPictureBookData.csv": book(2, 2)},
+                {**files(u002=three), "nyankoPictureBookData.csv": book(2, 3)})
+    assert "unit002.csv" not in {f["file"] for f in out.report["files"]}
+    assert [(f["unit_id"], f["form"]) for f in out.report["content"]["forms_added"]] == [(1, 2)]
+    out = _pair({**files(u002=three), "nyankoPictureBookData.csv": book(2, 3)},
+                {**files(u002=crlf), "nyankoPictureBookData.csv": book(2, 2)})
+    assert [(f["unit_id"], f["form"]) for f in out.report["content"]["forms_removed"]] == [(1, 2)]
+    # The second live batch still asks only for unit files the first batch did not fetch.
+    views = out.views
+    assert picture_book_changed_units(*views) == set()
+    assert picture_book_changed_units(*views, same_file_only=False) == {1}
+
+
 def test_a_count_the_rule_cannot_read_fails_the_pair():
     three = "300,30\n310,31\n320,32\n"
     out = _pair({**files(u002=three), "nyankoPictureBookData.csv": book(2, 2)},

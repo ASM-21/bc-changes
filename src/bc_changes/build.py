@@ -204,7 +204,7 @@ def build_pair(old: Snapshot, new: Snapshot, ctx: Context,
     views = (ctx.unit_view(old), ctx.unit_view(new))
     try:
         content = content_of(d.files, ctx.families, names, views,
-                             picture_book_changed_units(*views))
+                             picture_book_changed_units(*views, same_file_only=False))
         _label_units(d.files, ctx.families, views)
     except RuleError as exc:
         out.status, out.reasons = "failed", [str(exc)]

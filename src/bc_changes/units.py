@@ -248,10 +248,17 @@ def context_oids(snap: Snapshot) -> set[str]:
     return {snap.files[n] for n in CONTEXT_FILES if n in snap.files}
 
 
-def picture_book_changed_units(old: UnitView, new: UnitView) -> set[int]:
-    """Units whose picture book row differs between two snapshots and whose unit file is
-    the same content on both sides: their form count can change without the file changing,
-    so the file must be read too (the second live batch, D74)."""
+def picture_book_changed_units(old: UnitView, new: UnitView,
+                               same_file_only: bool = True) -> set[int]:
+    """Units whose picture book row differs between two snapshots and whose unit file is on
+    both sides: their form count can change without the file changing.
+
+    With `same_file_only` (the default), only units whose unit file is the same content on
+    both sides: the first live batch did not fetch those files, so the second must (D74).
+    A pair's content needs every such unit (same_file_only=False): a file whose content id
+    differs but whose text is equal after normalization (only line endings or comments
+    changed) is not a changed file either, so its count would not be read otherwise (delta
+    audit 3: 15 forms in EN 12.0.0 to 12.1.0 and EN, KR and TW 12.6.1 to 12.7.0)."""
     a, b = old.table(PICTURE_BOOK_FILE) or [], new.table(PICTURE_BOOK_FILE) or []
     out = set()
     for uid in range(max(len(a), len(b))):
@@ -260,8 +267,11 @@ def picture_book_changed_units(old: UnitView, new: UnitView) -> set[int]:
         if ra is not None and rb is not None and nz.rows_equal(ra, rb):
             continue
         name = unit_file(uid)
-        if name in old.snap.files and old.snap.files.get(name) == new.snap.files.get(name):
-            out.add(uid)
+        if name not in old.snap.files or name not in new.snap.files:
+            continue
+        if same_file_only and old.snap.files[name] != new.snap.files[name]:
+            continue
+        out.add(uid)
     return out
 
 
