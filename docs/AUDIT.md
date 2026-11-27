@@ -216,7 +216,7 @@ Items for a browser: none left. The site check above ran in Chromium here.
 
 ## Appendix: scripts
 
-Kept in the audit's scratch folder, not in the repo: `/home/claude/scratch/delta-bc-changes/rederive/`. The scripts are `sample.py`, `make_requests.py`, `bcchanges_delta2.py` (runner copy in `audit/`, as committed to the suite's runner at `24c77e3`), `layout_history.py`, `compare.py` and `bcds_crosscheck.py`. Run as:
+Kept in the audit's scratch folder (its `rederive/` subfolder), not in the repo; the build-machine path is left out (D79). The scripts are `sample.py`, `make_requests.py`, `bcchanges_delta2.py` (runner copy in `audit/`, as committed to the suite's runner at `24c77e3`), `layout_history.py`, `compare.py` and `bcds_crosscheck.py`. Run as:
 
 ```
 python3 -I sample.py <bc-changes checkout> 20261125 sample.json

@@ -244,6 +244,26 @@ def cmd_lag(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _release_asset(tag: str, asset: dict, releases: Path) -> Path:
+    """The release zip that PROVENANCE.json lists for `tag` (D79).
+
+    The copy in this repo names each zip by its file name only, so the repo does not say
+    where the zips sit on a build machine. A file name is looked for in `releases` and in
+    `releases/<tag>/` (the layout of bc-dataset's dist folder); an absolute path is used as
+    it is. names_slice then checks the zip's sha256 against the listed one.
+    """
+    from bc_changes.vendor import VendorError
+
+    named = Path(asset["path"])
+    tries = [named] if named.is_absolute() else [releases / named, releases / tag / named]
+    for path in tries:
+        if path.is_file():
+            return path
+    raise VendorError(f"release asset {named.name} not found (looked in "
+                      f"{', '.join(str(p.parent) for p in tries)}); pass --releases with the "
+                      "folder that holds bc-dataset's release zips")
+
+
 def cmd_vendor(args: argparse.Namespace) -> int:
     from bc_changes.vendor import (
         VendorError,
@@ -278,11 +298,10 @@ def cmd_vendor(args: argparse.Namespace) -> int:
               f"{len(rule['abilities'])} abilities")
         status, verification = name_status(inputs / "columns.yml")
         assets = prov.get("release_assets") or prov.get("release_assets_dev_only") or {}
+        releases = Path(args.releases) if args.releases else inputs
         for tag, asset in sorted(assets.items()):
             region = tag.split("-", 1)[0]
-            path = Path(asset["path"])
-            if not path.exists():
-                raise VendorError(f"release asset {path} not found")
+            path = _release_asset(tag, asset, releases)
             data = names_slice(path, region, source_commit=commit, asset_name=path.name,
                                expected_sha256=asset.get("sha256"), vendored_on=today,
                                published=bool(prov.get("published")),
@@ -400,10 +419,14 @@ def parser() -> argparse.ArgumentParser:
     sp.set_defaults(func=cmd_lag)
 
     sp = add("vendor", "Vendor bc-dataset's column registry and names (maintainers).",
-             "  bc-changes vendor --inputs docs/inputs/bc-dataset\n"
-             "  bc-changes vendor --inputs docs/inputs/bc-dataset --date 2026-10-23\n")
+             "  bc-changes vendor --inputs docs/inputs/bc-dataset --releases path/to/dist\n"
+             "  bc-changes vendor --inputs docs/inputs/bc-dataset --releases path/to/dist"
+             " --date 2026-10-23\n")
     sp.add_argument("--inputs", required=True,
                     help="folder with columns.yml and PROVENANCE.json")
+    sp.add_argument("--releases",
+                    help="folder with the release zips PROVENANCE.json names, directly or in "
+                         "one subfolder per tag (default: the --inputs folder)")
     sp.add_argument("--date", help="vendored_on date, YYYY-MM-DD (default today, UTC)")
     sp.set_defaults(func=cmd_vendor)
 

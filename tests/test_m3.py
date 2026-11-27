@@ -1,6 +1,7 @@
 """M3 delivery: entity rules, vendoring, cross-check harness and the CLI.
 SYNTHETIC data only, except where a test reads the committed real slices."""
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -295,3 +296,34 @@ def test_cli_vendor_reads_audited_from_source_status(tmp_path, extra, audited):
                      "--date", "2020-01-01"]) == 0
     data = json.loads((root / "labels" / "names" / "en.json").read_text(encoding="utf-8"))
     assert data["provenance"]["audited"] is audited
+
+
+@pytest.mark.parametrize("layout", ["flat", "per_tag"])
+def test_cli_vendor_finds_zips_named_by_file_name_in_releases(tmp_path, layout):
+    """D79: PROVENANCE.json names each release zip by file name only; `--releases DIR`
+    finds it in DIR or in DIR/<tag>/ (bc-dataset's dist layout), and the sha256 is checked."""
+    root, inputs = _vendor_inputs(tmp_path, {})
+    prov = json.loads((inputs / "PROVENANCE.json").read_text(encoding="utf-8"))
+    built = Path(prov["release_assets_dev_only"]["en-1.0.0"]["path"])
+    releases = tmp_path / "dist"
+    folder = releases / "en-1.0.0" if layout == "per_tag" else releases
+    folder.mkdir(parents=True)
+    built.rename(folder / built.name)
+    digest = hashlib.sha256((folder / built.name).read_bytes()).hexdigest()
+    prov["release_assets_dev_only"]["en-1.0.0"] = {"path": built.name, "sha256": digest}
+    (inputs / "PROVENANCE.json").write_text(json.dumps(prov), "utf-8")
+    assert cli.main(["vendor", "--inputs", str(inputs), "--root", str(root),
+                     "--releases", str(releases), "--date", "2020-01-01"]) == 0
+    data = json.loads((root / "labels" / "names" / "en.json").read_text(encoding="utf-8"))
+    assert data["provenance"]["asset_name"] == built.name
+
+
+def test_cli_vendor_without_releases_says_where_it_looked(tmp_path, capsys):
+    root, inputs = _vendor_inputs(tmp_path, {})
+    prov = json.loads((inputs / "PROVENANCE.json").read_text(encoding="utf-8"))
+    prov["release_assets_dev_only"]["en-1.0.0"]["path"] = "SYNTHETIC_missing.zip"
+    (inputs / "PROVENANCE.json").write_text(json.dumps(prov), "utf-8")
+    assert cli.main(["vendor", "--inputs", str(inputs), "--root", str(root)]) == cli.EXIT_ERROR
+    err = capsys.readouterr().err
+    assert "SYNTHETIC_missing.zip not found" in err and "--releases" in err
+    assert not (root / "labels" / "names" / "en.json").exists()
