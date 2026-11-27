@@ -37,6 +37,22 @@ def test_no_tracked_file_names_a_path_or_session_of_the_build_machine():
     assert not found, found
 
 
+def test_names_a_public_reader_cannot_look_up_are_explained():
+    # Delta audit 3 (as bc-dataset audit 5, A5-m4): published reports, data and docs name
+    # "the orchestrator" and files under captures/ that are not in this repo. The docs a
+    # reader lands on must say who the orchestrator is and that the captures are private.
+    used = {term for _, text in _tracked_text_files() for term in ("orchestrator", "captures/")
+            if term in text}
+    assert used, "nothing to explain; drop this test"
+    # data/accepted_mass_changes.yml is a build input (part of every pair's fingerprint), so
+    # the explanation lives in these two docs, not in a comment there.
+    for doc in ("docs/DECISIONS.md", "docs/HUMAN_VERIFICATION.md"):
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        assert '"The orchestrator" is the AI (Claude) session' in text, doc
+        assert "captures are not public" in text, doc
+        assert "D72" in text, doc
+
+
 def test_dev_only_zips_are_named_by_file_name_only():
     prov = json.loads((ROOT / "docs" / "inputs" / "bc-dataset" / "PROVENANCE.json")
                       .read_text(encoding="utf-8"))

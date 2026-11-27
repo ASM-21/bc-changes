@@ -2,6 +2,8 @@
 
 Choices made without asking, per CLAUDE.md section 0 (pick the conservative default and log it). Each one lists what Andrew can overrule. Evidence references point to docs/RECON.md.
 
+Names used in this log: Andrew is the maintainer. "The orchestrator" is the AI (Claude) session that coordinates this suite's build and audits for him; where it read wiki pages, it did so in Andrew's browser, read only, and the entry gives the page revisions. "bc-suite-wip" and "the suite's private runner" are Andrew's private workspace repository: the GitHub Actions runs cited by number there, and the captures named here (`captures/...`, "in the suite folder"), are kept there; those captures are not public. Every result this repo rests on is restated where it is used: the wiki values in `data/crosscheck/` and docs/HUMAN_VERIFICATION.md, the held-pair pre-check in D72, and its per-unit edits in the reports themselves.
+
 ## Stage 1 (2026-10-19 to 2026-10-21)
 
 D1. Develop against the BCData GitHub copy; design the live run for Forgejo in Actions.

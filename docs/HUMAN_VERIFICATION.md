@@ -2,6 +2,8 @@
 
 Numbered steps for checks only a person can do, ordered by impact (CLAUDE.md A8). Each step takes a player who has never seen this repo under five minutes. You need a web browser; steps 3 and 6 also need the game.
 
+"The orchestrator" is the AI (Claude) session that coordinates this suite's build for Andrew, the maintainer: it read the wiki pages in Andrew's browser, read only, and recorded each page revision. The files it wrote are named below as `captures/...` ("in the suite folder"); they sit in Andrew's private workspace, and those captures are not public. The values they hold are restated here and in `data/crosscheck/`, and the held-pair pre-check in DECISIONS D72.
+
 Never paste a transfer code, a confirmation code or any account data anywhere while doing these.
 
 ## How to record a result
