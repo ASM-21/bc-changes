@@ -22,7 +22,9 @@ Breaking changes to outputs or schemas happen only in major versions.
   listed. A row above the count is shown as "not a listed form".
 - `labels/unit_rule.json`, vendored from bc-dataset's registry, and its schema.
 - The four 14.3 to 14.4 `unitbuy.csv` pairs are accepted (DECISIONS D72) and
-  publish at the next build.
+  published since the rebuild of 2026-11-26 (D78).
+- `bc-changes vendor --releases DIR`: where to find the release zips that
+  `docs/inputs/bc-dataset/PROVENANCE.json` names by file name (D79).
 - Live source: versions newer than BCData's GitHub copy are read from BCData
   on fieryhenry's Forgejo by git (one shallow fetch of trees, then one batched
   fetch of the file contents a run needs), with his agreement and credit.
@@ -34,7 +36,7 @@ Breaking changes to outputs or schemas happen only in major versions.
   `8644713`): 49 new version pairs, EN, KR and TW up to 15.6.1 and JP up to
   15.7.2, and the parity report for JP 15.7.2 versus EN 15.6.1. The run's logs
   are in `out/live-changes/`; docs/LIVE_DATA.md "Runs" has the record and the
-  checks. The four held 14.3 to 14.4 pairs stay held for review.
+  checks. The four 14.3 to 14.4 pairs stayed held then (accepted later, D72).
 
 - Wiki cross-check lists filled for EN 14.7.0, JP 15.0.0 and EN 13.7.0, with
   investigated differences recorded under `explained` (new True Forms that fill
@@ -67,8 +69,11 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
-- Report format 10 (DECISIONS D77): the next live run rebuilds every pair and
-  the parity report.
+- Report format 10 (DECISIONS D77): every pair and the parity report rebuilt
+  by GitHub Actions run 45912475276 (D78): 161 pairs published, 0 held; over
+  the history 247 more forms and 15 stand-ins; parity leaves out ten JP
+  stand-ins (737 values). The wiki cross-check passes again, and the new
+  change lines still match bc-dataset's tables (18,588 values, 0 different).
 - The live build fetches in two batches (the second for unit files the form
   count needs although they do not differ; D74).
 - update.yml runs once a day, at 17:41 UTC; with bc-dataset's run the suite
@@ -121,5 +126,10 @@ Breaking changes to outputs or schemas happen only in major versions.
 - Report format 9: the fixed date sentence in each report and in the parity
   note says what a live date means (the date of the commit read, data
   uploaded then or earlier), and a pair joining the GitHub copy and the
-  Forgejo names both repositories. The committed reports change on the next
-  full rebuild, which needs the live source (docs/LIVE_DATA.md).
+  Forgejo names both repositories. In the committed reports since the format
+  10 rebuild (D78).
+- docs/inputs/bc-dataset/PROVENANCE.json and docs/AUDIT.md named folders on
+  the build machine; they now give file names only, and a test fails if a
+  build-machine path comes back in any tracked file (D79).
+- The README parity sentence read "7 form"; it now reads the same for any
+  count (D78).

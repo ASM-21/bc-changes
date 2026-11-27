@@ -2,20 +2,20 @@ Status: STAGE 3 COMPLETE
 
 # PROGRESS
 
-## After delta audit 2: Andrew's decisions of 2026-11-25 (builder, 2026-11-25 and 2026-11-26)
+## After delta audit 2: Andrew's decisions and the format 10 rebuild (builder, 2026-11-25 to 2026-11-27)
 
 Last audited head: `e824e33`, the commit that added delta audit 2's section to docs/AUDIT.md. Changes since then, each with its decision (docs/AUDIT.md, "Post-audit changes (after delta audit 2)"):
 
-1. The four held 14.3 to 14.4 `unitbuy.csv` pairs are accepted on the orchestrator's pre-check (D72); they publish at the next build, and their ordinary per-unit edits are listed like any change (test).
+1. The four held 14.3 to 14.4 `unitbuy.csv` pairs are accepted on the orchestrator's pre-check (D72); published by the rebuild (item 7), and their ordinary per-unit edits are listed like any change (test).
 2. Stand-in units, bc-dataset's placeholder rule (D73): not new units; a new unit when they first get values of their own ("Stand-in units filled"); left out of parity.
 3. Forms from the picture book count bounded by the file's rows (D74): a form is new when the count rises; rows above it are "not a listed form". The live build fetches in two batches.
 4. update.yml once a day at 17:41 UTC; with bc-dataset's 05:41 run, two scheduled Forgejo reads a day (D75).
 5. Delta audit 2's open minors and the carried-over ones: five fixed, two left open with reasons (D76).
-6. Report format 10 (D77): the next live run rebuilds every pair and the parity report.
+6. Report format 10 (D77).
+7. The format 10 rebuild, GitHub Actions run 45912475276 at `51a8017`, applied unchanged (D78): every exit code 0, no issues in `problems.json`, 161 pairs published, 0 held, parity rebuilt. The patch (1,881 file diffs, 10 of them deletions) matches the run's `changed_files.txt` (1,803 lines; the difference is the four new folders of the accepted pairs, listed once, and 9 run files; docs/LIVE_DATA.md "Runs"). The outputs are what the in-memory build predicted: 247 more forms over the history, 15 stand-ins, 6 filled; parity leaves out JP 497 to 500 and 740 to 745. Wiki cross-check: three `ok_explained` (EN 13.7.0 15 matched; EN 14.7.0 13; JP 15.0.0 18), the explained items for HUMAN_VERIFICATION step 8. bc-dataset cross-check: 18,588 values, 0 different, and the entity type of every unit-file row the live pairs list agrees with bc-dataset's `form_count`.
+8. No build-machine paths in the current files (D79): docs/inputs/bc-dataset/PROVENANCE.json names the dev-only zips by file name, `bc-changes vendor --releases DIR` finds them, and `tests/test_public_ready.py` fails if a build-machine path or session link comes back. Andrew chose on 2026-11-26 to keep git history as it is.
 
-Both rules were checked against bc-dataset's own code on the raw EN, KR and TW 14.7.0 and JP 15.0.0 folders (every form count and both stand-in sets agree), and every history pair was built in memory with them (none fails; 247 more forms, 13 JP stand-ins and 788 in EN and TW, 6 filled later). The three wiki cross-check lists are updated for format 10 and are "pending" until the rebuild; built in memory they all pass with explained differences (EN 13.7.0: 111, and 222 to 225 as extra; EN 14.7.0: 517 and enemy 747; JP 15.0.0: 810 as extra), to recheck on the wiki (HUMAN_VERIFICATION step 8). `make verify` and `make ship-check` pass from a fresh clone at the PROGRESS commit.
-
-The branch is ready for the full live rebuild: bcchanges-live.yml, with the commands in docs/LIVE_DATA.md.
+`make verify` and `make ship-check` pass from a fresh clone at the PROGRESS commit. Nothing waits for a run.
 
 ### Commits since the last audited head `e824e33`
 
@@ -24,9 +24,14 @@ The branch is ready for the full live rebuild: bcchanges-live.yml, with the comm
 | `eb447d4` | Held pairs accepted (D72); update.yml once a day (D75); tests. |
 | `d0ffb57` | Report format 10: form counts, stand-in units, `labels/unit_rule.json`, two-batch live fetch, folder stamp, pending cross-check, audit minors, tests (D73, D74, D76, D77). |
 | `8fbf3ab` | Parity: the cell loop no longer overwrites the unit views; found by a full history build in a scratch clone (D77). |
-| this commit | Docs: DECISIONS D73 to D77, LIVE_DATA, HOW_TO_READ_A_DIFF, PARITY, ACCURACY, MAINTAINING, OPEN_QUESTIONS Q18 and Q19 resolved, HUMAN_VERIFICATION step 8, LAUNCH_CHECKLIST, CHANGELOG, AUDIT rows, PROGRESS. |
+| `51a8017` | Docs: DECISIONS D73 to D77, LIVE_DATA, HOW_TO_READ_A_DIFF, PARITY, ACCURACY, MAINTAINING, OPEN_QUESTIONS Q18 and Q19 resolved, HUMAN_VERIFICATION step 8, LAUNCH_CHECKLIST, CHANGELOG, AUDIT rows, PROGRESS. |
+| `851a0fd` | Live rebuild 45912475276 in report format 10: every pair and parity, the four accepted pairs, `out/live-changes/` (D78). |
+| `5c5ac8e` | PROVENANCE.json zips by file name, the AUDIT appendix path, `vendor --releases`, `tests/test_public_ready.py` (D79). |
+| this commit | Run record in docs/LIVE_DATA.md, D78 and D79, README parity sentence, CHANGELOG, HUMAN_VERIFICATION, LAUNCH_CHECKLIST, FIRST_RUN_CHECKLIST, AUDIT rows, PROGRESS. |
 
-Resume prompt: (1) The orchestrator runs bcchanges-live.yml from this branch. Expect: every exit code 0, build included (no pair is held now: 161 built, 161 published), the log line "live: N file content(s) fetched in two batches (A and B)", `make verify` 0 and `crosscheck` 0 with three `ok_explained` lines. (2) A builder applies the run as docs/LIVE_DATA.md says (patch unchanged, `changed_files.txt` checked, run recorded under "Runs", a decision), repeats the bc-dataset cross-check, and checks that the stand-ins and new forms in the outputs match D73 and D74 (EN 13.7.0, JP 11.10.0, JP 15.0.0, the 14.4.0 pairs) and that parity lists JP 497 to 500 and 740 to 745 under "Stand-in units left out". (3) Then a delta audit of `e824e33..HEAD` in a fresh session, as delta audit 2 did. After that, LAUNCH_CHECKLIST.md.
+Resume prompt: Run a short delta audit of the commits from `eb447d4` on (git range `e824e33..HEAD`; `eb447d4..HEAD` would leave `eb447d4` itself out) in a fresh session that did not build this repo, the way delta audit 2 did (docs/AUDIT.md). Fresh clone, `make verify` and `make ship-check`. Check each commit in the table above against its decision (D72 to D79). Check that `851a0fd` equals run 45912475276's `repo.patch` (sha256 `6e59f092cb45d8b7222ef69ba2e6fa40dcffbc29553afe746535b8deb9bd8b8f`) and matches its `changed_files.txt` (in `out/live-changes/`), deletions included. Re-derive a small random sample of format 10 records from raw BCData (the GitHub copy at `ce139aa` for history pairs; the Forgejo at `8644713` for live pairs, in GitHub Actions, as this sandbox cannot reach it), weighted to what format 10 changed: new forms from the picture book count, `unit_row` rows, stand-ins and filled stand-ins (for example JP 13.2.0 to 13.3.0, JP 11.9.0 to 11.10.0, the four 14.4.0 pairs) and the parity stand-ins. Repeat the wiki cross-check (`bc-changes crosscheck`) and the bc-dataset cross-check of docs/LIVE_DATA.md "Runs". Rerun `bc-changes vendor --inputs docs/inputs/bc-dataset --releases <folder with the dev-only zips>` and expect no change, and check that `tests/test_public_ready.py` fails when a build-machine path is put back. After that, LAUNCH_CHECKLIST.md.
+
+Former resume prompt (done: run 45912475276 applied, D78): (1) The orchestrator runs bcchanges-live.yml from this branch. Expect: every exit code 0, build included (no pair is held now: 161 built, 161 published), the log line "live: N file content(s) fetched in two batches (A and B)", `make verify` 0 and `crosscheck` 0 with three `ok_explained` lines. (2) A builder applies the run as docs/LIVE_DATA.md says (patch unchanged, `changed_files.txt` checked, run recorded under "Runs", a decision), repeats the bc-dataset cross-check, and checks that the stand-ins and new forms in the outputs match D73 and D74 (EN 13.7.0, JP 11.10.0, JP 15.0.0, the 14.4.0 pairs) and that parity lists JP 497 to 500 and 740 to 745 under "Stand-in units left out". (3) Then a delta audit of `e824e33..HEAD` in a fresh session, as delta audit 2 did. After that, LAUNCH_CHECKLIST.md.
 
 ## Delta audit 2 of `bd1c9ea..2386ab6` (live data), complete on 2026-11-25
 
@@ -108,9 +113,10 @@ Not verified here: the site in a browser, and the first run in GitHub Actions (F
 7. The independent audit (Stage 3) has not been run. Only the 5-record self-check was run, and it is not the audit.
 
 ## Open items
-- The live Forgejo source is on since D67 (fieryhenry agreed on 2026-11-09); the first live run (D68) and the rebuild with the `f48d1eb` names (D71) are applied. The scheduled update workflow in the public repo has not run yet (FIRST_RUN_CHECKLIST).
-- Four held pairs, 14.3 to 14.4: accepted on 2026-11-25 (D72); they publish at the next live rebuild.
-- Report format 10 (D77, including format 9's date sentence): every committed report changes at the next full live rebuild, which must run before tagging.
+- The live Forgejo source is on since D67 (fieryhenry agreed on 2026-11-09); the first live run (D68), the rebuild with the `f48d1eb` names (D71) and the format 10 rebuild (D78) are applied. The scheduled update workflow in the public repo has not run yet (FIRST_RUN_CHECKLIST).
+- Four held pairs, 14.3 to 14.4: accepted on 2026-11-25 (D72); published since the format 10 rebuild (D78).
+- Report format 10 (D77, including format 9's date sentence): in every committed report since run 45912475276 (D78).
+- Git history keeps the old build-machine paths of docs/inputs/bc-dataset/PROVENANCE.json and docs/AUDIT.md (Andrew's choice of 2026-11-26); the current files are clean and a test keeps them so (D79).
 - Delta audit 2 open items: minor 7 (folder stamp) fixed (D76); minor 8 (Forgejo reads) decided, once a day (D75); minor 9 (skip runs when the live commit has not moved) left open (D76).
 - Stand-in units and form counts: done (D73, D74). To recheck on the wiki: units 222 to 225 and 111 and 517 (EN), and unit 810 (JP) (HUMAN_VERIFICATION step 8).
 - bc-dataset's delta audit of its changes since `b584f08` ran on 2026-11-25 (its Audit 4, verdict ship) and changed none of the files vendored here; re-vendor from its first published release (Q16, MAINTAINING).

@@ -82,7 +82,7 @@ A placeholder row is an exact copy of the enemy table's template row (a single-s
 
 Reports have <!-- claim:published-pairs -->161<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->0<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 
-The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24 or earlier) versus EN 15.6.1 (uploaded 2026-10-24 or earlier)<!-- /claim -->: <!-- claim:parity-units -->6<!-- /claim --> units, <!-- claim:parity-forms -->7<!-- /claim --> form and <!-- claim:parity-enemies -->4<!-- /claim --> enemies are in JP data only. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
+The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24 or earlier) versus EN 15.6.1 (uploaded 2026-10-24 or earlier)<!-- /claim -->: the units, forms and enemies in JP data only number <!-- claim:parity-units -->6<!-- /claim -->, <!-- claim:parity-forms -->7<!-- /claim --> and <!-- claim:parity-enemies -->4<!-- /claim -->. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
 
 ## What it is not
 
