@@ -1,17 +1,17 @@
 uv run --frozen python -m ruff check .
 All checks passed!
 uv run --frozen python -m pytest
-........................................................................ [ 23%]
-........................................................................ [ 46%]
-........................................................................ [ 69%]
-.............................................ss......................... [ 93%]
-.....................                                                    [100%]
-307 passed, 2 skipped in 7.12s
-✔ versions compare as integer tuples (1.455305ms)
-✔ escape (0.134378ms)
-✔ jsonl skips header (0.693672ms)
-✔ entity text (0.195278ms)
-✔ search by id and by name (1.277462ms)
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 68%]
+....................................................ss.................. [ 91%]
+............................                                             [100%]
+314 passed, 2 skipped in 6.84s
+✔ versions compare as integer tuples (1.255521ms)
+✔ escape (0.127449ms)
+✔ jsonl skips header (0.658697ms)
+✔ entity text (0.221248ms)
+✔ search by id and by name (1.117266ms)
 ℹ tests 5
 ℹ suites 0
 ℹ pass 5
@@ -19,7 +19,7 @@ uv run --frozen python -m pytest
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 294.746649
+ℹ duration_ms 295.835659
 uv run --frozen python tools/validate_schemas.py
 validate_schemas: ok (17 schema(s), 3335 data file(s))
 uv run --frozen python tools/data_dictionary.py --check

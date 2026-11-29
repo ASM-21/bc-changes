@@ -73,6 +73,31 @@
     "forms_added": [
       {
         "form": 2,
+        "name": "웨딩 발차기 공주",
+        "unit_id": 26
+      },
+      {
+        "form": 2,
+        "name": "BCK46",
+        "unit_id": 66
+      },
+      {
+        "form": 2,
+        "name": "크리스탈 꼬꼬마 가우",
+        "unit_id": 67
+      },
+      {
+        "form": 2,
+        "name": "저지먼트",
+        "unit_id": 68
+      },
+      {
+        "form": 2,
+        "name": "꿀잠자는 발차기 공주",
+        "unit_id": 69
+      },
+      {
+        "form": 2,
         "name": "염라 대장 엠마",
         "unit_id": 559
       },

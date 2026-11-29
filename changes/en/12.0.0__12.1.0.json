@@ -18,6 +18,16 @@
     "forms_added": [
       {
         "form": 2,
+        "name": "Savior Mystica CC",
+        "unit_id": 188
+      },
+      {
+        "form": 2,
+        "name": "Nameless Eyewaltz CC",
+        "unit_id": 506
+      },
+      {
+        "form": 2,
         "name": "Yaminora",
         "unit_id": 631
       },

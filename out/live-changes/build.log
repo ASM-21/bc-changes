@@ -161,4 +161,4 @@ tw 15.4.0__15.5.0: published
 tw 15.5.0__15.6.0: published
 tw 15.6.0__15.6.1: published
 parity jp vs en: built
-build: 161 pair(s) built (161 published, 0 held or failed), 0 unchanged, 1878 output file(s) changed
+build: 161 pair(s) built (161 published, 0 held or failed), 0 unchanged, 8 output file(s) changed

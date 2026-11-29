@@ -73,6 +73,11 @@
     "forms_added": [
       {
         "form": 2,
+        "name": "Crystal Li'l Gau Gau",
+        "unit_id": 67
+      },
+      {
+        "form": 2,
         "name": "Hell Commissioner Emma",
         "unit_id": 559
       },

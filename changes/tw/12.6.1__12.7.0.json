@@ -73,6 +73,41 @@
     "forms_added": [
       {
         "form": 2,
+        "name": "婚紗飛踢公主",
+        "unit_id": 26
+      },
+      {
+        "form": 2,
+        "name": "KHM46",
+        "unit_id": 66
+      },
+      {
+        "form": 2,
+        "name": "水晶小暴暴龍",
+        "unit_id": 67
+      },
+      {
+        "form": 2,
+        "name": "審判使者",
+        "unit_id": 68
+      },
+      {
+        "form": 2,
+        "name": "熟睡飛踢睡美人",
+        "unit_id": 69
+      },
+      {
+        "form": 2,
+        "name": "怒靈鷙",
+        "unit_id": 160
+      },
+      {
+        "form": 2,
+        "name": "大狂亂飛踢公主",
+        "unit_id": 161
+      },
+      {
+        "form": 2,
         "name": "閻魔總長艾瑪",
         "unit_id": 559
       },
