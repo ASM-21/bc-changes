@@ -6,9 +6,13 @@ Status: STAGE 3 COMPLETE
 
 Fresh session: docs/AUDIT.md, section "Delta audit 3: e824e33..HEAD, before going public". Verdict: push after the listed fixes. Findings: 0 blocker; 1 major, fixed in code (`65a2593`, D80: 15 True Forms from the picture book count missing from four history reports, EN 12.0.0 to 12.1.0 and EN, KR and TW 12.6.1 to 12.7.0, where the unit file changed only in its line endings); 3 minor (2 fixed: `a5ebb76`, D81, who the orchestrator is and that the captures are private; the AUDIT commit, LAUNCH_CHECKLIST; 1 open: the stand-in sentence in reports, for the next report format). 14 of 14 sampled lines (seed 20261127) re-derived from the GitHub copy's raw files match. Run 45912475276's patch equals `851a0fd`; a history-only build at `c090700` reproduces all 112 history pairs byte for byte; the stand-in and form rules agree with bc-dataset's own code on 21 of 22 history versions (the 22nd, JP 11.9.0, is an observation, not a defect). `make verify` and `make ship-check` pass from a fresh clone of the AUDIT commit.
 
-Next: the live rebuild D80 needs, then the tag and the push. (1) The orchestrator runs `bcchanges-live.yml` from this branch with `--rebuild`, as for D78. Expect every exit code 0 and, against `8644713`, exactly 8 changed output files: `changes/en/12.0.0__12.1.0`, `changes/en/12.6.1__12.7.0`, `changes/kr/12.6.1__12.7.0` and `changes/tw/12.6.1__12.7.0` (.json and .md; only `content.forms_added` and the "New forms of existing units" table), besides the run's own files in `out/live-changes/`. (2) A builder applies it unchanged as docs/LIVE_DATA.md says, records the run under "Runs" and as a decision, and checks those 15 forms. (3) Andrew: LAUNCH_CHECKLIST.md (tag `v1.0.0` after the rebuild, then push).
+Done on 2026-11-29: the live rebuild D80 needs. GitHub Actions run 46020929158 (at `23a5f79`, with the runner's `rebuild` input, Forgejo `8644713`) is applied unchanged in `38fa4d0` (D82): every exit code 0, 161 pairs published, 0 held, and exactly the 8 predicted files changed, the four history reports EN 12.0.0 to 12.1.0 and EN, KR and TW 12.6.1 to 12.7.0, which now list the 15 True Forms (only `content.forms_added` and the "New forms of existing units" table changed). Delta audit 3's major 1 is closed (docs/AUDIT.md, "Post-audit changes (after delta audit 3)"). `make verify` and `make ship-check` pass from a fresh clone at the PROGRESS commit.
 
-Resume prompt: Apply the `--rebuild` live run that DECISIONS D80 asks for, the way D78 applied run 45912475276: patch unchanged after `git apply --check`, `changed_files.txt` checked, the run recorded in docs/LIVE_DATA.md "Runs" and in a decision, LAUNCH_CHECKLIST "Outputs" and this file updated. Any change beyond the 8 expected files (plus `out/live-changes/`) needs an explanation before it is committed (the Forgejo may have moved past `8644713`). Then `make verify` and `make ship-check` from a fresh clone.
+Next: push, with the `v1.0.0` tag the orchestrator makes at push time; then the rest of LAUNCH_CHECKLIST.md (Andrew). Nothing waits for a run.
+
+Resume prompt: The repo is ready to push. The orchestrator tags `v1.0.0` at push time and pushes; then Andrew works through docs/LAUNCH_CHECKLIST.md (repo settings, Pages, Actions permissions) and docs/FIRST_RUN_CHECKLIST.md (the first scheduled `update` run should build nothing new). The commits after delta audit 3 (`38fa4d0` and the PROGRESS commit) are outputs of a run applied unchanged and their record; a later delta audit can check them against run 46020929158's `repo.patch` (sha256 `e26fc4f34bce68f11666f0562cfc556a4c971ef67e9418c8352b59fe0970b97a`).
+
+Former resume prompt (done: run 46020929158 applied, D82): Apply the `--rebuild` live run that DECISIONS D80 asks for, the way D78 applied run 45912475276: patch unchanged after `git apply --check`, `changed_files.txt` checked, the run recorded in docs/LIVE_DATA.md "Runs" and in a decision, LAUNCH_CHECKLIST "Outputs" and this file updated. Any change beyond the 8 expected files (plus `out/live-changes/`) needs an explanation before it is committed (the Forgejo may have moved past `8644713`). Then `make verify` and `make ship-check` from a fresh clone.
 
 ### Commits since `c090700`
 
@@ -16,7 +20,9 @@ Resume prompt: Apply the `--rebuild` live run that DECISIONS D80 asks for, the w
 |---|---|
 | `65a2593` | Form counts read for every unit whose picture book row differs, also when its file changed only in line endings; test (D80). |
 | `a5ebb76` | DECISIONS and HUMAN_VERIFICATION say who the orchestrator is and that the captures are private; test (D81). |
-| AUDIT commit | docs/AUDIT.md delta audit 3; D80, D81; LAUNCH_CHECKLIST; CHANGELOG; this file. |
+| `23a5f79` | docs/AUDIT.md delta audit 3; D80, D81; LAUNCH_CHECKLIST; CHANGELOG; this file. |
+| `38fa4d0` | Live rebuild 46020929158 (`rebuild=true`): the 15 True Forms in the four history reports, and `out/live-changes/` (D82). |
+| this commit | Run record in docs/LIVE_DATA.md (and the runner's `rebuild` input), D82, AUDIT post-audit row closing major 1, LAUNCH_CHECKLIST, CHANGELOG, this file. |
 
 ## After delta audit 2: Andrew's decisions and the format 10 rebuild (builder, 2026-11-25 to 2026-11-27)
 

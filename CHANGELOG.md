@@ -19,7 +19,7 @@ Breaking changes to outputs or schemas happen only in major versions.
 - Forms from the picture book count (DECISIONS D74): a form is new when cell 2
   of the unit's `nyankoPictureBookData.csv` row rises (at most the file's
   rows), so 247 True Forms that fill a row the file already had are now
-  listed (262 after the rebuild that D80 needs). A row above the count is shown as "not a listed form".
+  listed (262 since the rebuild of 2026-11-27, D82). A row above the count is shown as "not a listed form".
 - `labels/unit_rule.json`, vendored from bc-dataset's registry, and its schema.
 - The four 14.3 to 14.4 `unitbuy.csv` pairs are accepted (DECISIONS D72) and
   published since the rebuild of 2026-11-26 (D78).
@@ -112,7 +112,8 @@ Breaking changes to outputs or schemas happen only in major versions.
 - Delta audit 3 (docs/AUDIT.md): a True Form found by the picture book count
   was not listed when the unit file changed only in its line endings
   (DECISIONS D80). 15 forms are missing from four history reports (EN 12.0.0
-  to 12.1.0; EN, KR and TW 12.6.1 to 12.7.0) until the next live rebuild.
+  to 12.1.0; EN, KR and TW 12.6.1 to 12.7.0) were listed by the live
+  rebuild 46020929158 (D82), which changed only those four reports.
   Docs now say who the orchestrator is and that its captures are not public
   (D81).
 - A history report named a renamed folder by its later name next to the

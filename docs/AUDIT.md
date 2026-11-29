@@ -128,6 +128,14 @@ Not repeated here: the bc-dataset value cross-check of docs/LIVE_DATA.md "Runs" 
 | docs/LAUNCH_CHECKLIST.md | out of date, fixed (minor 3) |
 | Private names | "the orchestrator" and the captures, fixed (minor 2) |
 
+## Post-audit changes (after delta audit 3)
+
+Made by the build session on 2026-11-29. Not audited yet.
+
+| Item | Change | Commit |
+|---|---|---|
+| Major 1, closed | Live run 46020929158 with the `rebuild` input (`--rebuild`), at `23a5f79`, Forgejo `8644713`, applied unchanged: every exit code 0, 161 pairs published, 0 held. It changes exactly the 8 predicted files, and in each only `content.forms_added` and the "New forms of existing units" table, which gain the 15 forms of D80 (EN 188, 506; EN 67; KR 26, 66 to 69; TW 26, 66 to 69, 160, 161; form 2 each). Nothing else changed (D82). | `65a2593` (code), `38fa4d0` (outputs), record in the commit after it |
+
 # Delta audit 2: bd1c9ea..HEAD (live data)
 
 Independent delta audit of the changes made after the last audited head `bd1c9ea`, by a fresh session that did not build this repo, run 2026-11-20 to 2026-11-25 (UTC) in a cloud sandbox, with pauses for usage limits. Scope: `bd1c9ea..2386ab6`, 14 commits: the wiki checks (D66), the Forgejo live source and report format 8 (D67), the two live runs applied (D68, D71), the claim producer fixes (D69), and the re-vendored bc-dataset `f48d1eb` names and labels with the parser parity notes (D70). Every "done", "verified", "matches" and "passes" in the repo was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only after the checks below. The repo after this audit is at the commit that adds this section.

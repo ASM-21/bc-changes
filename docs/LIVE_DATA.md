@@ -48,9 +48,11 @@ git status --porcelain > "$OUT/changed_files.txt"
 du -sh changes parity > "$OUT/sizes.txt"
 ```
 
+The runner has an optional `rebuild` input (off by default). Set, it adds `--rebuild` to the build line, so every pair is built again even when its content and inputs did not change, and it writes `$OUT/options.txt` (`rebuild=true`). Use it when a code fix changes outputs whose inputs stayed the same (D80, D82); a scheduled run never needs it.
+
 The history pairs are already committed, so the build reuses them (they have the same content and inputs) and builds only the live pairs: EN 14.7.0 to 15.6.1 (including 15.1.1), JP 15.0.0 to 15.7.2, KR and TW 14.7.0 to 15.6.1, then the parity report for JP 15.7.2 versus EN 15.6.1.
 
-Commit back: `changes/`, `parity/`, `lag/`, `site/index.html`, and the README and docs/ files whose claim markers the run rewrote (all derived), plus the `out/live-changes/` folder (logs, exit codes, fetch_manifest.json, problems.json, changed_files.txt, sizes.txt). None of it holds a raw file: reports hold derived diffs (values that changed, with their row and column) and the manifest lists the commit, folder names and tree ids. Do not commit `.cache/` (the two clones), and never any file from `game_data/`.
+Commit back: `changes/`, `parity/`, `lag/`, `site/index.html`, and the README and docs/ files whose claim markers the run rewrote (all derived), plus the `out/live-changes/` folder (logs, exit codes, fetch_manifest.json, problems.json, changed_files.txt, sizes.txt, and options.txt when the run set an option). None of it holds a raw file: reports hold derived diffs (values that changed, with their row and column) and the manifest lists the commit, folder names and tree ids. Do not commit `.cache/` (the two clones), and never any file from `game_data/`.
 
 ## After the run
 
@@ -62,9 +64,19 @@ Commit back: `changes/`, `parity/`, `lag/`, `site/index.html`, and the README an
 
 Each live run whose outputs were committed, newest first. The numbers are those of the run, at the time.
 
+### 2026-11-27: run 46020929158, rebuild for the True Forms of D80
+
+- Run: GitHub Actions run 46020929158 of `bcchanges-live.yml`, from this repo at `23a5f79`, with the commands above and the runner's new `rebuild` input set (`options.txt`: `rebuild=true`; suite runner `8850629`). Its files are in `out/live-changes/`, unchanged. Outputs committed in `38fa4d0` (DECISIONS D82). The previous run's files are in `851a0fd`.
+- Why: delta audit 3 found 15 True Forms missing from four history reports, where the unit file changed only in its line endings; the code fix `65a2593` (D80) changes no input, so only a forced rebuild rewrites those reports.
+- Source (`fetch_manifest.json`): BCData on Forgejo at the same commit `8644713249966c10a880e056c2f3e58fe21cd4a3`, retrieved 2026-11-27T15:00:28Z, the same 55 version folders (only `retrieved_utc` differs from the previous manifest). History: the GitHub copy at `ce139aa`. 3,018 file contents in two batches (2,780 and 238), as before.
+- Exit codes: fetch_history 0, fetch_live 0, build 0, claims 0 (no marker rewritten), verify 0 (314 tests passed, 2 skipped), crosscheck 0 (the same three `ok_explained` lines). `problems.json` lists no issues.
+- Built: 161 pairs, 0 reused: 161 published, 0 held; parity rebuilt. 8 output files changed, exactly those delta audit 3 predicted: `changes/en/12.0.0__12.1.0`, `changes/en/12.6.1__12.7.0`, `changes/kr/12.6.1__12.7.0` and `changes/tw/12.6.1__12.7.0`, each `.json` and `.md`. Parity, the index, the entity lists, README and the other docs are unchanged.
+- Patch: sha256 `e26fc4f34bce68f11666f0562cfc556a4c971ef67e9418c8352b59fe0970b97a`, passed `git apply --check`, applied unchanged: 8 file diffs, 90 lines added, none removed, no deletion. `changed_files.txt` has 14 lines: those 8 files and 6 run files in `out/live-changes/` (5 changed, `options.txt` new), which the patch leaves out.
+- What changed: each report JSON differs from the previous one only in `content.forms_added`, and each Markdown report only in new rows of "New forms of existing units". The 15 new entries are the ones D80 lists, form 2 each: EN 12.0.0 to 12.1.0 units 188 (Savior Mystica CC) and 506 (Nameless Eyewaltz CC); EN 12.6.1 to 12.7.0 unit 67 (Crystal Li'l Gau Gau); KR 12.6.1 to 12.7.0 units 26 and 66 to 69; TW 12.6.1 to 12.7.0 units 26, 66 to 69, 160 and 161. No form was lost. Forms added over all 161 reports: 380 (365 before); the history now has 262 forms more than before format 10, as D80 predicted.
+
 ### 2026-11-26: run 45912475276, rebuild in report format 10
 
-- Run: GitHub Actions run 45912475276 of `bcchanges-live.yml`, from this repo at `51a8017`, with the commands above. Its files are in `out/live-changes/`, unchanged (`fetch_history.log` is byte for byte the previous run's). Outputs committed in `851a0fd` (DECISIONS D78). The previous run's files are in `24efb41`.
+- Run: GitHub Actions run 45912475276 of `bcchanges-live.yml`, from this repo at `51a8017`, with the commands above. Its files were in `out/live-changes/` until the next run replaced them (`fetch_history.log` is byte for byte the previous run's); they are in `851a0fd`, with the outputs (DECISIONS D78). The previous run's files are in `24efb41`.
 - Why: report format 10 (D73, D74, D77) changes what every report and the parity report contain, so every pair was rebuilt; the four 14.3 to 14.4 pairs accepted in D72 publish with it.
 - Source (`fetch_manifest.json`): BCData on Forgejo at the same commit `8644713249966c10a880e056c2f3e58fe21cd4a3`, retrieved 2026-11-26T23:42:22Z, the same 55 version folders. History: the GitHub copy at `ce139aa`. The live build fetched 3,018 file contents in two batches (2,780, then 238 unit files the form count needs; D74).
 - Exit codes: fetch_history 0, fetch_live 0, build 0, claims 0, verify 0 (307 tests passed, 2 skipped), crosscheck 0. `problems.json` lists no issues.
