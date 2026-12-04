@@ -180,6 +180,24 @@ def test_committed_crosscheck_templates_are_valid():
     assert all(r.failed == 0 for r in crosscheck.run_all(ROOT))
 
 
+def test_new_in_files_example_matches_the_committed_report():
+    # D84: README and HOW_TO_READ_A_DIFF use EN unit 810 to show that "new" means new in the
+    # game files. The example holds only while the EN 14.3.0 to 14.4.0 report lists 810 under
+    # "New units" (its own values, not a stand-in) and no later EN report lists it as new again.
+    def content(pair):
+        path = ROOT / "changes" / "en" / f"{pair}.json"
+        return json.loads(path.read_text(encoding="utf-8"))["content"]
+
+    for doc in ("README.md", "docs/HOW_TO_READ_A_DIFF.md"):
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        assert "unit 810 (Agent Staal)" in text and "EN 14.3.0 to 14.4.0" in text, doc
+    added = content("14.3.0__14.4.0")
+    assert 810 in {u["unit_id"] for u in added["units_added"]}
+    assert 810 not in {u["unit_id"] for u in added["stand_ins"] + added["stand_ins_filled"]}
+    for later in ("14.4.0__14.5.0", "14.5.0__14.6.0"):
+        assert 810 not in {u["unit_id"] for u in content(later)["units_added"]}
+
+
 def test_crosscheck_is_pending_while_the_report_predates_the_inputs(tmp_path):
     root = _crosscheck_root(tmp_path, [{"type": "unit", "unit_id": 9, "name": "SYNTHETIC",
                                          "wiki_url": "https://example.invalid/SYNTHETIC"}])

@@ -8,7 +8,14 @@ Builder session (subagent of the suite orchestrator). The orchestrator read five
 
 Still open: units 111 and 517 (EN), an in-game Cat Guide check for Andrew (HUMAN_VERIFICATION step 8). Observation recorded, not settled: the EN 14.3.0 to 14.4.0 report lists unit 810 as a new unit (its file arrives with values of its own), while the wiki gives BCEN 14.6 (D83; no cross-check list covers that pair).
 
-Next: unchanged from the entry below (push with the `v1.0.0` tag, then LAUNCH_CHECKLIST). The resume prompt below still applies. A later delta audit can check this commit against D83: only `data/crosscheck/`, README and docs change.
+Follow-up, same day (D84, on the orchestrator's request): that case showed the docs never said that "new" means new in the game files, which matters to wiki editors writing version pages. README and docs/HOW_TO_READ_A_DIFF.md now say so in two caveat paragraphs (`readme-new-in-files`, `how-new-in-files`, in caveats.txt), with 810 as the example; OPEN_QUESTIONS Q20 asks whether and how to mark such cases; HUMAN_VERIFICATION step 8 asks EN players to report other cases in an issue. A test keeps the example true. No report output changed.
+
+| Commit | What |
+|---|---|
+| `aad0913` | Step 8 wiki part recorded: 222 to 225 and 810 to `expected` (D83). |
+| this commit | "New" means new in the files: two caveats, Q20, step 8 note, test (D84). |
+
+Next: unchanged from the entry below (push with the `v1.0.0` tag, then LAUNCH_CHECKLIST). The resume prompt below still applies. A later delta audit can check the two commits below against D83 and D84: only `data/crosscheck/`, caveats.txt, one test, README and docs change.
 
 ## Delta audit 3 of `e824e33..c090700`, before going public, complete on 2026-11-27
 
