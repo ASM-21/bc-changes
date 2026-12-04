@@ -2,6 +2,14 @@ Status: STAGE 3 COMPLETE
 
 # PROGRESS
 
+## HUMAN_VERIFICATION step 8, wiki part, recorded on 2026-12-04
+
+Builder session (subagent of the suite orchestrator). The orchestrator read five unit pages in Andrew's Chrome on 2026-11-30, read only. This session recorded them (D83). Units 222 to 225: each unit page states its True Form was added in BCJP 13.1 and BCEN 13.7 (revisions 518339 to 518342). Unit 810: its page (518913) states it was added to BCTW and BCKR in 14.4, BCEN in 14.6 and BCJP in 15.0. Both cases are settled: the EN 13.7.0 report's new forms 222 to 225 form 2 and the JP 15.0.0 report's new unit 810 agree with the wiki. Under the cross-check's own definitions (D83) they move from `explained` to `expected`, each with its unit page as `wiki_url`. `bc-changes crosscheck` before: EN 13.7.0 ok_explained, 15 matched, 5 explained; EN 14.7.0 ok_explained, 13 matched, 2 explained; JP 15.0.0 ok_explained, 18 matched, 1 explained. After: EN 13.7.0 ok_explained, 19 matched, 1 explained (unit 111 form 2); EN 14.7.0 unchanged; JP 15.0.0 ok, 19 matched. No report output changed: the lists are not build inputs. Docs updated: HUMAN_VERIFICATION step 8 and results item 6, DECISIONS D83 (and pointers in D73 and D74), OPEN_QUESTIONS Q18 and Q19, ACCURACY (evidence only; statuses unchanged), README claim and sentence, LIVE_DATA, AUDIT post-audit row, CHANGELOG. `make verify` passes.
+
+Still open: units 111 and 517 (EN), an in-game Cat Guide check for Andrew (HUMAN_VERIFICATION step 8). Observation recorded, not settled: the EN 14.3.0 to 14.4.0 report lists unit 810 as a new unit (its file arrives with values of its own), while the wiki gives BCEN 14.6 (D83; no cross-check list covers that pair).
+
+Next: unchanged from the entry below (push with the `v1.0.0` tag, then LAUNCH_CHECKLIST). The resume prompt below still applies. A later delta audit can check this commit against D83: only `data/crosscheck/`, README and docs change.
+
 ## Delta audit 3 of `e824e33..c090700`, before going public, complete on 2026-11-27
 
 Fresh session: docs/AUDIT.md, section "Delta audit 3: e824e33..HEAD, before going public". Verdict: push after the listed fixes. Findings: 0 blocker; 1 major, fixed in code (`65a2593`, D80: 15 True Forms from the picture book count missing from four history reports, EN 12.0.0 to 12.1.0 and EN, KR and TW 12.6.1 to 12.7.0, where the unit file changed only in its line endings); 3 minor (2 fixed: `a5ebb76`, D81, who the orchestrator is and that the captures are private; the AUDIT commit, LAUNCH_CHECKLIST; 1 open: the stand-in sentence in reports, for the next report format). 14 of 14 sampled lines (seed 20261127) re-derived from the GitHub copy's raw files match. Run 45912475276's patch equals `851a0fd`; a history-only build at `c090700` reproduces all 112 history pairs byte for byte; the stand-in and form rules agree with bc-dataset's own code on 21 of 22 history versions (the 22nd, JP 11.9.0, is an observation, not a defect). `make verify` and `make ship-check` pass from a fresh clone of the AUDIT commit.
@@ -140,7 +148,7 @@ Not verified here: the site in a browser, and the first run in GitHub Actions (F
 - Report format 10 (D77, including format 9's date sentence): in every committed report since run 45912475276 (D78).
 - Git history keeps the old build-machine paths of docs/inputs/bc-dataset/PROVENANCE.json and docs/AUDIT.md (Andrew's choice of 2026-11-26); the current files are clean and a test keeps them so (D79).
 - Delta audit 2 open items: minor 7 (folder stamp) fixed (D76); minor 8 (Forgejo reads) decided, once a day (D75); minor 9 (skip runs when the live commit has not moved) left open (D76).
-- Stand-in units and form counts: done (D73, D74). To recheck on the wiki: units 222 to 225 and 111 and 517 (EN), and unit 810 (JP) (HUMAN_VERIFICATION step 8).
+- Stand-in units and form counts: done (D73, D74). Wiki part of HUMAN_VERIFICATION step 8 done on 2026-11-30 (D83): units 222 to 225 (EN) and 810 (JP) agree with the wiki. Open: units 111 and 517 (EN), an in-game Cat Guide check (step 8).
 - bc-dataset's delta audit of its changes since `b584f08` ran on 2026-11-25 (its Audit 4, verdict ship) and changed none of the files vendored here; re-vendor from its first published release (Q16, MAINTAINING).
 
 ## Resume prompt at the end of Stage 2 (superseded: the current one is near the top)

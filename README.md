@@ -19,7 +19,7 @@ $ bc-changes crosscheck
 ...
 ```
 
-That compares the reports with lists of new units, forms and enemies taken from three wiki version pages, one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 ok_explained, 15 matched, 5 explained; EN 14.7.0 ok_explained, 13 matched, 2 explained; JP 15.0.0 ok_explained, 18 matched, 1 explained<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
+That compares the reports with lists of new units, forms and enemies taken from three wiki version pages (and, for a few items a version page leaves out, from the unit's own wiki page), one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 ok_explained, 19 matched, 1 explained; EN 14.7.0 ok_explained, 13 matched, 2 explained; JP 15.0.0 ok, 19 matched<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
 
 To diff two folders of data files yourself:
 

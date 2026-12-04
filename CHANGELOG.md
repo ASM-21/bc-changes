@@ -69,6 +69,12 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- Wiki cross-check (DECISIONS D83): units 222 to 225 form 2 in EN 13.7.0 and
+  unit 810 in JP 15.0.0 are now expected items, each citing its unit page's
+  revision, because those pages give the same versions as the reports (the
+  version pages leave them out). EN 13.7.0 has 19 matched and 1 explained
+  (unit 111); JP 15.0.0 passes with 19 matched and nothing explained. No
+  report changed.
 - Report format 10 (DECISIONS D77): every pair and the parity report rebuilt
   by GitHub Actions run 45912475276 (D78): 161 pairs published, 0 held; over
   the history 247 more forms and 15 stand-ins; parity leaves out ten JP

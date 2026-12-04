@@ -130,11 +130,12 @@ Not repeated here: the bc-dataset value cross-check of docs/LIVE_DATA.md "Runs" 
 
 ## Post-audit changes (after delta audit 3)
 
-Made by the build session on 2026-11-29. Not audited yet.
+Made by build sessions on 2026-11-29 and 2026-12-04. Not audited yet.
 
 | Item | Change | Commit |
 |---|---|---|
 | Major 1, closed | Live run 46020929158 with the `rebuild` input (`--rebuild`), at `23a5f79`, Forgejo `8644713`, applied unchanged: every exit code 0, 161 pairs published, 0 held. It changes exactly the 8 predicted files, and in each only `content.forms_added` and the "New forms of existing units" table, which gain the 15 forms of D80 (EN 188, 506; EN 67; KR 26, 66 to 69; TW 26, 66 to 69, 160, 161; form 2 each). Nothing else changed (D82). | `65a2593` (code), `38fa4d0` (outputs), record in the commit after it |
+| HUMAN_VERIFICATION step 8, wiki part | The orchestrator's reading of five unit pages (2026-11-30, Andrew's Chrome, read only) recorded: units 222 to 225 form 2 (EN 13.7.0) and unit 810 (JP 15.0.0) move from `explained` to `expected` in `data/crosscheck/`, each with its unit page revision as `wiki_url`. `crosscheck`: EN 13.7.0 ok_explained, 19 matched, 1 explained (111); JP 15.0.0 ok, 19 matched. No output changed (the lists are not build inputs). 111 and 517 stay open (D83). | the commit that adds this row |
 
 # Delta audit 2: bd1c9ea..HEAD (live data)
 

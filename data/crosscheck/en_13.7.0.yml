@@ -2,6 +2,8 @@
 # Filled from the Miraheze wiki's version page, read through Andrew's Chrome
 # (read-only) on 2026-11-11; source capture: captures/2026-11-09-wiki-checks.md,
 # section bc-changes. Talents are not listed: the report does not track them.
+# Amended on 2026-11-30 from four units' own pages, read the same way (capture
+# captures/2026-11-30-wiki-checks.md; DECISIONS D83): see notes.
 schema_version: 1.0.0
 region: en
 from_version: 13.6.3
@@ -83,6 +85,30 @@ expected:
   enemy_id: null
   name: Hellrider Kenshin (Ultra Form)
   wiki_url: https://battlecats.miraheze.org/w/index.php?title=Version_13.7_Update&oldid=506799
+- type: form
+  unit_id: 222
+  form: 2
+  enemy_id: null
+  name: True Form of HUGE HERMIT (unit page; not on the version page's list; form name not recorded)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=HUGE_HERMIT_(Uber_Rare_Cat)&oldid=518339
+- type: form
+  unit_id: 223
+  form: 2
+  enemy_id: null
+  name: True Form of JUPITER KING (unit page; not on the version page's list; form name not recorded)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=JUPITER_KING_(Uber_Rare_Cat)&oldid=518340
+- type: form
+  unit_id: 224
+  form: 2
+  enemy_id: null
+  name: True Form of DONALD MORDEN (unit page; not on the version page's list; form name not recorded)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=DONALD_MORDEN_(Uber_Rare_Cat)&oldid=518341
+- type: form
+  unit_id: 225
+  form: 2
+  enemy_id: null
+  name: True Form of HI-DO (unit page; not on the version page's list; form name not recorded)
+  wiki_url: https://battlecats.miraheze.org/w/index.php?title=HI-DO_(Uber_Rare_Cat)&oldid=518342
 - type: enemy
   unit_id: null
   form: null
@@ -116,38 +142,6 @@ explained:
     (bc-dataset D-60, D-66; DECISIONS D74), which bc-dataset uses too, the third row is not a listed form,
     so the report does not list it as a new form; the changed values of that row are under ''Values changed''.
     Why the picture book does not count the True Form here is not known.'
-- side: extra
-  item: unit 222 form 2
-  reason: Not on the Version 13.7 page's list. In the raw files the unit's picture book count rises from
-    2 in 13.6.3 to 3 in 13.7.0 (cells 2 and 3 of its nyankoPictureBookData.csv row go from 2 and 0 to
-    3 and 1), so under the form count rule (DECISIONS D74) its third row becomes a listed form. Units
-    222 to 225 are the Metal Slug collaboration units, whose third names are GOLDEN ... CC in both versions.
-    Whether the wiki page leaves these forms out or they were released another way is not settled; to
-    recheck on the wiki (checked from the raw files, 2026-11-26).
-- side: extra
-  item: unit 223 form 2
-  reason: Not on the Version 13.7 page's list. In the raw files the unit's picture book count rises from
-    2 in 13.6.3 to 3 in 13.7.0 (cells 2 and 3 of its nyankoPictureBookData.csv row go from 2 and 0 to
-    3 and 1), so under the form count rule (DECISIONS D74) its third row becomes a listed form. Units
-    222 to 225 are the Metal Slug collaboration units, whose third names are GOLDEN ... CC in both versions.
-    Whether the wiki page leaves these forms out or they were released another way is not settled; to
-    recheck on the wiki (checked from the raw files, 2026-11-26).
-- side: extra
-  item: unit 224 form 2
-  reason: Not on the Version 13.7 page's list. In the raw files the unit's picture book count rises from
-    2 in 13.6.3 to 3 in 13.7.0 (cells 2 and 3 of its nyankoPictureBookData.csv row go from 2 and 0 to
-    3 and 1), so under the form count rule (DECISIONS D74) its third row becomes a listed form. Units
-    222 to 225 are the Metal Slug collaboration units, whose third names are GOLDEN ... CC in both versions.
-    Whether the wiki page leaves these forms out or they were released another way is not settled; to
-    recheck on the wiki (checked from the raw files, 2026-11-26).
-- side: extra
-  item: unit 225 form 2
-  reason: Not on the Version 13.7 page's list. In the raw files the unit's picture book count rises from
-    2 in 13.6.3 to 3 in 13.7.0 (cells 2 and 3 of its nyankoPictureBookData.csv row go from 2 and 0 to
-    3 and 1), so under the form count rule (DECISIONS D74) its third row becomes a listed form. Units
-    222 to 225 are the Metal Slug collaboration units, whose third names are GOLDEN ... CC in both versions.
-    Whether the wiki page leaves these forms out or they were released another way is not settled; to
-    recheck on the wiki (checked from the raw files, 2026-11-26).
 notes:
 - 'Enemy IDs: the capture gives the version page''s enemy numbers (698 to 701) and the rule ''wiki enemy
   number = enemy_id + 2'', which would make these enemy_id 696 to 699. The names do not fit that rule:
@@ -156,3 +150,10 @@ notes:
   rule does hold on enemy stat pages (for example Crazed Cat, wiki 77, is enemy_id 75 by name and stats).
   So the IDs here follow the names, and which numbering the version pages use needs a recheck (docs/HUMAN_VERIFICATION.md,
   results).'
+- 'Units 222 to 225 form 2 (added 2026-11-30, DECISIONS D83): the Version 13.7 page does not list them.
+  Each unit''s own page states that its True Form was added in BCJP 13.1 and BCEN 13.7 (HUGE_HERMIT_(Uber_Rare_Cat)
+  revision 518339, JUPITER_KING_(Uber_Rare_Cat) 518340, DONALD_MORDEN_(Uber_Rare_Cat) 518341, HI-DO_(Uber_Rare_Cat)
+  518342; read by the orchestrator through Andrew''s Chrome, read only). The report lists them as new forms
+  because each unit''s picture book count rises from 2 in 13.6.3 to 3 in 13.7.0 (D74). The report and the
+  wiki agree, so the case is settled: they are items of this update that the version page leaves out, listed
+  under expected with the unit page as wiki_url, no longer as explained differences.'
