@@ -8,7 +8,7 @@ bc-changes shows what changed in The Battle Cats game data between versions, for
 
 <!-- caveat:readme-new-in-files -->"New" in a report means new in that version's game files, not that players could get it in that version: a unit, form, enemy or stage can be in the files before it is released. For example, unit 810 (Agent Staal) has a file with values of its own from EN 14.4.0, so the EN 14.3.0 to 14.4.0 report lists it as a new unit, but its wiki page ([Agent_Staal_(Uber_Rare_Cat), revision 518913](https://battlecats.miraheze.org/w/index.php?title=Agent_Staal_(Uber_Rare_Cat)&oldid=518913)) says it came to EN in 14.6. Before adding an item to a wiki version page, check the item's own page.
 
-<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 15.6.1, JP 11.7.2 to 15.7.2, KR 12.4.1 to 15.6.1, TW 12.4.1 to 15.6.1<!-- /claim -->.
+<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 15.7.1, JP 11.7.2 to 16.0.3, KR 12.4.1 to 15.7.1, TW 12.4.1 to 15.7.1<!-- /claim -->.
 
 ## Use it in 30 seconds
 
@@ -35,32 +35,35 @@ $ bc-changes diff fixtures/real/t_unit_appended_column/12.2.0en fixtures/real/t_
 
 Real output from the newest EN report that changed at least one file, copied here by `make claims`:<!-- claim:readme-example -->
 
-From [changes/en/15.5.0__15.6.0.md](changes/en/15.5.0__15.6.0.md):
+From [changes/en/15.6.1__15.7.0.md](changes/en/15.6.1__15.7.0.md):
 
 #### Summary
 
 | Count | Value |
 |---|---|
-| Files compared | 8908 |
-| Files added | 37 |
+| Files compared | 8962 |
+| Files added | 54 |
 | Files removed | 0 |
-| Files changed | 64 |
-| New units | 3 |
+| Files changed | 50 |
+| New units | 6 |
 | Stand-in units (not counted as new) | 0 |
-| New enemy rows (placeholder rows included) | 2 |
-| Rows added (row-keyed files, including whole new files) | 16 |
+| New enemy rows (placeholder rows included) | 4 |
+| Rows added (row-keyed files, including whole new files) | 33 |
 | Rows removed (row-keyed files, including whole removed files) | 0 |
-| Values changed (row-keyed files) | 33 |
-| Values in appended columns | 243 |
+| Values changed (row-keyed files) | 30 |
+| Values in appended columns | 132 |
 | Changed runs of rows (list files) | 21 |
 
 #### New units
 
 | unit_id | Name (form 0) | Evidence |
 |---|---|---|
-| 873 | Metal Maiden Koneko | unit874.csv added; unitbuy.csv row 873 added; unitlevel.csv row 873 added |
-| 874 | (no name) | unit875.csv added; unitbuy.csv row 874 added; unitlevel.csv row 874 added |
-| 875 | (no name) | unit876.csv added; unitbuy.csv row 875 added; unitlevel.csv row 875 added |
+| 876 | (no name) | unit877.csv added; unitbuy.csv row 876 added; unitlevel.csv row 876 added |
+| 877 | (no name) | unit878.csv added; unitbuy.csv row 877 added; unitlevel.csv row 877 added |
+| 878 | (no name) | unit879.csv added; unitbuy.csv row 878 added; unitlevel.csv row 878 added |
+| 879 | (no name) | unit880.csv added; unitbuy.csv row 879 added; unitlevel.csv row 879 added |
+| 880 | (no name) | unit881.csv added; unitbuy.csv row 880 added; unitlevel.csv row 880 added |
+| 881 | (no name) | unit882.csv added; unitbuy.csv row 881 added; unitlevel.csv row 881 added |
 
 #### New forms of existing units
 
@@ -68,8 +71,8 @@ A form is new when the unit's form count rises: cell 2 of its row in `nyankoPict
 
 | unit_id | form | Name |
 |---|---|---|
-| 196 | 3 | Catman Forever |
-| 733 | 2 | Divine Pegasa ν |
+| 401 | 3 | (no name) |
+| 754 | 2 | (no name) |
 
 #### New enemies
 
@@ -77,14 +80,16 @@ A placeholder row is an exact copy of the enemy table's template row (a single-s
 
 | enemy_id | Name | Placeholder row |
 |---|---|---|
-| 786 | Marquis Clionius | no |
-| 787 | (no name) | no |
+| 788 | (no name) | no |
+| 789 | (no name) | no |
+| 790 | (no name) | no |
+| 791 | (no name) | no |
 
 <!-- /claim -->
 
-Reports have <!-- claim:published-pairs -->161<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->0<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
+Reports have <!-- claim:published-pairs -->171<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->0<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 
-The parity report compares <!-- claim:parity-versions -->JP 15.7.2 (uploaded 2026-10-24 or earlier) versus EN 15.6.1 (uploaded 2026-10-24 or earlier)<!-- /claim -->: the units, forms and enemies in JP data only number <!-- claim:parity-units -->6<!-- /claim -->, <!-- claim:parity-forms -->7<!-- /claim --> and <!-- claim:parity-enemies -->4<!-- /claim -->. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
+The parity report compares <!-- claim:parity-versions -->JP 16.0.3 (uploaded 2026-12-01 or earlier) versus EN 15.7.1 (uploaded 2026-12-01 or earlier)<!-- /claim -->: the units, forms and enemies in JP data only number <!-- claim:parity-units -->6<!-- /claim -->, <!-- claim:parity-forms -->6<!-- /claim --> and <!-- claim:parity-enemies -->8<!-- /claim -->. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
 
 ## What it is not
 

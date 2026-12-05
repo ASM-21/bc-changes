@@ -1,49 +1,65 @@
 {
   "ahead": {
-    "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
-    "commit_date_utc": "2026-10-24T09:49:37Z",
-    "datalocal_tree": "e2677b32a092109412274ae5925af54c0d5a7acf",
+    "commit": "55306e8d7692ba32b7318b6fc207557c963e16e6",
+    "commit_date_utc": "2026-12-01T13:53:55Z",
+    "datalocal_tree": "f6e99e019b05424cad3e853652bb79d013561698",
     "date_kind": "commit_read",
-    "folder": "game_data/jp/15.7.2",
-    "game_version": "15.7.2",
+    "folder": "game_data/jp/16.0.3",
+    "game_version": "16.0.3",
     "region": "jp",
     "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git"
   },
   "basis": "derived",
   "behind": {
-    "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
-    "commit_date_utc": "2026-10-24T09:49:37Z",
-    "datalocal_tree": "8de7d7ce87541650b293412f77ebd64dca136547",
+    "commit": "55306e8d7692ba32b7318b6fc207557c963e16e6",
+    "commit_date_utc": "2026-12-01T13:53:55Z",
+    "datalocal_tree": "8cd0cdfc9b3f7c50cd65a388e502e594a5b57fb7",
     "date_kind": "commit_read",
-    "folder": "game_data/en/15.6.1",
-    "game_version": "15.6.1",
+    "folder": "game_data/en/15.7.1",
+    "game_version": "15.7.1",
     "region": "en",
     "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git"
   },
   "entities_only_in_ahead": {
     "enemies": [
       {
-        "enemy_id": 788,
-        "name": "悠久山安慈"
+        "enemy_id": 792,
+        "name": null
       },
       {
-        "enemy_id": 789,
-        "name": "瀬田宗次郎"
+        "enemy_id": 793,
+        "name": null
       },
       {
-        "enemy_id": 790,
-        "name": "志々雄真実"
+        "enemy_id": 794,
+        "name": null
       },
       {
-        "enemy_id": 791,
-        "name": "比古清十郎"
+        "enemy_id": 795,
+        "name": null
+      },
+      {
+        "enemy_id": 796,
+        "name": null
+      },
+      {
+        "enemy_id": 797,
+        "name": null
+      },
+      {
+        "enemy_id": 798,
+        "name": null
+      },
+      {
+        "enemy_id": 799,
+        "name": null
       }
     ],
     "forms": [
       {
         "form": 3,
-        "name": "天雷の大精霊テラボルタ",
-        "unit_id": 401
+        "name": null,
+        "unit_id": 159
       },
       {
         "form": 2,
@@ -69,67 +85,62 @@
         "form": 2,
         "name": "不殺の流浪人・緋村剣心",
         "unit_id": 746
-      },
-      {
-        "form": 2,
-        "name": "智謀の武神・明智光秀",
-        "unit_id": 754
       }
     ],
     "units": [
       {
         "evidence": [
-          "unit877.csv only in jp",
-          "unitbuy.csv row 876 only in jp",
-          "unitlevel.csv row 876 only in jp"
+          "unit883.csv only in jp",
+          "unitbuy.csv row 882 only in jp",
+          "unitlevel.csv row 882 only in jp"
         ],
         "name": null,
-        "unit_id": 876
+        "unit_id": 882
       },
       {
         "evidence": [
-          "unit878.csv only in jp",
-          "unitbuy.csv row 877 only in jp",
-          "unitlevel.csv row 877 only in jp"
+          "unit884.csv only in jp",
+          "unitbuy.csv row 883 only in jp",
+          "unitlevel.csv row 883 only in jp"
         ],
-        "name": "いなばの白うさぎ",
-        "unit_id": 877
+        "name": null,
+        "unit_id": 883
       },
       {
         "evidence": [
-          "unit879.csv only in jp",
-          "unitbuy.csv row 878 only in jp",
-          "unitlevel.csv row 878 only in jp"
+          "unit885.csv only in jp",
+          "unitbuy.csv row 884 only in jp",
+          "unitlevel.csv row 884 only in jp"
         ],
-        "name": "悠久山安慈",
-        "unit_id": 878
+        "name": null,
+        "unit_id": 884
       },
       {
         "evidence": [
-          "unit880.csv only in jp",
-          "unitbuy.csv row 879 only in jp",
-          "unitlevel.csv row 879 only in jp"
+          "unit886.csv only in jp",
+          "unitbuy.csv row 885 only in jp",
+          "unitlevel.csv row 885 only in jp"
         ],
-        "name": "瀬田宗次郎",
-        "unit_id": 879
+        "name": null,
+        "unit_id": 885
       },
       {
         "evidence": [
-          "unit881.csv only in jp",
-          "unitbuy.csv row 880 only in jp",
-          "unitlevel.csv row 880 only in jp"
+          "unit887.csv only in jp",
+          "unitbuy.csv row 886 only in jp",
+          "unitlevel.csv row 886 only in jp"
         ],
-        "name": "志々雄真実",
-        "unit_id": 880
+        "name": null,
+        "unit_id": 886
       },
       {
         "evidence": [
-          "unit882.csv only in jp",
-          "unitbuy.csv row 881 only in jp",
-          "unitlevel.csv row 881 only in jp"
+          "unit888.csv only in jp",
+          "unitbuy.csv row 887 only in jp",
+          "unitlevel.csv row 887 only in jp"
         ],
-        "name": "比古清十郎",
-        "unit_id": 881
+        "name": null,
+        "unit_id": 887
       }
     ]
   },
@@ -141,6 +152,10 @@
     {
       "diff_mode": "file_only",
       "file": "DropItem.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "FilterStage_Setting.csv"
     },
     {
       "diff_mode": "file_only",
@@ -172,6 +187,10 @@
     },
     {
       "diff_mode": "file_only",
+      "file": "Gatyaitembuy.csv"
+    },
+    {
+      "diff_mode": "file_only",
       "file": "MapConditions.json"
     },
     {
@@ -185,6 +204,10 @@
     {
       "diff_mode": "file_only",
       "file": "MapData_053.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_Image.tsv"
     },
     {
       "diff_mode": "positional",
@@ -212,10 +235,6 @@
     },
     {
       "diff_mode": "positional",
-      "file": "MapStageDataCA_017.csv"
-    },
-    {
-      "diff_mode": "positional",
       "file": "MapStageDataC_101.csv"
     },
     {
@@ -236,7 +255,7 @@
     },
     {
       "diff_mode": "positional",
-      "file": "MapStageDataC_219.csv"
+      "file": "MapStageDataC_276.csv"
     },
     {
       "diff_mode": "positional",
@@ -264,11 +283,23 @@
     },
     {
       "diff_mode": "file_only",
+      "file": "Mission_Unlock_Condition.csv"
+    },
+    {
+      "diff_mode": "file_only",
       "file": "NyancomboData.csv"
     },
     {
       "diff_mode": "file_only",
-      "file": "PlayStageLimit.csv"
+      "file": "PointEventReward.json"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "PointRelease.json"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "PointStageSettings.json"
     },
     {
       "diff_mode": "file_only",
@@ -284,19 +315,11 @@
     },
     {
       "diff_mode": "file_only",
-      "file": "SpecialRulesMapOption.json"
+      "file": "StagePointRulesMap.json"
     },
     {
       "diff_mode": "file_only",
       "file": "TapjoyStagePlacements.csv"
-    },
-    {
-      "diff_mode": "file_only",
-      "file": "TitleMessageSetting.csv"
-    },
-    {
-      "diff_mode": "file_only",
-      "file": "Vibration.csv"
     },
     {
       "diff_mode": "file_only",
@@ -349,6 +372,10 @@
     {
       "diff_mode": "file_only",
       "file": "nyankoPictureBookData_EffectAbility.csv"
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "param.tsv"
     },
     {
       "diff_mode": "file_only",
@@ -612,6 +639,30 @@
     },
     {
       "diff_mode": "positional",
+      "file": "stageRC271_00.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC271_01.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC271_02.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC271_03.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC271_04.csv"
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRC271_05.csv"
+    },
+    {
+      "diff_mode": "positional",
       "file": "stageRCA016_00.csv"
     },
     {
@@ -656,10 +707,6 @@
     },
     {
       "diff_mode": "positional",
-      "file": "stageRR035_00.csv"
-    },
-    {
-      "diff_mode": "positional",
       "file": "stageRS224_00.csv"
     },
     {
@@ -691,13 +738,13 @@
     },
     {
       "diff_mode": "file_only",
-      "file": "AdjustTrackEventToken_ExternalPurchase_ja.tsv",
-      "rows": 18
+      "file": "AdjustTrackEventToken_Gacha_ja.tsv",
+      "rows": 11
     },
     {
       "diff_mode": "file_only",
-      "file": "AdjustTrackEventToken_Gacha_ja.tsv",
-      "rows": 11
+      "file": "AdjustTrackEventToken_Invite_ja.tsv",
+      "rows": 4
     },
     {
       "diff_mode": "file_only",
@@ -730,264 +777,604 @@
       "rows": 1
     },
     {
-      "diff_mode": "positional",
-      "file": "MapStageDataC_273.csv",
-      "rows": 7
-    },
-    {
-      "diff_mode": "positional",
-      "file": "MapStageDataC_274.csv",
-      "rows": 7
-    },
-    {
-      "diff_mode": "positional",
-      "file": "MapStageDataC_275.csv",
-      "rows": 7
-    },
-    {
-      "diff_mode": "positional",
-      "file": "MapStageDataC_276.csv",
-      "rows": 5
-    },
-    {
-      "diff_mode": "positional",
-      "file": "MapStageDataND_035.csv",
-      "rows": 8
-    },
-    {
-      "diff_mode": "positional",
-      "file": "MapStageDataND_036.csv",
-      "rows": 8
-    },
-    {
-      "diff_mode": "positional",
-      "file": "MapStageDataR_049.csv",
-      "rows": 3
-    },
-    {
-      "diff_mode": "positional",
-      "file": "MapStageDataSR_028.csv",
-      "rows": 7
-    },
-    {
       "diff_mode": "file_only",
-      "file": "Treasure_gauge.json",
-      "rows": 6
-    },
-    {
-      "diff_mode": "file_only",
-      "file": "bg1103.json",
+      "file": "Certification011.preset",
       "rows": 1
     },
     {
-      "diff_mode": "positional",
-      "file": "stageRC273_00.csv",
-      "rows": 21
+      "diff_mode": "file_only",
+      "file": "Certification012.preset",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Certification013.preset",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Certification014.preset",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "MapData_055.csv",
+      "rows": 80
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC273_01.csv",
-      "rows": 25
+      "file": "MapStageDataND_037.csv",
+      "rows": 8
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC273_02.csv",
-      "rows": 26
+      "file": "MapStageDataPR_001.csv",
+      "rows": 17
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC273_03.csv",
-      "rows": 24
+      "file": "MapStageDataPR_002.csv",
+      "rows": 17
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC273_04.csv",
-      "rows": 28
+      "file": "MapStageDataPR_003.csv",
+      "rows": 17
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC274_00.csv",
-      "rows": 23
+      "file": "MapStageDataPR_004.csv",
+      "rows": 32
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC274_01.csv",
-      "rows": 20
+      "file": "MapStageDataSR_029.csv",
+      "rows": 7
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC274_02.csv",
-      "rows": 26
+      "file": "MapStageDataS_436.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Mission_designation.csv",
+      "rows": 2
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeBonusBuff.json",
+      "rows": 3980
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeBonusBuffSkill.json",
+      "rows": 908
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeBonusChara.json",
+      "rows": 809
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeBonusEffectAbility.json",
+      "rows": 369
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeBonusLotteryGroup.json",
+      "rows": 835
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeBonusLotteryWeight.csv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeBonusMapStageLottery.json",
+      "rows": 117
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeBonusPermanent.json",
+      "rows": 53
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "RoguelikeMapSettings.json",
+      "rows": 53
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "Slot_pattern_008.csv",
+      "rows": 4
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "bg1104.json",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "bg1105.json",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "bg1106.json",
+      "rows": 1
+    },
+    {
+      "diff_mode": "file_only",
+      "file": "slot_imagegroup_008.csv",
+      "rows": 6
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC274_03.csv",
-      "rows": 20
+      "file": "stageRND037_00.csv",
+      "rows": 12
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC274_04.csv",
-      "rows": 21
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRC275_00.csv",
-      "rows": 28
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRC275_01.csv",
-      "rows": 26
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRC275_02.csv",
-      "rows": 26
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRC275_03.csv",
-      "rows": 20
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRC275_04.csv",
-      "rows": 23
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRC276_00.csv",
+      "file": "stageRND037_01.csv",
       "rows": 29
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC276_01.csv",
-      "rows": 21
+      "file": "stageRND037_02.csv",
+      "rows": 16
     },
     {
       "diff_mode": "positional",
-      "file": "stageRC276_02.csv",
-      "rows": 28
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND035_00.csv",
-      "rows": 14
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND035_01.csv",
-      "rows": 28
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND035_02.csv",
-      "rows": 12
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND035_03.csv",
-      "rows": 14
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND035_04.csv",
-      "rows": 12
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND035_05.csv",
-      "rows": 13
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND036_00.csv",
-      "rows": 10
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND036_01.csv",
-      "rows": 30
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND036_02.csv",
-      "rows": 13
-    },
-    {
-      "diff_mode": "positional",
-      "file": "stageRND036_03.csv",
+      "file": "stageRND037_03.csv",
       "rows": 20
     },
     {
       "diff_mode": "positional",
-      "file": "stageRND036_04.csv",
-      "rows": 12
+      "file": "stageRND037_04.csv",
+      "rows": 15
     },
     {
       "diff_mode": "positional",
-      "file": "stageRND036_05.csv",
+      "file": "stageRND037_05.csv",
+      "rows": 16
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_00.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_01.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_02.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_03.csv",
+      "rows": 17
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_04.csv",
+      "rows": 9
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_05.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_06.csv",
+      "rows": 9
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_07.csv",
       "rows": 13
     },
     {
       "diff_mode": "positional",
-      "file": "stageRR049_00.csv",
-      "rows": 57
+      "file": "stageRPR001_08.csv",
+      "rows": 10
     },
     {
       "diff_mode": "positional",
-      "file": "stageRSR028_00.csv",
-      "rows": 28
+      "file": "stageRPR001_09.csv",
+      "rows": 9
     },
     {
       "diff_mode": "positional",
-      "file": "stageRSR028_01.csv",
+      "file": "stageRPR001_10.csv",
+      "rows": 13
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_11.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_12.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_13.csv",
+      "rows": 16
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR001_14.csv",
       "rows": 24
     },
     {
       "diff_mode": "positional",
-      "file": "stageRSR028_02.csv",
+      "file": "stageRPR002_00.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_01.csv",
+      "rows": 6
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_02.csv",
+      "rows": 6
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_03.csv",
+      "rows": 8
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_04.csv",
+      "rows": 7
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_05.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_06.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_07.csv",
+      "rows": 6
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_08.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_09.csv",
+      "rows": 22
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_10.csv",
+      "rows": 15
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_11.csv",
+      "rows": 18
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_12.csv",
+      "rows": 18
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_13.csv",
+      "rows": 19
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR002_14.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_00.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_01.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_02.csv",
+      "rows": 16
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_03.csv",
+      "rows": 6
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_04.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_05.csv",
       "rows": 23
     },
     {
       "diff_mode": "positional",
-      "file": "stageRSR028_03.csv",
-      "rows": 23
+      "file": "stageRPR003_06.csv",
+      "rows": 15
     },
     {
       "diff_mode": "positional",
-      "file": "stageRSR028_04.csv",
+      "file": "stageRPR003_07.csv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_08.csv",
+      "rows": 13
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_09.csv",
+      "rows": 15
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_10.csv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_11.csv",
       "rows": 26
     },
     {
+      "diff_mode": "positional",
+      "file": "stageRPR003_12.csv",
+      "rows": 16
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_13.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR003_14.csv",
+      "rows": 26
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_00.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_01.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_02.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_03.csv",
+      "rows": 17
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_04.csv",
+      "rows": 9
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_05.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_06.csv",
+      "rows": 9
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_07.csv",
+      "rows": 13
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_08.csv",
+      "rows": 10
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_09.csv",
+      "rows": 24
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_10.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_11.csv",
+      "rows": 20
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_12.csv",
+      "rows": 6
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_13.csv",
+      "rows": 14
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_14.csv",
+      "rows": 22
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_15.csv",
+      "rows": 15
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_16.csv",
+      "rows": 18
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_17.csv",
+      "rows": 18
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_18.csv",
+      "rows": 19
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_19.csv",
+      "rows": 21
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_20.csv",
+      "rows": 23
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_21.csv",
+      "rows": 15
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_22.csv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_23.csv",
+      "rows": 13
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_24.csv",
+      "rows": 15
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_25.csv",
+      "rows": 11
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_26.csv",
+      "rows": 26
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_27.csv",
+      "rows": 16
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_28.csv",
+      "rows": 12
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRPR004_29.csv",
+      "rows": 26
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRS436_00.csv",
+      "rows": 25
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR029_00.csv",
+      "rows": 27
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR029_01.csv",
+      "rows": 26
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR029_02.csv",
+      "rows": 27
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR029_03.csv",
+      "rows": 25
+    },
+    {
+      "diff_mode": "positional",
+      "file": "stageRSR029_04.csv",
+      "rows": 25
+    },
+    {
       "diff_mode": "keyed",
-      "file": "unit877.csv",
+      "file": "unit883.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit884.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit885.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit886.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit887.csv",
+      "rows": 3
+    },
+    {
+      "diff_mode": "keyed",
+      "file": "unit888.csv",
       "rows": 1
-    },
-    {
-      "diff_mode": "keyed",
-      "file": "unit878.csv",
-      "rows": 3
-    },
-    {
-      "diff_mode": "keyed",
-      "file": "unit879.csv",
-      "rows": 3
-    },
-    {
-      "diff_mode": "keyed",
-      "file": "unit880.csv",
-      "rows": 3
-    },
-    {
-      "diff_mode": "keyed",
-      "file": "unit881.csv",
-      "rows": 3
-    },
-    {
-      "diff_mode": "keyed",
-      "file": "unit882.csv",
-      "rows": 3
     }
   ],
   "files_only_in_behind": [
@@ -1028,13 +1415,18 @@
     },
     {
       "diff_mode": "file_only",
+      "file": "AdjustTrackEventToken_Invite_en.tsv",
+      "rows": 4
+    },
+    {
+      "diff_mode": "file_only",
       "file": "AdjustTrackEventToken_LegendStageClear_en.tsv",
       "rows": 4
     },
     {
       "diff_mode": "file_only",
       "file": "AdjustTrackEventToken_Purchase_en.tsv",
-      "rows": 64
+      "rows": 65
     },
     {
       "diff_mode": "file_only",
@@ -1067,7 +1459,7 @@
       "counts": {
         "cells_different": 0,
         "cells_one_side_only": 0,
-        "rows_only_in_ahead": 4
+        "rows_only_in_ahead": 8
       },
       "detail_paths": [
         "parity/jp_vs_en/t_unit.csv.jsonl"
@@ -1078,42 +1470,18 @@
     {
       "counts": {
         "cells_different": 0,
-        "cells_one_side_only": 99,
+        "cells_one_side_only": 201,
         "rows_only_in_ahead": 1
       },
       "detail_paths": [
-        "parity/jp_vs_en/unit402.csv.jsonl"
+        "parity/jp_vs_en/unit160.csv.jsonl"
       ],
       "diff_mode": "keyed",
-      "file": "unit402.csv"
+      "file": "unit160.csv"
     },
     {
       "counts": {
-        "cells_different": 6,
-        "cells_one_side_only": 18,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit747.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit747.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 4,
-        "cells_one_side_only": 15,
-        "rows_only_in_ahead": 0
-      },
-      "detail_paths": [
-        "parity/jp_vs_en/unit755.csv.jsonl"
-      ],
-      "diff_mode": "keyed",
-      "file": "unit755.csv"
-    },
-    {
-      "counts": {
-        "cells_different": 349,
+        "cells_different": 347,
         "cells_one_side_only": 0,
         "rows_only_in_ahead": 6
       },
@@ -1153,7 +1521,7 @@
     "repo_url": "https://git.battlecatsmodding.org/fieryhenry/BCData.git",
     "scope": "DataLocal"
   },
-  "staleness_note": "Rows and files listed here are in jp data 15.7.2 (folder game_data/jp/15.7.2, upstream commit 8644713, committed 2026-10-24 or earlier) but not in en data 15.6.1 (folder game_data/en/15.6.1, upstream commit 8644713, committed 2026-10-24 or earlier). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. A date marked \"or earlier\" is the date of the commit read from the live source: the data was uploaded then or earlier. No date here is a release date. Rows that are exact copies of a family's placeholder row are left out, and so are stand-in units (files that repeat the Cat's values); both rules rest on one source.",
+  "staleness_note": "Rows and files listed here are in jp data 16.0.3 (folder game_data/jp/16.0.3, upstream commit 55306e8, committed 2026-12-01 or earlier) but not in en data 15.7.1 (folder game_data/en/15.7.1, upstream commit 55306e8, committed 2026-12-01 or earlier). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. A date marked \"or earlier\" is the date of the commit read from the live source: the data was uploaded then or earlier. No date here is a release date. Rows that are exact copies of a family's placeholder row are left out, and so are stand-in units (files that repeat the Cat's values); both rules rest on one source.",
   "stand_in_units": [
     {
       "ahead": true,
@@ -1227,13 +1595,13 @@
     }
   ],
   "summary": {
-    "cells_different": 359,
-    "cells_one_side_only": 132,
-    "files_content_differs": 137,
-    "files_only_in_ahead": 61,
-    "files_only_in_behind": 14,
+    "cells_different": 347,
+    "cells_one_side_only": 201,
+    "files_content_differs": 146,
+    "files_only_in_ahead": 129,
+    "files_only_in_behind": 15,
     "placeholder_rows_excluded": 0,
-    "rows_only_in_ahead": 17,
+    "rows_only_in_ahead": 21,
     "rows_only_in_behind": 0,
     "stand_in_units_excluded": 10,
     "stand_in_values_excluded": 737
