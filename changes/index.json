@@ -913,6 +913,25 @@
       "units_added": 0
     },
     {
+      "cells_changed": 17,
+      "enemies_added": 8,
+      "failure_key": null,
+      "files_changed": 169,
+      "from_commit": "b3a701f23b1dc9a2158e27075746030b60ef92cb",
+      "from_tree": "8cd0cdfc9b3f7c50cd65a388e502e594a5b57fb7",
+      "from_version": "15.7.1",
+      "inputs_sha256": "bb7f8b8b025eda2429828a029e63729885bd8bf46751a11bf3bf6209875c900a",
+      "json_path": "changes/en/15.7.1__16.0.0.json",
+      "md_path": "changes/en/15.7.1__16.0.0.md",
+      "reasons": [],
+      "region": "en",
+      "status": "published",
+      "to_commit": "b3a701f23b1dc9a2158e27075746030b60ef92cb",
+      "to_tree": "e431fb5da758d07bd062a7094ec13989b41a6e16",
+      "to_version": "16.0.0",
+      "units_added": 6
+    },
+    {
       "cells_changed": 75,
       "enemies_added": 3,
       "failure_key": null,
@@ -2585,6 +2604,25 @@
       "units_added": 0
     },
     {
+      "cells_changed": 16,
+      "enemies_added": 8,
+      "failure_key": null,
+      "files_changed": 169,
+      "from_commit": "b3a701f23b1dc9a2158e27075746030b60ef92cb",
+      "from_tree": "bd7d5165c8b06de71f8fd358eb3429bb923cbf85",
+      "from_version": "15.7.1",
+      "inputs_sha256": "34db00175a4616b74f6f07f90f7646c9dbf27ce90204440f2b37bd8ebbd0ef6f",
+      "json_path": "changes/kr/15.7.1__16.0.0.json",
+      "md_path": "changes/kr/15.7.1__16.0.0.md",
+      "reasons": [],
+      "region": "kr",
+      "status": "published",
+      "to_commit": "b3a701f23b1dc9a2158e27075746030b60ef92cb",
+      "to_tree": "2f1aeb9885b3b63917b005ae48ce9a9927b1bad5",
+      "to_version": "16.0.0",
+      "units_added": 6
+    },
+    {
       "cells_changed": 55,
       "enemies_added": 2,
       "failure_key": null,
@@ -3248,13 +3286,32 @@
       "to_tree": "d356338bb2a4bd6d4d8c2126795bf22a2d911f63",
       "to_version": "15.7.1",
       "units_added": 0
+    },
+    {
+      "cells_changed": 16,
+      "enemies_added": 8,
+      "failure_key": null,
+      "files_changed": 170,
+      "from_commit": "b3a701f23b1dc9a2158e27075746030b60ef92cb",
+      "from_tree": "d356338bb2a4bd6d4d8c2126795bf22a2d911f63",
+      "from_version": "15.7.1",
+      "inputs_sha256": "cca898e16100fadd70695bf9ddde7bf7771c2a7059b6280167108aba68a052bf",
+      "json_path": "changes/tw/15.7.1__16.0.0.json",
+      "md_path": "changes/tw/15.7.1__16.0.0.md",
+      "reasons": [],
+      "region": "tw",
+      "status": "published",
+      "to_commit": "b3a701f23b1dc9a2158e27075746030b60ef92cb",
+      "to_tree": "a4cc84b58724e4e602ba2a49bb69659244665518",
+      "to_version": "16.0.0",
+      "units_added": 6
     }
   ],
   "schema_version": "1.0.0",
   "source": {
     "head_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
     "live": {
-      "commit": "55306e8d7692ba32b7318b6fc207557c963e16e6",
+      "commit": "b3a701f23b1dc9a2158e27075746030b60ef92cb",
       "name": "BCData (fieryhenry), Forgejo",
       "overlap": [
         {

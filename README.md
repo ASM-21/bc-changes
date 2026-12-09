@@ -8,7 +8,7 @@ bc-changes shows what changed in The Battle Cats game data between versions, for
 
 <!-- caveat:readme-new-in-files -->"New" in a report means new in that version's game files, not that players could get it in that version: a unit, form, enemy or stage can be in the files before it is released. For example, unit 810 (Agent Staal) has a file with values of its own from EN 14.4.0, so the EN 14.3.0 to 14.4.0 report lists it as a new unit, but its wiki page ([Agent_Staal_(Uber_Rare_Cat), revision 518913](https://battlecats.miraheze.org/w/index.php?title=Agent_Staal_(Uber_Rare_Cat)&oldid=518913)) says it came to EN in 14.6. Before adding an item to a wiki version page, check the item's own page.
 
-<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 15.7.1, JP 11.7.2 to 16.0.3, KR 12.4.1 to 15.7.1, TW 12.4.1 to 15.7.1<!-- /claim -->.
+<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 16.0.0, JP 11.7.2 to 16.0.3, KR 12.4.1 to 16.0.0, TW 12.4.1 to 16.0.0<!-- /claim -->.
 
 ## Use it in 30 seconds
 
@@ -35,35 +35,35 @@ $ bc-changes diff fixtures/real/t_unit_appended_column/12.2.0en fixtures/real/t_
 
 Real output from the newest EN report that changed at least one file, copied here by `make claims`:<!-- claim:readme-example -->
 
-From [changes/en/15.6.1__15.7.0.md](changes/en/15.6.1__15.7.0.md):
+From [changes/en/15.7.1__16.0.0.md](changes/en/15.7.1__16.0.0.md):
 
 #### Summary
 
 | Count | Value |
 |---|---|
-| Files compared | 8962 |
-| Files added | 54 |
-| Files removed | 0 |
-| Files changed | 50 |
+| Files compared | 9082 |
+| Files added | 120 |
+| Files removed | 1 |
+| Files changed | 48 |
 | New units | 6 |
 | Stand-in units (not counted as new) | 0 |
-| New enemy rows (placeholder rows included) | 4 |
-| Rows added (row-keyed files, including whole new files) | 33 |
+| New enemy rows (placeholder rows included) | 8 |
+| Rows added (row-keyed files, including whole new files) | 37 |
 | Rows removed (row-keyed files, including whole removed files) | 0 |
-| Values changed (row-keyed files) | 30 |
-| Values in appended columns | 132 |
-| Changed runs of rows (list files) | 21 |
+| Values changed (row-keyed files) | 17 |
+| Values in appended columns | 201 |
+| Changed runs of rows (list files) | 10 |
 
 #### New units
 
 | unit_id | Name (form 0) | Evidence |
 |---|---|---|
-| 876 | (no name) | unit877.csv added; unitbuy.csv row 876 added; unitlevel.csv row 876 added |
-| 877 | (no name) | unit878.csv added; unitbuy.csv row 877 added; unitlevel.csv row 877 added |
-| 878 | (no name) | unit879.csv added; unitbuy.csv row 878 added; unitlevel.csv row 878 added |
-| 879 | (no name) | unit880.csv added; unitbuy.csv row 879 added; unitlevel.csv row 879 added |
-| 880 | (no name) | unit881.csv added; unitbuy.csv row 880 added; unitlevel.csv row 880 added |
-| 881 | (no name) | unit882.csv added; unitbuy.csv row 881 added; unitlevel.csv row 881 added |
+| 882 | (no name) | unit883.csv added; unitbuy.csv row 882 added; unitlevel.csv row 882 added |
+| 883 | (no name) | unit884.csv added; unitbuy.csv row 883 added; unitlevel.csv row 883 added |
+| 884 | (no name) | unit885.csv added; unitbuy.csv row 884 added; unitlevel.csv row 884 added |
+| 885 | (no name) | unit886.csv added; unitbuy.csv row 885 added; unitlevel.csv row 885 added |
+| 886 | (no name) | unit887.csv added; unitbuy.csv row 886 added; unitlevel.csv row 886 added |
+| 887 | (no name) | unit888.csv added; unitbuy.csv row 887 added; unitlevel.csv row 887 added |
 
 #### New forms of existing units
 
@@ -71,8 +71,7 @@ A form is new when the unit's form count rises: cell 2 of its row in `nyankoPict
 
 | unit_id | form | Name |
 |---|---|---|
-| 401 | 3 | (no name) |
-| 754 | 2 | (no name) |
+| 159 | 3 | (no name) |
 
 #### New enemies
 
@@ -80,16 +79,20 @@ A placeholder row is an exact copy of the enemy table's template row (a single-s
 
 | enemy_id | Name | Placeholder row |
 |---|---|---|
-| 788 | (no name) | no |
-| 789 | (no name) | no |
-| 790 | (no name) | no |
-| 791 | (no name) | no |
+| 792 | (no name) | no |
+| 793 | (no name) | no |
+| 794 | (no name) | no |
+| 795 | (no name) | no |
+| 796 | (no name) | no |
+| 797 | (no name) | no |
+| 798 | (no name) | no |
+| 799 | (no name) | no |
 
 <!-- /claim -->
 
-Reports have <!-- claim:published-pairs -->171<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->0<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
+Reports have <!-- claim:published-pairs -->174<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->0<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 
-The parity report compares <!-- claim:parity-versions -->JP 16.0.3 (uploaded 2026-12-01 or earlier) versus EN 15.7.1 (uploaded 2026-12-01 or earlier)<!-- /claim -->: the units, forms and enemies in JP data only number <!-- claim:parity-units -->6<!-- /claim -->, <!-- claim:parity-forms -->6<!-- /claim --> and <!-- claim:parity-enemies -->8<!-- /claim -->. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
+The parity report compares <!-- claim:parity-versions -->JP 16.0.3 (uploaded 2026-12-08 or earlier) versus EN 16.0.0 (uploaded 2026-12-08 or earlier)<!-- /claim -->: the units, forms and enemies in JP data only number <!-- claim:parity-units -->0<!-- /claim -->, <!-- claim:parity-forms -->5<!-- /claim --> and <!-- claim:parity-enemies -->0<!-- /claim -->. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
 
 ## What it is not
 
