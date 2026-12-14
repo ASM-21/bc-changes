@@ -15,6 +15,10 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- docs/COLUMN_GUIDE.md: for each numbered column (`col_<index>`) of the unit,
+  enemy, unit-buy, level-growth and stage files, the name, meaning, unit and
+  better direction bc-dataset gives it, all single-source and not confirmed.
+  Reports are unchanged (D85). `make verify` checks the page is current.
 - Stand-in units (DECISIONS D73): a unit file that repeats the Cat's published
   values and has no name (bc-dataset's placeholder rule) is no longer a new
   unit. Reports list it under "Stand-in units (not counted as new)"; when it

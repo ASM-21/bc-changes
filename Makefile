@@ -7,7 +7,7 @@
 PY ?= uv run --frozen python
 
 .PHONY: help verify lint test schemas dictionary dictionary-check claims claims-check \
-	examples site-check social-preview social-check ship-check
+	examples site-check social-preview social-check ship-check column-guide column-guide-check
 
 help:
 	@echo "make verify          lint, tests, schemas, data dictionary, claims, examples, site, preview"
@@ -19,7 +19,7 @@ help:
 	@echo "make social-preview  regenerate .github/social-preview.png"
 	@echo "make ship-check      final gate before shipping (fails on the untouched template)"
 
-verify: lint test schemas dictionary-check claims-check examples site-check social-check
+verify: lint test schemas dictionary-check column-guide-check claims-check examples site-check social-check
 	@echo "verify: all checks passed"
 
 lint:
@@ -43,6 +43,12 @@ dictionary:
 
 dictionary-check:
 	$(PY) tools/data_dictionary.py --check
+
+column-guide:
+	$(PY) tools/column_guide.py
+
+column-guide-check:
+	$(PY) tools/column_guide.py --check
 
 claims:
 	$(PY) tools/claims.py --write
