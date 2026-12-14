@@ -4,7 +4,7 @@ bc-changes shows what changed in The Battle Cats game data between versions, for
 
 > Warning: this tool never asks for, stores or sends transfer codes, confirmation codes or any account data. Never paste them anywhere.
 
-<!-- caveat:readme-raw-diff -->These are raw data diffs. No column meaning is confirmed yet, so every changed value is shown as a column number (`col_14`), not as "attack" or "health", and buff or nerf is always "unknown". Read a report together with the [Battle Cats Wiki](https://battlecats.miraheze.org/) for what a change means.
+<!-- caveat:readme-raw-diff -->These are raw data diffs. No column meaning is confirmed yet, so every changed value is shown as a column number (`col_14`), not as "attack" or "health", and buff or nerf is always "unknown". Read a report together with the [Battle Cats Wiki](https://battlecats.miraheze.org/) for what a change means; [docs/COLUMN_GUIDE.md](docs/COLUMN_GUIDE.md) lists what bc-dataset thinks each numbered column in the unit, enemy and stage files is (single-source, not confirmed).
 
 <!-- caveat:readme-new-in-files -->"New" in a report means new in that version's game files, not that players could get it in that version: a unit, form, enemy or stage can be in the files before it is released. For example, unit 810 (Agent Staal) has a file with values of its own from EN 14.4.0, so the EN 14.3.0 to 14.4.0 report lists it as a new unit, but its wiki page ([Agent_Staal_(Uber_Rare_Cat), revision 518913](https://battlecats.miraheze.org/w/index.php?title=Agent_Staal_(Uber_Rare_Cat)&oldid=518913)) says it came to EN in 14.6. Before adding an item to a wiki version page, check the item's own page.
 
