@@ -8,7 +8,7 @@ bc-changes shows what changed in The Battle Cats game data between versions, for
 
 <!-- caveat:readme-new-in-files -->"New" in a report means new in that version's game files, not that players could get it in that version: a unit, form, enemy or stage can be in the files before it is released. For example, unit 810 (Agent Staal) has a file with values of its own from EN 14.4.0, so the EN 14.3.0 to 14.4.0 report lists it as a new unit, but its wiki page ([Agent_Staal_(Uber_Rare_Cat), revision 518913](https://battlecats.miraheze.org/w/index.php?title=Agent_Staal_(Uber_Rare_Cat)&oldid=518913)) says it came to EN in 14.6. Before adding an item to a wiki version page, check the item's own page.
 
-<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 16.0.0, JP 11.7.2 to 16.0.3, KR 12.4.1 to 16.0.0, TW 12.4.1 to 16.0.0<!-- /claim -->.
+<!-- caveat:readme-stale-source -->The data comes from fieryhenry's BCData: its GitHub copy for older versions and its live repository on his Forgejo for newer ones, which he agreed to ([docs/LIVE_DATA.md](docs/LIVE_DATA.md)). BCData captures the data packed in the app, so it can trail the game by days. Versions covered: <!-- claim:coverage -->EN 11.7.1 to 16.0.0, JP 11.7.2 to 16.1.0, KR 12.4.1 to 16.0.0, TW 12.4.1 to 16.0.0<!-- /claim -->.
 
 ## Use it in 30 seconds
 
@@ -90,9 +90,9 @@ A placeholder row is an exact copy of the enemy table's template row (a single-s
 
 <!-- /claim -->
 
-Reports have <!-- claim:published-pairs -->174<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->0<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
+Reports have <!-- claim:published-pairs -->175<!-- /claim --> published version pairs in all. <!-- claim:held-pairs -->0<!-- /claim --> pairs are held for a maintainer's review because one file changed in most of its rows ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 
-The parity report compares <!-- claim:parity-versions -->JP 16.0.3 (uploaded 2026-12-08 or earlier) versus EN 16.0.0 (uploaded 2026-12-08 or earlier)<!-- /claim -->: the units, forms and enemies in JP data only number <!-- claim:parity-units -->0<!-- /claim -->, <!-- claim:parity-forms -->5<!-- /claim --> and <!-- claim:parity-enemies -->0<!-- /claim -->. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
+The parity report compares <!-- claim:parity-versions -->JP 16.1.0 (uploaded 2026-12-14 or earlier) versus EN 16.0.0 (uploaded 2026-12-14 or earlier)<!-- /claim -->: the units, forms and enemies in JP data only number <!-- claim:parity-units -->4<!-- /claim -->, <!-- claim:parity-forms -->6<!-- /claim --> and <!-- claim:parity-enemies -->4<!-- /claim -->. That can mean EN has not received them, or that the EN data in the source is older than the EN game; the report cannot tell which ([docs/PARITY.md](docs/PARITY.md)).
 
 ## What it is not
 
