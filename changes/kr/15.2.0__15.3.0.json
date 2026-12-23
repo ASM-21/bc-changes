@@ -20,17 +20,17 @@
       },
       {
         "enemy_id": 775,
-        "name": null,
+        "name": "조종당하는 실버 냥코",
         "placeholder": false
       },
       {
         "enemy_id": 776,
-        "name": null,
+        "name": "조종당하는 골드 냥코",
         "placeholder": false
       },
       {
         "enemy_id": 777,
-        "name": null,
+        "name": "매혹의 마도사 빌본",
         "placeholder": false
       }
     ],
@@ -85,7 +85,7 @@
           "unitbuy.csv row 857 added",
           "unitlevel.csv row 857 added"
         ],
-        "name": null,
+        "name": "바리스타 냥코",
         "unit_id": 857
       },
       {
@@ -94,7 +94,7 @@
           "unitbuy.csv row 858 added",
           "unitlevel.csv row 858 added"
         ],
-        "name": null,
+        "name": "사령관 냥코",
         "unit_id": 858
       },
       {
@@ -5702,8 +5702,8 @@
     }
   ],
   "from": {
-    "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
-    "commit_date_utc": "2026-10-24T09:49:37Z",
+    "commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
+    "commit_date_utc": "2026-12-14T21:53:04Z",
     "datalocal_tree": "4276ff45e30b4da75c30d817c360dd9696ee38ce",
     "date_kind": "commit_read",
     "folder": "game_data/kr/15.2.0",
@@ -5713,16 +5713,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 7b1d9fa. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "15.6.1",
+    "game_version": "16.0.0",
     "lang": "ko",
     "region": "kr",
     "registry_status": "single-source",
-    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },
@@ -5756,8 +5756,8 @@
     "rows_removed": 0
   },
   "to": {
-    "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
-    "commit_date_utc": "2026-10-24T09:49:37Z",
+    "commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
+    "commit_date_utc": "2026-12-14T21:53:04Z",
     "datalocal_tree": "2760e899ea7700d075a8aa0d09b656a1dc4488ef",
     "date_kind": "commit_read",
     "folder": "game_data/kr/15.3.0",

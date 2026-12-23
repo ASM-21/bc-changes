@@ -5,27 +5,27 @@
     "enemies_added": [
       {
         "enemy_id": 779,
-        "name": null,
+        "name": "Inky狗仔",
         "placeholder": false
       },
       {
         "enemy_id": 780,
-        "name": null,
+        "name": "Clyde大猩猩",
         "placeholder": false
       },
       {
         "enemy_id": 781,
-        "name": null,
+        "name": "Pinky熊熊老師",
         "placeholder": false
       },
       {
         "enemy_id": 782,
-        "name": null,
+        "name": "Blinky無尾熊球",
         "placeholder": false
       },
       {
         "enemy_id": 783,
-        "name": null,
+        "name": "巨大PAC-MAN",
         "placeholder": false
       },
       {
@@ -73,7 +73,7 @@
           "unitbuy.csv row 866 added",
           "unitlevel.csv row 866 added"
         ],
-        "name": null,
+        "name": "PAC-MAN",
         "unit_id": 866
       },
       {
@@ -82,7 +82,7 @@
           "unitbuy.csv row 867 added",
           "unitlevel.csv row 867 added"
         ],
-        "name": null,
+        "name": "Blinky貓",
         "unit_id": 867
       },
       {
@@ -91,7 +91,7 @@
           "unitbuy.csv row 868 added",
           "unitlevel.csv row 868 added"
         ],
-        "name": null,
+        "name": "Inky貓",
         "unit_id": 868
       },
       {
@@ -4866,8 +4866,8 @@
     }
   ],
   "from": {
-    "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
-    "commit_date_utc": "2026-10-24T09:49:37Z",
+    "commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
+    "commit_date_utc": "2026-12-14T21:53:04Z",
     "datalocal_tree": "9133d57bb43b5c6891841cfc004543f02d5bd38d",
     "date_kind": "commit_read",
     "folder": "game_data/tw/15.4.0",
@@ -4877,16 +4877,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 7b1d9fa. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "15.6.1",
+    "game_version": "16.0.0",
     "lang": "tw",
     "region": "tw",
     "registry_status": "single-source",
-    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },
@@ -4920,8 +4920,8 @@
     "rows_removed": 0
   },
   "to": {
-    "commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
-    "commit_date_utc": "2026-10-24T09:49:37Z",
+    "commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
+    "commit_date_utc": "2026-12-14T21:53:04Z",
     "datalocal_tree": "a7b4bc1d4911acc20b60feef03a5d68b00171f4f",
     "date_kind": "commit_read",
     "folder": "game_data/tw/15.5.0",

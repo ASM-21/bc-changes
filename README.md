@@ -23,7 +23,7 @@ $ bc-changes crosscheck
 ...
 ```
 
-That compares the reports with lists of new units, forms and enemies taken from three wiki version pages (and, for a few items a version page leaves out, from the unit's own wiki page), one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 pending (its report predates the current inputs); EN 14.7.0 pending (its report predates the current inputs); JP 15.0.0 pending (its report predates the current inputs)<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
+That compares the reports with lists of new units, forms and enemies taken from three wiki version pages (and, for a few items a version page leaves out, from the unit's own wiki page), one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 ok_explained, 19 matched, 1 explained; EN 14.7.0 ok_explained, 13 matched, 2 explained; JP 15.0.0 ok, 19 matched<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
 
 To diff two folders of data files yourself:
 
@@ -64,7 +64,7 @@ From [changes/en/15.7.1__16.0.0.md](changes/en/15.7.1__16.0.0.md):
 | 883 | (no name) | unit884.csv added; unitbuy.csv row 883 added; unitlevel.csv row 883 added |
 | 884 | (no name) | unit885.csv added; unitbuy.csv row 884 added; unitlevel.csv row 884 added |
 | 885 | (no name) | unit886.csv added; unitbuy.csv row 885 added; unitlevel.csv row 885 added |
-| 886 | (no name) | unit887.csv added; unitbuy.csv row 886 added; unitlevel.csv row 886 added |
+| 886 | Eternis the Voyager | unit887.csv added; unitbuy.csv row 886 added; unitlevel.csv row 886 added |
 | 887 | (no name) | unit888.csv added; unitbuy.csv row 887 added; unitlevel.csv row 887 added |
 
 #### New forms of existing units
@@ -73,7 +73,7 @@ A form is new when the unit's form count rises: cell 2 of its row in `nyankoPict
 
 | unit_id | form | Name |
 |---|---|---|
-| 159 | 3 | (no name) |
+| 159 | 3 | Ultimate Kalisa χ |
 
 #### New enemies
 
@@ -81,7 +81,7 @@ A placeholder row is an exact copy of the enemy table's template row (a single-s
 
 | enemy_id | Name | Placeholder row |
 |---|---|---|
-| 792 | (no name) | no |
+| 792 | Mini Perfect Cyclone | no |
 | 793 | (no name) | no |
 | 794 | (no name) | no |
 | 795 | (no name) | no |

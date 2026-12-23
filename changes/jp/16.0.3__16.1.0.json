@@ -5,17 +5,17 @@
     "enemies_added": [
       {
         "enemy_id": 800,
-        "name": null,
+        "name": "リスポーン",
         "placeholder": false
       },
       {
         "enemy_id": 801,
-        "name": null,
+        "name": "未わんこ",
         "placeholder": false
       },
       {
         "enemy_id": 802,
-        "name": null,
+        "name": "チョコボックスネコ",
         "placeholder": false
       },
       {
@@ -28,7 +28,7 @@
     "forms_added": [
       {
         "form": 2,
-        "name": null,
+        "name": "巨大神機ビッグバンベンケイ",
         "unit_id": 451
       }
     ],
@@ -43,7 +43,7 @@
           "unitbuy.csv row 888 added",
           "unitlevel.csv row 888 added"
         ],
-        "name": null,
+        "name": "幼獣アル",
         "unit_id": 888
       },
       {
@@ -52,7 +52,7 @@
           "unitbuy.csv row 889 added",
           "unitlevel.csv row 889 added"
         ],
-        "name": null,
+        "name": "恋慕の狐娘ヒメユリ",
         "unit_id": 889
       },
       {
@@ -61,7 +61,7 @@
           "unitbuy.csv row 890 added",
           "unitlevel.csv row 890 added"
         ],
-        "name": null,
+        "name": "チョコボックスネコ",
         "unit_id": 890
       },
       {
@@ -70,7 +70,7 @@
           "unitbuy.csv row 891 added",
           "unitlevel.csv row 891 added"
         ],
-        "name": null,
+        "name": "ネコ大根",
         "unit_id": 891
       }
     ],
@@ -3378,16 +3378,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 7b1d9fa. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "15.7.2",
+    "game_version": "16.1.0",
     "lang": "ja",
     "region": "jp",
     "registry_status": "single-source",
-    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

@@ -5,42 +5,42 @@
     "enemies_added": [
       {
         "enemy_id": 792,
-        "name": null,
+        "name": "ミニハリケーンサイクロン",
         "placeholder": false
       },
       {
         "enemy_id": 793,
-        "name": null,
+        "name": "看守わんこ",
         "placeholder": false
       },
       {
         "enemy_id": 794,
-        "name": null,
+        "name": "警戒看守カオル君",
         "placeholder": false
       },
       {
         "enemy_id": 795,
-        "name": null,
+        "name": "看守長ビッグワン",
         "placeholder": false
       },
       {
         "enemy_id": 796,
-        "name": null,
+        "name": "看守帝王ニャンダム",
         "placeholder": false
       },
       {
         "enemy_id": 797,
-        "name": null,
+        "name": "主任看守セレブ",
         "placeholder": false
       },
       {
         "enemy_id": 798,
-        "name": null,
+        "name": "鉄拳看守ぶんぶん",
         "placeholder": false
       },
       {
         "enemy_id": 799,
-        "name": null,
+        "name": "14周年記念ケーキわんこ",
         "placeholder": false
       }
     ],
@@ -48,7 +48,7 @@
     "forms_added": [
       {
         "form": 3,
-        "name": null,
+        "name": "アルティメットＸＸカリファ",
         "unit_id": 159
       }
     ],
@@ -63,7 +63,7 @@
           "unitbuy.csv row 882 added",
           "unitlevel.csv row 882 added"
         ],
-        "name": null,
+        "name": "監獄ネコ",
         "unit_id": 882
       },
       {
@@ -72,7 +72,7 @@
           "unitbuy.csv row 883 added",
           "unitlevel.csv row 883 added"
         ],
-        "name": null,
+        "name": "監獄ネコガール",
         "unit_id": 883
       },
       {
@@ -81,7 +81,7 @@
           "unitbuy.csv row 884 added",
           "unitlevel.csv row 884 added"
         ],
-        "name": null,
+        "name": "監獄タンクネコ",
         "unit_id": 884
       },
       {
@@ -90,7 +90,7 @@
           "unitbuy.csv row 885 added",
           "unitlevel.csv row 885 added"
         ],
-        "name": null,
+        "name": "監獄ちびネコ",
         "unit_id": 885
       },
       {
@@ -99,7 +99,7 @@
           "unitbuy.csv row 886 added",
           "unitlevel.csv row 886 added"
         ],
-        "name": null,
+        "name": "悠久の冒険者エターニス",
         "unit_id": 886
       },
       {
@@ -4619,8 +4619,8 @@
     }
   ],
   "from": {
-    "commit": "55306e8d7692ba32b7318b6fc207557c963e16e6",
-    "commit_date_utc": "2026-12-01T13:53:55Z",
+    "commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
+    "commit_date_utc": "2026-12-14T21:53:04Z",
     "datalocal_tree": "e2677b32a092109412274ae5925af54c0d5a7acf",
     "date_kind": "commit_read",
     "folder": "game_data/jp/15.7.2",
@@ -4630,16 +4630,16 @@
   },
   "labels": {
     "confirmed_columns": 0,
-    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
-    "registry_source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "registry_note": "Vendored from bc-dataset registry/columns.yml at commit 7b1d9fa. 97 registry columns name one DataLocal file and one raw index; 0 have status confirmed. Only confirmed entries are applied as labels; every other column is shown as col_<index>, meaning not confirmed (DECISIONS D35).",
+    "registry_source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "vendored_columns": 97
   },
   "names": {
-    "game_version": "15.7.2",
+    "game_version": "16.1.0",
     "lang": "ja",
     "region": "jp",
     "registry_status": "single-source",
-    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },
@@ -4673,8 +4673,8 @@
     "rows_removed": 0
   },
   "to": {
-    "commit": "55306e8d7692ba32b7318b6fc207557c963e16e6",
-    "commit_date_utc": "2026-12-01T13:53:55Z",
+    "commit": "e7e23f51f96c414e3aeb4bc7ada87629fc0e8274",
+    "commit_date_utc": "2026-12-14T21:53:04Z",
     "datalocal_tree": "f6e99e019b05424cad3e853652bb79d013561698",
     "date_kind": "commit_read",
     "folder": "game_data/jp/16.0.0",

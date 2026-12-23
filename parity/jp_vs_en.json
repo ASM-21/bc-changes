@@ -24,15 +24,15 @@
     "enemies": [
       {
         "enemy_id": 800,
-        "name": null
+        "name": "リスポーン"
       },
       {
         "enemy_id": 801,
-        "name": null
+        "name": "未わんこ"
       },
       {
         "enemy_id": 802,
-        "name": null
+        "name": "チョコボックスネコ"
       },
       {
         "enemy_id": 803,
@@ -42,7 +42,7 @@
     "forms": [
       {
         "form": 2,
-        "name": null,
+        "name": "巨大神機ビッグバンベンケイ",
         "unit_id": 451
       },
       {
@@ -78,7 +78,7 @@
           "unitbuy.csv row 888 only in jp",
           "unitlevel.csv row 888 only in jp"
         ],
-        "name": null,
+        "name": "幼獣アル",
         "unit_id": 888
       },
       {
@@ -87,7 +87,7 @@
           "unitbuy.csv row 889 only in jp",
           "unitlevel.csv row 889 only in jp"
         ],
-        "name": null,
+        "name": "恋慕の狐娘ヒメユリ",
         "unit_id": 889
       },
       {
@@ -96,7 +96,7 @@
           "unitbuy.csv row 890 only in jp",
           "unitlevel.csv row 890 only in jp"
         ],
-        "name": null,
+        "name": "チョコボックスネコ",
         "unit_id": 890
       },
       {
@@ -105,7 +105,7 @@
           "unitbuy.csv row 891 only in jp",
           "unitlevel.csv row 891 only in jp"
         ],
-        "name": null,
+        "name": "ネコ大根",
         "unit_id": 891
       }
     ]
@@ -1240,13 +1240,13 @@
       "file": "unitlevel.csv"
     }
   ],
-  "inputs_sha256": "e509a03a76249bbc0358a57058d6117d15e7b4c8a2fa3b265419bfa6ba03e542",
+  "inputs_sha256": "b66ef06994cdcc6b260e5e17651e12cb1d552ea5ec8f2e4d5242c4971ddcaf76",
   "names": {
-    "game_version": "15.7.2",
+    "game_version": "16.1.0",
     "lang": "ja",
     "region": "jp",
     "registry_status": "single-source",
-    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "verification": "single-source"
   },

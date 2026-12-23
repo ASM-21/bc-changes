@@ -9,7 +9,7 @@
 
 Rows and files listed here are in jp data 16.1.0 (folder game_data/jp/16.1.0, upstream commit e7e23f5, committed 2026-12-14 or earlier) but not in en data 16.0.0 (folder game_data/en/16.0.0, upstream commit e7e23f5, committed 2026-12-14 or earlier). A gap means one of two things, and this report cannot tell which: the en game has not received it yet, or the en data in the source repository is older than the en game. A date marked "or earlier" is the date of the commit read from the live source: the data was uploaded then or earlier. No date here is a release date. Rows that are exact copies of a family's placeholder row are left out, and so are stand-in units (files that repeat the Cat's values); both rules rest on one source.
 
-IDs follow bc-dataset's ID scheme. Names are from bc-dataset's names table for jp 15.7.2 (bc-dataset commit `f48d1eb`), shown for every version because IDs do not change; status: registry single-source, suite label single-source.
+IDs follow bc-dataset's ID scheme. Names are from bc-dataset's names table for jp 16.1.0 (bc-dataset commit `7b1d9fa`), shown for every version because IDs do not change; status: registry single-source, suite label single-source.
 
 Full data: `jp_vs_en.json` and its detail files.
 
@@ -35,10 +35,10 @@ Full data: `jp_vs_en.json` and its detail files.
 
 | unit_id | Name (form 0) | Evidence |
 |---|---|---|
-| 888 | (no name) | unit889.csv only in jp; unitbuy.csv row 888 only in jp; unitlevel.csv row 888 only in jp |
-| 889 | (no name) | unit890.csv only in jp; unitbuy.csv row 889 only in jp; unitlevel.csv row 889 only in jp |
-| 890 | (no name) | unit891.csv only in jp; unitbuy.csv row 890 only in jp; unitlevel.csv row 890 only in jp |
-| 891 | (no name) | unit892.csv only in jp; unitbuy.csv row 891 only in jp; unitlevel.csv row 891 only in jp |
+| 888 | 幼獣アル | unit889.csv only in jp; unitbuy.csv row 888 only in jp; unitlevel.csv row 888 only in jp |
+| 889 | 恋慕の狐娘ヒメユリ | unit890.csv only in jp; unitbuy.csv row 889 only in jp; unitlevel.csv row 889 only in jp |
+| 890 | チョコボックスネコ | unit891.csv only in jp; unitbuy.csv row 890 only in jp; unitlevel.csv row 890 only in jp |
+| 891 | ネコ大根 | unit892.csv only in jp; unitbuy.csv row 891 only in jp; unitlevel.csv row 891 only in jp |
 
 ## Forms only in jp data
 
@@ -46,7 +46,7 @@ A form is new when the unit's form count rises: cell 2 of its row in `nyankoPict
 
 | unit_id | form | Name |
 |---|---|---|
-| 451 | 2 | (no name) |
+| 451 | 2 | 巨大神機ビッグバンベンケイ |
 | 471 | 2 | ブラックライスト |
 | 472 | 2 | デカネロン |
 | 479 | 2 | グミネコソーダ |
@@ -57,9 +57,9 @@ A form is new when the unit's form count rises: cell 2 of its row in `nyankoPict
 
 | enemy_id | Name |
 |---|---|
-| 800 | (no name) |
-| 801 | (no name) |
-| 802 | (no name) |
+| 800 | リスポーン |
+| 801 | 未わんこ |
+| 802 | チョコボックスネコ |
 | 803 | (no name) |
 
 ## Files only in jp data
@@ -158,18 +158,18 @@ A form is new when the unit's form count rises: cell 2 of its row in `nyankoPict
 
 | File | Row | Entity | Values |
 |---|---|---|---|
-| `t_unit.csv` | 802 | enemy 800 | `25000,4,44,2500,0,110,70,0,320,0,0,1` and 105 more |
-| `t_unit.csv` | 803 | enemy 801 | `3000,3,25,600,0,110,150,0,320,0,0,0` and 105 more |
-| `t_unit.csv` | 804 | enemy 802 | `20,1,10,15,200,100,385,0,320,0,0,0` and 105 more |
+| `t_unit.csv` | 802 | enemy 800 (リスポーン) | `25000,4,44,2500,0,110,70,0,320,0,0,1` and 105 more |
+| `t_unit.csv` | 803 | enemy 801 (未わんこ) | `3000,3,25,600,0,110,150,0,320,0,0,0` and 105 more |
+| `t_unit.csv` | 804 | enemy 802 (チョコボックスネコ) | `20,1,10,15,200,100,385,0,320,0,0,0` and 105 more |
 | `t_unit.csv` | 805 | enemy 803 | `10,1,0,1,500,50,0,0,320,0,0,0` and 105 more |
-| `unitbuy.csv` | 888 | unit 888 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitbuy.csv` | 889 | unit 889 | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
-| `unitbuy.csv` | 890 | unit 890 | `0,0,300,500,1400,2600,4100,5900,8000,10400,13100,16100` and 51 more |
-| `unitbuy.csv` | 891 | unit 891 | `0,0,1500,2000,3200,4800,6800,9200,12000,15200,18800,22800` and 51 more |
-| `unitlevel.csv` | 888 | unit 888 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
-| `unitlevel.csv` | 889 | unit 889 | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
-| `unitlevel.csv` | 890 | unit 890 | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
-| `unitlevel.csv` | 891 | unit 891 | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
+| `unitbuy.csv` | 888 | unit 888 (幼獣アル) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 889 | unit 889 (恋慕の狐娘ヒメユリ) | `0,0,7800,9800,14800,21800,42500,64300,93200,118000,197400,513500` and 51 more |
+| `unitbuy.csv` | 890 | unit 890 (チョコボックスネコ) | `0,0,300,500,1400,2600,4100,5900,8000,10400,13100,16100` and 51 more |
+| `unitbuy.csv` | 891 | unit 891 (ネコ大根) | `0,0,1500,2000,3200,4800,6800,9200,12000,15200,18800,22800` and 51 more |
+| `unitlevel.csv` | 888 | unit 888 (幼獣アル) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 889 | unit 889 (恋慕の狐娘ヒメユリ) | `20,20,20,20,20,20,10,10,5,5,5,5` and 8 more |
+| `unitlevel.csv` | 890 | unit 890 (チョコボックスネコ) | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
+| `unitlevel.csv` | 891 | unit 891 (ネコ大根) | `20,20,20,20,20,20,10,10,10,10,10,10` and 8 more |
 
 ## Same row, different value or column in one region only
 
