@@ -126,7 +126,7 @@
     "227": "Cyber Pretty Cat",
     "228": "4D Cyclops",
     "229": "Volcano Golem",
-    "23": "Dark Emperor Nyandam",
+    "23": "Evil Emperor Nyandam",
     "230": "Prisoner Cat",
     "231": "Gentleman Bros.",
     "232": "Cruel Angel Clionel",
@@ -570,10 +570,19 @@
     "770": "Killer Cowbird Cat",
     "771": "The Golden Face",
     "772": "Sage of Selection Darvin",
+    "775": "Mind-Controlled Silver Ranger",
+    "776": "Mind-Controlled Gold Ranger",
+    "777": "Mesmerizing Mage Mimon",
     "778": "True Assassin",
+    "779": "Inky Doge",
     "78": "Crazed Gross Cat",
+    "780": "Clyde Gory",
+    "781": "Pinky Bear",
+    "782": "Blinky Kory",
+    "783": "Giant PAC-MAN",
     "786": "Marquis Clionius",
     "79": "Crazed Cow Cat",
+    "792": "Mini Perfect Cyclone",
     "8": "Sir Seal",
     "80": "Crazed Bird Cat",
     "81": "Crazed Fish Cat",
@@ -597,17 +606,17 @@
     "98": "Healer",
     "99": "Sunny Celeboodle"
   },
-  "game_version": "15.6.1",
+  "game_version": "16.0.0",
   "lang": "en",
   "provenance": {
-    "asset_name": "bc-dataset-en-15.6.1.zip",
-    "asset_sha256": "a6381d9708fe148616b3896231fb56d1cb60f94b3558a102f5153f6bb33e4c82",
+    "asset_name": "bc-dataset-en-16.0.0.zip",
+    "asset_sha256": "89bbe0505e2f2468f0aaeea4c77931302b3b914f4cc6ffb5c89f426ee1d4cd8f",
     "audited": true,
-    "note": "Names only, from bc-dataset's names table (DECISIONS D39). Read from a dry-run release that is not published.",
-    "published": false,
-    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "note": "Names only, from bc-dataset's names table (DECISIONS D39).",
+    "published": true,
+    "source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
-    "vendored_on": "2026-11-19"
+    "vendored_on": "2026-12-23"
   },
   "region": "en",
   "schema_version": "1.0.0",
@@ -906,7 +915,8 @@
     "159": [
       "Kalisa",
       "Kalisa, type χ",
-      "Divine Kalisa χ"
+      "Divine Kalisa χ",
+      "Ultimate Kalisa χ"
     ],
     "16": [
       "Moneko",
@@ -1668,7 +1678,7 @@
     ],
     "34": [
       "Nekoluga",
-      "Unknown Cat",
+      "Kesalan Pasalan",
       "Ultralan Pasalan"
     ],
     "340": [
@@ -1958,7 +1968,8 @@
     "401": [
       "Voli",
       "Volta",
-      "Gigavolta"
+      "Gigavolta",
+      "Teravolta"
     ],
     "402": [
       "Shinji & Cat",
@@ -3558,7 +3569,8 @@
     ],
     "754": [
       "Akechi Mitsuhide",
-      "Wargod Mitsuhide"
+      "Wargod Mitsuhide",
+      "Immortal Mitsuhide"
     ],
     "756": [
       "Cake Machine",
@@ -3941,6 +3953,14 @@
       "Master of Selection Darvin",
       "Master of Selection Clawvin"
     ],
+    "857": [
+      "Barista Cat",
+      "Silver Nyanko Ranger"
+    ],
+    "858": [
+      "Squad Leader Cat",
+      "Gold Nyanko Ranger"
+    ],
     "859": [
       "Lone Moon Lunos",
       "Lunos the Eclipsed"
@@ -3970,6 +3990,18 @@
       "True Assassin",
       "True Assassin CC"
     ],
+    "866": [
+      "PAC-MAN",
+      "Cat PAC-MAN"
+    ],
+    "867": [
+      "Blinky Cat",
+      "Blinky Cat CC"
+    ],
+    "868": [
+      "Inky Cat",
+      "Inky Cat CC"
+    ],
     "869": [
       "Akane Tounji",
       "Let's Go! Akane"
@@ -3997,10 +4029,22 @@
       "Metal Maiden Koneko",
       "Sonic Siren Koneko"
     ],
+    "874": [
+      "Ryuichi",
+      "Ryuichi & Ryuji"
+    ],
+    "877": [
+      "Hare of Inaba",
+      "Mega Shark vs. The White Hare"
+    ],
     "88": [
       "Rope Jump Cat",
       "Pair Rope Jump Cat",
       "Noodle Cats"
+    ],
+    "886": [
+      "Eternis the Voyager",
+      "Eternis the Truthseeker"
     ],
     "9": [
       "Actress Cat",

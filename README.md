@@ -23,7 +23,7 @@ $ bc-changes crosscheck
 ...
 ```
 
-That compares the reports with lists of new units, forms and enemies taken from three wiki version pages (and, for a few items a version page leaves out, from the unit's own wiki page), one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 ok_explained, 19 matched, 1 explained; EN 14.7.0 ok_explained, 13 matched, 2 explained; JP 15.0.0 ok, 19 matched<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
+That compares the reports with lists of new units, forms and enemies taken from three wiki version pages (and, for a few items a version page leaves out, from the unit's own wiki page), one line per list. Today: <!-- claim:crosscheck-results -->EN 13.7.0 pending (its report predates the current inputs); EN 14.7.0 pending (its report predates the current inputs); JP 15.0.0 pending (its report predates the current inputs)<!-- /claim -->. "Explained" differences were checked by hand; the reasons are in each file ([docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md), "Results recorded"). A list is "pending" while its report predates the current inputs (a new report format or new vendored data), until the next update run rebuilds it.
 
 To diff two folders of data files yourself:
 
@@ -152,7 +152,7 @@ Every output file is described field by field in [docs/DATA_DICTIONARY.md](docs/
 
 **Why is buff or nerf always "unknown"?** Whether a higher number helps depends on what the column means, which is not confirmed yet.
 
-**Where do the unit and enemy names come from?** From bc-dataset's names table for the newest version of each region (<!-- claim:names-versions -->EN 15.6.1, JP 15.7.2, KR 15.6.1, TW 15.6.1<!-- /claim -->). Some forms have no name there and show "(no name)".
+**Where do the unit and enemy names come from?** From bc-dataset's names table for the newest version of each region (<!-- claim:names-versions -->EN 16.0.0, JP 16.1.0, KR 16.0.0, TW 16.0.0<!-- /claim -->). Some forms have no name there and show "(no name)".
 
 **When does EN get the next JP update?** Not predicted. From cited release dates, EN has followed JP by <!-- claim:lag-summary -->median 27.0 days, shortest 16, longest 40, n = 32<!-- /claim -->. The forecast stays hidden because its own backtest misses by more than a week ([docs/LAG.md](docs/LAG.md)). You can add or correct a date with the "Add a release date" issue form.
 

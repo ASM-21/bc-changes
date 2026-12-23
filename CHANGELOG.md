@@ -9,6 +9,13 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- Names now come from bc-dataset's published releases en-16.0.0, jp-16.1.0,
+  kr-16.0.0 and tw-16.0.0 instead of unpublished 15.6.1 and 15.7.2 dry-run
+  zips (D87). After the next scheduled update rebuilds the reports, 82 new
+  units, forms and enemies in 17 reports that showed "(no name)" have a name,
+  for example EN unit 886 and enemy 792 in 15.7.1 to 16.0.0 and JP units 882
+  to 885 in 15.7.2 to 16.0.0, and six names follow the game's 16.0 renames. Column labels and the stand-in rule are unchanged.
+
 - https://asm-21.github.io/bc-changes/ answered 404, because the site lives
   in `site/`; a root `index.html` now sends visitors there (D86). The README
   links the site and shows one screenshot of it.

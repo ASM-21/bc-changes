@@ -655,12 +655,12 @@
     }
   ],
   "provenance": {
-    "note": "Vendored from bc-dataset registry/columns.yml at commit f48d1eb: 26 stat columns of unitNNN.csv and 47 unit abilities, the values bc-dataset publishes for a form. Used only to tell stand-in units (DECISIONS D73); no value is relabeled with them.",
-    "sha256": "30ea2f460dc5d80437f3be2cdae6361cb63fb47ffd96e729999481a818739e61",
-    "source_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+    "note": "Vendored from bc-dataset registry/columns.yml at commit 7b1d9fa: 26 stat columns of unitNNN.csv and 47 unit abilities, the values bc-dataset publishes for a form. Used only to tell stand-in units (DECISIONS D73); no value is relabeled with them.",
+    "sha256": "3649096c553151aa8577f38fc56899bda41822c74845dd924a5b7fecf11c3bda",
+    "source_commit": "7b1d9fa40f2801fc7a64a577d895b94a6e39c217",
     "source_repo": "https://github.com/ASM-21/bc-dataset",
     "source_tag": null,
-    "vendored_on": "2026-11-25"
+    "vendored_on": "2026-12-23"
   },
   "schema_version": "1.0.0",
   "stat_columns": [
