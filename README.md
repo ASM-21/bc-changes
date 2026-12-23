@@ -12,7 +12,9 @@ bc-changes shows what changed in The Battle Cats game data between versions, for
 
 ## Use it in 30 seconds
 
-Open a report: every version pair has a Markdown file in `changes/<region>/`, for example [changes/en/14.6.0__14.7.0.md](changes/en/14.6.0__14.7.0.md). The list of all pairs is [changes/index.json](changes/index.json), and the JP versus EN report is [parity/jp_vs_en.md](parity/jp_vs_en.md). The site in `site/` shows the same reports with search by unit ID, enemy ID or name.
+Open a report: every version pair has a Markdown file in `changes/<region>/`, for example [changes/en/14.6.0__14.7.0.md](changes/en/14.6.0__14.7.0.md). The list of all pairs is [changes/index.json](changes/index.json), and the JP versus EN report is [parity/jp_vs_en.md](parity/jp_vs_en.md). The site at <https://asm-21.github.io/bc-changes/> (the `site/` folder) shows the same reports with search by unit ID, enemy ID or name.
+
+![The site's report for EN 15.7.1 to 16.0.0: region and version pickers, the source commits and upload dates, and the counts of files, rows and values that changed.](docs/img/site-report.png)
 
 Or, from a clone with [uv](https://docs.astral.sh/uv/) installed, run `uv sync` once and then `uv run bc-changes ...`. Inside the environment the command is just `bc-changes`:
 

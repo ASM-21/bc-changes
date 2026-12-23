@@ -9,6 +9,10 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- https://asm-21.github.io/bc-changes/ answered 404, because the site lives
+  in `site/`; a root `index.html` now sends visitors there (D86). The README
+  links the site and shows one screenshot of it.
+
 - Accessibility: text boxes and drop-down menus now have borders with at least
   3:1 contrast in light and dark mode (WCAG 2.1 1.4.11), so they can be found on
   the page by people with low vision; the borders were about 1.5:1.

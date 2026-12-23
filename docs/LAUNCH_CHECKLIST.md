@@ -8,7 +8,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 - Topics: `battle-cats`, `the-battle-cats`, `nyanko-daisensou`, `ponos`, `patch-notes`, `changelog`, `balance-changes`, `data-diff`, `jp-leaks`.
 - Social preview: upload `.github/social-preview.png`.
 - Labels: `wrong-value`, `release-date`, `pipeline-failure`.
-- GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The site is then at `https://asm-21.github.io/bc-changes/site/`. The `.nojekyll` file keeps GitHub from processing the repository.
+- GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The site is then at `https://asm-21.github.io/bc-changes/site/`; the root `index.html` sends `https://asm-21.github.io/bc-changes/` there (D86). The `.nojekyll` file keeps GitHub from processing the repository.
 - Actions: allow the workflows to write (Settings, Actions, General, "Read and write permissions"), so the update workflow can commit outputs and open issues.
 - Tag `v1.0.0` at push time (the orchestrator makes the tag), so `pip install git+https://github.com/ASM-21/bc-changes@v1.0.0` works. The rebuild below ("Outputs") is done, so the tag holds the corrected reports.
 
