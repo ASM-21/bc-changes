@@ -1,11 +1,11 @@
 {
-  "game_version": "15.6.1", 
+  "game_version": "16.0.0", 
   "region": "tw", 
   "rows": [
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -29,13 +29,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 0
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -59,13 +60,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 1
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -89,13 +91,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 2
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -119,13 +122,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 3
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -149,13 +153,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 4
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -179,13 +184,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 5
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -209,13 +215,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 6
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -239,13 +246,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 7
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -269,13 +277,14 @@
       "max_level": 20, 
       "max_plus_level": 90, 
       "rarity_code": 0, 
+      "rarity_label": "Normal", 
       "region": "tw", 
       "unit_id": 8
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -299,13 +308,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 9
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -329,13 +339,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 10
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -359,13 +370,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 11
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -389,13 +401,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 12
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -419,13 +432,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 13
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -449,13 +463,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 14
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -479,13 +494,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 15
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -509,13 +525,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 16
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -539,13 +556,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 17
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -569,13 +587,14 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 18
     }, 
     {
       "first_seen_version": "14.7.0", 
       "form_count": 3, 
-      "game_version": "15.6.1", 
+      "game_version": "16.0.0", 
       "growth_pct_lv001_010": 20, 
       "growth_pct_lv011_020": 20, 
       "growth_pct_lv021_030": 20, 
@@ -599,10 +618,11 @@
       "max_level": 50, 
       "max_plus_level": 0, 
       "rarity_code": 1, 
+      "rarity_label": "Special", 
       "region": "tw", 
       "unit_id": 19
     }
   ], 
-  "schema_version": "1.3.3", 
+  "schema_version": "1.4.0", 
   "table": "units"
 }

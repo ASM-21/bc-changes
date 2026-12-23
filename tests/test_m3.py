@@ -124,6 +124,22 @@ def test_committed_slices_match_their_provenance():
         assert names["region"] == path.stem
 
 
+def test_names_come_from_published_bc_dataset_releases():
+    # D87: names were vendored from dry-run zips of bc-dataset 15.6.1 and 15.7.2 that were never
+    # published, so they could not be checked against a release, and units new in 16.0 showed
+    # "(no name)" after bc-dataset published 16.0.0 and 16.1.0.
+    prov = json.loads((ROOT / "docs/inputs/bc-dataset/PROVENANCE.json").read_text())
+    assert prov["published"] is True and "release_assets_dev_only" not in prov
+    latest = json.loads((ROOT / "docs/inputs/bc-dataset/LATEST.json").read_text())
+    for path in sorted((ROOT / "labels" / "names").glob("*.json")):
+        names = json.loads(path.read_text(encoding="utf-8"))
+        entry = latest["regions"][names["region"]]
+        assert names["provenance"]["published"] is True, path.name
+        assert names["game_version"] == entry["game_version"], path.name
+        assert names["provenance"]["asset_sha256"] == entry["asset_sha256"], path.name
+        assert prov["release_assets"][entry["tag"]]["sha256"] == entry["asset_sha256"], path.name
+
+
 def _crosscheck_root(tmp_path, expected, status="filled"):
     (tmp_path / "data" / "crosscheck").mkdir(parents=True)
     (tmp_path / "changes" / "en").mkdir(parents=True)
